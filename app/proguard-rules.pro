@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Gson builds the AlAdhan DTOs by reflection, so keep their fields and the
+# generic signatures (AlAdhanResponse<T>) intact.
+-keepattributes Signature, *Annotation*
+-keep class com.reyaz.islamiccalendar.data.remote.dto.** { *; }
+
+# Keep readable stack traces in crash reports.
+-keepattributes SourceFile,LineNumberTable

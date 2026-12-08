@@ -23,11 +23,10 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.Clock
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import java.util.concurrent.CancellationException
 
 private const val TAG = "CALENDAR_REPOSITORY_IMPL"
@@ -269,11 +268,8 @@ class CalendarRepositoryImpl(
                     dtoList = calendarData
                 )
                 if (shouldSaveExpiry) {
-                    val dateString = calendarData.lastOrNull()?.gregorian?.date
-                    val dateWithTimeString = dateString?.let { "$it 11:59:59 PM" }
-                    val sdf = SimpleDateFormat("dd-MM-yyyy hh:mm:ss a", Locale.getDefault())
-                    val date: Date? = dateWithTimeString?.let { sdf.parse(it) }
-                    val timestampMillis = date?.time
+                    val timestampMillis = calendarData.lastOrNull()?.gregorian?.date
+                        ?.let { endOfDayMillis(it) }
 //                    val lastGregorianDate = calendarData.lastOrNull()?.gregorian?.date?.take(2)?.toInt() ?: 0
 //                    val lastGregorianMonth = calendarData.lastOrNull()?.gregorian?.month?.number
 //                    val expiryTimeStamp = System.currentTimeMillis() + (lastGregorianDate * 24 * 60 * 60 * 1000)
@@ -307,6 +303,27 @@ class CalendarRepositoryImpl(
         calendarDao.insertMonth(monthEntity)
         val dateEntities = dtoList.map { it.toEntity(monthId) }
         calendarDao.insertDates(dateEntities)
+    }
+
+    /**
+     * Converts an AlAdhan gregorian date ("dd-MM-yyyy") to epoch millis at 23:59:59
+     * in the device time zone. Parsed by hand so the result does not depend on the
+     * device locale (SimpleDateFormat with an AM/PM pattern fails in many locales).
+     */
+    private fun endOfDayMillis(gregorianDate: String): Long? {
+        val parts = gregorianDate.trim().split("-")
+        if (parts.size != 3) return null
+        val day = parts[0].toIntOrNull() ?: return null
+        val month = parts[1].toIntOrNull() ?: return null
+        val year = parts[2].toIntOrNull() ?: return null
+        return try {
+            LocalDateTime(year, month, day, 23, 59, 59)
+                .toInstant(TimeZone.currentSystemDefault())
+                .toEpochMilliseconds()
+        } catch (e: IllegalArgumentException) {
+            Log.e(TAG, "Invalid gregorian date: $gregorianDate", e)
+            null
+        }
     }
 
 }

@@ -4,6 +4,8 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.reyaz.islamiccalendar.domain.repository.CalendarRepository
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,12 +20,17 @@ class CalendarViewModel(
     private val _uiState = MutableStateFlow<CalendarUiState>(CalendarUiState.Loading)
     val uiState: StateFlow<CalendarUiState> = _uiState.asStateFlow()
 
+    // The collector for the month currently on screen. Cancelled whenever a new month
+    // is requested so a slower, older load can never overwrite the newer month.
+    private var observeJob: Job? = null
+
     init {
         observeCalendar(month = null, year = null)
     }
 
     private fun observeCalendar(month: Int?, year: Int?) {
-        viewModelScope.launch {
+        observeJob?.cancel()
+        observeJob = viewModelScope.launch {
             Log.d(TAG, "observeCalendar called with month: $month, year: $year")
             try {
                 _uiState.value = CalendarUiState.Loading
@@ -39,6 +46,8 @@ class CalendarViewModel(
                         }
                     )
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception){
                 Log.e(TAG, "observeCalendar error", e)
             }
@@ -78,10 +87,7 @@ class CalendarViewModel(
     }
 
     fun retry() {
-        viewModelScope.launch {
-            _uiState.value = CalendarUiState.Loading
-            observeCalendar(month = null, year = null)
-        }
+        observeCalendar(month = null, year = null)
     }
 
 }

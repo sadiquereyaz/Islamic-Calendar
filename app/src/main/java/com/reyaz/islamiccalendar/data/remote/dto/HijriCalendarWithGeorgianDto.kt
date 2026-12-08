@@ -1,89 +1,45 @@
 package com.reyaz.islamiccalendar.data.remote.dto
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
 
+/*
+ * Only the fields the app reads are declared. AlAdhan sends about 25 per day
+ * (Arabic names, designations, formats, method, lunarSighting, adjustedHolidays...);
+ * the Json instance in RemoteModule uses ignoreUnknownKeys, so the parser skips them.
+ */
+
+/** One day of `hToGCalendar`, and the `data` object of `gToH`. */
+@Serializable
 data class HijriCalendarWithGeorgianDto(
-    @SerializedName("gregorian")
-    val gregorian: Gregorian? = Gregorian(),
-    @SerializedName("hijri")
-    val hijri: Hijri? = Hijri()
+    val gregorian: Gregorian? = null,
+    val hijri: Hijri? = null
 )
 
+@Serializable
 data class Gregorian(
-    @SerializedName("date")
+    /** "dd-MM-yyyy" */
     val date: String? = null,
-    @SerializedName("day")
-    val day: String? = null,
-    @SerializedName("designation")
-    val designation: Designation? = null,
-    @SerializedName("format")
-    val format: String? = null,
-    @SerializedName("lunarSighting")
-    val lunarSighting: Boolean? = null,
-    @SerializedName("month")
-    val month: Month? = null,
-    @SerializedName("weekday")
-    val weekday: Weekday? = null,
-    @SerializedName("year")
-    val year: String? = null
+    val month: NameEn? = null,
+    val weekday: NameEn? = null
 )
 
+@Serializable
 data class Hijri(
-    @SerializedName("adjustedHolidays")
-    val adjustedHolidays: List<Any?>? = listOf(),
-    @SerializedName("date")
-    val date: String? = "",
-    @SerializedName("day")
-    val day: String? = "",
-    @SerializedName("designation")
-    val designation: Designation? = Designation(),
-    @SerializedName("format")
-    val format: String? = "",
-    @SerializedName("holidays")
-    val holidays: List<String>? = listOf(),
-    @SerializedName("method")
-    val method: String? = "",
-    @SerializedName("month")
-    val month: MonthX? = MonthX(),
-    @SerializedName("weekday")
-    val weekday: WeekdayX? = WeekdayX(),
-    @SerializedName("year")
-    val year: String? = ""
+    /** "dd-MM-yyyy" */
+    val date: String? = null,
+    val month: HijriMonth? = null,
+    /** AlAdhan sends the year as a string, e.g. "1448". */
+    val year: String? = null,
+    val holidays: List<String> = emptyList()
 )
 
-data class Designation(
-    @SerializedName("abbreviated")
-    val abbreviated: String? = null,
-    @SerializedName("expanded")
-    val expanded: String? = null
-)
-
-data class Month(
-    @SerializedName("en")
-    val en: String? = null,
-    @SerializedName("number")
-    val number: Int? = null
-)
-
-data class Weekday(
-    @SerializedName("en")
+@Serializable
+data class HijriMonth(
+    val number: Int? = null,
     val en: String? = null
 )
 
-data class MonthX(
-    @SerializedName("ar")
-    val ar: String? = null,
-    @SerializedName("days")
-    val days: Int? = null,
-    @SerializedName("en")
-    val en: String? = null,
-    @SerializedName("number")
-    val number: Int? = null
-)
-
-data class WeekdayX(
-    @SerializedName("ar")
-    val ar: String? = null,
-    @SerializedName("en")
+@Serializable
+data class NameEn(
     val en: String? = null
 )

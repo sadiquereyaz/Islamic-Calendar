@@ -27,4 +27,17 @@ interface CalendarDao {
 
     @Query("SELECT EXISTS(SELECT * FROM cal_month WHERE month = :month AND year = :year)")
     suspend fun isCalExists(month: Int, year: Int): Boolean
+
+    @Query("DELETE FROM cal_date")
+    suspend fun deleteAllDates()
+
+    @Query("DELETE FROM cal_month")
+    suspend fun deleteAllMonths()
+
+    /** Dates first, because they reference months. */
+    @Transaction
+    suspend fun clearAll() {
+        deleteAllDates()
+        deleteAllMonths()
+    }
 }

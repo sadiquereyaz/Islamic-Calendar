@@ -43,6 +43,9 @@ class CalendarRepositoryImpl(
             var targetMonth = month
             var targetYear = year
             var shouldSaveExpiry = false
+            val hijriAdjustment = dataStore.hijriAdjustment.first()
+            val calendarMethod = calendarMethodFor(hijriAdjustment)
+            val adjustmentParam = hijriAdjustment.takeIf { calendarMethod != null }
 
             if (targetMonth == null || targetYear == null) {        // current month calendar showing
                 val currTime = System.currentTimeMillis()
@@ -64,8 +67,8 @@ class CalendarRepositoryImpl(
                         emit(Result.failure(Exception("No internet connection")))
                         throw Exception("No internet available")
                     }
-                    val currentMonthDeferred = async { apiService.getCurrentIslamicMonth() }
-                    val currentYearDeferred = async { apiService.getCurrentIslamicYear() }
+                    val currentMonthDeferred = async { apiService.getCurrentIslamicMonth(calendarMethod, adjustmentParam) }
+                    val currentYearDeferred = async { apiService.getCurrentIslamicYear(calendarMethod, adjustmentParam) }
 
                     val monthResponse = currentMonthDeferred.await()
                     val yearResponse = currentYearDeferred.await()
@@ -86,7 +89,12 @@ class CalendarRepositoryImpl(
                 Log.d(TAG, "Out from coroutine")
 
                 // current calendar fetching
-                getHijriCalendarWithGeorgianAndSave(targetMonth!!, targetYear!!, shouldSaveExpiry)
+                getHijriCalendarWithGeorgianAndSave(
+                    targetMonth!!,
+                    targetYear!!,
+                    shouldSaveExpiry,
+                    hijriAdjustment
+                )
             }
 
 
@@ -101,7 +109,8 @@ class CalendarRepositoryImpl(
                         getHijriCalendarWithGeorgianAndSave(
                             leadingMonthYear.first,
                             leadingMonthYear.second,
-                            shouldSaveExpiry = false
+                            shouldSaveExpiry = false,
+                            hijriAdjustment = hijriAdjustment
                         )
                     },
 
@@ -109,7 +118,8 @@ class CalendarRepositoryImpl(
                         getHijriCalendarWithGeorgianAndSave(
                             trailingMonthYear.first,
                             trailingMonthYear.second,
-                            shouldSaveExpiry = false
+                            shouldSaveExpiry = false,
+                            hijriAdjustment = hijriAdjustment
                         )
                     }
                 ).map { it.await() }
@@ -160,6 +170,23 @@ class CalendarRepositoryImpl(
             emit(Result.failure(e))
         }
     }.flowOn(Dispatchers.IO)
+
+    override fun observeHijriAdjustment(): Flow<Int> = dataStore.hijriAdjustment
+
+    override suspend fun setHijriAdjustment(days: Int): Unit = withContext(Dispatchers.IO) {
+        if (dataStore.hijriAdjustment.first() == days) return@withContext
+        // Cached months were fetched with the old adjustment, so drop them.
+        calendarDao.clearAll()
+        dataStore.setHijriAdjustment(days)
+    }
+
+    /**
+     * AlAdhan's default calendar method ignores `adjustment`, so a non-zero adjustment
+     * switches to the MATHEMATICAL method, which accepts it. With no adjustment the
+     * API default is kept, so users who never touch the setting see no change.
+     */
+    private fun calendarMethodFor(hijriAdjustment: Int): String? =
+        if (hijriAdjustment != 0) AlAdhanApiService.CALENDAR_METHOD_MATHEMATICAL else null
 
     private fun getTodaysIndex(
         calendarGrid: List<CalDate>
@@ -237,7 +264,8 @@ class CalendarRepositoryImpl(
     override suspend fun getHijriCalendarWithGeorgianAndSave(
         month: Int,
         year: Int,
-        shouldSaveExpiry: Boolean
+        shouldSaveExpiry: Boolean,
+        hijriAdjustment: Int
     ): Result<Unit> = withContext(Dispatchers.IO) {
         try {
             val isExists = calendarDao.isCalExists(month, year)
@@ -253,7 +281,12 @@ class CalendarRepositoryImpl(
                 throw Exception("No internet connection")
             }
             Log.d(TAG, "Fetching from server")
-            val calendarResult = apiService.getHijriCalendarWithGeorgian(month, year)
+            val calendarResult = apiService.getHijriCalendarWithGeorgian(
+                month = month,
+                year = year,
+                calendarMethod = calendarMethodFor(hijriAdjustment),
+                adjustment = hijriAdjustment.takeIf { it != 0 }
+            )
 
             if (calendarResult.isSuccessful) {
                 val calendarData = calendarResult.body()?.data

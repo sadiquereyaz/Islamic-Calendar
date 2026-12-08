@@ -21,6 +21,10 @@ class PrefDataStore(private val dataStore: DataStore<Preferences>) {
         private val KEY_EXPIRED_TIMESTAMP = longPreferencesKey("expired_date")
         private val CURR_HIJRI_MONTH = intPreferencesKey("curr_hijri_month")
         private val CURR_HIJRI_YEAR = intPreferencesKey("curr_hijri_year")
+        private val HIJRI_ADJUSTMENT = intPreferencesKey("hijri_adjustment")
+
+        const val MIN_HIJRI_ADJUSTMENT = -2
+        const val MAX_HIJRI_ADJUSTMENT = 2
     }
 
     val expiredTimestamp = dataStore.data.map { pref ->
@@ -35,6 +39,23 @@ class PrefDataStore(private val dataStore: DataStore<Preferences>) {
         pref[CURR_HIJRI_YEAR]
     }
 
+    /** Days to shift Hijri dates by, from -2 to +2. 0 means no adjustment. */
+    val hijriAdjustment: Flow<Int> = dataStore.data.map { pref ->
+        (pref[HIJRI_ADJUSTMENT] ?: 0).coerceIn(MIN_HIJRI_ADJUSTMENT, MAX_HIJRI_ADJUSTMENT)
+    }
+
+    /**
+     * Saves a new Hijri adjustment and forgets the cached current month, year and expiry,
+     * because they were worked out with the old adjustment.
+     */
+    suspend fun setHijriAdjustment(days: Int) {
+        dataStore.edit { pref ->
+            pref[HIJRI_ADJUSTMENT] = days.coerceIn(MIN_HIJRI_ADJUSTMENT, MAX_HIJRI_ADJUSTMENT)
+            pref[KEY_EXPIRED_TIMESTAMP] = 0L
+            pref.remove(CURR_HIJRI_MONTH)
+            pref.remove(CURR_HIJRI_YEAR)
+        }
+    }
 
     suspend fun setExpiryDate(timestamp: Long){
         Log.d(TAG, "setExpiryDate: ${timestamp.toFormattedDateTime()}")

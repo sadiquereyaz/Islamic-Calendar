@@ -24,6 +24,7 @@ fun IslamicCalendarApp(
             composable<Route.Calendar> {
                 val viewmodel : CalendarViewModel = koinViewModel()
                 val uiState by viewmodel.uiState.collectAsStateWithLifecycle()
+                val hijriAdjustment by viewmodel.hijriAdjustment.collectAsStateWithLifecycle()
                 CalendarScreen(
                     modifier = Modifier.fillMaxSize(),
                     uiState = uiState,
@@ -35,6 +36,10 @@ fun IslamicCalendarApp(
                     },
                     retry = {
                         viewmodel.retry()
+                    },
+                    hijriAdjustment = hijriAdjustment,
+                    onHijriAdjustmentChange = { days ->
+                        viewmodel.setHijriAdjustment(days)
                     }
                 )
             }

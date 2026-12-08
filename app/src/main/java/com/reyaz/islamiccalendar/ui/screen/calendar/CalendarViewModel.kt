@@ -7,8 +7,10 @@ import com.reyaz.islamiccalendar.domain.repository.CalendarRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -19,6 +21,10 @@ class CalendarViewModel(
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<CalendarUiState>(CalendarUiState.Loading)
     val uiState: StateFlow<CalendarUiState> = _uiState.asStateFlow()
+
+    /** Saved Hijri date adjustment in days, from -2 to +2. */
+    val hijriAdjustment: StateFlow<Int> = calendarRepository.observeHijriAdjustment()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     // The collector for the month currently on screen. Cancelled whenever a new month
     // is requested so a slower, older load can never overwrite the newer month.
@@ -83,6 +89,16 @@ class CalendarViewModel(
 
                 else -> currentState // Ignore clicks if not in Success state
             }
+        }
+    }
+
+    fun setHijriAdjustment(days: Int) {
+        if (days == hijriAdjustment.value) return
+        observeJob?.cancel()
+        _uiState.value = CalendarUiState.Loading
+        viewModelScope.launch {
+            calendarRepository.setHijriAdjustment(days)
+            observeCalendar(month = null, year = null)
         }
     }
 

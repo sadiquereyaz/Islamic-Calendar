@@ -14,7 +14,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,6 +24,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.reyaz.islamiccalendar.ui.components.IslamicCalendarTopAppBar
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.CalendarContent
+import com.reyaz.islamiccalendar.ui.screen.calendar.components.HijriAdjustmentDialog
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.HolidayContent
 
 @Composable
@@ -30,8 +33,22 @@ fun CalendarScreen(
     onCellClick: (Int) -> Unit,
     uiState: CalendarUiState,
     onNavigateClick: (Int) -> Unit,
-    retry: () -> Unit
+    retry: () -> Unit,
+    hijriAdjustment: Int = 0,
+    onHijriAdjustmentChange: (Int) -> Unit = {}
 ) {
+    var showAdjustmentDialog by rememberSaveable { mutableStateOf(false) }
+    if (showAdjustmentDialog) {
+        HijriAdjustmentDialog(
+            currentAdjustment = hijriAdjustment,
+            onConfirm = { days ->
+                showAdjustmentDialog = false
+                onHijriAdjustmentChange(days)
+            },
+            onDismiss = { showAdjustmentDialog = false }
+        )
+    }
+
     val lastTitle = rememberSaveable { mutableStateOf("Islamic Calendar") }
     val lastSubtitle = rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -61,7 +78,8 @@ fun CalendarScreen(
                 title = title,
                 subtitle = subtitle,
                 isEnabled = uiState is CalendarUiState.Success,
-                changeMonth = onNavigateClick
+                changeMonth = onNavigateClick,
+                onSettingsClick = { showAdjustmentDialog = true }
             )
         },
     ) { innerPadding ->

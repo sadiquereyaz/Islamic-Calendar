@@ -30,6 +30,9 @@ fun IslamicCalendarApp(
                     onNavigateClick = { changeBy: Int->
                         viewmodel.changeMonth(changeBy)
                     },
+                    onTodayClick = {
+                        viewmodel.goToToday()
+                    },
                     onCellClick = {
                         viewmodel.onCellClick(it)
                     },

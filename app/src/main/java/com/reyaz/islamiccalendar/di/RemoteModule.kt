@@ -1,13 +1,23 @@
 package com.reyaz.islamiccalendar.di
 
 import com.reyaz.islamiccalendar.BuildConfig
+import com.reyaz.islamiccalendar.data.remote.KotlinxJsonConverterFactory
 import com.reyaz.islamiccalendar.data.remote.api.AlAdhanApiService
+import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.dsl.module
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
+
+/**
+ * AlAdhan sends far more fields than the app uses; ignoreUnknownKeys lets the DTOs
+ * declare only what is read, and the parser skips the rest.
+ */
+private val alAdhanJson = Json {
+    ignoreUnknownKeys = true
+    coerceInputValues = true
+}
 
 fun createRetrofitInstance(): Retrofit {
     val clientBuilder = OkHttpClient.Builder()
@@ -26,7 +36,7 @@ fun createRetrofitInstance(): Retrofit {
     return Retrofit.Builder()
         .baseUrl("https://api.aladhan.com/v1/")
         .client(client)
-        .addConverterFactory(GsonConverterFactory.create())
+        .addConverterFactory(KotlinxJsonConverterFactory(alAdhanJson))
         .build()
 }
 

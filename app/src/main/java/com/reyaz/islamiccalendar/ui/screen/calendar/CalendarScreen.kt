@@ -1,6 +1,8 @@
 package com.reyaz.islamiccalendar.ui.screen.calendar
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,7 +11,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -30,6 +36,7 @@ fun CalendarScreen(
     onCellClick: (Int) -> Unit,
     uiState: CalendarUiState,
     onNavigateClick: (Int) -> Unit,
+    onTodayClick: () -> Unit,
     retry: () -> Unit
 ) {
     val lastTitle = rememberSaveable { mutableStateOf("Islamic Calendar") }
@@ -42,6 +49,11 @@ fun CalendarScreen(
 
     val title = lastTitle.value
     val subtitle = lastSubtitle.value
+
+    // Today is only in the grid when the current Hijri month is on screen, so a missing
+    // index means the user has swiped to another month.
+    val showTodayButton =
+        uiState is CalendarUiState.Success && uiState.data.currentHijriMonthDayIndex == null
 
     Scaffold(
         modifier = modifier.pointerInput(Unit) {
@@ -63,6 +75,19 @@ fun CalendarScreen(
                 isEnabled = uiState is CalendarUiState.Success,
                 changeMonth = onNavigateClick
             )
+        },
+        floatingActionButton = {
+            AnimatedVisibility(
+                visible = showTodayButton,
+                enter = scaleIn(),
+                exit = scaleOut()
+            ) {
+                ExtendedFloatingActionButton(
+                    onClick = onTodayClick,
+                    icon = { Icon(Icons.Filled.DateRange, contentDescription = null) },
+                    text = { Text(text = "Today") }
+                )
+            }
         },
     ) { innerPadding ->
         when (uiState) {

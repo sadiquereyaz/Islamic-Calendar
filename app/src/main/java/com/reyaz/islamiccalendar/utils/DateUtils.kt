@@ -1,15 +1,18 @@
 package com.reyaz.islamiccalendar.utils
 
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
+/**
+ * Formats epoch millis for logs. Uses SimpleDateFormat rather than java.time,
+ * because java.time needs API 26 and the app supports minSdk 24 without desugaring.
+ */
 fun Long.toFormattedDateTime(
     pattern: String = "dd MMMM yyyy, hh:mm:ss a",
-    zoneId: ZoneId = ZoneId.systemDefault()
+    timeZone: TimeZone = TimeZone.getDefault()
 ): String {
-    val instant = Instant.ofEpochMilli(this)
-    val formatter = DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH)
-    return instant.atZone(zoneId).format(formatter)
+    val formatter = SimpleDateFormat(pattern, Locale.ENGLISH).apply { this.timeZone = timeZone }
+    return formatter.format(Date(this))
 }

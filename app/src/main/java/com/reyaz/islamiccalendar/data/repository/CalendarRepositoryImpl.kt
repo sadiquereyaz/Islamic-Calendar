@@ -2,14 +2,17 @@ package com.reyaz.islamiccalendar.data.repository
 
 import android.content.Context
 import android.util.Log
+import com.reyaz.islamiccalendar.data.calendar.buildCalendarGrid
+import com.reyaz.islamiccalendar.data.calendar.cacheExpiryMillis
+import com.reyaz.islamiccalendar.data.calendar.findTodayIndex
+import com.reyaz.islamiccalendar.data.calendar.isCacheValid
+import com.reyaz.islamiccalendar.data.calendar.shiftHijriMonth
 import com.reyaz.islamiccalendar.data.local.PrefDataStore.PrefDataStore
 import com.reyaz.islamiccalendar.data.local.dao.CalendarDao
 import com.reyaz.islamiccalendar.data.local.entity.CalMonthEntity
-import com.reyaz.islamiccalendar.data.local.entity.MonthWithDates
 import com.reyaz.islamiccalendar.data.mapper.toEntity
 import com.reyaz.islamiccalendar.data.remote.api.AlAdhanApiService
 import com.reyaz.islamiccalendar.data.remote.dto.HijriCalendarWithGeorgianDto
-import com.reyaz.islamiccalendar.domain.model.CalDate
 import com.reyaz.islamiccalendar.domain.model.CompleteCalendar
 import com.reyaz.islamiccalendar.domain.repository.CalendarRepository
 import com.reyaz.islamiccalendar.utils.NetworkUtils
@@ -23,9 +26,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.Clock
-import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import java.util.concurrent.CancellationException
 
@@ -48,7 +49,7 @@ class CalendarRepositoryImpl(
                 val currTime = System.currentTimeMillis()
                 val dataExpiredTime = dataStore.expiredTimestamp.first()
 //                Log.d(TAG, "Data Expired Time: ${dataExpiredTime.toFormattedDateTime()} and Current Time: ${currTime.toFormattedDateTime()}")
-                if (currTime < dataExpiredTime) {
+                if (isCacheValid(currTime, dataExpiredTime)) {
                     targetMonth = dataStore.hijriMonth.first()
                     targetYear = dataStore.hijriYear.first()
 //                    Log.d(TAG, "Month : ${month}")
@@ -92,8 +93,8 @@ class CalendarRepositoryImpl(
 
             if (targetMonth == null || targetYear == null) throw IllegalStateException("Null month or year")
             // Fetch and cache leading, current, trailing months in parallel
-            val leadingMonthYear = adjustMonthYear(targetMonth!! - 1, targetYear!!)
-            val trailingMonthYear = adjustMonthYear(targetMonth!! + 1, targetYear!!)
+            val leadingMonthYear = shiftHijriMonth(targetMonth!!, targetYear!!, -1)
+            val trailingMonthYear = shiftHijriMonth(targetMonth!!, targetYear!!, 1)
 
             coroutineScope {
                 val fetchResults = listOf(
@@ -133,12 +134,15 @@ class CalendarRepositoryImpl(
                 throw IllegalStateException("Please connect to internet and try again")
             }
 
-            val calendarGrid = generateCalendarGrid(
-                currentCal = localCurrentDates,
-                leadingCal = localLeadingDates,
-                trailingCal = localTrailingDates
+            val calendarGrid = buildCalendarGrid(
+                leading = localLeadingDates.dates,
+                current = localCurrentDates.dates,
+                trailing = localTrailingDates.dates
             )
-            val currentHijriMonthDayIndex: Int? = getTodaysIndex(calendarGrid)
+            val today = Clock.System.now()
+                .toLocalDateTime(TimeZone.currentSystemDefault())
+                .date
+            val currentHijriMonthDayIndex: Int? = findTodayIndex(calendarGrid, today)
 
             //Log.d(TAG, "Current Hijri Month Day Index: $currentHijriMonthDayIndex")
 
@@ -160,79 +164,6 @@ class CalendarRepositoryImpl(
             emit(Result.failure(e))
         }
     }.flowOn(Dispatchers.IO)
-
-    private fun getTodaysIndex(
-        calendarGrid: List<CalDate>
-    ): Int? {
-
-        val calendar = Clock.System.now()
-            .toLocalDateTime(TimeZone.currentSystemDefault())
-            .date
-        // all three are of gregorian type
-        val sysDayOfMonth = calendar.dayOfMonth
-        val sysMonthName = calendar.month.name
-        val sysYear = calendar.year
-        val currentHijriMonthDayIndex: Int? = calendarGrid.indexOfFirst { calDate ->
-//            Log.d(TAG, "${calDate.gregorianMonthName} == ${sysMonthName} ")
-            calDate.isIncluded && calDate.gregorianDate == sysDayOfMonth && calDate.gregorianMonthName.equals(
-                sysMonthName,
-                ignoreCase = true
-            )
-                    && calDate.gregorianYear == sysYear
-        }.takeIf { it != -1 }
-        return currentHijriMonthDayIndex
-    }
-
-    private fun adjustMonthYear(month: Int, year: Int): Pair<Int, Int> {
-        return when {
-            month <= 0 -> Pair(12, year - 1)
-            month > 12 -> Pair(1, year + 1)
-            else -> Pair(month, year)
-        }
-    }
-
-    private fun generateCalendarGrid(
-        leadingCal: MonthWithDates,
-        currentCal: MonthWithDates,
-        trailingCal: MonthWithDates
-    ): List<CalDate> {
-
-        val firstDayOfWeek = currentCal.dates.first().weekday
-        val dayOfWeekMap = mapOf(
-            "Sunday" to 0, "Monday" to 1, "Tuesday" to 2, "Wednesday" to 3,
-            "Thursday" to 4, "Friday" to 5, "Saturday" to 6
-        )
-        val startOffset = (dayOfWeekMap[firstDayOfWeek] ?: 0) - 1
-        val leadingRequired = if (startOffset < 0) 6 else startOffset
-
-        val result = mutableListOf<CalDate>()
-
-        // Fill leading days
-        val leadingToShow = leadingCal.dates.takeLast(leadingRequired).map {
-            it.toEntity(isIncluded = false)
-        }
-        result.addAll(leadingToShow)
-
-        // Fill current month
-        val currentToShow = currentCal.dates.map {
-            it.toEntity(isIncluded = true)
-        }
-        result.addAll(currentToShow)
-
-        // Fill trailing days
-        val totalSoFar = result.size
-        val remainder = totalSoFar % 7
-        val trailingRequired = if (remainder == 0) 0 else (7 - remainder)
-
-//        Log.d(TAG, "Leading: ${leadingToShow.size}, Current: ${currentToShow.size}, Result so far: $totalSoFar, TrailingRequired: $trailingRequired")
-
-        val trailingToShow = trailingCal.dates.take(trailingRequired).map {
-            it.toEntity(isIncluded = false)
-        }
-        result.addAll(trailingToShow)
-
-        return result
-    }
 
     override suspend fun getHijriCalendarWithGeorgianAndSave(
         month: Int,
@@ -268,8 +199,8 @@ class CalendarRepositoryImpl(
                     dtoList = calendarData
                 )
                 if (shouldSaveExpiry) {
-                    val timestampMillis = calendarData.lastOrNull()?.gregorian?.date
-                        ?.let { endOfDayMillis(it) }
+                    val timestampMillis =
+                        cacheExpiryMillis(calendarData.lastOrNull()?.gregorian?.date)
 //                    val lastGregorianDate = calendarData.lastOrNull()?.gregorian?.date?.take(2)?.toInt() ?: 0
 //                    val lastGregorianMonth = calendarData.lastOrNull()?.gregorian?.month?.number
 //                    val expiryTimeStamp = System.currentTimeMillis() + (lastGregorianDate * 24 * 60 * 60 * 1000)
@@ -303,27 +234,6 @@ class CalendarRepositoryImpl(
         calendarDao.insertMonth(monthEntity)
         val dateEntities = dtoList.map { it.toEntity(monthId) }
         calendarDao.insertDates(dateEntities)
-    }
-
-    /**
-     * Converts an AlAdhan gregorian date ("dd-MM-yyyy") to epoch millis at 23:59:59
-     * in the device time zone. Parsed by hand so the result does not depend on the
-     * device locale (SimpleDateFormat with an AM/PM pattern fails in many locales).
-     */
-    private fun endOfDayMillis(gregorianDate: String): Long? {
-        val parts = gregorianDate.trim().split("-")
-        if (parts.size != 3) return null
-        val day = parts[0].toIntOrNull() ?: return null
-        val month = parts[1].toIntOrNull() ?: return null
-        val year = parts[2].toIntOrNull() ?: return null
-        return try {
-            LocalDateTime(year, month, day, 23, 59, 59)
-                .toInstant(TimeZone.currentSystemDefault())
-                .toEpochMilliseconds()
-        } catch (e: IllegalArgumentException) {
-            Log.e(TAG, "Invalid gregorian date: $gregorianDate", e)
-            null
-        }
     }
 
 }

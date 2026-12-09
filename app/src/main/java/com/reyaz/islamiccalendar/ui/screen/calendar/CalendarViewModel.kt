@@ -3,6 +3,7 @@ package com.reyaz.islamiccalendar.ui.screen.calendar
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.reyaz.islamiccalendar.data.calendar.shiftHijriMonth
 import com.reyaz.islamiccalendar.domain.repository.CalendarRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -62,19 +63,10 @@ class CalendarViewModel(
 
     fun changeMonth(changeBy: Int) {
         if (uiState.value is CalendarUiState.Success) {
-            val targetMonth = (_uiState.value as CalendarUiState.Success).data.hijriMonth + changeBy
-            val targetYear = (_uiState.value as CalendarUiState.Success).data.hijriYear
-
-//            Log.d(TAG, "changeMonth year before modifying $targetYear")
-
-            if (targetMonth > 12) observeCalendar(
-                month = 1,
-                year = targetYear + 1
-            ) else if (targetMonth < 1) observeCalendar(
-                month = 12,
-                year = targetYear - 1
-            )
-            else observeCalendar(month = targetMonth, year = targetYear)
+            val current = (_uiState.value as CalendarUiState.Success).data
+            val (targetMonth, targetYear) =
+                shiftHijriMonth(current.hijriMonth, current.hijriYear, changeBy)
+            observeCalendar(month = targetMonth, year = targetYear)
 //            Log.d(TAG, "changeMonth called with targetMonth: $targetMonth, targetYear: $targetYear")
 
         }

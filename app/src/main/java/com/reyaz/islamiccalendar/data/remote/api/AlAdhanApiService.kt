@@ -13,17 +13,16 @@ import retrofit2.http.Query
  * of the request, so passing null for both keeps the API's default behaviour.
  */
 interface AlAdhanApiService {
-    @GET("currentIslamicMonth")
-    suspend fun getCurrentIslamicMonth(
+    /**
+     * Converts one Gregorian date ("dd-MM-yyyy") to Hijri. Used to find today's Hijri
+     * month and year in a single call.
+     */
+    @GET("gToH/{date}")
+    suspend fun gregorianToHijri(
+        @Path("date") date: String,
         @Query("calendarMethod") calendarMethod: String? = null,
         @Query("adjustment") adjustment: Int? = null
-    ): Response<AlAdhanResponse<Int>>
-
-    @GET("currentIslamicYear")
-    suspend fun getCurrentIslamicYear(
-        @Query("calendarMethod") calendarMethod: String? = null,
-        @Query("adjustment") adjustment: Int? = null
-    ): Response<AlAdhanResponse<Int>>
+    ): Response<AlAdhanResponse<HijriCalendarWithGeorgianDto>>
 
     @GET("hToGCalendar/{month}/{year}")
     suspend fun getHijriCalendarWithGeorgian(

@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.Clock
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import java.util.concurrent.CancellationException
@@ -68,19 +69,19 @@ class CalendarRepositoryImpl(
                         emit(Result.failure(Exception("No internet connection")))
                         throw Exception("No internet available")
                     }
-                    val currentMonthDeferred = async { apiService.getCurrentIslamicMonth(calendarMethod, adjustmentParam) }
-                    val currentYearDeferred = async { apiService.getCurrentIslamicYear(calendarMethod, adjustmentParam) }
-
-                    val monthResponse = currentMonthDeferred.await()
-                    val yearResponse = currentYearDeferred.await()
-                    if (monthResponse.isSuccessful && yearResponse.isSuccessful) {
-                        targetMonth = monthResponse.body()?.data
-                            ?: throw IllegalStateException("Null current month")
-                        targetYear = yearResponse.body()?.data
-                            ?: throw IllegalStateException("Null current year")
-                    } else {
-                        throw IllegalStateException("Month/year fetch failed: month=${monthResponse.code()}, year=${yearResponse.code()}")
+                    // One gToH call for today's date gives both the Hijri month and year.
+                    val today = Clock.System.now()
+                        .toLocalDateTime(TimeZone.currentSystemDefault())
+                        .date
+                    val todayResponse = apiService.gregorianToHijri(today.toAlAdhanDate(), calendarMethod, adjustmentParam)
+                    if (!todayResponse.isSuccessful) {
+                        throw IllegalStateException("Today's Hijri date fetch failed: ${todayResponse.code()}")
                     }
+                    val todayHijri = todayResponse.body()?.data?.hijri
+                    targetMonth = todayHijri?.month?.number
+                        ?: throw IllegalStateException("Null current month")
+                    targetYear = todayHijri?.year?.toIntOrNull()
+                        ?: throw IllegalStateException("Null current year")
 
                     dataStore.setCurrHijriMonth(targetMonth!!)
                     dataStore.setCurrHijriYear(targetYear!!)
@@ -268,5 +269,9 @@ class CalendarRepositoryImpl(
         val dateEntities = dtoList.map { it.toEntity(monthId) }
         calendarDao.insertDates(dateEntities)
     }
+
+    /** AlAdhan's date format, "dd-MM-yyyy". */
+    private fun LocalDate.toAlAdhanDate(): String =
+        "${dayOfMonth.toString().padStart(2, '0')}-${monthNumber.toString().padStart(2, '0')}-$year"
 
 }

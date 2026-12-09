@@ -20,10 +20,10 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
-# Gson builds the AlAdhan DTOs by reflection, so keep their fields and the
-# generic signatures (AlAdhanResponse<T>) intact.
--keepattributes Signature, *Annotation*
--keep class com.reyaz.islamiccalendar.data.remote.dto.** { *; }
+# The AlAdhan DTOs are decoded with kotlinx.serialization (generated serializers,
+# covered by the library's bundled R8 rules). The converter looks serializers up
+# from Retrofit's reflected return types, so keep generic signatures.
+-keepattributes Signature, *Annotation*, InnerClasses
 
 # Keep readable stack traces in crash reports.
 -keepattributes SourceFile,LineNumberTable

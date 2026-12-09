@@ -94,6 +94,11 @@ class CalendarViewModel(
         }
     }
 
+    /** Jump back to the month that contains today. */
+    fun goToToday() {
+        observeCalendar(month = null, year = null)
+    }
+
     fun retry() {
         observeCalendar(month = null, year = null)
     }

@@ -7,9 +7,12 @@ import android.net.Uri
 import android.widget.Toast
 
 const val DEVELOPER_NAME = "Sadique Reyaz"
-const val DEVELOPER_GITHUB = "https://github.com/sadiquereyaz"
 const val DEVELOPER_LINKEDIN = "https://www.linkedin.com/in/sadiquereyaz/"
 const val DEVELOPER_EMAIL = "mdsadique47@gmail.com"
+
+/** GitHub profile picture, by account number so it still works after a username change. */
+const val DEVELOPER_PHOTO_URL = "https://avatars.githubusercontent.com/u/118601913?s=400&v=4"
+
 private const val APP_URL =
     "https://play.google.com/store/apps/details?id=com.reyaz.islamiccalendar"
 

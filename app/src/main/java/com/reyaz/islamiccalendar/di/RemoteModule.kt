@@ -1,11 +1,13 @@
 package com.reyaz.islamiccalendar.di
 
 import com.reyaz.islamiccalendar.BuildConfig
+import com.reyaz.islamiccalendar.data.remote.DeveloperPhotoLoader
 import com.reyaz.islamiccalendar.data.remote.KotlinxJsonConverterFactory
 import com.reyaz.islamiccalendar.data.remote.api.AlAdhanApiService
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
@@ -43,4 +45,5 @@ fun createRetrofitInstance(): Retrofit {
 val remoteModule = module {
     single { createRetrofitInstance() }
     single { get<Retrofit>().create(AlAdhanApiService::class.java) }
+    single { DeveloperPhotoLoader(androidContext()) }
 }

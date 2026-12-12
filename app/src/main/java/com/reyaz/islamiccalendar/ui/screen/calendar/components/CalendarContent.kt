@@ -4,27 +4,27 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,9 +39,10 @@ import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarUiState
 fun CalendarContent(
     modifier: Modifier = Modifier,
     uiState: CalendarUiState.Success,
-    onCellClick: (Int) -> Unit
+    onCellClick: (Int) -> Unit,
+    changeMonth: (Int) -> Unit,
+    onTodayClick: () -> Unit
 ) {
-    var selectedIndex : Int? by remember { mutableStateOf(uiState.selectedIndex) }
     CustomCardContainer(
         modifier = modifier
             .fillMaxWidth()
@@ -74,77 +75,119 @@ fun CalendarContent(
             }
 
         }
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(7),
-            modifier = Modifier,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+        // Plain rows, not a lazy grid: the whole screen scrolls vertically and a month is
+        // at most 6 rows.
+        Column(
+            modifier = Modifier.padding(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            uiState.data.dateList.let { it ->
-                itemsIndexed(it) { index, calCell ->
-                    Card(
-                        modifier = Modifier
-                            .height(80.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (index == uiState.data.currentHijriMonthDayIndex && calCell.isIncluded) MaterialTheme.colorScheme.primary else if (calCell.isIncluded) Color.Unspecified else Color.Transparent,
-                        ),
-                        shape = RoundedCornerShape(6.dp),
-                        border = if (index == selectedIndex) BorderStroke(
-                            width = 2.dp,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        else BorderStroke(width = 0.dp, color = Color.Transparent),
-                        onClick = {
-                            selectedIndex = index
-                            onCellClick(index)
-                        }
-                    ) {
-                        Text(
-                            text = "${calCell.hijriDate}",
-                            fontSize = 14.sp,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(start = 4.dp, top = 4.dp),
-                            //                            .weight(1f)
-                            color = if (calCell.isIncluded) Color.Unspecified else MaterialTheme.colorScheme.outline
-                        )
-
-                        Text(
-                            text = "(${calCell.gregorianDate})",
-                            fontSize = 12.sp,
-                            textAlign = TextAlign.Center,
+            uiState.data.dateList.withIndex().chunked(7).forEach { week ->
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    week.forEach { (index, calCell) ->
+                        Card(
                             modifier = Modifier
-                                .padding(start = 4.dp)
-                            //                                .weight(1f)
-                            ,
-                            color = MaterialTheme.colorScheme.outline,
-                            lineHeight = 12.sp
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
-                        Row(
-                            modifier = Modifier
-                                .align(Alignment.End)
-                                .fillMaxWidth()
-                                .padding(bottom = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly
+                                .weight(1f)
+                                .height(80.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = if (index == uiState.data.currentHijriMonthDayIndex && calCell.isIncluded) MaterialTheme.colorScheme.primary else if (calCell.isIncluded) Color.Unspecified else Color.Transparent,
+                            ),
+                            shape = RoundedCornerShape(6.dp),
+                            border = if (index == uiState.selectedIndex) BorderStroke(
+                                width = 2.dp,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            else BorderStroke(width = 0.dp, color = Color.Transparent),
+                            onClick = { onCellClick(index) }
                         ) {
-                            repeat(calCell.holidays.size) { index ->
-                                Box(
-                                    modifier = Modifier
-                                        .size(8.dp)
+                            Text(
+                                text = "${calCell.hijriDate}",
+                                fontSize = 14.sp,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(start = 4.dp, top = 4.dp),
+                                //                            .weight(1f)
+                                color = if (calCell.isIncluded) Color.Unspecified else MaterialTheme.colorScheme.outline
+                            )
+
+                            Text(
+                                text = "(${calCell.gregorianDate})",
+                                fontSize = 12.sp,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier
+                                    .padding(start = 4.dp)
+                                //                                .weight(1f)
+                                ,
+                                color = MaterialTheme.colorScheme.outline,
+                                lineHeight = 12.sp
+                            )
+                            Spacer(modifier = Modifier.weight(1f))
+                            Row(
+                                modifier = Modifier
+                                    .align(Alignment.End)
+                                    .fillMaxWidth()
+                                    .padding(bottom = 4.dp),
+                                horizontalArrangement = Arrangement.SpaceEvenly
+                            ) {
+                                repeat(calCell.holidays.size) { index ->
+                                    Box(
+                                        modifier = Modifier
+                                            .size(8.dp)
 //                                        .padding(horizontal = 8.dp)
-                                        .clip(CircleShape)
-                                        .background(
-                                            getPaletteColorByIndex(index)
-                                        )
-                                )
+                                            .clip(CircleShape)
+                                            .background(
+                                                getPaletteColorByIndex(index)
+                                            )
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
-
         }
+        MonthNavigationRow(
+            changeMonth = changeMonth,
+            // Today is only in the grid when the current Hijri month is on screen, so a
+            // missing index means the user has moved to another month.
+            showTodayButton = uiState.data.currentHijriMonthDayIndex == null,
+            onTodayClick = onTodayClick
+        )
     }
 }
 
+@Composable
+private fun MonthNavigationRow(
+    changeMonth: (Int) -> Unit,
+    showTodayButton: Boolean,
+    onTodayClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        FilledTonalIconButton(onClick = { changeMonth(-1) }) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                contentDescription = "Previous month"
+            )
+        }
+        if (showTodayButton) {
+            TextButton(onClick = onTodayClick) {
+                Icon(
+                    imageVector = Icons.Filled.DateRange,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(text = "Today", modifier = Modifier.padding(start = 8.dp))
+            }
+        }
+        FilledTonalIconButton(onClick = { changeMonth(1) }) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = "Next month"
+            )
+        }
+    }
+}

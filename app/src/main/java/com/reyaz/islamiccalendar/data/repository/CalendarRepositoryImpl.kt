@@ -178,12 +178,18 @@ class CalendarRepositoryImpl(
 
     override fun observeHijriAdjustment(): Flow<Int> = dataStore.hijriAdjustment
 
-    override suspend fun setHijriAdjustment(days: Int): Unit = withContext(Dispatchers.IO) {
-        if (dataStore.hijriAdjustment.first() == days) return@withContext
+    override suspend fun setHijriAdjustment(days: Int): Boolean = withContext(Dispatchers.IO) {
+        if (dataStore.hijriAdjustment.first() == days) return@withContext true
+        if (!NetworkUtils.isInternetAvailable(appContext)) return@withContext false
         // Cached months were fetched with the old adjustment, so drop them.
         calendarDao.clearAll()
         dataStore.setHijriAdjustment(days)
+        true
     }
+
+    override fun observeSwipeHintSeen(): Flow<Boolean> = dataStore.swipeHintSeen
+
+    override suspend fun setSwipeHintSeen() = dataStore.setSwipeHintSeen()
 
     /**
      * AlAdhan's default calendar method ignores `adjustment`, so a non-zero adjustment

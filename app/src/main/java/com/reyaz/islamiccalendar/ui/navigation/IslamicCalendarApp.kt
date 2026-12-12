@@ -25,6 +25,7 @@ fun IslamicCalendarApp(
                 val viewmodel : CalendarViewModel = koinViewModel()
                 val uiState by viewmodel.uiState.collectAsStateWithLifecycle()
                 val hijriAdjustment by viewmodel.hijriAdjustment.collectAsStateWithLifecycle()
+                val showSwipeHint by viewmodel.showSwipeHint.collectAsStateWithLifecycle()
                 CalendarScreen(
                     modifier = Modifier.fillMaxSize(),
                     uiState = uiState,
@@ -43,7 +44,12 @@ fun IslamicCalendarApp(
                     hijriAdjustment = hijriAdjustment,
                     onHijriAdjustmentChange = { days ->
                         viewmodel.setHijriAdjustment(days)
-                    }
+                    },
+                    showSwipeHint = showSwipeHint,
+                    onSwipeHintDismiss = {
+                        viewmodel.onSwipeHintDismissed()
+                    },
+                    messages = viewmodel.messages
                 )
             }
         }

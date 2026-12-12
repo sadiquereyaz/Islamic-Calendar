@@ -12,6 +12,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -26,6 +30,15 @@ class CalendarViewModel(
     /** Saved Hijri date adjustment in days, from -2 to +2. */
     val hijriAdjustment: StateFlow<Int> = calendarRepository.observeHijriAdjustment()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
+    /** True until the user has dismissed the swipe hint. Starts false so it never flashes. */
+    val showSwipeHint: StateFlow<Boolean> = calendarRepository.observeSwipeHintSeen()
+        .map { seen -> !seen }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    /** One-off messages for the snackbar. */
+    private val _messages = Channel<String>(Channel.BUFFERED)
+    val messages: Flow<String> = _messages.receiveAsFlow()
 
     // The collector for the month currently on screen. Cancelled whenever a new month
     // is requested so a slower, older load can never overwrite the newer month.
@@ -85,13 +98,24 @@ class CalendarViewModel(
     }
 
     fun setHijriAdjustment(days: Int) {
-        if (days == hijriAdjustment.value) return
+        val previousState = _uiState.value
+        // Wait for a running load, so months fetched with the old adjustment are never cached
+        // after the cache has been cleared.
+        if (days == hijriAdjustment.value || previousState is CalendarUiState.Loading) return
         observeJob?.cancel()
         _uiState.value = CalendarUiState.Loading
         viewModelScope.launch {
-            calendarRepository.setHijriAdjustment(days)
-            observeCalendar(month = null, year = null)
+            if (calendarRepository.setHijriAdjustment(days)) {
+                observeCalendar(month = null, year = null)
+            } else {
+                _uiState.value = previousState
+                _messages.send("Connect to the internet to change the adjustment")
+            }
         }
+    }
+
+    fun onSwipeHintDismissed() {
+        viewModelScope.launch { calendarRepository.setSwipeHintSeen() }
     }
 
     /** Jump back to the month that contains today. */

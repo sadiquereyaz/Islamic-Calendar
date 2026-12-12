@@ -12,6 +12,14 @@ interface CalendarRepository {
     /** The saved Hijri date adjustment in days, from -2 to +2. */
     fun observeHijriAdjustment(): Flow<Int>
 
-    /** Saves the adjustment and clears the cached calendar so it is fetched again with it. */
-    suspend fun setHijriAdjustment(days: Int)
+    /**
+     * Saves the adjustment and clears the cached calendar so it is fetched again with it.
+     * Returns false, changing nothing, when offline: the cleared months could not be re-fetched.
+     */
+    suspend fun setHijriAdjustment(days: Int): Boolean
+
+    /** Whether the one-time "swipe to change months" hint has been dismissed. */
+    fun observeSwipeHintSeen(): Flow<Boolean>
+
+    suspend fun setSwipeHintSeen()
 }

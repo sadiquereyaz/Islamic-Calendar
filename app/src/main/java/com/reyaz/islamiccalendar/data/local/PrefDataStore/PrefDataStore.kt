@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
@@ -22,6 +23,7 @@ class PrefDataStore(private val dataStore: DataStore<Preferences>) {
         private val CURR_HIJRI_MONTH = intPreferencesKey("curr_hijri_month")
         private val CURR_HIJRI_YEAR = intPreferencesKey("curr_hijri_year")
         private val HIJRI_ADJUSTMENT = intPreferencesKey("hijri_adjustment")
+        private val SWIPE_HINT_SEEN = booleanPreferencesKey("swipe_hint_seen")
 
         const val MIN_HIJRI_ADJUSTMENT = -2
         const val MAX_HIJRI_ADJUSTMENT = 2
@@ -54,6 +56,17 @@ class PrefDataStore(private val dataStore: DataStore<Preferences>) {
             pref[KEY_EXPIRED_TIMESTAMP] = 0L
             pref.remove(CURR_HIJRI_MONTH)
             pref.remove(CURR_HIJRI_YEAR)
+        }
+    }
+
+    /** True once the user has dismissed the "swipe to change months" hint. */
+    val swipeHintSeen: Flow<Boolean> = dataStore.data.map { pref ->
+        pref[SWIPE_HINT_SEEN] ?: false
+    }
+
+    suspend fun setSwipeHintSeen() {
+        dataStore.edit { pref ->
+            pref[SWIPE_HINT_SEEN] = true
         }
     }
 

@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -51,10 +52,6 @@ import androidx.compose.ui.unit.sp
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarUiState
 
 private const val LOADER_DELAY_MILLIS = 200L
-
-/** Orders months across years, to tell which way to slide. */
-private val CalendarUiState.Success.monthOrdinal: Int
-    get() = data.hijriYear * 12 + data.hijriMonth
 
 @Composable
 fun CalendarContent(
@@ -229,7 +226,7 @@ private fun MonthNavigationRow(
                 contentDescription = "Previous month"
             )
         }
-        if (showTodayButton) {
+        AnimatedVisibility(visible = showTodayButton, enter = fadeIn(), exit = fadeOut()) {
             TextButton(onClick = onTodayClick) {
                 Icon(
                     imageVector = Icons.Filled.DateRange,

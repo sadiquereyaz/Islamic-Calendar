@@ -13,6 +13,10 @@ sealed class CalendarUiState {
         val isLoadingMonth: Boolean = false
     ) : CalendarUiState() {
 
+        /** Orders months across years, to tell which way to animate. */
+        val monthOrdinal: Int
+            get() = data.hijriYear * 12 + data.hijriMonth
+
         val currCalHijriMonthYear: String
             get() = "${data.hijriMonthName} ${data.hijriYear}"
 

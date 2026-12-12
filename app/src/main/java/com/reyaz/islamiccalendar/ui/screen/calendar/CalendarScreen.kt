@@ -21,6 +21,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -54,10 +55,12 @@ fun CalendarScreen(
 ) {
     val lastTitle = rememberSaveable { mutableStateOf("Islamic Calendar") }
     val lastSubtitle = rememberSaveable { mutableStateOf<String?>(null) }
+    val lastMonthOrdinal = rememberSaveable { mutableIntStateOf(0) }
 
     if (uiState is CalendarUiState.Success) {
         lastTitle.value = uiState.currCalHijriMonthYear
         lastSubtitle.value = uiState.selectedGregorianDate
+        lastMonthOrdinal.intValue = uiState.monthOrdinal
     }
 
     // Wait for a calendar, so there is something to swipe.
@@ -94,6 +97,7 @@ fun CalendarScreen(
                 IslamicCalendarTopAppBar(
                     title = lastTitle.value,
                     subtitle = lastSubtitle.value,
+                    monthOrdinal = lastMonthOrdinal.intValue,
                     hijriAdjustment = hijriAdjustment,
                     onHijriAdjustmentChange = onHijriAdjustmentChange
                 )

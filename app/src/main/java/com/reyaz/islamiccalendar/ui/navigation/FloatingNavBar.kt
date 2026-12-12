@@ -1,16 +1,10 @@
 package com.reyaz.islamiccalendar.ui.navigation
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,11 +31,13 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
-private val BAR_HEIGHT = 64.dp
+private val BAR_HEIGHT = 76.dp
 private val BAR_MARGIN = 16.dp
-private val BAR_SHAPE = RoundedCornerShape(32.dp)
+private val BAR_SHAPE = RoundedCornerShape(38.dp)
+private val ITEM_SHAPE = RoundedCornerShape(30.dp)
 
 /** Room to leave at the end of scrolling content, so its last item can scroll clear of the bar. */
 val FloatingNavBarSpace = BAR_HEIGHT + BAR_MARGIN * 2
@@ -50,8 +45,8 @@ val FloatingNavBarSpace = BAR_HEIGHT + BAR_MARGIN * 2
 class FloatingNavItem(val label: String, val icon: Painter)
 
 /**
- * A pill-shaped bar that floats above the content with a soft shadow. The selected tab grows
- * into a tinted capsule with its label; the others show just their icon.
+ * A pill-shaped bar that floats above the content with a soft shadow. Each tab shows its icon
+ * over its name, and the selected one sits on a rounded, tinted background.
  */
 @Composable
 fun FloatingNavBar(
@@ -82,28 +77,29 @@ fun FloatingNavBar(
             )
     ) {
         Row(
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
+                        verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxHeight()
-                .padding(horizontal = 8.dp)
+                .padding(6.dp)
                 .selectableGroup()
         ) {
             items.forEachIndexed { index, item ->
                 val selected = index == selectedIndex
                 val background by animateColorAsState(
-                    if (selected) colors.primaryContainer else colors.primaryContainer.copy(alpha = 0f),
+                    if (selected) colors.secondaryContainer else colors.secondaryContainer.copy(alpha = 0f),
                     label = "tab background"
                 )
                 val content by animateColorAsState(
-                    if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant,
+                    if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
                     label = "tab content"
                 )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
                     modifier = Modifier
-                        .height(44.dp)
-                        .clip(CircleShape)
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clip(ITEM_SHAPE)
                         .background(background)
                         .selectable(
                             selected = selected,
@@ -115,28 +111,22 @@ fun FloatingNavBar(
                                 }
                             }
                         )
-                        .padding(horizontal = 16.dp)
                 ) {
                     Icon(
                         painter = item.icon,
-                        contentDescription = if (selected) null else item.label,
+                        contentDescription = null,
                         tint = content,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(24.dp)
                     )
-                    AnimatedVisibility(
-                        visible = selected,
-                        enter = fadeIn() + expandHorizontally(spring(stiffness = Spring.StiffnessMediumLow)),
-                        exit = fadeOut() + shrinkHorizontally(spring(stiffness = Spring.StiffnessMediumLow))
-                    ) {
-                        Text(
-                            text = item.label,
-                            color = content,
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            modifier = Modifier.padding(start = 8.dp)
-                        )
-                    }
+                    Text(
+                        text = item.label,
+                        color = content,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp)
+                    )
                 }
             }
         }

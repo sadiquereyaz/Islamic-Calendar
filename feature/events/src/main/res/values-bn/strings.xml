@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">ইভেন্ট</string>
+    <string name="events_empty">এই দিনে কিছু যোগ করা নেই। ইভেন্ট যোগ করতে + চাপুন।</string>
+    <string name="add_event">ইভেন্ট যোগ করুন</string>
+    <string name="edit_event">ইভেন্ট সম্পাদনা</string>
+    <string name="event_title">শিরোনাম</string>
+    <string name="event_date">তারিখ</string>
+    <string name="event_time">সময়</string>
+    <string name="event_remind">আমাকে মনে করিয়ে দিন</string>
+    <string name="event_remind_detail">এই সময়ে নোটিফিকেশন পান</string>
+    <string name="save_event">সংরক্ষণ</string>
+    <string name="delete_event">মুছুন</string>
+    <string name="delete_event_confirm">এই ইভেন্ট মুছবেন?</string>
+    <string name="notifications_denied">রিমাইন্ডার পেতে সেটিংসে নোটিফিকেশন চালু করুন</string>
+    <string name="reminder_channel_events">ইভেন্ট রিমাইন্ডার</string>
+    <string name="event_reminder_text">আজ %1$s-এ</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">Geleenthede</string>
+    <string name="events_empty">Niks bygevoeg vir hierdie dag nie. Tik + om een by te voeg.</string>
+    <string name="add_event">Voeg geleentheid by</string>
+    <string name="edit_event">Wysig geleentheid</string>
+    <string name="event_title">Titel</string>
+    <string name="event_date">Datum</string>
+    <string name="event_time">Tyd</string>
+    <string name="event_remind">Herinner my</string>
+    <string name="event_remind_detail">Kry \'n kennisgewing op hierdie tyd</string>
+    <string name="save_event">Stoor</string>
+    <string name="delete_event">Vee uit</string>
+    <string name="delete_event_confirm">Vee hierdie geleentheid uit?</string>
+    <string name="notifications_denied">Laat kennisgewings in instellings toe om herinneringe te kry</string>
+    <string name="reminder_channel_events">Geleentheidherinneringe</string>
+    <string name="event_reminder_text">Vandag om %1$s</string>
+</resources>

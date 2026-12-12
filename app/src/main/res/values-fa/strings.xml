@@ -127,4 +127,5 @@
     <string name="settings_section_general">عمومی</string>
     <string name="hijri_adjustment_title">تنظیم تاریخ هجری</string>
     <string name="hijri_adjustment_explanation">تاریخ‌های محاسبه‌شده ممکن است یک روز با رؤیت هلالِ اعلام‌شده در محل شما فرق داشته باشند. تاریخ‌های هجری را جابه‌جا کنید تا مطابق شوند.</string>
+    <string name="nav_prayer">نماز</string>
 </resources>

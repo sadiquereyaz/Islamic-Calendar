@@ -10,7 +10,6 @@
     <string name="prayer_asr">Asr</string>
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Isha</string>
-    <string name="prayer_now">Now</string>
     <!-- Under Sunrise and Zawal, when salah is not offered -->
     <string name="prayer_forbidden">No salah at this time</string>
     <string name="asr_madhab">Asr time (madhab)</string>
@@ -31,4 +30,30 @@
     <string name="method_kuwait">Kuwait</string>
     <string name="method_qatar">Qatar</string>
     <string name="method_singapore">Singapore</string>
+    <string name="previous_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="back_to_today">Back to today</string>
+    <string name="now_time_is">Now time is</string>
+    <string name="next_prayer_is">Next prayer is</string>
+    <string name="prayer_live">Live</string>
+    <!-- Under Sunrise or Zawal in the current prayer card -->
+    <string name="no_salah_now">No salah</string>
+    <!-- %1$s is a duration, such as 1 hr, 20 min -->
+    <string name="prayer_ends_in">Ends in %1$s</string>
+    <string name="prayer_starts_in">Starts in %1$s</string>
+    <!-- Between sunrise and Zawal, when there is no fard prayer -->
+    <string name="nafl_time">Ishraq &amp; Chasht</string>
+    <string name="nafl_time_detail">Time for nafl prayers</string>
+    <string name="suhoor">Suhoor</string>
+    <string name="iftar">Iftar</string>
+    <string name="mid_day">Mid day</string>
+    <string name="sunset">Sunset</string>
+    <!-- %1$s is a prayer, such as Fajr -->
+    <string name="prayer_reminder">Reminder for %1$s</string>
+    <string name="notifications_denied">Allow notifications in settings to get reminders</string>
+    <string name="reminder_channel_prayers">Prayer reminders</string>
+    <string name="reminder_prayer_title">Time for %1$s</string>
+    <!-- %1$s is a prayer, %2$s its start time -->
+    <string name="reminder_prayer_text">%1$s has begun at %2$s</string>
+    <string name="choose_date">Choose date</string>
 </resources>

@@ -7,6 +7,9 @@ sealed class Route {
     data object Calendar : Route()
 
     @Serializable
+    data object Prayer : Route()
+
+    @Serializable
     data object Qibla : Route()
 
     @Serializable

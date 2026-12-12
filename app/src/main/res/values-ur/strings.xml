@@ -127,4 +127,5 @@
     <string name="settings_section_general">عمومی</string>
     <string name="hijri_adjustment_title">ہجری تاریخ میں تبدیلی</string>
     <string name="hijri_adjustment_explanation">حساب سے نکالی گئی تاریخیں آپ کے علاقے میں اعلان کردہ رویتِ ہلال سے ایک دن آگے پیچھے ہو سکتی ہیں۔ انہیں ملانے کے لیے ہجری تاریخیں آگے پیچھے کریں۔</string>
+    <string name="nav_prayer">نماز</string>
 </resources>

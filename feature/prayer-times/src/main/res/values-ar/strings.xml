@@ -9,7 +9,6 @@
     <string name="prayer_asr">العصر</string>
     <string name="prayer_maghrib">المغرب</string>
     <string name="prayer_isha">العشاء</string>
-    <string name="prayer_now">الآن</string>
     <string name="prayer_forbidden">لا صلاة في هذا الوقت</string>
     <string name="asr_madhab">وقت العصر (المذهب)</string>
     <string name="madhab_hanafi">الحنفي</string>
@@ -28,4 +27,25 @@
     <string name="method_kuwait">الكويت</string>
     <string name="method_qatar">قطر</string>
     <string name="method_singapore">سنغافورة</string>
+    <string name="previous_day">اليوم السابق</string>
+    <string name="next_day">اليوم التالي</string>
+    <string name="back_to_today">العودة إلى اليوم</string>
+    <string name="now_time_is">الوقت الحالي</string>
+    <string name="next_prayer_is">الصلاة القادمة</string>
+    <string name="prayer_live">الآن</string>
+    <string name="no_salah_now">لا صلاة</string>
+    <string name="prayer_ends_in">ينتهي بعد %1$s</string>
+    <string name="prayer_starts_in">يبدأ بعد %1$s</string>
+    <string name="nafl_time">الإشراق والضحى</string>
+    <string name="nafl_time_detail">وقت صلاة النافلة</string>
+    <string name="suhoor">السحور</string>
+    <string name="iftar">الإفطار</string>
+    <string name="mid_day">منتصف النهار</string>
+    <string name="sunset">الغروب</string>
+    <string name="prayer_reminder">تذكير بـ%1$s</string>
+    <string name="notifications_denied">اسمح بالإشعارات من الإعدادات لتصلك التذكيرات</string>
+    <string name="reminder_channel_prayers">تذكيرات الصلاة</string>
+    <string name="reminder_prayer_title">حان وقت %1$s</string>
+    <string name="reminder_prayer_text">بدأ وقت %1$s عند %2$s</string>
+    <string name="choose_date">اختر التاريخ</string>
 </resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">ایونٹس</string>
+    <string name="events_empty">اس دن کچھ شامل نہیں۔ ایونٹ شامل کرنے کے لیے + دبائیں۔</string>
+    <string name="add_event">ایونٹ شامل کریں</string>
+    <string name="edit_event">ایونٹ میں تبدیلی</string>
+    <string name="event_title">عنوان</string>
+    <string name="event_date">تاریخ</string>
+    <string name="event_time">وقت</string>
+    <string name="event_remind">مجھے یاد دلائیں</string>
+    <string name="event_remind_detail">اس وقت نوٹیفکیشن پائیں</string>
+    <string name="save_event">محفوظ کریں</string>
+    <string name="delete_event">حذف کریں</string>
+    <string name="delete_event_confirm">یہ ایونٹ حذف کریں؟</string>
+    <string name="notifications_denied">یاد دہانیاں پانے کے لیے سیٹنگز میں نوٹیفکیشن کی اجازت دیں</string>
+    <string name="reminder_channel_events">ایونٹ کی یاد دہانیاں</string>
+    <string name="event_reminder_text">آج %1$s بجے</string>
+</resources>

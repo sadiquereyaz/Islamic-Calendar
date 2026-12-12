@@ -12,19 +12,20 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/** The string resource of the slot's name, for use outside composition. */
+fun PrayerSlot.labelRes(): Int = when (this) {
+    PrayerSlot.FAJR -> R.string.prayer_fajr
+    PrayerSlot.SUNRISE -> R.string.prayer_sunrise
+    PrayerSlot.ZAWAL -> R.string.prayer_zawal
+    PrayerSlot.DHUHR -> R.string.prayer_dhuhr
+    PrayerSlot.ASR -> R.string.prayer_asr
+    PrayerSlot.MAGHRIB -> R.string.prayer_maghrib
+    PrayerSlot.ISHA -> R.string.prayer_isha
+}
+
 @Composable
 @ReadOnlyComposable
-fun PrayerSlot.label(): String = stringResource(
-    when (this) {
-        PrayerSlot.FAJR -> R.string.prayer_fajr
-        PrayerSlot.SUNRISE -> R.string.prayer_sunrise
-        PrayerSlot.ZAWAL -> R.string.prayer_zawal
-        PrayerSlot.DHUHR -> R.string.prayer_dhuhr
-        PrayerSlot.ASR -> R.string.prayer_asr
-        PrayerSlot.MAGHRIB -> R.string.prayer_maghrib
-        PrayerSlot.ISHA -> R.string.prayer_isha
-    }
-)
+fun PrayerSlot.label(): String = stringResource(labelRes())
 
 /** The method's name. [resolved] is what AUTO stands for here. */
 @Composable

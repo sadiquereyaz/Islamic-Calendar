@@ -9,7 +9,6 @@
     <string name="prayer_asr">晡礼</string>
     <string name="prayer_maghrib">昏礼</string>
     <string name="prayer_isha">宵礼</string>
-    <string name="prayer_now">当前</string>
     <string name="prayer_forbidden">此时不做礼拜</string>
     <string name="asr_madhab">晡礼时间（教法学派）</string>
     <string name="madhab_hanafi">哈乃斐派</string>
@@ -28,4 +27,25 @@
     <string name="method_kuwait">科威特</string>
     <string name="method_qatar">卡塔尔</string>
     <string name="method_singapore">新加坡</string>
+    <string name="previous_day">前一天</string>
+    <string name="next_day">后一天</string>
+    <string name="back_to_today">回到今天</string>
+    <string name="now_time_is">当前时间</string>
+    <string name="next_prayer_is">下一次礼拜</string>
+    <string name="prayer_live">进行中</string>
+    <string name="no_salah_now">不宜礼拜</string>
+    <string name="prayer_ends_in">%1$s后结束</string>
+    <string name="prayer_starts_in">%1$s后开始</string>
+    <string name="nafl_time">日出拜与上午拜</string>
+    <string name="nafl_time_detail">副功拜时间</string>
+    <string name="suhoor">封斋饭</string>
+    <string name="iftar">开斋</string>
+    <string name="mid_day">正午</string>
+    <string name="sunset">日落</string>
+    <string name="prayer_reminder">%1$s提醒</string>
+    <string name="notifications_denied">请在设置中允许通知以接收提醒</string>
+    <string name="reminder_channel_prayers">礼拜提醒</string>
+    <string name="reminder_prayer_title">%1$s时间到了</string>
+    <string name="reminder_prayer_text">%1$s已于%2$s开始</string>
+    <string name="choose_date">选择日期</string>
 </resources>

@@ -126,4 +126,5 @@
     <string name="settings_section_general">Umum</string>
     <string name="hijri_adjustment_title">Penyesuaian tanggal Hijriah</string>
     <string name="hijri_adjustment_explanation">Tanggal hasil perhitungan bisa berbeda sehari dari rukyatul hilal yang diumumkan di tempat Anda. Geser tanggal Hijriah agar sesuai.</string>
+    <string name="nav_prayer">Salat</string>
 </resources>

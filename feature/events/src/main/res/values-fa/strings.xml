@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">رویدادها</string>
+    <string name="events_empty">برای این روز چیزی اضافه نشده. برای افزودن رویداد + را بزنید.</string>
+    <string name="add_event">افزودن رویداد</string>
+    <string name="edit_event">ویرایش رویداد</string>
+    <string name="event_title">عنوان</string>
+    <string name="event_date">تاریخ</string>
+    <string name="event_time">ساعت</string>
+    <string name="event_remind">یادآوری کن</string>
+    <string name="event_remind_detail">در این زمان اعلان دریافت کنید</string>
+    <string name="save_event">ذخیره</string>
+    <string name="delete_event">حذف</string>
+    <string name="delete_event_confirm">این رویداد حذف شود؟</string>
+    <string name="notifications_denied">برای دریافت یادآوری، اعلان‌ها را در تنظیمات مجاز کنید</string>
+    <string name="reminder_channel_events">یادآوری رویدادها</string>
+    <string name="event_reminder_text">امروز ساعت %1$s</string>
+</resources>

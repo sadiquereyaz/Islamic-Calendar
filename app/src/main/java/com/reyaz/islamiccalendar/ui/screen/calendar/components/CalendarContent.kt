@@ -80,7 +80,9 @@ fun CalendarContent(
     onCellClick: (month: Int, cellIndex: Int) -> Unit,
     onRetryMonth: (Int) -> Unit,
     changeMonth: (Int) -> Unit,
-    onTodayClick: () -> Unit
+    onTodayClick: () -> Unit,
+    /** Whether the user added an event on the day, which shows a dot. */
+    hasEvent: (CalDate) -> Boolean = { false }
 ) {
     CustomCardContainer(
         modifier = modifier
@@ -146,6 +148,7 @@ fun CalendarContent(
                 when (val page = uiState.months[month]) {
                     is MonthPage.Loaded -> MonthGrid(
                         page = page,
+                        hasEvent = hasEvent,
                         onCellClick = { index -> onCellClick(month, index) }
                     )
 
@@ -188,6 +191,7 @@ private fun MonthMessage(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun MonthGrid(
     page: MonthPage.Loaded,
+    hasEvent: (CalDate) -> Boolean,
     onCellClick: (Int) -> Unit
 ) {
     // Plain rows, not a lazy grid: the whole screen scrolls vertically and a month is
@@ -207,6 +211,7 @@ private fun MonthGrid(
                         isToday = index == page.data.currentHijriMonthDayIndex && calCell.isIncluded,
                         isFriday = index % 7 == FRIDAY_COLUMN,
                         isSelected = index == page.selectedIndex,
+                        hasEvent = calCell.isIncluded && hasEvent(calCell),
                         onClick = { onCellClick(index) },
                         modifier = Modifier.weight(1f)
                     )
@@ -223,6 +228,7 @@ private fun DayCell(
     isToday: Boolean,
     isFriday: Boolean,
     isSelected: Boolean,
+    hasEvent: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -274,6 +280,15 @@ private fun DayCell(
                     )
                 }
             }
+        }
+        if (hasEvent) {
+            Spacer(modifier = Modifier.weight(1f))
+            Box(
+                modifier = Modifier
+                    .padding(start = 6.dp)
+                    .size(6.dp)
+                    .background(if (isToday) colors.onPrimary else colors.primary, CircleShape)
+            )
         }
     }
 }

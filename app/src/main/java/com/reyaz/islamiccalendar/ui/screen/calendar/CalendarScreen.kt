@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.reyaz.islamiccalendar.R
+import com.reyaz.islamiccalendar.domain.model.CalDate
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.reyaz.islamiccalendar.ui.components.IslamicCalendarTopAppBar
@@ -69,8 +70,12 @@ fun CalendarScreen(
     showSwipeHint: Boolean = false,
     onSwipeHintDismiss: () -> Unit = {},
     onAboutClick: () -> Unit = {},
+    /** Whether the user added an event on the day. */
+    hasEvent: (CalDate) -> Boolean = { false },
     /** Shown below the month for the selected day. */
-    prayerTimes: @Composable (GregorianDay?) -> Unit = {}
+    selectedDayContent: @Composable (GregorianDay?) -> Unit = {},
+    /** Gets the selected day, to act on it. */
+    floatingActionButton: @Composable (GregorianDay?) -> Unit = {}
 ) {
     // Only exists once there is a month to open on.
     val pagerState = (uiState as? CalendarUiState.Success)?.let { state ->
@@ -146,6 +151,13 @@ fun CalendarScreen(
                     }
                 )
             },
+            floatingActionButton = {
+                if (pagerState != null && uiState is CalendarUiState.Success) {
+                    Box(modifier = Modifier.padding(bottom = FloatingNavBarSpace - 8.dp)) {
+                        floatingActionButton(uiState.loaded(pagerState.currentPage)?.selectedGregorianDay)
+                    }
+                }
+            }
         ) { innerPadding ->
             Column(
                 modifier = Modifier
@@ -179,15 +191,17 @@ fun CalendarScreen(
                                 val target = pagerState.targetPage + changeBy
                                 scope.launch { pagerState.animateScrollToPage(target) }
                             },
-                            onTodayClick = onTodayClick
+                            onTodayClick = onTodayClick,
+                            hasEvent = hasEvent
                         )
 
                         val holidays = uiState.loaded(pagerState.currentPage)?.selectedHolidayList
                         if (SHOW_HOLIDAYS && !holidays.isNullOrEmpty()) {
                             HolidayContent(modifier = snapshot.holidaysModifier, holidayList = holidays)
                         }
-                        prayerTimes(uiState.loaded(pagerState.currentPage)?.selectedGregorianDay)
-                        Spacer(modifier = Modifier.height(FloatingNavBarSpace))
+                        selectedDayContent(uiState.loaded(pagerState.currentPage)?.selectedGregorianDay)
+                        // Room for the add button above the bar.
+                        Spacer(modifier = Modifier.height(FloatingNavBarSpace + 72.dp))
                     }
 
                     is CalendarUiState.Error -> {

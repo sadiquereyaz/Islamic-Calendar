@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">इवेंट</string>
+    <string name="events_empty">इस दिन कुछ नहीं जोड़ा गया। इवेंट जोड़ने के लिए + दबाएँ।</string>
+    <string name="add_event">इवेंट जोड़ें</string>
+    <string name="edit_event">इवेंट बदलें</string>
+    <string name="event_title">शीर्षक</string>
+    <string name="event_date">तारीख़</string>
+    <string name="event_time">समय</string>
+    <string name="event_remind">मुझे याद दिलाएँ</string>
+    <string name="event_remind_detail">इस समय नोटिफ़िकेशन पाएँ</string>
+    <string name="save_event">सेव करें</string>
+    <string name="delete_event">हटाएँ</string>
+    <string name="delete_event_confirm">यह इवेंट हटाएँ?</string>
+    <string name="notifications_denied">रिमाइंडर पाने के लिए सेटिंग्स में नोटिफ़िकेशन चालू करें</string>
+    <string name="reminder_channel_events">इवेंट रिमाइंडर</string>
+    <string name="event_reminder_text">आज %1$s बजे</string>
+</resources>

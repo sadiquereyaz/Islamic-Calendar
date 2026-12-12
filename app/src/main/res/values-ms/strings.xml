@@ -126,4 +126,5 @@
     <string name="settings_section_general">Umum</string>
     <string name="hijri_adjustment_title">Pelarasan tarikh Hijrah</string>
     <string name="hijri_adjustment_explanation">Tarikh yang dikira boleh berbeza sehari daripada rukyah hilal yang diumumkan di tempat anda. Anjakkan tarikh Hijrah supaya sepadan.</string>
+    <string name="nav_prayer">Solat</string>
 </resources>

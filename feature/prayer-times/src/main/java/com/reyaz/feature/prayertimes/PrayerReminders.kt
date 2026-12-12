@@ -1,0 +1,124 @@
+package com.reyaz.feature.prayertimes
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import androidx.core.os.bundleOf
+import com.reyaz.core.location.LocationRepository
+import com.reyaz.core.reminders.ReminderAlarms
+import com.reyaz.core.reminders.ReminderNotifications
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import java.text.DateFormat
+import java.util.Calendar
+import java.util.Date
+
+/** The prayers a reminder can be set for. Sunrise and Zawal are not prayers. */
+val REMINDER_SLOTS = listOf(PrayerSlot.FAJR, PrayerSlot.DHUHR, PrayerSlot.ASR, PrayerSlot.MAGHRIB, PrayerSlot.ISHA)
+
+private const val EXTRA_SLOT = "prayer_slot"
+private const val EXTRA_TIME = "prayer_time"
+private const val CHANNEL_ID = "prayer_reminders"
+
+/** Request codes 7100 to 7106, one alarm for each prayer. */
+private fun requestCode(slot: PrayerSlot) = 7100 + slot.ordinal
+
+/** Keeps one alarm set for the next start of each prayer that has its reminder on. */
+class PrayerReminderScheduler(
+    private val context: Context,
+    private val prayers: PrayerRepository,
+    private val location: LocationRepository
+) {
+    /** Sets the alarms again whenever the place, the settings or the chosen reminders change. */
+    fun keepScheduled(scope: CoroutineScope) {
+        scope.launch {
+            combine(prayers.settings, location.savedLocation) { settings, place -> settings to place }
+                .collect { (settings, place) -> schedule(settings, place?.latitude, place?.longitude) }
+        }
+    }
+
+    suspend fun reschedule() {
+        val place = location.savedLocation.first()
+        schedule(prayers.settings.first(), place?.latitude, place?.longitude)
+    }
+
+    private fun schedule(settings: PrayerSettingsState, latitude: Double?, longitude: Double?) {
+        val now = System.currentTimeMillis()
+        REMINDER_SLOTS.forEach { slot ->
+            if (slot !in settings.reminders || latitude == null || longitude == null) {
+                ReminderAlarms.cancel(context, requestCode(slot), PrayerReminderReceiver::class.java)
+                return@forEach
+            }
+            val next = (0..1).asSequence()
+                .map { offset -> startOf(slot, offset, settings, latitude, longitude) }
+                .firstOrNull { it.time > now } ?: return@forEach
+            ReminderAlarms.schedule(
+                context,
+                requestCode(slot),
+                next.time,
+                PrayerReminderReceiver::class.java,
+                bundleOf(EXTRA_SLOT to slot.name, EXTRA_TIME to next.time)
+            )
+        }
+    }
+
+    private fun startOf(slot: PrayerSlot, daysAhead: Int, settings: PrayerSettingsState, latitude: Double, longitude: Double): Date {
+        val day = Calendar.getInstance().apply { add(Calendar.DAY_OF_MONTH, daysAhead) }
+        return PrayerTimesCalculator.day(
+            year = day.get(Calendar.YEAR),
+            month = day.get(Calendar.MONTH) + 1,
+            day = day.get(Calendar.DAY_OF_MONTH),
+            latitude = latitude,
+            longitude = longitude,
+            method = settings.resolvedMethod,
+            madhab = settings.resolvedMadhab
+        ).window(slot).start
+    }
+}
+
+/** Shows the reminder, then sets the alarm for the same prayer tomorrow. */
+class PrayerReminderReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val slot = PrayerSlot.entries.firstOrNull { it.name == intent.getStringExtra(EXTRA_SLOT) }
+        val time = intent.getLongExtra(EXTRA_TIME, System.currentTimeMillis())
+        if (slot != null) {
+            val name = context.getString(slot.labelRes())
+            ReminderNotifications.show(
+                context = context,
+                channelId = CHANNEL_ID,
+                channelName = context.getString(R.string.reminder_channel_prayers),
+                notificationId = requestCode(slot),
+                title = context.getString(R.string.reminder_prayer_title, name),
+                text = context.getString(
+                    R.string.reminder_prayer_text,
+                    name,
+                    DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(time))
+                ),
+                smallIcon = R.drawable.ic_prayer_notification
+            )
+        }
+        rescheduleInBackground(context)
+    }
+}
+
+/** Alarms are lost when the phone restarts or the clock changes, so they are set again. */
+class PrayerRemindersRestoreReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) = rescheduleInBackground(context)
+}
+
+private fun BroadcastReceiver.rescheduleInBackground(context: Context) {
+    val pending = goAsync()
+    val app = context.applicationContext
+    CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
+        try {
+            val location = LocationRepository(app)
+            PrayerReminderScheduler(app, PrayerRepository(app, location), location).reschedule()
+        } finally {
+            pending.finish()
+        }
+    }
+}

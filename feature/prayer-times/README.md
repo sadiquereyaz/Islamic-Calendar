@@ -4,5 +4,6 @@ Offline namaz times, calculated on the device from the sun's position. No librar
 
 - `PrayerTimesCalculator.windows(year, month, day, latitude, longitude, method, madhab)` is plain Kotlin: Fajr, Sunrise, Zawal, Dhuhr, Asr, Maghrib and Isha, each with a start and an end.
 - `PrayerMethod` (Karachi, MWL, Umm al-Qura, ISNA and more) and `AsrMadhab` (Hanafi, Shafi'i) both have `AUTO`, resolved by country.
-- `PrayerTimesSection` is a card for a chosen date. `PrayerSettingsItems` are the madhab and method settings rows with their dialogs.
-- Depends on `:core:location`. Koin apps add `locationModule` and `prayerTimesModule`.
+- `PrayerScreen` is the whole screen: a day to move through or pick, the current and next prayer, suhoor and iftar, each prayer's start and end with a reminder bell, and sunrise, mid day and sunset. `PrayerSettingsItems` are the madhab and method settings rows with their dialogs.
+- `PrayerReminderScheduler.keepScheduled(scope)` keeps one alarm for each prayer whose reminder is on, and the notification says when it begins.
+- Depends on `:core:location` and `:core:reminders`. Koin apps add `locationModule` and `prayerTimesModule`.

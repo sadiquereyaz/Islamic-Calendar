@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">Etkinlikler</string>
+    <string name="events_empty">Bu güne bir şey eklenmedi. Etkinlik eklemek için + simgesine dokunun.</string>
+    <string name="add_event">Etkinlik ekle</string>
+    <string name="edit_event">Etkinliği düzenle</string>
+    <string name="event_title">Başlık</string>
+    <string name="event_date">Tarih</string>
+    <string name="event_time">Saat</string>
+    <string name="event_remind">Bana hatırlat</string>
+    <string name="event_remind_detail">Bu saatte bildirim al</string>
+    <string name="save_event">Kaydet</string>
+    <string name="delete_event">Sil</string>
+    <string name="delete_event_confirm">Bu etkinlik silinsin mi?</string>
+    <string name="notifications_denied">Hatırlatıcı almak için ayarlardan bildirimlere izin verin</string>
+    <string name="reminder_channel_events">Etkinlik hatırlatıcıları</string>
+    <string name="event_reminder_text">Bugün %1$s</string>
+</resources>

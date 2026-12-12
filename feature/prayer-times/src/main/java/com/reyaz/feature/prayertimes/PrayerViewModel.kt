@@ -19,4 +19,8 @@ class PrayerViewModel(private val repository: PrayerRepository) : ViewModel() {
     fun setMadhab(madhab: AsrMadhab) {
         viewModelScope.launch { repository.setMadhab(madhab) }
     }
+
+    fun setReminder(slot: PrayerSlot, enabled: Boolean) {
+        viewModelScope.launch { repository.setReminder(slot, enabled) }
+    }
 }

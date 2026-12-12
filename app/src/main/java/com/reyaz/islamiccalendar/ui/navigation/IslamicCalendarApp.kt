@@ -38,8 +38,20 @@ import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarScreen
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarViewModel
 import com.reyaz.core.location.LocationViewModel
 import com.reyaz.core.location.rememberLocationPermission
-import com.reyaz.feature.prayertimes.PrayerDate
-import com.reyaz.feature.prayertimes.PrayerTimesSection
+import com.reyaz.feature.events.Event
+import com.reyaz.feature.events.EventDate
+import com.reyaz.feature.events.EventEditorSheet
+import com.reyaz.feature.events.EventsSection
+import com.reyaz.feature.events.EventsViewModel
+import com.reyaz.feature.prayertimes.PrayerIcons
+import com.reyaz.feature.prayertimes.PrayerScreen
+import com.reyaz.islamiccalendar.domain.model.gregorianMonth
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import kotlinx.coroutines.flow.flowOf
 import com.reyaz.feature.prayertimes.PrayerViewModel
 import com.reyaz.feature.qibla.QiblaScreen
 import androidx.compose.foundation.layout.PaddingValues
@@ -50,6 +62,7 @@ import kotlin.reflect.KClass
 
 private enum class Tab(val route: Route, val routeClass: KClass<out Route>, @StringRes val label: Int) {
     CALENDAR(Route.Calendar, Route.Calendar::class, R.string.nav_calendar),
+    PRAYER(Route.Prayer, Route.Prayer::class, R.string.nav_prayer),
     QIBLA(Route.Qibla, Route.Qibla::class, com.reyaz.feature.qibla.R.string.qibla),
     SETTINGS(Route.Settings, Route.Settings::class, R.string.settings)
 }
@@ -57,6 +70,7 @@ private enum class Tab(val route: Route, val routeClass: KClass<out Route>, @Str
 @Composable
 private fun Tab.icon(): Painter = when (this) {
     Tab.CALENDAR -> rememberVectorPainter(Icons.Filled.DateRange)
+    Tab.PRAYER -> rememberVectorPainter(PrayerIcons.Mosque)
     Tab.QIBLA -> painterResource(R.drawable.ic_compass)
     Tab.SETTINGS -> rememberVectorPainter(Icons.Filled.Settings)
 }
@@ -91,11 +105,10 @@ fun IslamicCalendarApp(
                 val uiState by viewmodel.uiState.collectAsStateWithLifecycle()
                 val hijriAdjustment by viewmodel.hijriAdjustment.collectAsStateWithLifecycle()
                 val showSwipeHint by viewmodel.showSwipeHint.collectAsStateWithLifecycle()
-                val prayerViewModel: PrayerViewModel = koinViewModel()
-                val prayerSettings by prayerViewModel.settings.collectAsStateWithLifecycle()
-                val locationViewModel: LocationViewModel = koinViewModel()
-                val location by locationViewModel.uiState.collectAsStateWithLifecycle()
-                val permission = rememberLocationPermission(locationViewModel)
+                val eventsViewModel: EventsViewModel = koinViewModel()
+                val eventDates by eventsViewModel.datesWithEvents.collectAsStateWithLifecycle()
+                // Null when closed; a new event has no id yet.
+                var editing by remember { mutableStateOf<Pair<EventDate, Event?>?>(null) }
                 CalendarScreen(
                     modifier = Modifier.fillMaxSize(),
                     uiState = uiState,
@@ -121,16 +134,60 @@ fun IslamicCalendarApp(
                     onAboutClick = {
                         navController.navigate(Route.About) { launchSingleTop = true }
                     },
-                    prayerTimes = { date ->
-                        PrayerTimesSection(
-                            date = date?.let { PrayerDate(it.year, it.month, it.day) },
-                            settings = prayerSettings,
-                            location = location,
-                            permission = permission,
-                            onRetryLocation = locationViewModel::refresh,
-                            onOpenSettings = { openTab(Tab.SETTINGS) }
+                    hasEvent = { day ->
+                        day.gregorianMonth?.let { EventDate(day.gregorianYear, it, day.gregorianDate) in eventDates } == true
+                    },
+                    selectedDayContent = { day ->
+                        val date = day?.let { EventDate(it.year, it.month, it.day) }
+                        val events by remember(date) { date?.let(eventsViewModel::eventsOn) ?: flowOf(emptyList()) }
+                            .collectAsStateWithLifecycle(initialValue = emptyList())
+                        EventsSection(
+                            date = date,
+                            events = events,
+                            onEventClick = { event -> editing = event.date to event }
                         )
+                    },
+                    floatingActionButton = { day ->
+                        if (day != null) {
+                            FloatingActionButton(onClick = { editing = EventDate(day.year, day.month, day.day) to null }) {
+                                Icon(Icons.Filled.Add, contentDescription = stringResource(com.reyaz.feature.events.R.string.add_event))
+                            }
+                        }
                     }
+                )
+                editing?.let { (date, event) ->
+                    EventEditorSheet(
+                        event = event,
+                        date = date,
+                        onSave = { saved ->
+                            eventsViewModel.save(saved)
+                            editing = null
+                        },
+                        onDelete = { deleted ->
+                            eventsViewModel.delete(deleted)
+                            editing = null
+                        },
+                        onDismiss = { editing = null }
+                    )
+                }
+            }
+            composable<Route.Prayer> {
+                val prayerViewModel: PrayerViewModel = koinViewModel()
+                val prayerSettings by prayerViewModel.settings.collectAsStateWithLifecycle()
+                val locationViewModel: LocationViewModel = koinViewModel()
+                val location by locationViewModel.uiState.collectAsStateWithLifecycle()
+                val settingsViewModel: SettingsViewModel = koinViewModel()
+                val hijriAdjustment by settingsViewModel.hijriAdjustment.collectAsStateWithLifecycle()
+                PrayerScreen(
+                    settings = prayerSettings,
+                    location = location,
+                    permission = rememberLocationPermission(locationViewModel),
+                    onRetryLocation = locationViewModel::refresh,
+                    onReminderChange = prayerViewModel::setReminder,
+                    hijriAdjustment = hijriAdjustment,
+                    onOpenSettings = { openTab(Tab.SETTINGS) },
+                    contentPadding = PaddingValues(bottom = FloatingNavBarSpace),
+                    modifier = Modifier.fillMaxSize()
                 )
             }
             composable<Route.Qibla> {

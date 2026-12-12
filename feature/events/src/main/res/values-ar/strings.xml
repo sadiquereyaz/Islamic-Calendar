@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">المناسبات</string>
+    <string name="events_empty">لا شيء في هذا اليوم. اضغط + لإضافة مناسبة.</string>
+    <string name="add_event">إضافة مناسبة</string>
+    <string name="edit_event">تعديل المناسبة</string>
+    <string name="event_title">العنوان</string>
+    <string name="event_date">التاريخ</string>
+    <string name="event_time">الوقت</string>
+    <string name="event_remind">ذكّرني</string>
+    <string name="event_remind_detail">استلم إشعارًا في هذا الوقت</string>
+    <string name="save_event">حفظ</string>
+    <string name="delete_event">حذف</string>
+    <string name="delete_event_confirm">حذف هذه المناسبة؟</string>
+    <string name="notifications_denied">اسمح بالإشعارات من الإعدادات لتصلك التذكيرات</string>
+    <string name="reminder_channel_events">تذكيرات المناسبات</string>
+    <string name="event_reminder_text">اليوم الساعة %1$s</string>
+</resources>

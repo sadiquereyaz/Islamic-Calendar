@@ -9,7 +9,6 @@
     <string name="prayer_asr">আসর</string>
     <string name="prayer_maghrib">মাগরিব</string>
     <string name="prayer_isha">এশা</string>
-    <string name="prayer_now">এখন</string>
     <string name="prayer_forbidden">এই সময়ে নামাজ নেই</string>
     <string name="asr_madhab">আসরের সময় (মাযহাব)</string>
     <string name="madhab_hanafi">হানাফি</string>
@@ -28,4 +27,25 @@
     <string name="method_kuwait">কুয়েত</string>
     <string name="method_qatar">কাতার</string>
     <string name="method_singapore">সিঙ্গাপুর</string>
+    <string name="previous_day">আগের দিন</string>
+    <string name="next_day">পরের দিন</string>
+    <string name="back_to_today">আজকে ফিরুন</string>
+    <string name="now_time_is">এখন সময়</string>
+    <string name="next_prayer_is">পরবর্তী নামাজ</string>
+    <string name="prayer_live">চলছে</string>
+    <string name="no_salah_now">নামাজ নয়</string>
+    <string name="prayer_ends_in">%1$s পরে শেষ</string>
+    <string name="prayer_starts_in">%1$s পরে শুরু</string>
+    <string name="nafl_time">ইশরাক ও চাশত</string>
+    <string name="nafl_time_detail">নফল নামাজের সময়</string>
+    <string name="suhoor">সাহরি</string>
+    <string name="iftar">ইফতার</string>
+    <string name="mid_day">মধ্যাহ্ন</string>
+    <string name="sunset">সূর্যাস্ত</string>
+    <string name="prayer_reminder">%1$s রিমাইন্ডার</string>
+    <string name="notifications_denied">রিমাইন্ডার পেতে সেটিংসে নোটিফিকেশন চালু করুন</string>
+    <string name="reminder_channel_prayers">নামাজের রিমাইন্ডার</string>
+    <string name="reminder_prayer_title">%1$s-এর সময় হয়েছে</string>
+    <string name="reminder_prayer_text">%1$s শুরু হয়েছে %2$s-এ</string>
+    <string name="choose_date">তারিখ বেছে নিন</string>
 </resources>

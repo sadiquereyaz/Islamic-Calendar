@@ -9,7 +9,6 @@
     <string name="prayer_asr">Asr</string>
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Isha</string>
-    <string name="prayer_now">Nou</string>
     <string name="prayer_forbidden">Geen salah op hierdie tyd nie</string>
     <string name="asr_madhab">Asr-tyd (madhab)</string>
     <string name="madhab_hanafi">Hanafi</string>
@@ -28,4 +27,25 @@
     <string name="method_kuwait">Koeweit</string>
     <string name="method_qatar">Katar</string>
     <string name="method_singapore">Singapoer</string>
+    <string name="previous_day">Vorige dag</string>
+    <string name="next_day">Volgende dag</string>
+    <string name="back_to_today">Terug na vandag</string>
+    <string name="now_time_is">Nou is dit tyd vir</string>
+    <string name="next_prayer_is">Volgende gebed</string>
+    <string name="prayer_live">Nou</string>
+    <string name="no_salah_now">Geen salah</string>
+    <string name="prayer_ends_in">Eindig oor %1$s</string>
+    <string name="prayer_starts_in">Begin oor %1$s</string>
+    <string name="nafl_time">Ishraq en Chasht</string>
+    <string name="nafl_time_detail">Tyd vir nafl-gebede</string>
+    <string name="suhoor">Sahoer</string>
+    <string name="iftar">Iftar</string>
+    <string name="mid_day">Middag</string>
+    <string name="sunset">Sonsondergang</string>
+    <string name="prayer_reminder">Herinnering vir %1$s</string>
+    <string name="notifications_denied">Laat kennisgewings in instellings toe om herinneringe te kry</string>
+    <string name="reminder_channel_prayers">Gebedsherinneringe</string>
+    <string name="reminder_prayer_title">Tyd vir %1$s</string>
+    <string name="reminder_prayer_text">%1$s het om %2$s begin</string>
+    <string name="choose_date">Kies datum</string>
 </resources>

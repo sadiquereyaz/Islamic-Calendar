@@ -127,4 +127,5 @@
     <string name="settings_section_general">सामान्य</string>
     <string name="hijri_adjustment_title">हिजरी तारीख़ में बदलाव</string>
     <string name="hijri_adjustment_explanation">गणना से निकली तारीख़ें आपके इलाक़े में घोषित चाँद दिखने से एक दिन आगे-पीछे हो सकती हैं। मिलाने के लिए हिजरी तारीख़ें आगे-पीछे करें।</string>
+    <string name="nav_prayer">नमाज़</string>
 </resources>

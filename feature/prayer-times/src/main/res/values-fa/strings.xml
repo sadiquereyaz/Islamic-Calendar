@@ -9,7 +9,6 @@
     <string name="prayer_asr">عصر</string>
     <string name="prayer_maghrib">مغرب</string>
     <string name="prayer_isha">عشا</string>
-    <string name="prayer_now">اکنون</string>
     <string name="prayer_forbidden">در این وقت نماز خوانده نمی‌شود</string>
     <string name="asr_madhab">وقت عصر (مذهب)</string>
     <string name="madhab_hanafi">حنفی</string>
@@ -28,4 +27,25 @@
     <string name="method_kuwait">کویت</string>
     <string name="method_qatar">قطر</string>
     <string name="method_singapore">سنگاپور</string>
+    <string name="previous_day">روز قبل</string>
+    <string name="next_day">روز بعد</string>
+    <string name="back_to_today">بازگشت به امروز</string>
+    <string name="now_time_is">اکنون وقت</string>
+    <string name="next_prayer_is">نماز بعدی</string>
+    <string name="prayer_live">اکنون</string>
+    <string name="no_salah_now">بدون نماز</string>
+    <string name="prayer_ends_in">پایان تا %1$s</string>
+    <string name="prayer_starts_in">شروع تا %1$s</string>
+    <string name="nafl_time">اشراق و چاشت</string>
+    <string name="nafl_time_detail">وقت نماز نافله</string>
+    <string name="suhoor">سحری</string>
+    <string name="iftar">افطار</string>
+    <string name="mid_day">ظهر شرعی</string>
+    <string name="sunset">غروب</string>
+    <string name="prayer_reminder">یادآوری %1$s</string>
+    <string name="notifications_denied">برای دریافت یادآوری، اعلان‌ها را در تنظیمات مجاز کنید</string>
+    <string name="reminder_channel_prayers">یادآوری نماز</string>
+    <string name="reminder_prayer_title">وقت %1$s</string>
+    <string name="reminder_prayer_text">%1$s ساعت %2$s شروع شد</string>
+    <string name="choose_date">انتخاب تاریخ</string>
 </resources>

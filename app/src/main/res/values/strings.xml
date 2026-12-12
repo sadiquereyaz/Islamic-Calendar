@@ -139,4 +139,5 @@
     <string name="settings_section_general">General</string>
     <string name="hijri_adjustment_title">Hijri date adjustment</string>
     <string name="hijri_adjustment_explanation">Calculated dates can be a day away from the moon sighting announced where you live. Shift the Hijri dates to match it.</string>
+    <string name="nav_prayer">Prayer</string>
 </resources>

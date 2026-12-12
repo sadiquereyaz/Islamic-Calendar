@@ -127,4 +127,5 @@
     <string name="settings_section_general">Allgemein</string>
     <string name="hijri_adjustment_title">Hidschri-Datum anpassen</string>
     <string name="hijri_adjustment_explanation">Berechnete Daten können einen Tag von der Mondsichtung abweichen, die bei Ihnen verkündet wird. Verschieben Sie die Hidschri-Daten, damit sie übereinstimmen.</string>
+    <string name="nav_prayer">Gebet</string>
 </resources>

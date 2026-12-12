@@ -9,7 +9,6 @@
     <string name="prayer_asr">Asar</string>
     <string name="prayer_maghrib">Magrib</string>
     <string name="prayer_isha">Isya</string>
-    <string name="prayer_now">Sekarang</string>
     <string name="prayer_forbidden">Tidak ada salat pada waktu ini</string>
     <string name="asr_madhab">Waktu Asar (mazhab)</string>
     <string name="madhab_hanafi">Hanafi</string>
@@ -28,4 +27,25 @@
     <string name="method_kuwait">Kuwait</string>
     <string name="method_qatar">Qatar</string>
     <string name="method_singapore">Singapura</string>
+    <string name="previous_day">Hari sebelumnya</string>
+    <string name="next_day">Hari berikutnya</string>
+    <string name="back_to_today">Kembali ke hari ini</string>
+    <string name="now_time_is">Sekarang waktu</string>
+    <string name="next_prayer_is">Salat berikutnya</string>
+    <string name="prayer_live">Sekarang</string>
+    <string name="no_salah_now">Tidak salat</string>
+    <string name="prayer_ends_in">Berakhir dalam %1$s</string>
+    <string name="prayer_starts_in">Mulai dalam %1$s</string>
+    <string name="nafl_time">Isyraq dan Dhuha</string>
+    <string name="nafl_time_detail">Waktu salat sunah</string>
+    <string name="suhoor">Sahur</string>
+    <string name="iftar">Berbuka</string>
+    <string name="mid_day">Tengah hari</string>
+    <string name="sunset">Matahari terbenam</string>
+    <string name="prayer_reminder">Pengingat %1$s</string>
+    <string name="notifications_denied">Izinkan notifikasi di setelan untuk menerima pengingat</string>
+    <string name="reminder_channel_prayers">Pengingat salat</string>
+    <string name="reminder_prayer_title">Waktunya %1$s</string>
+    <string name="reminder_prayer_text">%1$s dimulai pukul %2$s</string>
+    <string name="choose_date">Pilih tanggal</string>
 </resources>

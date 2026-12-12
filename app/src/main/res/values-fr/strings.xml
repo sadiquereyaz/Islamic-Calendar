@@ -128,4 +128,5 @@
     <string name="settings_section_general">Général</string>
     <string name="hijri_adjustment_title">Ajustement de la date hégirienne</string>
     <string name="hijri_adjustment_explanation">Les dates calculées peuvent avoir un jour d\'écart avec l\'observation du croissant annoncée chez vous. Décalez les dates hégiriennes pour qu\'elles correspondent.</string>
+    <string name="nav_prayer">Prière</string>
 </resources>

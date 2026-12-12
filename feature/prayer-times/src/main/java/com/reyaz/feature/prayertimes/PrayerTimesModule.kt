@@ -7,5 +7,6 @@ import org.koin.dsl.module
 /** Koin wiring, for apps that use Koin. Needs [com.reyaz.core.location.locationModule] too. */
 val prayerTimesModule = module {
     single { PrayerRepository(androidContext(), get()) }
+    single { PrayerReminderScheduler(androidContext(), get(), get()) }
     viewModel { PrayerViewModel(get()) }
 }

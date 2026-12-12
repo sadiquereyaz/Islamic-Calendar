@@ -23,6 +23,16 @@ data class PrayerWindow(val slot: PrayerSlot, val start: Date, val end: Date) {
     operator fun contains(time: Date): Boolean = !time.before(start) && time.before(end)
 }
 
+/** A day's prayer windows, with the sun's rise, highest point and setting. */
+data class PrayerDay(
+    val windows: List<PrayerWindow>,
+    val sunrise: Date,
+    val solarNoon: Date,
+    val sunset: Date
+) {
+    fun window(slot: PrayerSlot): PrayerWindow = windows.first { it.slot == slot }
+}
+
 /**
  * Calculates the day's prayer times on the device, without the internet, from the sun's
  * position (the low-precision formulas of the US Naval Observatory, good to about a minute).
@@ -55,7 +65,18 @@ object PrayerTimesCalculator {
         longitude: Double,
         method: PrayerMethod,
         madhab: AsrMadhab
-    ): List<PrayerWindow> {
+    ): List<PrayerWindow> = day(year, month, day, latitude, longitude, method, madhab).windows
+
+    /** Like [windows], with the sun's times too. */
+    fun day(
+        year: Int,
+        month: Int,
+        day: Int,
+        latitude: Double,
+        longitude: Double,
+        method: PrayerMethod,
+        madhab: AsrMadhab
+    ): PrayerDay {
         require(method != PrayerMethod.AUTO && madhab != AsrMadhab.AUTO) { "Resolve the method and madhab first" }
         val today = dayTimes(year, month, day, latitude, longitude, method, madhab)
         val next = nextDay(year, month, day)
@@ -64,7 +85,7 @@ object PrayerTimesCalculator {
         // Zawal (istiwa) begins at Dahwa-e-Kubra, halfway between dawn and sunset, and lasts until noon.
         val zawalStart = roundToMinute((today.fajr + today.maghrib) / 2)
 
-        return listOf(
+        val windows = listOf(
             PrayerWindow(PrayerSlot.FAJR, Date(today.fajr), Date(today.sunrise)),
             PrayerWindow(PrayerSlot.SUNRISE, Date(today.sunrise), Date(today.sunrise + SUNRISE_WINDOW_MINUTES * MINUTE_MILLIS)),
             PrayerWindow(PrayerSlot.ZAWAL, Date(zawalStart), Date(today.dhuhr)),
@@ -72,6 +93,12 @@ object PrayerTimesCalculator {
             PrayerWindow(PrayerSlot.ASR, Date(today.asr), Date(today.maghrib)),
             PrayerWindow(PrayerSlot.MAGHRIB, Date(today.maghrib), Date(today.isha)),
             PrayerWindow(PrayerSlot.ISHA, Date(today.isha), Date(tomorrow.fajr))
+        )
+        return PrayerDay(
+            windows = windows,
+            sunrise = Date(today.sunrise),
+            solarNoon = Date(today.dhuhr - (DHUHR_DELAY_MINUTES * MINUTE_MILLIS).toLong()),
+            sunset = Date(today.maghrib)
         )
     }
 

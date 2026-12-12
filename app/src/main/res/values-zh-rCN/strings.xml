@@ -126,4 +126,5 @@
     <string name="settings_section_general">常规</string>
     <string name="hijri_adjustment_title">伊斯兰历日期调整</string>
     <string name="hijri_adjustment_explanation">计算出的日期可能与您当地宣布的见月结果相差一天。可平移伊斯兰历日期使之一致。</string>
+    <string name="nav_prayer">礼拜</string>
 </resources>

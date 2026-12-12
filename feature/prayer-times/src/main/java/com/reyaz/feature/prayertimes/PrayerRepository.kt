@@ -3,6 +3,7 @@ package com.reyaz.feature.prayertimes
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.reyaz.core.location.LocationRepository
 import kotlinx.coroutines.flow.Flow
@@ -13,7 +14,9 @@ import kotlinx.coroutines.flow.map
 data class PrayerSettingsState(
     val method: PrayerMethod,
     val madhab: AsrMadhab,
-    val countryCode: String
+    val countryCode: String,
+    /** Prayers that ring a reminder when they begin. */
+    val reminders: Set<PrayerSlot> = emptySet()
 ) {
     val resolvedMethod: PrayerMethod get() = method.resolve(countryCode)
     val resolvedMadhab: AsrMadhab get() = madhab.resolve(countryCode)
@@ -28,7 +31,10 @@ class PrayerRepository(context: Context, private val location: LocationRepositor
         PrayerSettingsState(
             method = PrayerMethod.fromName(pref[METHOD]),
             madhab = AsrMadhab.fromName(pref[MADHAB]),
-            countryCode = location.countryCode()
+            countryCode = location.countryCode(),
+            reminders = pref[REMINDERS].orEmpty()
+                .mapNotNull { name -> PrayerSlot.entries.firstOrNull { it.name == name } }
+                .toSet()
         )
     }.distinctUntilChanged()
 
@@ -40,7 +46,15 @@ class PrayerRepository(context: Context, private val location: LocationRepositor
         dataStore.edit { it[MADHAB] = madhab.name }
     }
 
+    suspend fun setReminder(slot: PrayerSlot, enabled: Boolean) {
+        dataStore.edit { pref ->
+            val current = pref[REMINDERS].orEmpty()
+            pref[REMINDERS] = if (enabled) current + slot.name else current - slot.name
+        }
+    }
+
     private companion object {
+        val REMINDERS = stringSetPreferencesKey("reminders")
         val METHOD = stringPreferencesKey("method")
         val MADHAB = stringPreferencesKey("asr_madhab")
     }

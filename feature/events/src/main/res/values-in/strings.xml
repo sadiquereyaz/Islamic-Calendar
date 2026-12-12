@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">Acara</string>
+    <string name="events_empty">Belum ada apa pun di hari ini. Ketuk + untuk menambah acara.</string>
+    <string name="add_event">Tambah acara</string>
+    <string name="edit_event">Ubah acara</string>
+    <string name="event_title">Judul</string>
+    <string name="event_date">Tanggal</string>
+    <string name="event_time">Waktu</string>
+    <string name="event_remind">Ingatkan saya</string>
+    <string name="event_remind_detail">Dapatkan notifikasi pada waktu ini</string>
+    <string name="save_event">Simpan</string>
+    <string name="delete_event">Hapus</string>
+    <string name="delete_event_confirm">Hapus acara ini?</string>
+    <string name="notifications_denied">Izinkan notifikasi di setelan untuk menerima pengingat</string>
+    <string name="reminder_channel_events">Pengingat acara</string>
+    <string name="event_reminder_text">Hari ini pukul %1$s</string>
+</resources>

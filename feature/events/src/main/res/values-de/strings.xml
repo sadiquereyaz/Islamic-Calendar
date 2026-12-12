@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">Termine</string>
+    <string name="events_empty">Für diesen Tag ist nichts eingetragen. Tippe auf +, um einen Termin hinzuzufügen.</string>
+    <string name="add_event">Termin hinzufügen</string>
+    <string name="edit_event">Termin bearbeiten</string>
+    <string name="event_title">Titel</string>
+    <string name="event_date">Datum</string>
+    <string name="event_time">Uhrzeit</string>
+    <string name="event_remind">Erinnern</string>
+    <string name="event_remind_detail">Zu dieser Zeit eine Benachrichtigung erhalten</string>
+    <string name="save_event">Speichern</string>
+    <string name="delete_event">Löschen</string>
+    <string name="delete_event_confirm">Diesen Termin löschen?</string>
+    <string name="notifications_denied">Erlaube Benachrichtigungen in den Einstellungen, um Erinnerungen zu erhalten</string>
+    <string name="reminder_channel_events">Terminerinnerungen</string>
+    <string name="event_reminder_text">Heute um %1$s</string>
+</resources>

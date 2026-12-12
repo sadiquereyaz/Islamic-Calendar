@@ -127,4 +127,5 @@
     <string name="settings_section_general">সাধারণ</string>
     <string name="hijri_adjustment_title">হিজরি তারিখ সমন্বয়</string>
     <string name="hijri_adjustment_explanation">হিসাব করা তারিখ আপনার এলাকায় ঘোষিত চাঁদ দেখার সাথে এক দিন আগে-পিছে হতে পারে। মেলাতে হিজরি তারিখ সরিয়ে নিন।</string>
+    <string name="nav_prayer">নামাজ</string>
 </resources>

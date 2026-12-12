@@ -9,7 +9,6 @@
     <string name="prayer_asr">अस्र</string>
     <string name="prayer_maghrib">मग़रिब</string>
     <string name="prayer_isha">इशा</string>
-    <string name="prayer_now">अभी</string>
     <string name="prayer_forbidden">इस समय नमाज़ नहीं</string>
     <string name="asr_madhab">अस्र का समय (मसलक)</string>
     <string name="madhab_hanafi">हनफ़ी</string>
@@ -28,4 +27,25 @@
     <string name="method_kuwait">कुवैत</string>
     <string name="method_qatar">क़तर</string>
     <string name="method_singapore">सिंगापुर</string>
+    <string name="previous_day">पिछला दिन</string>
+    <string name="next_day">अगला दिन</string>
+    <string name="back_to_today">आज पर लौटें</string>
+    <string name="now_time_is">अभी का वक़्त</string>
+    <string name="next_prayer_is">अगली नमाज़</string>
+    <string name="prayer_live">जारी</string>
+    <string name="no_salah_now">नमाज़ नहीं</string>
+    <string name="prayer_ends_in">%1$s में ख़त्म</string>
+    <string name="prayer_starts_in">%1$s में शुरू</string>
+    <string name="nafl_time">इशराक़ और चाश्त</string>
+    <string name="nafl_time_detail">नफ़्ल नमाज़ का वक़्त</string>
+    <string name="suhoor">सहरी</string>
+    <string name="iftar">इफ़्तार</string>
+    <string name="mid_day">दोपहर</string>
+    <string name="sunset">सूर्यास्त</string>
+    <string name="prayer_reminder">%1$s का रिमाइंडर</string>
+    <string name="notifications_denied">रिमाइंडर पाने के लिए सेटिंग्स में नोटिफ़िकेशन चालू करें</string>
+    <string name="reminder_channel_prayers">नमाज़ रिमाइंडर</string>
+    <string name="reminder_prayer_title">%1$s का वक़्त हो गया</string>
+    <string name="reminder_prayer_text">%1$s %2$s पर शुरू हो गई</string>
+    <string name="choose_date">तारीख़ चुनें</string>
 </resources>

@@ -131,4 +131,5 @@
     <string name="settings_section_general">عام</string>
     <string name="hijri_adjustment_title">تعديل التاريخ الهجري</string>
     <string name="hijri_adjustment_explanation">قد تختلف التواريخ المحسوبة بيوم عن رؤية الهلال المعلنة في بلدك. حرّك التواريخ الهجرية لتطابقها.</string>
+    <string name="nav_prayer">الصلاة</string>
 </resources>

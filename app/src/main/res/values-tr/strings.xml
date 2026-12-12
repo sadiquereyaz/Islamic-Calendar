@@ -127,4 +127,5 @@
     <string name="settings_section_general">Genel</string>
     <string name="hijri_adjustment_title">Hicri tarih düzeltmesi</string>
     <string name="hijri_adjustment_explanation">Hesaplanan tarihler, bulunduğunuz yerde ilan edilen hilal gözleminden bir gün farklı olabilir. Eşleşmesi için Hicri tarihleri kaydırın.</string>
+    <string name="nav_prayer">Namaz</string>
 </resources>

@@ -9,7 +9,6 @@
     <string name="prayer_asr">عصر</string>
     <string name="prayer_maghrib">مغرب</string>
     <string name="prayer_isha">عشاء</string>
-    <string name="prayer_now">ابھی</string>
     <string name="prayer_forbidden">اس وقت نماز نہیں</string>
     <string name="asr_madhab">عصر کا وقت (مسلک)</string>
     <string name="madhab_hanafi">حنفی</string>
@@ -28,4 +27,25 @@
     <string name="method_kuwait">کویت</string>
     <string name="method_qatar">قطر</string>
     <string name="method_singapore">سنگاپور</string>
+    <string name="previous_day">پچھلا دن</string>
+    <string name="next_day">اگلا دن</string>
+    <string name="back_to_today">آج پر واپس جائیں</string>
+    <string name="now_time_is">ابھی کا وقت</string>
+    <string name="next_prayer_is">اگلی نماز</string>
+    <string name="prayer_live">جاری</string>
+    <string name="no_salah_now">نماز نہیں</string>
+    <string name="prayer_ends_in">%1$s میں ختم</string>
+    <string name="prayer_starts_in">%1$s میں شروع</string>
+    <string name="nafl_time">اشراق اور چاشت</string>
+    <string name="nafl_time_detail">نفل نماز کا وقت</string>
+    <string name="suhoor">سحری</string>
+    <string name="iftar">افطار</string>
+    <string name="mid_day">دوپہر</string>
+    <string name="sunset">غروب</string>
+    <string name="prayer_reminder">%1$s کی یاد دہانی</string>
+    <string name="notifications_denied">یاد دہانیاں پانے کے لیے سیٹنگز میں نوٹیفکیشن کی اجازت دیں</string>
+    <string name="reminder_channel_prayers">نماز کی یاد دہانیاں</string>
+    <string name="reminder_prayer_title">%1$s کا وقت ہو گیا</string>
+    <string name="reminder_prayer_text">%1$s %2$s پر شروع ہو گئی</string>
+    <string name="choose_date">تاریخ منتخب کریں</string>
 </resources>

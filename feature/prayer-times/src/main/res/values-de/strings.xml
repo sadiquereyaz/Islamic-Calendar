@@ -9,7 +9,6 @@
     <string name="prayer_asr">Asr</string>
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Ischa</string>
-    <string name="prayer_now">Jetzt</string>
     <string name="prayer_forbidden">Zu dieser Zeit kein Gebet</string>
     <string name="asr_madhab">Asr-Zeit (Madhhab)</string>
     <string name="madhab_hanafi">Hanafitisch</string>
@@ -28,4 +27,25 @@
     <string name="method_kuwait">Kuwait</string>
     <string name="method_qatar">Katar</string>
     <string name="method_singapore">Singapur</string>
+    <string name="previous_day">Vorheriger Tag</string>
+    <string name="next_day">Nächster Tag</string>
+    <string name="back_to_today">Zurück zu heute</string>
+    <string name="now_time_is">Jetzt ist Zeit für</string>
+    <string name="next_prayer_is">Nächstes Gebet</string>
+    <string name="prayer_live">Jetzt</string>
+    <string name="no_salah_now">Kein Gebet</string>
+    <string name="prayer_ends_in">Endet in %1$s</string>
+    <string name="prayer_starts_in">Beginnt in %1$s</string>
+    <string name="nafl_time">Ischraq und Duha</string>
+    <string name="nafl_time_detail">Zeit für freiwillige Gebete</string>
+    <string name="suhoor">Suhur</string>
+    <string name="iftar">Iftar</string>
+    <string name="mid_day">Mittag</string>
+    <string name="sunset">Sonnenuntergang</string>
+    <string name="prayer_reminder">Erinnerung für %1$s</string>
+    <string name="notifications_denied">Erlaube Benachrichtigungen in den Einstellungen, um Erinnerungen zu erhalten</string>
+    <string name="reminder_channel_prayers">Gebetserinnerungen</string>
+    <string name="reminder_prayer_title">Zeit für %1$s</string>
+    <string name="reminder_prayer_text">%1$s hat um %2$s begonnen</string>
+    <string name="choose_date">Datum wählen</string>
 </resources>

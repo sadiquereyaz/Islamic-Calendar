@@ -49,6 +49,8 @@ kotlin {
 dependencies {
     implementation(project(":feature:prayer-times"))
     implementation(project(":feature:qibla"))
+    implementation(project(":core:reminders"))
+    implementation(project(":feature:events"))
 
 
     implementation(libs.androidx.core.ktx)

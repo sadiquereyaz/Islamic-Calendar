@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">Events</string>
+    <string name="events_empty">Nothing added for this day. Tap + to add an event.</string>
+    <string name="add_event">Add event</string>
+    <string name="edit_event">Edit event</string>
+    <string name="event_title">Title</string>
+    <string name="event_date">Date</string>
+    <string name="event_time">Time</string>
+    <string name="event_remind">Remind me</string>
+    <string name="event_remind_detail">Get a notification at this time</string>
+    <string name="save_event">Save</string>
+    <string name="delete_event">Delete</string>
+    <string name="delete_event_confirm">Delete this event?</string>
+    <string name="notifications_denied">Allow notifications in settings to get reminders</string>
+    <string name="reminder_channel_events">Event reminders</string>
+    <!-- %1$s is a time, such as 5:00 PM -->
+    <string name="event_reminder_text">Today at %1$s</string>
+</resources>

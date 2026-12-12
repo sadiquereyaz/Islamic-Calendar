@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">事项</string>
+    <string name="events_empty">这一天还没有事项。点按 + 添加。</string>
+    <string name="add_event">添加事项</string>
+    <string name="edit_event">编辑事项</string>
+    <string name="event_title">标题</string>
+    <string name="event_date">日期</string>
+    <string name="event_time">时间</string>
+    <string name="event_remind">提醒我</string>
+    <string name="event_remind_detail">在此时间收到通知</string>
+    <string name="save_event">保存</string>
+    <string name="delete_event">删除</string>
+    <string name="delete_event_confirm">删除此事项？</string>
+    <string name="notifications_denied">请在设置中允许通知以接收提醒</string>
+    <string name="reminder_channel_events">事项提醒</string>
+    <string name="event_reminder_text">今天 %1$s</string>
+</resources>

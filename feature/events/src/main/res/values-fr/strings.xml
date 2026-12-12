@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="events">Événements</string>
+    <string name="events_empty">Rien pour ce jour. Touchez + pour ajouter un événement.</string>
+    <string name="add_event">Ajouter un événement</string>
+    <string name="edit_event">Modifier l\'événement</string>
+    <string name="event_title">Titre</string>
+    <string name="event_date">Date</string>
+    <string name="event_time">Heure</string>
+    <string name="event_remind">Me le rappeler</string>
+    <string name="event_remind_detail">Recevoir une notification à cette heure</string>
+    <string name="save_event">Enregistrer</string>
+    <string name="delete_event">Supprimer</string>
+    <string name="delete_event_confirm">Supprimer cet événement ?</string>
+    <string name="notifications_denied">Autorisez les notifications dans les paramètres pour recevoir les rappels</string>
+    <string name="reminder_channel_events">Rappels d\'événements</string>
+    <string name="event_reminder_text">Aujourd\'hui à %1$s</string>
+</resources>

@@ -29,6 +29,7 @@ kotlin {
 
 dependencies {
     api(project(":core:location"))
+    api(project(":core:reminders"))
     implementation(libs.androidx.datastore.preferences)
 
     implementation(libs.androidx.core.ktx)

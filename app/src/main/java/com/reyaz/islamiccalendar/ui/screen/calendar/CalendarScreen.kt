@@ -64,7 +64,9 @@ fun CalendarScreen(
     onHijriAdjustmentChange: (Int) -> Unit = {},
     showSwipeHint: Boolean = false,
     onSwipeHintDismiss: () -> Unit = {},
-    onAboutClick: () -> Unit = {}
+    onAboutClick: () -> Unit = {},
+    /** Shown below the month for the selected day. */
+    prayerTimes: @Composable (GregorianDay?) -> Unit = {}
 ) {
     // Only exists once there is a month to open on.
     val pagerState = (uiState as? CalendarUiState.Success)?.let { state ->
@@ -180,6 +182,7 @@ fun CalendarScreen(
                         if (!holidays.isNullOrEmpty()) {
                             HolidayContent(modifier = snapshot.holidaysModifier, holidayList = holidays)
                         }
+                        prayerTimes(uiState.loaded(pagerState.currentPage)?.selectedGregorianDay)
                     }
 
                     is CalendarUiState.Error -> {

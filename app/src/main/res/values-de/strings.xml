@@ -118,4 +118,77 @@
     <string name="holiday_eid_adha">Eid al-Adha (Opferfest)</string>
     <string name="holiday_first_adhan">Erster Gebetsruf (622)</string>
     <string name="holiday_hudaybiyya">Vertrag von Hudaibiya</string>
+
+    <!-- Bottom navigation, prayer times, settings and Qibla -->
+    <string name="nav_calendar">Kalender</string>
+    <string name="settings">Einstellungen</string>
+    <string name="prayer_times">Gebetszeiten</string>
+    <string name="prayer_time_settings">Einstellungen für Gebetszeiten</string>
+    <string name="prayer_fajr">Fadschr</string>
+    <string name="prayer_sunrise">Sonnenaufgang</string>
+    <string name="prayer_zawal">Zawal</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Ischa</string>
+    <string name="prayer_now">Jetzt</string>
+    <string name="prayer_forbidden">Zu dieser Zeit kein Gebet</string>
+    <string name="location">Standort</string>
+    <string name="location_permission_required">Standortberechtigung erforderlich</string>
+    <string name="location_permission_reason">Gebetszeiten und Qibla hängen davon ab, wo Sie sind. Es wird nur Ihr ungefährer Standort verwendet, und er bleibt auf Ihrem Telefon.</string>
+    <string name="location_permission_denied">Die Standortberechtigung wurde verweigert. Erlauben Sie sie in den App-Einstellungen, um Gebetszeiten und Qibla zu sehen.</string>
+    <string name="allow_location">Standort erlauben</string>
+    <string name="allow">Erlauben</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="finding_location">Ihr Standort wird ermittelt…</string>
+    <string name="location_off">Standort ist ausgeschaltet</string>
+    <string name="location_off_reason">Schalten Sie den Standort ein, damit die Zeiten für Ihren Ort berechnet werden können.</string>
+    <string name="turn_on_location">Standort einschalten</string>
+    <string name="location_not_found">Ihr Standort wurde nicht gefunden</string>
+    <string name="location_approximate">Ungefähr: %1$s</string>
+    <string name="update_location">Standort aktualisieren</string>
+    <string name="settings_section_prayer">Gebetszeiten</string>
+    <string name="settings_section_hijri">Hidschri-Datum</string>
+    <string name="settings_section_general">Allgemein</string>
+    <string name="asr_madhab">Asr-Zeit (Madhhab)</string>
+    <string name="madhab_hanafi">Hanafitisch</string>
+    <string name="madhab_hanafi_detail">Späteres Asr, wenn der Schatten doppelt so lang wie der Gegenstand ist</string>
+    <string name="madhab_shafi">Schafiitisch, malikitisch, hanbalitisch</string>
+    <string name="madhab_shafi_detail">Früheres Asr, wenn der Schatten so lang wie der Gegenstand ist</string>
+    <string name="calculation_method">Berechnungsmethode</string>
+    <string name="automatic">Automatisch (%1$s)</string>
+    <string name="method_karachi">Universität für Islamwissenschaften, Karatschi</string>
+    <string name="method_mwl">Islamische Weltliga</string>
+    <string name="method_umm_al_qura">Umm al-Qura, Mekka</string>
+    <string name="method_egyptian">Ägyptische Vermessungsbehörde</string>
+    <string name="method_isna">Islamische Gesellschaft Nordamerikas</string>
+    <string name="method_moonsighting">Mondsichtungskomitee</string>
+    <string name="method_dubai">Dubai</string>
+    <string name="method_kuwait">Kuwait</string>
+    <string name="method_qatar">Katar</string>
+    <string name="method_singapore">Singapur</string>
+    <string name="hijri_adjustment_title">Hidschri-Datum anpassen</string>
+    <string name="hijri_adjustment_explanation">Berechnete Daten können einen Tag von der Mondsichtung abweichen, die bei Ihnen verkündet wird. Verschieben Sie die Hidschri-Daten, damit sie übereinstimmen.</string>
+    <string name="qibla">Qibla</string>
+    <string name="compass">Kompass</string>
+    <string name="facing_qibla">Sie sind zur Qibla ausgerichtet</string>
+    <string name="turn_right">%1$s nach rechts drehen</string>
+    <string name="turn_left">%1$s nach links drehen</string>
+    <string name="qibla_direction">Die Qibla liegt %1$s von Norden</string>
+    <string name="distance_to_makkah">%1$s km bis Mekka</string>
+    <string name="magnetic_north_note">Magnetischer Norden wird angezeigt. Erlauben Sie den Standort für den geografischen Norden.</string>
+    <string name="compass_tip">Halten Sie das Telefon flach, fern von Metall und Magneten.</string>
+    <string name="compass_calibrate">Der Kompass muss kalibriert werden. Bewegen Sie das Telefon einige Male in Form einer 8.</string>
+    <string name="compass_starting">Kompass wird gestartet…</string>
+    <string name="no_compass">Dieses Telefon hat keinen Kompasssensor.</string>
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NO</item>
+        <item>O</item>
+        <item>SO</item>
+        <item>S</item>
+        <item>SW</item>
+        <item>W</item>
+        <item>NW</item>
+    </string-array>
 </resources>

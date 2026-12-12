@@ -118,4 +118,77 @@
     <string name="holiday_eid_adha">ईद-उल-अज़हा</string>
     <string name="holiday_first_adhan">पहली अज़ान (622 ई.)</string>
     <string name="holiday_hudaybiyya">हुदैबिया की संधि</string>
+
+    <!-- Bottom navigation, prayer times, settings and Qibla -->
+    <string name="nav_calendar">कैलेंडर</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="prayer_times">नमाज़ के समय</string>
+    <string name="prayer_time_settings">नमाज़ के समय की सेटिंग्स</string>
+    <string name="prayer_fajr">फ़ज्र</string>
+    <string name="prayer_sunrise">सूर्योदय</string>
+    <string name="prayer_zawal">ज़वाल</string>
+    <string name="prayer_dhuhr">ज़ुहर</string>
+    <string name="prayer_asr">अस्र</string>
+    <string name="prayer_maghrib">मग़रिब</string>
+    <string name="prayer_isha">इशा</string>
+    <string name="prayer_now">अभी</string>
+    <string name="prayer_forbidden">इस समय नमाज़ नहीं</string>
+    <string name="location">लोकेशन</string>
+    <string name="location_permission_required">लोकेशन की अनुमति चाहिए</string>
+    <string name="location_permission_reason">नमाज़ के समय और क़िबला आपकी जगह पर निर्भर करते हैं। सिर्फ़ आपकी अनुमानित लोकेशन इस्तेमाल होती है, और वह आपके फ़ोन पर ही रहती है।</string>
+    <string name="location_permission_denied">लोकेशन की अनुमति नहीं दी गई। नमाज़ के समय और क़िबला देखने के लिए ऐप की सेटिंग्स में अनुमति दें।</string>
+    <string name="allow_location">लोकेशन की अनुमति दें</string>
+    <string name="allow">अनुमति दें</string>
+    <string name="open_settings">सेटिंग्स खोलें</string>
+    <string name="finding_location">आपकी लोकेशन ढूँढी जा रही है…</string>
+    <string name="location_off">लोकेशन बंद है</string>
+    <string name="location_off_reason">लोकेशन चालू करें ताकि आपकी जगह के हिसाब से समय निकाला जा सके।</string>
+    <string name="turn_on_location">लोकेशन चालू करें</string>
+    <string name="location_not_found">आपकी लोकेशन नहीं मिल सकी</string>
+    <string name="location_approximate">अनुमानित: %1$s</string>
+    <string name="update_location">लोकेशन अपडेट करें</string>
+    <string name="settings_section_prayer">नमाज़ के समय</string>
+    <string name="settings_section_hijri">हिजरी तारीख़</string>
+    <string name="settings_section_general">सामान्य</string>
+    <string name="asr_madhab">अस्र का समय (मसलक)</string>
+    <string name="madhab_hanafi">हनफ़ी</string>
+    <string name="madhab_hanafi_detail">देर से अस्र, जब साया चीज़ से दोगुना हो जाए</string>
+    <string name="madhab_shafi">शाफ़ई, मालिकी, हंबली</string>
+    <string name="madhab_shafi_detail">जल्दी अस्र, जब साया चीज़ के बराबर हो जाए</string>
+    <string name="calculation_method">गणना का तरीक़ा</string>
+    <string name="automatic">अपने आप (%1$s)</string>
+    <string name="method_karachi">यूनिवर्सिटी ऑफ़ इस्लामिक साइंसेज़, कराची</string>
+    <string name="method_mwl">मुस्लिम वर्ल्ड लीग</string>
+    <string name="method_umm_al_qura">उम्मुल क़ुरा, मक्का</string>
+    <string name="method_egyptian">मिस्र का जनरल सर्वे प्राधिकरण</string>
+    <string name="method_isna">इस्लामिक सोसाइटी ऑफ़ नॉर्थ अमेरिका</string>
+    <string name="method_moonsighting">रुयत-ए-हिलाल कमेटी</string>
+    <string name="method_dubai">दुबई</string>
+    <string name="method_kuwait">कुवैत</string>
+    <string name="method_qatar">क़तर</string>
+    <string name="method_singapore">सिंगापुर</string>
+    <string name="hijri_adjustment_title">हिजरी तारीख़ में बदलाव</string>
+    <string name="hijri_adjustment_explanation">गणना से निकली तारीख़ें आपके इलाक़े में घोषित चाँद दिखने से एक दिन आगे-पीछे हो सकती हैं। मिलाने के लिए हिजरी तारीख़ें आगे-पीछे करें।</string>
+    <string name="qibla">क़िबला</string>
+    <string name="compass">कम्पास</string>
+    <string name="facing_qibla">आपका रुख़ क़िबले की ओर है</string>
+    <string name="turn_right">दाएँ मुड़ें %1$s</string>
+    <string name="turn_left">बाएँ मुड़ें %1$s</string>
+    <string name="qibla_direction">क़िबला उत्तर से %1$s पर है</string>
+    <string name="distance_to_makkah">मक्का तक %1$s किमी</string>
+    <string name="magnetic_north_note">चुंबकीय उत्तर दिखाया जा रहा है। सही उत्तर के लिए लोकेशन की अनुमति दें।</string>
+    <string name="compass_tip">फ़ोन को सीधा रखें, धातु और चुंबक से दूर।</string>
+    <string name="compass_calibrate">कम्पास को कैलिब्रेट करना है। फ़ोन को कुछ बार 8 के आकार में घुमाएँ।</string>
+    <string name="compass_starting">कम्पास शुरू हो रहा है…</string>
+    <string name="no_compass">इस फ़ोन में कम्पास सेंसर नहीं है।</string>
+    <string-array name="compass_points">
+        <item>उत्तर</item>
+        <item>उत्तर-पूर्व</item>
+        <item>पूर्व</item>
+        <item>दक्षिण-पूर्व</item>
+        <item>दक्षिण</item>
+        <item>दक्षिण-पश्चिम</item>
+        <item>पश्चिम</item>
+        <item>उत्तर-पश्चिम</item>
+    </string-array>
 </resources>

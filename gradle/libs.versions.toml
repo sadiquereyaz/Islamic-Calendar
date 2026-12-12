@@ -28,6 +28,7 @@ annotationJvm = "1.9.1"
 coreSplashscreen = "1.0.1"
 workRuntimeKtx = "2.10.0"
 kotlinxSerializationJson = "1.7.3"
+adhan = "1.2.1"
 
 [libraries]
 # splash
@@ -79,6 +80,8 @@ androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 androidx-annotation-jvm = { group = "androidx.annotation", name = "annotation-jvm", version.ref = "annotationJvm" }
+# offline prayer time calculation
+adhan = { module = "com.batoulapps.adhan:adhan", version.ref = "adhan" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 
 

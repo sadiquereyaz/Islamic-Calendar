@@ -4,6 +4,7 @@ import com.reyaz.islamiccalendar.data.calendar.hijriMonthFromOrdinal
 import com.reyaz.islamiccalendar.data.calendar.hijriMonthOrdinal
 import com.reyaz.islamiccalendar.domain.model.CalDate
 import com.reyaz.islamiccalendar.domain.model.CompleteCalendar
+import com.reyaz.islamiccalendar.domain.model.gregorianMonth
 
 sealed class CalendarUiState {
     data object Loading : CalendarUiState()
@@ -48,9 +49,19 @@ sealed class MonthPage {
         fun selectedGregorianDate(monthName: (String) -> String = { it }): String? =
             selectedDay?.let { "${it.gregorianDate} ${monthName(it.gregorianMonthName)} ${it.gregorianYear}" }
 
+        /** The selected day as year, month and day of the Gregorian calendar. */
+        val selectedGregorianDay: GregorianDay?
+            get() = selectedDay?.let { day ->
+                day.gregorianMonth?.let { GregorianDay(day.gregorianYear, it, day.gregorianDate) }
+            }
+
         val selectedHolidayList: List<String>
             get() = selectedDay?.holidays.orEmpty()
     }
 
     data class Failed(val message: String) : MonthPage()
 }
+
+
+/** A Gregorian date. [month] is 1 for January. */
+data class GregorianDay(val year: Int, val month: Int, val day: Int)

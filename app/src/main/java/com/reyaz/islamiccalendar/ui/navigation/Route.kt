@@ -7,5 +7,11 @@ sealed class Route {
     data object Calendar : Route()
 
     @Serializable
+    data object Qibla : Route()
+
+    @Serializable
+    data object Settings : Route()
+
+    @Serializable
     data object About : Route()
 }

@@ -117,4 +117,77 @@
     <string name="holiday_eid_adha">Iduladha</string>
     <string name="holiday_first_adhan">Azan pertama (622 M)</string>
     <string name="holiday_hudaybiyya">Perjanjian Hudaibiyah</string>
+
+    <!-- Bottom navigation, prayer times, settings and Qibla -->
+    <string name="nav_calendar">Kalender</string>
+    <string name="settings">Setelan</string>
+    <string name="prayer_times">Waktu salat</string>
+    <string name="prayer_time_settings">Setelan waktu salat</string>
+    <string name="prayer_fajr">Subuh</string>
+    <string name="prayer_sunrise">Terbit</string>
+    <string name="prayer_zawal">Zawal</string>
+    <string name="prayer_dhuhr">Zuhur</string>
+    <string name="prayer_asr">Asar</string>
+    <string name="prayer_maghrib">Magrib</string>
+    <string name="prayer_isha">Isya</string>
+    <string name="prayer_now">Sekarang</string>
+    <string name="prayer_forbidden">Tidak ada salat pada waktu ini</string>
+    <string name="location">Lokasi</string>
+    <string name="location_permission_required">Izin lokasi diperlukan</string>
+    <string name="location_permission_reason">Waktu salat dan kiblat bergantung pada tempat Anda. Hanya lokasi perkiraan Anda yang digunakan, dan tetap di ponsel Anda.</string>
+    <string name="location_permission_denied">Izin lokasi ditolak. Izinkan di setelan aplikasi untuk melihat waktu salat dan kiblat.</string>
+    <string name="allow_location">Izinkan lokasi</string>
+    <string name="allow">Izinkan</string>
+    <string name="open_settings">Buka setelan</string>
+    <string name="finding_location">Mencari lokasi Anda…</string>
+    <string name="location_off">Lokasi dimatikan</string>
+    <string name="location_off_reason">Nyalakan lokasi agar waktu dapat dihitung untuk tempat Anda.</string>
+    <string name="turn_on_location">Nyalakan lokasi</string>
+    <string name="location_not_found">Tidak dapat menemukan lokasi Anda</string>
+    <string name="location_approximate">Perkiraan: %1$s</string>
+    <string name="update_location">Perbarui lokasi</string>
+    <string name="settings_section_prayer">Waktu salat</string>
+    <string name="settings_section_hijri">Tanggal Hijriah</string>
+    <string name="settings_section_general">Umum</string>
+    <string name="asr_madhab">Waktu Asar (mazhab)</string>
+    <string name="madhab_hanafi">Hanafi</string>
+    <string name="madhab_hanafi_detail">Asar lebih lambat, saat bayangan dua kali panjang benda</string>
+    <string name="madhab_shafi">Syafi\'i, Maliki, Hanbali</string>
+    <string name="madhab_shafi_detail">Asar lebih awal, saat bayangan sama dengan panjang benda</string>
+    <string name="calculation_method">Metode perhitungan</string>
+    <string name="automatic">Otomatis (%1$s)</string>
+    <string name="method_karachi">Universitas Ilmu Islam, Karachi</string>
+    <string name="method_mwl">Liga Muslim Dunia</string>
+    <string name="method_umm_al_qura">Umm al-Qura, Makkah</string>
+    <string name="method_egyptian">Otoritas Survei Umum Mesir</string>
+    <string name="method_isna">Masyarakat Islam Amerika Utara</string>
+    <string name="method_moonsighting">Komite Rukyatul Hilal</string>
+    <string name="method_dubai">Dubai</string>
+    <string name="method_kuwait">Kuwait</string>
+    <string name="method_qatar">Qatar</string>
+    <string name="method_singapore">Singapura</string>
+    <string name="hijri_adjustment_title">Penyesuaian tanggal Hijriah</string>
+    <string name="hijri_adjustment_explanation">Tanggal hasil perhitungan bisa berbeda sehari dari rukyatul hilal yang diumumkan di tempat Anda. Geser tanggal Hijriah agar sesuai.</string>
+    <string name="qibla">Kiblat</string>
+    <string name="compass">Kompas</string>
+    <string name="facing_qibla">Anda menghadap kiblat</string>
+    <string name="turn_right">Belok kanan %1$s</string>
+    <string name="turn_left">Belok kiri %1$s</string>
+    <string name="qibla_direction">Kiblat %1$s dari utara</string>
+    <string name="distance_to_makkah">%1$s km ke Makkah</string>
+    <string name="magnetic_north_note">Menampilkan utara magnetik. Izinkan lokasi untuk utara sejati.</string>
+    <string name="compass_tip">Pegang ponsel mendatar, jauh dari logam dan magnet.</string>
+    <string name="compass_calibrate">Kompas perlu dikalibrasi. Gerakkan ponsel membentuk angka 8 beberapa kali.</string>
+    <string name="compass_starting">Memulai kompas…</string>
+    <string name="no_compass">Ponsel ini tidak memiliki sensor kompas.</string>
+    <string-array name="compass_points">
+        <item>U</item>
+        <item>TL</item>
+        <item>T</item>
+        <item>TG</item>
+        <item>S</item>
+        <item>BD</item>
+        <item>B</item>
+        <item>BL</item>
+    </string-array>
 </resources>

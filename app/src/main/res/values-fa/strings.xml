@@ -118,4 +118,77 @@
     <string name="holiday_eid_adha">عید قربان</string>
     <string name="holiday_first_adhan">نخستین اذان (۶۲۲ میلادی)</string>
     <string name="holiday_hudaybiyya">صلح حدیبیه</string>
+
+    <!-- Bottom navigation, prayer times, settings and Qibla -->
+    <string name="nav_calendar">تقویم</string>
+    <string name="settings">تنظیمات</string>
+    <string name="prayer_times">اوقات نماز</string>
+    <string name="prayer_time_settings">تنظیمات اوقات نماز</string>
+    <string name="prayer_fajr">صبح</string>
+    <string name="prayer_sunrise">طلوع آفتاب</string>
+    <string name="prayer_zawal">زوال</string>
+    <string name="prayer_dhuhr">ظهر</string>
+    <string name="prayer_asr">عصر</string>
+    <string name="prayer_maghrib">مغرب</string>
+    <string name="prayer_isha">عشا</string>
+    <string name="prayer_now">اکنون</string>
+    <string name="prayer_forbidden">در این وقت نماز خوانده نمی‌شود</string>
+    <string name="location">مکان</string>
+    <string name="location_permission_required">اجازهٔ دسترسی به مکان لازم است</string>
+    <string name="location_permission_reason">اوقات نماز و قبله به مکان شما بستگی دارد. فقط مکان تقریبی شما استفاده می‌شود و روی گوشی شما می‌ماند.</string>
+    <string name="location_permission_denied">اجازهٔ مکان رد شد. برای دیدن اوقات نماز و قبله، آن را در تنظیمات برنامه مجاز کنید.</string>
+    <string name="allow_location">اجازهٔ مکان</string>
+    <string name="allow">اجازه</string>
+    <string name="open_settings">باز کردن تنظیمات</string>
+    <string name="finding_location">در حال یافتن مکان شما…</string>
+    <string name="location_off">مکان خاموش است</string>
+    <string name="location_off_reason">مکان را روشن کنید تا اوقات برای جای شما محاسبه شود.</string>
+    <string name="turn_on_location">روشن کردن مکان</string>
+    <string name="location_not_found">مکان شما یافت نشد</string>
+    <string name="location_approximate">تقریبی: %1$s</string>
+    <string name="update_location">به‌روزرسانی مکان</string>
+    <string name="settings_section_prayer">اوقات نماز</string>
+    <string name="settings_section_hijri">تاریخ هجری</string>
+    <string name="settings_section_general">عمومی</string>
+    <string name="asr_madhab">وقت عصر (مذهب)</string>
+    <string name="madhab_hanafi">حنفی</string>
+    <string name="madhab_hanafi_detail">عصر دیرتر، وقتی سایه دو برابر طول شیء شود</string>
+    <string name="madhab_shafi">شافعی، مالکی، حنبلی</string>
+    <string name="madhab_shafi_detail">عصر زودتر، وقتی سایه برابر طول شیء شود</string>
+    <string name="calculation_method">روش محاسبه</string>
+    <string name="automatic">خودکار (%1$s)</string>
+    <string name="method_karachi">دانشگاه علوم اسلامی، کراچی</string>
+    <string name="method_mwl">رابطهٔ جهان اسلام</string>
+    <string name="method_umm_al_qura">ام‌القری، مکه</string>
+    <string name="method_egyptian">سازمان نقشه‌برداری مصر</string>
+    <string name="method_isna">انجمن اسلامی آمریکای شمالی</string>
+    <string name="method_moonsighting">کمیتهٔ رؤیت هلال</string>
+    <string name="method_dubai">دبی</string>
+    <string name="method_kuwait">کویت</string>
+    <string name="method_qatar">قطر</string>
+    <string name="method_singapore">سنگاپور</string>
+    <string name="hijri_adjustment_title">تنظیم تاریخ هجری</string>
+    <string name="hijri_adjustment_explanation">تاریخ‌های محاسبه‌شده ممکن است یک روز با رؤیت هلالِ اعلام‌شده در محل شما فرق داشته باشند. تاریخ‌های هجری را جابه‌جا کنید تا مطابق شوند.</string>
+    <string name="qibla">قبله</string>
+    <string name="compass">قطب‌نما</string>
+    <string name="facing_qibla">رو به قبله هستید</string>
+    <string name="turn_right">%1$s به راست بچرخید</string>
+    <string name="turn_left">%1$s به چپ بچرخید</string>
+    <string name="qibla_direction">قبله %1$s از شمال است</string>
+    <string name="distance_to_makkah">%1$s کیلومتر تا مکه</string>
+    <string name="magnetic_north_note">شمال مغناطیسی نمایش داده می‌شود. برای شمال واقعی اجازهٔ مکان بدهید.</string>
+    <string name="compass_tip">گوشی را صاف نگه دارید، دور از فلز و آهنربا.</string>
+    <string name="compass_calibrate">قطب‌نما نیاز به کالیبره دارد. گوشی را چند بار به شکل عدد ۸ حرکت دهید.</string>
+    <string name="compass_starting">در حال راه‌اندازی قطب‌نما…</string>
+    <string name="no_compass">این گوشی حسگر قطب‌نما ندارد.</string>
+    <string-array name="compass_points">
+        <item>شمال</item>
+        <item>شمال شرقی</item>
+        <item>شرق</item>
+        <item>جنوب شرقی</item>
+        <item>جنوب</item>
+        <item>جنوب غربی</item>
+        <item>غرب</item>
+        <item>شمال غربی</item>
+    </string-array>
 </resources>

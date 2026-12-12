@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -41,6 +43,13 @@ class CalendarViewModel(
 
     init {
         loadToday()
+        // The adjustment can also change on the Settings screen.
+        viewModelScope.launch {
+            calendarRepository.observeHijriAdjustment()
+                .distinctUntilChanged()
+                .drop(1)
+                .collect { reloadAdjusted() }
+        }
     }
 
     private fun loadToday() {
@@ -119,14 +128,15 @@ class CalendarViewModel(
 
     fun setHijriAdjustment(days: Int) {
         if (days == hijriAdjustment.value) return
+        viewModelScope.launch { calendarRepository.setHijriAdjustment(days) }
+    }
+
+    private fun reloadAdjusted() {
         todayJob?.cancel()
-        todayJob = viewModelScope.launch {
-            calendarRepository.setHijriAdjustment(days)
-            // Loads started before the change would bring back unadjusted dates.
-            monthJobs.values.forEach { it.cancel() }
-            monthJobs.clear()
-            showToday(keepMonths = false)
-        }
+        // Loads started before the change would bring back unadjusted dates.
+        monthJobs.values.forEach { it.cancel() }
+        monthJobs.clear()
+        todayJob = viewModelScope.launch { showToday(keepMonths = false) }
     }
 
     fun onSwipeHintDismissed() {

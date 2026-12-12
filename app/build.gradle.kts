@@ -115,4 +115,7 @@ dependencies {
     ksp(libs.androidx.room.compiler)
 
     implementation(libs.kotlinx.serialization.json)
+
+    // Prayer times, calculated on the device
+    implementation(libs.adhan)
 }

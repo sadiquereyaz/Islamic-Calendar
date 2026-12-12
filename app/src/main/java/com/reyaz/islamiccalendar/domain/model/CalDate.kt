@@ -13,3 +13,11 @@ data class CalDate(
 )
 
 
+
+private val ENGLISH_MONTHS = java.text.DateFormatSymbols.getInstance(java.util.Locale.ENGLISH).months
+
+/** 1 for January to 12 for December, or null when the month name is not recognised. */
+val CalDate.gregorianMonth: Int?
+    get() = ENGLISH_MONTHS.indexOfFirst { it.equals(gregorianMonthName, ignoreCase = true) }
+        .takeIf { it in 0..11 }
+        ?.plus(1)

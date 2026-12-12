@@ -56,6 +56,9 @@ private val CELL_HEIGHT = 80.dp
 private val CELL_SPACING = 4.dp
 private val GRID_PADDING = 8.dp
 private const val DEFAULT_ROWS = 5
+
+/** Weeks start on Monday. */
+private const val FRIDAY_COLUMN = 4
 private val CELL_SHAPE = RoundedCornerShape(6.dp)
 
 private fun gridHeight(rows: Int): Dp =
@@ -84,7 +87,7 @@ fun CalendarContent(
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             // week days row
-            dayList.forEach { day ->
+            dayList.forEachIndexed { column, day ->
                 Text(
                     text = day,
                     fontSize = 12.sp,
@@ -94,7 +97,7 @@ fun CalendarContent(
                         .padding(horizontal = 4.dp)
                         .weight(1f)
                         .background(
-                            color = MaterialTheme.colorScheme.surface,
+                            color = if (column == FRIDAY_COLUMN) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surface,
                             shape = CircleShape
                         )
                         .padding(vertical = 2.dp)
@@ -190,6 +193,7 @@ private fun MonthGrid(
                     DayCell(
                         day = calCell,
                         isToday = index == page.data.currentHijriMonthDayIndex && calCell.isIncluded,
+                        isFriday = index % 7 == FRIDAY_COLUMN,
                         isSelected = index == page.selectedIndex,
                         onClick = { onCellClick(index) },
                         modifier = Modifier.weight(1f)
@@ -205,6 +209,7 @@ private fun MonthGrid(
 private fun DayCell(
     day: CalDate,
     isToday: Boolean,
+    isFriday: Boolean,
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -212,6 +217,8 @@ private fun DayCell(
     val colors = MaterialTheme.colorScheme
     val background = when {
         isToday -> colors.primary
+        // Fainter in a neighbouring month, so the column is unbroken but still reads as disabled.
+        isFriday -> colors.tertiaryContainer.let { if (day.isIncluded) it else it.copy(alpha = 0.35f) }
         day.isIncluded -> colors.surfaceVariant
         else -> Color.Transparent
     }

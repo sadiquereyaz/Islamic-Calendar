@@ -25,7 +25,7 @@ class CalendarViewModel(
     private val _uiState = MutableStateFlow<CalendarUiState>(CalendarUiState.Loading)
     val uiState: StateFlow<CalendarUiState> = _uiState.asStateFlow()
 
-    /** Saved Hijri date adjustment in days, from -2 to +2. */
+    /** Saved Hijri date adjustment in days, from -4 to +4. */
     val hijriAdjustment: StateFlow<Int> = calendarRepository.observeHijriAdjustment()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 

@@ -6,7 +6,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,7 +27,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -51,7 +52,7 @@ import com.reyaz.islamiccalendar.R
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
-private const val MAX_ADJUSTMENT = 2
+private const val MAX_ADJUSTMENT = 4
 
 /**
  * Top bar button to shift Hijri dates by -2 to +2 days to match local moon sighting.
@@ -67,16 +68,13 @@ fun HijriAdjustmentMenu(
     var open by rememberSaveable { mutableStateOf(false) }
     val description = stringResource(R.string.hijri_adjustment_description, adjustmentLabel(currentAdjustment))
 
-    if (currentAdjustment == 0) {
-        IconButton(onClick = { open = true }, modifier = modifier) {
-            Icon(imageVector = PrayerIcons.Moon, contentDescription = description)
-        }
-    } else {
-        // A small pill, so the shift is visible at a glance.
-        Surface(
+    val isAdjusted = currentAdjustment != 0
+    // A small pill: the shift when there is one, otherwise what the button does.
+    Surface(
             onClick = { open = true },
             shape = RoundedCornerShape(50),
-            color = MaterialTheme.colorScheme.secondaryContainer,
+            color = if (isAdjusted) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
+            border = if (isAdjusted) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = modifier
                 .padding(horizontal = 4.dp)
                 .semantics { contentDescription = description }
@@ -88,12 +86,11 @@ fun HijriAdjustmentMenu(
                 Icon(imageVector = PrayerIcons.Moon, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    text = leftToRight(signedDays(currentAdjustment)),
+                    text = if (isAdjusted) leftToRight(signedDays(currentAdjustment)) else stringResource(R.string.adjust),
                     style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = if (isAdjusted) FontWeight.Bold else FontWeight.Medium
                 )
             }
-        }
     }
 
     if (open) {
@@ -120,7 +117,7 @@ fun HijriAdjustmentMenu(
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                 )
                 Spacer(Modifier.height(24.dp))
-                AdjustmentStepper(currentAdjustment, onAdjustmentChange)
+                HijriAdjustmentStepper(currentAdjustment, onAdjustmentChange)
                 Spacer(Modifier.height(24.dp))
                 Button(
                     onClick = { scope.launch { sheetState.hide() }.invokeOnCompletion { open = false } },
@@ -133,12 +130,13 @@ fun HijriAdjustmentMenu(
     }
 }
 
+/** Changes the adjustment a day at a time, from -[MAX_ADJUSTMENT] to +[MAX_ADJUSTMENT]. */
 @Composable
-private fun AdjustmentStepper(value: Int, onChange: (Int) -> Unit) {
+fun HijriAdjustmentStepper(value: Int, onChange: (Int) -> Unit, modifier: Modifier = Modifier) {
     Surface(
         shape = RoundedCornerShape(28.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

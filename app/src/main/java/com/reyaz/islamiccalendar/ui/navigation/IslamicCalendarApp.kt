@@ -131,9 +131,6 @@ fun IslamicCalendarApp(
                     onSwipeHintDismiss = {
                         viewmodel.onSwipeHintDismissed()
                     },
-                    onAboutClick = {
-                        navController.navigate(Route.About) { launchSingleTop = true }
-                    },
                     hasEvent = { day ->
                         day.gregorianMonth?.let { EventDate(day.gregorianYear, it, day.gregorianDate) in eventDates } == true
                     },

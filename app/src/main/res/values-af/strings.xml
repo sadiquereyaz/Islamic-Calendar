@@ -128,4 +128,6 @@
     <string name="done">Klaar</string>
     <string name="adjust_earlier">Een dag vroeër</string>
     <string name="adjust_later">Een dag later</string>
+    <string name="adjust">Verstel</string>
+    <string name="feedback">Terugvoer</string>
 </resources>

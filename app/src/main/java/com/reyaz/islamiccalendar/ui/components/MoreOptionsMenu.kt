@@ -3,7 +3,7 @@ package com.reyaz.islamiccalendar.ui.components
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.DropdownMenu
@@ -20,19 +20,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.reyaz.islamiccalendar.R
-import com.reyaz.islamiccalendar.ui.language.LanguageDialog
+import com.reyaz.islamiccalendar.utils.openLink
 import com.reyaz.islamiccalendar.utils.rateApp
 import com.reyaz.islamiccalendar.utils.shareApp
 
-/**
- * Three dot menu. [onShareMonth] is null while there is no month to share.
- * [onAboutClick] opens the About screen.
- */
+private const val FEEDBACK_FORM_URL = "https://forms.gle/44xgWYQG4TnDi5ko7"
+
+/** Three dot menu. [onShareMonth] is null while there is no month to share. Language and About are in Settings. */
 @Composable
-fun MoreOptionsMenu(onShareMonth: (() -> Unit)?, onAboutClick: () -> Unit) {
+fun MoreOptionsMenu(onShareMonth: (() -> Unit)?) {
     val context = LocalContext.current
     var expanded by rememberSaveable { mutableStateOf(false) }
-    var showLanguages by rememberSaveable { mutableStateOf(false) }
 
     Box {
         IconButton(onClick = { expanded = true }) {
@@ -65,24 +63,13 @@ fun MoreOptionsMenu(onShareMonth: (() -> Unit)?, onAboutClick: () -> Unit) {
                 }
             )
             DropdownMenuItem(
-                text = { Text(text = stringResource(R.string.language)) },
-                leadingIcon = { Icon(painterResource(R.drawable.ic_language), contentDescription = null) },
+                text = { Text(text = stringResource(R.string.feedback)) },
+                leadingIcon = { Icon(Icons.Filled.Email, contentDescription = null) },
                 onClick = {
                     expanded = false
-                    showLanguages = true
-                }
-            )
-            DropdownMenuItem(
-                text = { Text(text = stringResource(R.string.about)) },
-                leadingIcon = { Icon(Icons.Filled.Info, contentDescription = null) },
-                onClick = {
-                    expanded = false
-                    onAboutClick()
+                    context.openLink(FEEDBACK_FORM_URL)
                 }
             )
         }
-    }
-    if (showLanguages) {
-        LanguageDialog(onDismiss = { showLanguages = false })
     }
 }

@@ -128,4 +128,6 @@
     <string name="done">تمام</string>
     <string name="adjust_earlier">یک روز زودتر</string>
     <string name="adjust_later">یک روز دیرتر</string>
+    <string name="adjust">تنظیم</string>
+    <string name="feedback">بازخورد</string>
 </resources>

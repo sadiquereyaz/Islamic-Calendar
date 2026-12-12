@@ -132,4 +132,6 @@
     <string name="done">تم</string>
     <string name="adjust_earlier">يوم أبكر</string>
     <string name="adjust_later">يوم أخر</string>
+    <string name="adjust">تعديل</string>
+    <string name="feedback">ملاحظات</string>
 </resources>

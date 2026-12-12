@@ -127,4 +127,6 @@
     <string name="done">完成</string>
     <string name="adjust_earlier">提前一天</string>
     <string name="adjust_later">推后一天</string>
+    <string name="adjust">调整</string>
+    <string name="feedback">反馈</string>
 </resources>

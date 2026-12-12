@@ -127,4 +127,6 @@
     <string name="done">Selesai</string>
     <string name="adjust_earlier">Sehari lebih awal</string>
     <string name="adjust_later">Sehari lebih lewat</string>
+    <string name="adjust">Laraskan</string>
+    <string name="feedback">Maklum balas</string>
 </resources>

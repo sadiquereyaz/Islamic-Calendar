@@ -128,4 +128,6 @@
     <string name="done">Tamam</string>
     <string name="adjust_earlier">Bir gün önce</string>
     <string name="adjust_later">Bir gün sonra</string>
+    <string name="adjust">Ayarla</string>
+    <string name="feedback">Geri bildirim</string>
 </resources>

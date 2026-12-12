@@ -10,8 +10,7 @@ fun IslamicCalendarTopAppBar(
     title: @Composable () -> Unit,
     hijriAdjustment: Int,
     onHijriAdjustmentChange: (Int) -> Unit,
-    onShareMonth: (() -> Unit)?,
-    onAboutClick: () -> Unit
+    onShareMonth: (() -> Unit)?
 ) {
     TopAppBar(
         title = title,
@@ -20,7 +19,7 @@ fun IslamicCalendarTopAppBar(
                 currentAdjustment = hijriAdjustment,
                 onAdjustmentChange = onHijriAdjustmentChange
             )
-            MoreOptionsMenu(onShareMonth = onShareMonth, onAboutClick = onAboutClick)
+            MoreOptionsMenu(onShareMonth = onShareMonth)
         }
     )
 }

@@ -129,4 +129,6 @@
     <string name="done">OK</string>
     <string name="adjust_earlier">Un jour plus tôt</string>
     <string name="adjust_later">Un jour plus tard</string>
+    <string name="adjust">Ajuster</string>
+    <string name="feedback">Avis</string>
 </resources>

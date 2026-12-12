@@ -128,4 +128,6 @@
     <string name="done">হয়ে গেছে</string>
     <string name="adjust_earlier">এক দিন আগে</string>
     <string name="adjust_later">এক দিন পরে</string>
+    <string name="adjust">সমন্বয়</string>
+    <string name="feedback">মতামত</string>
 </resources>

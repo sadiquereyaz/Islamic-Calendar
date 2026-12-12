@@ -21,9 +21,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -44,12 +41,11 @@ import com.reyaz.feature.prayertimes.PrayerMethod
 import com.reyaz.feature.prayertimes.PrayerSettingsItems
 import com.reyaz.feature.prayertimes.PrayerSettingsState
 import com.reyaz.islamiccalendar.R
-import com.reyaz.islamiccalendar.ui.components.signedDays
+import com.reyaz.islamiccalendar.ui.components.HijriAdjustmentStepper
 import com.reyaz.islamiccalendar.ui.language.AppLanguage
 import com.reyaz.islamiccalendar.ui.language.LanguageDialog
 import com.reyaz.islamiccalendar.ui.navigation.FloatingNavBarSpace
 
-private val ADJUSTMENT_OPTIONS = listOf(-2, -1, 0, 1, 2)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -101,21 +97,11 @@ fun SettingsScreen(
                     supportingContent = { Text(text = stringResource(R.string.hijri_adjustment_explanation)) },
                     colors = itemColors
                 )
-                SingleChoiceSegmentedButtonRow(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
-                ) {
-                    ADJUSTMENT_OPTIONS.forEachIndexed { index, days ->
-                        SegmentedButton(
-                            selected = days == hijriAdjustment,
-                            onClick = { onHijriAdjustmentChange(days) },
-                            shape = SegmentedButtonDefaults.itemShape(index, ADJUSTMENT_OPTIONS.size),
-                            icon = {},
-                            label = { Text(text = leftToRight(if (days == 0) "0" else signedDays(days))) }
-                        )
-                    }
-                }
+                HijriAdjustmentStepper(
+                    value = hijriAdjustment,
+                    onChange = onHijriAdjustmentChange,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+                )
             }
 
             SectionHeader(stringResource(R.string.settings_section_general))

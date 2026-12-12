@@ -128,4 +128,6 @@
     <string name="done">ہو گیا</string>
     <string name="adjust_earlier">ایک دن پہلے</string>
     <string name="adjust_later">ایک دن بعد</string>
+    <string name="adjust">تبدیلی</string>
+    <string name="feedback">رائے</string>
 </resources>

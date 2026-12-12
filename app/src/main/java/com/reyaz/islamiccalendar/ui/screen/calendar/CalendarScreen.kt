@@ -69,7 +69,6 @@ fun CalendarScreen(
     onHijriAdjustmentChange: (Int) -> Unit = {},
     showSwipeHint: Boolean = false,
     onSwipeHintDismiss: () -> Unit = {},
-    onAboutClick: () -> Unit = {},
     /** Whether the user added an event on the day. */
     hasEvent: (CalDate) -> Boolean = { false },
     /** Shown below the month for the selected day. */
@@ -138,7 +137,6 @@ fun CalendarScreen(
                     },
                     hijriAdjustment = hijriAdjustment,
                     onHijriAdjustmentChange = onHijriAdjustmentChange,
-                    onAboutClick = onAboutClick,
                     onShareMonth = shownMonth?.let { month ->
                         {
                             scope.launch {

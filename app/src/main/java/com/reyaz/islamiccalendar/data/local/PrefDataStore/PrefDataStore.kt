@@ -18,11 +18,11 @@ class PrefDataStore(private val dataStore: DataStore<Preferences>) {
         private val HIJRI_ADJUSTMENT = intPreferencesKey("hijri_adjustment")
         private val SWIPE_HINT_SEEN = booleanPreferencesKey("swipe_hint_seen")
 
-        const val MIN_HIJRI_ADJUSTMENT = -2
-        const val MAX_HIJRI_ADJUSTMENT = 2
+        const val MIN_HIJRI_ADJUSTMENT = -4
+        const val MAX_HIJRI_ADJUSTMENT = 4
     }
 
-    /** Days to shift Hijri dates by, from -2 to +2. 0 means no adjustment. */
+    /** Days to shift Hijri dates by, from -4 to +4. 0 means no adjustment. */
     val hijriAdjustment: Flow<Int> = dataStore.data.map { pref ->
         (pref[HIJRI_ADJUSTMENT] ?: 0).coerceIn(MIN_HIJRI_ADJUSTMENT, MAX_HIJRI_ADJUSTMENT)
     }

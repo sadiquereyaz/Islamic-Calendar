@@ -141,4 +141,6 @@
     <string name="done">Done</string>
     <string name="adjust_earlier">One day earlier</string>
     <string name="adjust_later">One day later</string>
+    <string name="adjust">Adjust</string>
+    <string name="feedback">Feedback</string>
 </resources>

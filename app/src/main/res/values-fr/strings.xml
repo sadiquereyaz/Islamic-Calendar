@@ -1,0 +1,122 @@
+<resources>
+    <string name="app_name">Calendrier islamique</string>
+
+    <string name="loading">Chargement…</string>
+    <string name="retry">Réessayer</string>
+    <string name="error_loading">Impossible de charger le calendrier. Vérifiez votre connexion Internet et réessayez.</string>
+    <string name="today">Aujourd\'hui</string>
+    <string name="previous_month">Mois précédent</string>
+    <string name="next_month">Mois suivant</string>
+    <string name="holiday">Événement</string>
+    <string name="swipe_hint">Balayez vers la gauche ou la droite pour changer de mois</string>
+    <string name="got_it">Compris</string>
+    <string-array name="weekdays_short">
+        <item>LUN</item>
+        <item>MAR</item>
+        <item>MER</item>
+        <item>JEU</item>
+        <item>VEN</item>
+        <item>SAM</item>
+        <item>DIM</item>
+    </string-array>
+
+    <string name="adjust">Ajuster</string>
+    <string name="hijri_adjustment_description">Ajustement de la date hégirienne : %1$s</string>
+    <string name="match_local_moon_sighting">Suivre l\'observation locale du croissant</string>
+    <string name="no_adjustment">Aucun ajustement</string>
+    <plurals name="adjustment_days">
+        <item quantity="one">%1$s jour</item>
+        <item quantity="many">%1$s jours</item>
+        <item quantity="other">%1$s jours</item>
+    </plurals>
+
+    <string name="more_options">Plus d\'options</string>
+    <string name="share_month">Partager le mois</string>
+    <string name="share_app">Partager l\'application</string>
+    <string name="rate_app">Noter l\'application</string>
+    <string name="language">Langue</string>
+    <string name="about">À propos</string>
+
+    <string name="language_system_default">Langue du système</string>
+    <string name="cancel">Annuler</string>
+
+    <string name="share_image_failed">Impossible de créer l\'image</string>
+    <string name="share_app_details">Calendrier islamique : un calendrier hégirien simple et sans publicité, avec les fêtes et les dates grégoriennes.\nTélécharger : %1$s</string>
+    <string name="no_app_for_link">Aucune application pour ouvrir le lien</string>
+    <string name="no_email_app">Aucune application de messagerie</string>
+
+    <string name="back">Retour</string>
+    <string name="about_the_developer">À propos du développeur</string>
+    <string name="about_the_app">À propos de l\'application</string>
+    <string name="developer_photo_description">Photo de %1$s</string>
+    <string name="email">E-mail</string>
+    <string name="app_version">Version de l\'application %1$s</string>
+
+    <string name="app_intro">Calendrier islamique affiche la date hégirienne (islamique) à côté de la date grégorienne, avec les fêtes islamiques de chaque mois. Il est simple et sans publicité. Voici un petit guide pour comprendre le calendrier hégirien.</string>
+
+    <string name="topic_what_title">Qu\'est-ce que le calendrier hégirien ?</string>
+    <string name="topic_what_p1">Le calendrier hégirien est le calendrier lunaire que les musulmans utilisent pour fixer le jeûne, l\'Aïd, le Hajj et d\'autres actes d\'adoration. Ses années sont comptées à partir de l\'Hégire, l\'émigration du Prophète Muhammad ﷺ de La Mecque à Médine en 622. C\'est pourquoi les années sont suivies de « H » (Hégire).</string>
+    <string name="topic_what_p2">Ce décompte à partir de l\'Hégire a été adopté sous le califat d\'Omar ibn al-Khattab (qu\'Allah l\'agrée), environ 17 ans après l\'émigration.</string>
+
+    <string name="topic_lunar_title">Un calendrier lunaire</string>
+    <string name="topic_lunar_p1">Chaque mois suit un cycle de la lune. Un mois commence avec le nouveau croissant (hilal) et compte 29 ou 30 jours, jamais plus, jamais moins.</string>
+    <string name="topic_lunar_point1">Une année compte 12 mois, comme le dit le Coran (9:36).</string>
+    <string name="topic_lunar_point2">Une année hégirienne compte 354 ou 355 jours.</string>
+    <string name="topic_lunar_point3">Aucun mois supplémentaire n\'est jamais ajouté pour suivre les saisons.</string>
+
+    <string name="topic_gregorian_title">En quoi il diffère du calendrier grégorien</string>
+    <string name="topic_gregorian_p1">Le calendrier grégorien suit le soleil : son année compte 365 ou 366 jours et ses mois ont une longueur fixe. L\'année hégirienne est plus courte d\'environ 11 jours.</string>
+    <string name="topic_gregorian_point1">Chaque année, une date islamique tombe environ 11 jours plus tôt dans le calendrier grégorien. Si le Ramadan commence le 1er mars une année, il commence vers le 18 ou le 19 février l\'année suivante.</string>
+    <string name="topic_gregorian_point2">En 33 ans environ, le Ramadan et l\'Aïd passent par toutes les saisons : l\'été, l\'hiver, puis de nouveau l\'été.</string>
+    <string name="topic_gregorian_point3">Ainsi, une date hégirienne et une date grégorienne ne coïncident de nouveau qu\'après de nombreuses années : on ne peut pas passer d\'un calendrier à l\'autre avec un décalage fixe.</string>
+
+    <string name="topic_day_title">Quand le jour change-t-il ?</string>
+    <string name="topic_day_p1">Dans le calendrier islamique, un nouveau jour commence au coucher du soleil (Maghrib), et non à minuit. La nuit précède son jour.</string>
+    <string name="topic_day_p2">La veille au soir d\'une date lui appartient donc déjà. Par exemple, la première prière de Tarawih a lieu la nuit précédant le premier jour de jeûne du Ramadan, et la nuit de l\'Aïd commence au coucher du soleil le dernier jour du Ramadan.</string>
+    <string name="topic_day_p3">Cette application affiche la date hégirienne correspondant à la journée de chaque date grégorienne. Après le Maghrib, la date hégirienne suivante a commencé.</string>
+
+    <string name="topic_sighting_title">L\'observation du croissant et les écarts de dates</string>
+    <string name="topic_sighting_p1">Traditionnellement, le soir du 29e jour du mois, on cherche le nouveau croissant. S\'il est vu, le mois suivant commence à ce coucher de soleil. Sinon, le mois compte 30 jours.</string>
+    <string name="topic_sighting_point1">La visibilité du croissant dépend du lieu, de la météo et de la position de la lune : des pays différents peuvent donc commencer un mois à des jours différents.</string>
+    <string name="topic_sighting_point2">Certains pays et organismes suivent l\'observation locale, d\'autres celle d\'un autre pays, et d\'autres le calcul astronomique.</string>
+    <string name="topic_sighting_point3">Les dates de cette application sont calculées à l\'avance : elles peuvent différer d\'un jour (rarement deux) de ce qui est annoncé chez vous.</string>
+    <string name="topic_sighting_point4">Si votre date locale est différente, touchez « Ajuster » en haut de l\'écran du calendrier et décalez les dates hégiriennes de 2 jours au plus, dans un sens ou dans l\'autre.</string>
+
+    <string name="twelve_months">Les douze mois</string>
+    <string-array name="hijri_months">
+        <item>Mouharram</item>
+        <item>Safar</item>
+        <item>Rabi al-awwal</item>
+        <item>Rabi ath-thani</item>
+        <item>Joumada al-oula</item>
+        <item>Joumada ath-thania</item>
+        <item>Rajab</item>
+        <item>Chaabane</item>
+        <item>Ramadan</item>
+        <item>Chawwal</item>
+        <item>Dhou al-qi\'da</item>
+        <item>Dhou al-hijja</item>
+    </string-array>
+    <string name="month_note_muharram">Mois sacré. Le 10 est le jour d\'Achoura.</string>
+    <string name="month_note_rabi_al_awwal">Mois de la naissance du Prophète ﷺ.</string>
+    <string name="month_note_sacred">Mois sacré.</string>
+    <string name="month_note_ramadan">Mois du jeûne. La révélation du Coran y a commencé.</string>
+    <string name="month_note_shawwal">L\'Aïd al-Fitr tombe le 1er.</string>
+    <string name="month_note_dhu_al_hijjah">Mois sacré du Hajj. L\'Aïd al-Adha tombe le 10.</string>
+
+    <string name="holiday_ashura">Achoura</string>
+    <string name="holiday_mawlid">Mawlid an-Nabi ﷺ</string>
+    <string name="holiday_holy_months_begin">Début des mois sacrés</string>
+    <string name="holiday_holy_months_end">Fin des mois sacrés</string>
+    <string name="holiday_raghaib">Nuit de Raghaïb</string>
+    <string name="holiday_miraj">Isra et Mi\'raj</string>
+    <string name="holiday_baraat">Nuit du milieu de Chaabane</string>
+    <string name="holiday_ramadan_start">Premier jour du Ramadan</string>
+    <string name="holiday_qadr">Laylat al-Qadr</string>
+    <string name="holiday_eid_fitr">Aïd al-Fitr</string>
+    <string name="holiday_hajj">Hajj</string>
+    <string name="holiday_arafa">Jour d\'Arafat</string>
+    <string name="holiday_eid_adha">Aïd al-Adha</string>
+    <string name="holiday_first_adhan">Premier appel à la prière (622)</string>
+    <string name="holiday_hudaybiyya">Traité d\'Al-Hudaybiya</string>
+</resources>

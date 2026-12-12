@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">इस्लामी कैलेंडर</string>
+
+    <string name="loading">लोड हो रहा है…</string>
+    <string name="retry">फिर से कोशिश करें</string>
+    <string name="error_loading">कैलेंडर लोड नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="today">आज</string>
+    <string name="previous_month">पिछला महीना</string>
+    <string name="next_month">अगला महीना</string>
+    <string name="holiday">ख़ास दिन</string>
+    <string name="swipe_hint">महीना बदलने के लिए बाएँ या दाएँ स्वाइप करें</string>
+    <string name="got_it">ठीक है</string>
+    <string-array name="weekdays_short">
+        <item>सोम</item>
+        <item>मंगल</item>
+        <item>बुध</item>
+        <item>गुरु</item>
+        <item>शुक्र</item>
+        <item>शनि</item>
+        <item>रवि</item>
+    </string-array>
+
+    <string name="adjust">बदलें</string>
+    <string name="hijri_adjustment_description">हिजरी तारीख़ में बदलाव: %1$s</string>
+    <string name="match_local_moon_sighting">स्थानीय चाँद दिखने के अनुसार करें</string>
+    <string name="no_adjustment">कोई बदलाव नहीं</string>
+    <plurals name="adjustment_days">
+        <item quantity="one">%1$s दिन</item>
+        <item quantity="other">%1$s दिन</item>
+    </plurals>
+
+    <string name="more_options">और विकल्प</string>
+    <string name="share_month">महीना शेयर करें</string>
+    <string name="share_app">ऐप शेयर करें</string>
+    <string name="rate_app">ऐप को रेटिंग दें</string>
+    <string name="language">भाषा</string>
+    <string name="about">परिचय</string>
+
+    <string name="language_system_default">सिस्टम की भाषा</string>
+    <string name="cancel">रद्द करें</string>
+
+    <string name="share_image_failed">तस्वीर नहीं बन सकी</string>
+    <string name="share_app_details">इस्लामी कैलेंडर: विज्ञापन-मुक्त, सरल हिजरी कैलेंडर, इस्लामी ख़ास दिनों और अंग्रेज़ी तारीख़ों के साथ।\nडाउनलोड करें: %1$s</string>
+    <string name="no_app_for_link">लिंक खोलने के लिए कोई ऐप नहीं मिला</string>
+    <string name="no_email_app">कोई ईमेल ऐप नहीं मिला</string>
+
+    <string name="back">वापस</string>
+    <string name="about_the_developer">डेवलपर का परिचय</string>
+    <string name="about_the_app">ऐप का परिचय</string>
+    <string name="developer_photo_description">%1$s की तस्वीर</string>
+    <string name="email">ईमेल</string>
+    <string name="app_version">ऐप वर्ज़न %1$s</string>
+
+    <string name="app_intro">इस्लामी कैलेंडर हिजरी (इस्लामी) तारीख़ को अंग्रेज़ी (ग्रेगोरियन) तारीख़ के साथ-साथ दिखाता है, और हर महीने के इस्लामी ख़ास दिन भी। यह सरल है और इसमें विज्ञापन नहीं हैं। नीचे हिजरी कैलेंडर के काम करने के तरीक़े की एक छोटी-सी जानकारी दी गई है।</string>
+
+    <string name="topic_what_title">हिजरी कैलेंडर क्या है?</string>
+    <string name="topic_what_p1">हिजरी कैलेंडर वह चांद्र (क़मरी) कैलेंडर है जिससे मुसलमान रोज़े, ईद, हज और दूसरी इबादतों का समय तय करते हैं। इसके साल हिजरत से गिने जाते हैं, यानी पैग़ंबर मुहम्मद ﷺ का 622 ईस्वी में मक्का से मदीना की ओर हिजरत करना। इसीलिए सालों के साथ \"हि.\" (हिजरी) लिखा जाता है।</string>
+    <string name="topic_what_p2">हिजरत से साल गिनने का तरीक़ा हज़रत उमर बिन ख़त्ताब (रज़ियल्लाहु अन्हु) की ख़िलाफ़त में, हिजरत के लगभग 17 साल बाद अपनाया गया।</string>
+
+    <string name="topic_lunar_title">एक चांद्र कैलेंडर</string>
+    <string name="topic_lunar_p1">हर महीना चाँद के एक चक्र के अनुसार चलता है। महीना नए चाँद (हिलाल) से शुरू होता है और 29 या 30 दिन का होता है, न इससे ज़्यादा न कम।</string>
+    <string name="topic_lunar_point1">साल में 12 महीने होते हैं, जैसा कि क़ुरआन में है (9:36)।</string>
+    <string name="topic_lunar_point2">एक हिजरी साल 354 या 355 दिन का होता है।</string>
+    <string name="topic_lunar_point3">मौसमों से मेल रखने के लिए इसमें कभी कोई अतिरिक्त महीना नहीं जोड़ा जाता।</string>
+
+    <string name="topic_gregorian_title">यह अंग्रेज़ी कैलेंडर से कैसे अलग है</string>
+    <string name="topic_gregorian_p1">अंग्रेज़ी (ग्रेगोरियन) कैलेंडर सूरज के अनुसार चलता है: इसका साल 365 या 366 दिन का होता है और महीनों की लंबाई तय है। हिजरी साल इससे लगभग 11 दिन छोटा होता है।</string>
+    <string name="topic_gregorian_point1">हर साल कोई हिजरी तारीख़ अंग्रेज़ी कैलेंडर में लगभग 11 दिन पहले आ जाती है। अगर किसी साल रमज़ान 1 मार्च को शुरू हो, तो अगले साल वह लगभग 18 या 19 फ़रवरी को शुरू होगा।</string>
+    <string name="topic_gregorian_point2">लगभग 33 सालों में रमज़ान और ईद हर मौसम से गुज़रते हैं: गर्मी, सर्दी और फिर वापस।</string>
+    <string name="topic_gregorian_point3">इसी वजह से कोई हिजरी तारीख़ और अंग्रेज़ी तारीख़ कई सालों बाद ही फिर से एक साथ आती हैं, इसलिए दोनों कैलेंडरों को किसी तय अंतर से नहीं बदला जा सकता।</string>
+
+    <string name="topic_day_title">दिन कब बदलता है?</string>
+    <string name="topic_day_p1">इस्लामी कैलेंडर में नया दिन आधी रात को नहीं, बल्कि सूरज डूबने (मग़रिब) पर शुरू होता है। रात अपने दिन से पहले आती है।</string>
+    <string name="topic_day_p2">यानी किसी तारीख़ से पहले की शाम उसी तारीख़ में गिनी जाती है। जैसे, पहली तरावीह रमज़ान के पहले रोज़े से पहले वाली रात में पढ़ी जाती है, और ईद की रात (चाँद रात) रमज़ान के आख़िरी दिन सूरज डूबने पर शुरू होती है।</string>
+    <string name="topic_day_p3">यह ऐप हर अंग्रेज़ी तारीख़ के दिन के समय की हिजरी तारीख़ दिखाता है। मग़रिब के बाद अगली हिजरी तारीख़ शुरू हो चुकी होती है।</string>
+
+    <string name="topic_sighting_title">चाँद देखना और तारीख़ों में फ़र्क़ क्यों होता है</string>
+    <string name="topic_sighting_p1">परंपरा के अनुसार, महीने की 29 तारीख़ की शाम को लोग नया चाँद देखते हैं। अगर चाँद दिख जाए, तो उसी सूर्यास्त से अगला महीना शुरू हो जाता है। अगर न दिखे, तो महीना 30 दिन पूरे करता है।</string>
+    <string name="topic_sighting_point1">चाँद दिखेगा या नहीं, यह आपकी जगह, मौसम और चाँद की स्थिति पर निर्भर करता है, इसलिए अलग-अलग देशों में महीना अलग-अलग दिन शुरू हो सकता है।</string>
+    <string name="topic_sighting_point2">कुछ देश और संस्थाएँ स्थानीय रूप से चाँद देखने का पालन करती हैं, कुछ किसी दूसरे देश में चाँद दिखने का, और कुछ खगोलीय गणना का इस्तेमाल करती हैं।</string>
+    <string name="topic_sighting_point3">इस ऐप की तारीख़ें पहले से गणना की गई हैं, इसलिए वे आपके यहाँ घोषित तारीख़ से एक दिन (कभी-कभार दो दिन) अलग हो सकती हैं।</string>
+    <string name="topic_sighting_point4">अगर आपकी स्थानीय तारीख़ अलग है, तो कैलेंडर स्क्रीन के ऊपर \"बदलें\" पर टैप करें और हिजरी तारीख़ों को किसी भी ओर 2 दिन तक खिसकाएँ।</string>
+
+    <string name="twelve_months">बारह महीने</string>
+    <string-array name="hijri_months">
+        <item>मुहर्रम</item>
+        <item>सफ़र</item>
+        <item>रबी उल-अव्वल</item>
+        <item>रबी उस-सानी</item>
+        <item>जमादी उल-अव्वल</item>
+        <item>जमादी उस-सानी</item>
+        <item>रजब</item>
+        <item>शाबान</item>
+        <item>रमज़ान</item>
+        <item>शव्वाल</item>
+        <item>ज़िल-क़ादा</item>
+        <item>ज़िल-हिज्जा</item>
+    </string-array>
+    <string name="month_note_muharram">हुरमत वाला (पवित्र) महीना। 10 तारीख़ को आशूरा है।</string>
+    <string name="month_note_rabi_al_awwal">पैग़ंबर ﷺ के जन्म का महीना।</string>
+    <string name="month_note_sacred">हुरमत वाला (पवित्र) महीना।</string>
+    <string name="month_note_ramadan">रोज़ों का महीना। इसी महीने में क़ुरआन का उतरना शुरू हुआ।</string>
+    <string name="month_note_shawwal">1 तारीख़ को ईद-उल-फ़ित्र है।</string>
+    <string name="month_note_dhu_al_hijjah">हज का पवित्र महीना। 10 तारीख़ को ईद-उल-अज़हा है।</string>
+
+    <string name="holiday_ashura">आशूरा</string>
+    <string name="holiday_mawlid">ईद मिलाद-उन-नबी ﷺ</string>
+    <string name="holiday_holy_months_begin">हुरमत वाले महीनों की शुरुआत</string>
+    <string name="holiday_holy_months_end">हुरमत वाले महीनों का अंत</string>
+    <string name="holiday_raghaib">लैलतुर रग़ाइब</string>
+    <string name="holiday_miraj">शब-ए-मेराज</string>
+    <string name="holiday_baraat">शब-ए-बारात</string>
+    <string name="holiday_ramadan_start">रमज़ान का पहला दिन</string>
+    <string name="holiday_qadr">शब-ए-क़द्र</string>
+    <string name="holiday_eid_fitr">ईद-उल-फ़ित्र</string>
+    <string name="holiday_hajj">हज</string>
+    <string name="holiday_arafa">अरफ़ा का दिन</string>
+    <string name="holiday_eid_adha">ईद-उल-अज़हा</string>
+    <string name="holiday_first_adhan">पहली अज़ान (622 ई.)</string>
+    <string name="holiday_hudaybiyya">हुदैबिया की संधि</string>
+</resources>

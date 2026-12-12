@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">Islamischer Kalender</string>
+
+    <string name="loading">Wird geladen…</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="error_loading">Der Kalender konnte nicht geladen werden. Prüfe deine Internetverbindung und versuche es erneut.</string>
+    <string name="today">Heute</string>
+    <string name="previous_month">Vorheriger Monat</string>
+    <string name="next_month">Nächster Monat</string>
+    <string name="holiday">Feiertag</string>
+    <string name="swipe_hint">Wische nach links oder rechts, um den Monat zu wechseln</string>
+    <string name="got_it">Verstanden</string>
+    <string-array name="weekdays_short">
+        <item>MO</item>
+        <item>DI</item>
+        <item>MI</item>
+        <item>DO</item>
+        <item>FR</item>
+        <item>SA</item>
+        <item>SO</item>
+    </string-array>
+
+    <string name="adjust">Anpassen</string>
+    <string name="hijri_adjustment_description">Anpassung des Hidschra-Datums: %1$s</string>
+    <string name="match_local_moon_sighting">An die örtliche Mondsichtung anpassen</string>
+    <string name="no_adjustment">Keine Anpassung</string>
+    <plurals name="adjustment_days">
+        <item quantity="one">%1$s Tag</item>
+        <item quantity="other">%1$s Tage</item>
+    </plurals>
+
+    <string name="more_options">Weitere Optionen</string>
+    <string name="share_month">Monat teilen</string>
+    <string name="share_app">App teilen</string>
+    <string name="rate_app">App bewerten</string>
+    <string name="language">Sprache</string>
+    <string name="about">Über</string>
+
+    <string name="language_system_default">Systemsprache</string>
+    <string name="cancel">Abbrechen</string>
+
+    <string name="share_image_failed">Das Bild konnte nicht erstellt werden</string>
+    <string name="share_app_details">Islamischer Kalender: ein einfacher, werbefreier Hidschra-Kalender mit Feiertagen und gregorianischen Daten.\nHerunterladen: %1$s</string>
+    <string name="no_app_for_link">Keine App zum Öffnen des Links gefunden</string>
+    <string name="no_email_app">Keine E-Mail-App gefunden</string>
+
+    <string name="back">Zurück</string>
+    <string name="about_the_developer">Über den Entwickler</string>
+    <string name="about_the_app">Über die App</string>
+    <string name="developer_photo_description">Foto von %1$s</string>
+    <string name="email">E-Mail</string>
+    <string name="app_version">App-Version %1$s</string>
+
+    <string name="app_intro">Islamischer Kalender zeigt das Hidschra-Datum (islamisches Datum) neben dem gregorianischen Datum, zusammen mit den islamischen Feiertagen jedes Monats. Die App ist einfach und werbefrei. Hier ist eine kurze Einführung, wie der Hidschra-Kalender funktioniert.</string>
+
+    <string name="topic_what_title">Was ist der Hidschra-Kalender?</string>
+    <string name="topic_what_p1">Der Hidschra-Kalender ist der Mondkalender, nach dem Muslime das Fasten, das Eid-Fest, den Haddsch und andere Gottesdienste bestimmen. Seine Jahre werden ab der Hidschra gezählt, der Auswanderung des Propheten Muhammad ﷺ von Mekka nach Medina im Jahr 622 n. Chr. Deshalb werden die Jahre mit \"n. H.\" (nach der Hidschra) geschrieben.</string>
+    <string name="topic_what_p2">Die Zählung ab der Hidschra wurde unter dem Kalifat von Umar ibn al-Chattab (möge Allah mit ihm zufrieden sein) eingeführt, etwa 17 Jahre nach der Auswanderung.</string>
+
+    <string name="topic_lunar_title">Ein Mondkalender</string>
+    <string name="topic_lunar_p1">Jeder Monat folgt einem Mondzyklus. Ein Monat beginnt mit der neuen Mondsichel (Hilal) und hat 29 oder 30 Tage, nie mehr und nie weniger.</string>
+    <string name="topic_lunar_point1">Ein Jahr hat 12 Monate, wie es im Koran heißt (9:36).</string>
+    <string name="topic_lunar_point2">Ein Hidschra-Jahr hat 354 oder 355 Tage.</string>
+    <string name="topic_lunar_point3">Es wird nie ein Schaltmonat eingefügt, um es an die Jahreszeiten anzugleichen.</string>
+
+    <string name="topic_gregorian_title">Der Unterschied zum gregorianischen Kalender</string>
+    <string name="topic_gregorian_p1">Der gregorianische Kalender folgt der Sonne: Sein Jahr hat 365 oder 366 Tage und seine Monate haben eine feste Länge. Das Hidschra-Jahr ist etwa 11 Tage kürzer.</string>
+    <string name="topic_gregorian_point1">Jedes Jahr fällt ein islamisches Datum im gregorianischen Kalender etwa 11 Tage früher. Beginnt der Ramadan in einem Jahr am 1. März, so beginnt er im nächsten Jahr um den 18. oder 19. Februar.</string>
+    <string name="topic_gregorian_point2">In etwa 33 Jahren wandern Ramadan und Eid durch alle Jahreszeiten: Sommer, Winter und wieder zurück.</string>
+    <string name="topic_gregorian_point3">Deshalb treffen ein Hidschra-Datum und ein gregorianisches Datum erst nach vielen Jahren wieder zusammen, und die beiden Kalender lassen sich nicht mit einem festen Abstand umrechnen.</string>
+
+    <string name="topic_day_title">Wann wechselt der Tag?</string>
+    <string name="topic_day_p1">Im islamischen Kalender beginnt ein neuer Tag mit dem Sonnenuntergang (Maghrib), nicht um Mitternacht. Die Nacht geht ihrem Tag voraus.</string>
+    <string name="topic_day_p2">Der Abend vor einem Datum gehört also schon dazu. So wird zum Beispiel das erste Tarawih-Gebet in der Nacht vor dem ersten Fastentag des Ramadan verrichtet, und die Nacht des Eid beginnt mit dem Sonnenuntergang am letzten Tag des Ramadan.</string>
+    <string name="topic_day_p3">Diese App zeigt das Hidschra-Datum für den Tag jedes gregorianischen Datums. Nach Maghrib hat bereits das nächste Hidschra-Datum begonnen.</string>
+
+    <string name="topic_sighting_title">Mondsichtung und warum Daten abweichen können</string>
+    <string name="topic_sighting_p1">Traditionell hält man am Abend des 29. Tages eines Monats nach der neuen Mondsichel Ausschau. Wird sie gesehen, beginnt der nächste Monat mit diesem Sonnenuntergang. Wird sie nicht gesehen, wird der Monat auf 30 Tage vervollständigt.</string>
+    <string name="topic_sighting_point1">Ob die Mondsichel sichtbar ist, hängt vom Ort, vom Wetter und von der Position des Mondes ab. Deshalb können verschiedene Länder einen Monat an verschiedenen Tagen beginnen.</string>
+    <string name="topic_sighting_point2">Manche Länder und Organisationen richten sich nach der örtlichen Sichtung, manche nach der Sichtung in einem anderen Land und manche nach astronomischer Berechnung.</string>
+    <string name="topic_sighting_point3">Die Daten in dieser App sind im Voraus berechnet und können daher um einen Tag (selten zwei) von dem abweichen, was bei dir verkündet wird.</string>
+    <string name="topic_sighting_point4">Wenn dein örtliches Datum abweicht, tippe oben im Kalender auf \"Anpassen\" und verschiebe die Hidschra-Daten um bis zu 2 Tage in die eine oder andere Richtung.</string>
+
+    <string name="twelve_months">Die zwölf Monate</string>
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi\' al-awwal</item>
+        <item>Rabi\' ath-thani</item>
+        <item>Dschumada l-ula</item>
+        <item>Dschumada th-thaniya</item>
+        <item>Radschab</item>
+        <item>Scha\'ban</item>
+        <item>Ramadan</item>
+        <item>Schawwal</item>
+        <item>Dhu l-qa\'da</item>
+        <item>Dhu l-hiddscha</item>
+    </string-array>
+    <string name="month_note_muharram">Heiliger Monat. Der 10. ist Aschura.</string>
+    <string name="month_note_rabi_al_awwal">Monat der Geburt des Propheten ﷺ.</string>
+    <string name="month_note_sacred">Heiliger Monat.</string>
+    <string name="month_note_ramadan">Fastenmonat. In ihm begann die Offenbarung des Korans.</string>
+    <string name="month_note_shawwal">Am 1. ist Eid al-Fitr (Fest des Fastenbrechens).</string>
+    <string name="month_note_dhu_al_hijjah">Heiliger Monat des Haddsch. Am 10. ist Eid al-Adha (Opferfest).</string>
+
+    <string name="holiday_ashura">Aschura</string>
+    <string name="holiday_mawlid">Maulid an-Nabi ﷺ</string>
+    <string name="holiday_holy_months_begin">Beginn der heiligen Monate</string>
+    <string name="holiday_holy_months_end">Ende der heiligen Monate</string>
+    <string name="holiday_raghaib">Nacht von Ragha\'ib</string>
+    <string name="holiday_miraj">Isra und Mi\'radsch</string>
+    <string name="holiday_baraat">Nacht zur Mitte des Scha\'ban (Bara\'a)</string>
+    <string name="holiday_ramadan_start">Erster Tag des Ramadan</string>
+    <string name="holiday_qadr">Laylat al-Qadr (Nacht der Bestimmung)</string>
+    <string name="holiday_eid_fitr">Eid al-Fitr</string>
+    <string name="holiday_hajj">Haddsch</string>
+    <string name="holiday_arafa">Tag von Arafat</string>
+    <string name="holiday_eid_adha">Eid al-Adha (Opferfest)</string>
+    <string name="holiday_first_adhan">Erster Gebetsruf (622)</string>
+    <string name="holiday_hudaybiyya">Vertrag von Hudaibiya</string>
+</resources>

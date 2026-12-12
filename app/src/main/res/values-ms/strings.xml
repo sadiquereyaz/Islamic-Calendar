@@ -1,0 +1,120 @@
+<resources>
+    <string name="app_name">Kalendar Islam</string>
+
+    <string name="loading">Memuatkan…</string>
+    <string name="retry">Cuba lagi</string>
+    <string name="error_loading">Kalendar tidak dapat dimuatkan. Semak sambungan Internet anda dan cuba lagi.</string>
+    <string name="today">Hari ini</string>
+    <string name="previous_month">Bulan sebelumnya</string>
+    <string name="next_month">Bulan seterusnya</string>
+    <string name="holiday">Hari kebesaran</string>
+    <string name="swipe_hint">Leret ke kiri atau kanan untuk menukar bulan</string>
+    <string name="got_it">Faham</string>
+    <string-array name="weekdays_short">
+        <item>ISN</item>
+        <item>SEL</item>
+        <item>RAB</item>
+        <item>KHA</item>
+        <item>JUM</item>
+        <item>SAB</item>
+        <item>AHD</item>
+    </string-array>
+
+    <string name="adjust">Laraskan</string>
+    <string name="hijri_adjustment_description">Pelarasan tarikh Hijrah: %1$s</string>
+    <string name="match_local_moon_sighting">Ikut rukyah hilal tempatan</string>
+    <string name="no_adjustment">Tiada pelarasan</string>
+    <plurals name="adjustment_days">
+        <item quantity="other">%1$s hari</item>
+    </plurals>
+
+    <string name="more_options">Lagi pilihan</string>
+    <string name="share_month">Kongsi bulan</string>
+    <string name="share_app">Kongsi aplikasi</string>
+    <string name="rate_app">Nilai aplikasi ini</string>
+    <string name="language">Bahasa</string>
+    <string name="about">Perihal</string>
+
+    <string name="language_system_default">Bahasa sistem</string>
+    <string name="cancel">Batal</string>
+
+    <string name="share_image_failed">Imej tidak dapat dibuat</string>
+    <string name="share_app_details">Kalendar Islam: kalendar Hijrah yang ringkas dan bebas iklan, dengan hari kebesaran Islam dan tarikh Masihi.\nMuat turun: %1$s</string>
+    <string name="no_app_for_link">Tiada aplikasi untuk membuka pautan</string>
+    <string name="no_email_app">Tiada aplikasi e-mel</string>
+
+    <string name="back">Kembali</string>
+    <string name="about_the_developer">Perihal pembangun</string>
+    <string name="about_the_app">Perihal aplikasi</string>
+    <string name="developer_photo_description">Foto %1$s</string>
+    <string name="email">E-mel</string>
+    <string name="app_version">Versi aplikasi %1$s</string>
+
+    <string name="app_intro">Kalendar Islam memaparkan tarikh Hijrah (Islam) bersebelahan tarikh Masihi, berserta hari-hari kebesaran Islam bagi setiap bulan. Ia ringkas dan bebas iklan. Berikut panduan ringkas tentang cara kalendar Hijrah berfungsi.</string>
+
+    <string name="topic_what_title">Apakah kalendar Hijrah?</string>
+    <string name="topic_what_p1">Kalendar Hijrah ialah kalendar qamari (bulan) yang digunakan oleh umat Islam untuk menentukan waktu puasa, hari raya, haji dan ibadah lain. Tahunnya dikira dari Hijrah, iaitu penghijrahan Nabi Muhammad ﷺ dari Makkah ke Madinah pada tahun 622 M. Itulah sebabnya tahun ditulis dengan \"H\" (Hijrah).</string>
+    <string name="topic_what_p2">Pengiraan tahun dari Hijrah diterima pakai pada zaman pemerintahan Khalifah Umar al-Khattab radiallahuanhu, kira-kira 17 tahun selepas Hijrah.</string>
+
+    <string name="topic_lunar_title">Kalendar qamari</string>
+    <string name="topic_lunar_p1">Setiap bulan mengikut satu kitaran bulan. Bulan bermula dengan kemunculan anak bulan (hilal) dan mempunyai sama ada 29 atau 30 hari, tidak lebih dan tidak kurang.</string>
+    <string name="topic_lunar_point1">Setahun ada 12 bulan, sebagaimana firman Allah dalam al-Quran (at-Taubah: 36).</string>
+    <string name="topic_lunar_point2">Setahun Hijrah ada 354 atau 355 hari.</string>
+    <string name="topic_lunar_point3">Tiada bulan tambahan yang pernah dimasukkan untuk menyelaraskannya dengan musim.</string>
+
+    <string name="topic_gregorian_title">Perbezaannya dengan kalendar Masihi</string>
+    <string name="topic_gregorian_p1">Kalendar Masihi mengikut matahari: setahun ada 365 atau 366 hari dan panjang bulannya tetap. Tahun Hijrah kira-kira 11 hari lebih pendek.</string>
+    <string name="topic_gregorian_point1">Setiap tahun, sesuatu tarikh Hijrah jatuh kira-kira 11 hari lebih awal dalam kalendar Masihi. Jika Ramadan bermula pada 1 Mac pada satu tahun, ia bermula sekitar 18 atau 19 Februari pada tahun berikutnya.</string>
+    <string name="topic_gregorian_point2">Dalam tempoh kira-kira 33 tahun, Ramadan dan hari raya beredar melalui setiap musim dan kembali semula.</string>
+    <string name="topic_gregorian_point3">Oleh itu, tarikh Hijrah dan tarikh Masihi hanya sejajar semula selepas bertahun-tahun, jadi kedua-dua kalendar tidak boleh ditukar dengan beza yang tetap.</string>
+
+    <string name="topic_day_title">Bilakah hari bertukar?</string>
+    <string name="topic_day_p1">Dalam kalendar Islam, hari baharu bermula ketika matahari terbenam (Maghrib), bukan tengah malam. Malam datang sebelum siangnya.</string>
+    <string name="topic_day_p2">Jadi petang sebelum sesuatu tarikh sudah termasuk dalam tarikh itu. Contohnya, solat Tarawih pertama didirikan pada malam sebelum puasa pertama Ramadan, dan malam raya bermula ketika matahari terbenam pada hari terakhir Ramadan.</string>
+    <string name="topic_day_p3">Aplikasi ini memaparkan tarikh Hijrah bagi waktu siang setiap tarikh Masihi. Selepas Maghrib, tarikh Hijrah berikutnya sudah bermula.</string>
+
+    <string name="topic_sighting_title">Rukyah hilal dan sebab tarikh boleh berbeza</string>
+    <string name="topic_sighting_p1">Secara tradisi, pada petang hari ke-29 sesuatu bulan orang ramai mencerap anak bulan. Jika kelihatan, bulan berikutnya bermula pada waktu matahari terbenam itu. Jika tidak kelihatan, bulan itu digenapkan 30 hari.</string>
+    <string name="topic_sighting_point1">Sama ada anak bulan dapat dilihat bergantung pada lokasi anda, cuaca dan kedudukan bulan, jadi negara yang berlainan boleh memulakan bulan pada hari yang berlainan.</string>
+    <string name="topic_sighting_point2">Sesetengah negara dan pertubuhan mengikut rukyah tempatan, sesetengahnya mengikut rukyah di negara lain, dan sesetengahnya menggunakan hisab (pengiraan astronomi).</string>
+    <string name="topic_sighting_point3">Tarikh dalam aplikasi ini dikira lebih awal, jadi ia mungkin berbeza sehari (jarang sekali dua hari) daripada yang diumumkan di tempat anda.</string>
+    <string name="topic_sighting_point4">Jika tarikh tempatan anda berbeza, ketik \"Laraskan\" di bahagian atas skrin kalendar dan anjakkan tarikh Hijrah sehingga 2 hari ke hadapan atau ke belakang.</string>
+
+    <string name="twelve_months">Dua belas bulan</string>
+    <string-array name="hijri_months">
+        <item>Muharam</item>
+        <item>Safar</item>
+        <item>Rabiulawal</item>
+        <item>Rabiulakhir</item>
+        <item>Jamadilawal</item>
+        <item>Jamadilakhir</item>
+        <item>Rejab</item>
+        <item>Syaaban</item>
+        <item>Ramadan</item>
+        <item>Syawal</item>
+        <item>Zulkaedah</item>
+        <item>Zulhijah</item>
+    </string-array>
+    <string name="month_note_muharram">Bulan haram. Hari ke-10 ialah Asyura.</string>
+    <string name="month_note_rabi_al_awwal">Bulan kelahiran Nabi ﷺ.</string>
+    <string name="month_note_sacred">Bulan haram.</string>
+    <string name="month_note_ramadan">Bulan berpuasa. Al-Quran mula diturunkan dalam bulan ini.</string>
+    <string name="month_note_shawwal">Hari Raya Aidilfitri pada 1 haribulan.</string>
+    <string name="month_note_dhu_al_hijjah">Bulan haram dan bulan haji. Hari Raya Aidiladha pada 10 haribulan.</string>
+
+    <string name="holiday_ashura">Hari Asyura</string>
+    <string name="holiday_mawlid">Maulidur Rasul ﷺ</string>
+    <string name="holiday_holy_months_begin">Permulaan bulan-bulan haram</string>
+    <string name="holiday_holy_months_end">Akhir bulan-bulan haram</string>
+    <string name="holiday_raghaib">Malam Raghaib</string>
+    <string name="holiday_miraj">Israk dan Mikraj</string>
+    <string name="holiday_baraat">Nisfu Syaaban</string>
+    <string name="holiday_ramadan_start">Awal Ramadan</string>
+    <string name="holiday_qadr">Lailatulqadar</string>
+    <string name="holiday_eid_fitr">Hari Raya Aidilfitri</string>
+    <string name="holiday_hajj">Haji</string>
+    <string name="holiday_arafa">Hari Arafah</string>
+    <string name="holiday_eid_adha">Hari Raya Aidiladha</string>
+    <string name="holiday_first_adhan">Azan pertama (622 M)</string>
+    <string name="holiday_hudaybiyya">Perjanjian Hudaibiyah</string>
+</resources>

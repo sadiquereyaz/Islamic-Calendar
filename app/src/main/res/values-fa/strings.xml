@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">تقویم اسلامی</string>
+
+    <string name="loading">در حال بارگذاری…</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="error_loading">تقویم بارگذاری نشد. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="today">امروز</string>
+    <string name="previous_month">ماه قبل</string>
+    <string name="next_month">ماه بعد</string>
+    <string name="holiday">مناسبت‌ها</string>
+    <string name="swipe_hint">برای تغییر ماه، به چپ یا راست بکشید</string>
+    <string name="got_it">متوجه شدم</string>
+    <string-array name="weekdays_short">
+        <item>د</item>
+        <item>س</item>
+        <item>چ</item>
+        <item>پ</item>
+        <item>ج</item>
+        <item>ش</item>
+        <item>ی</item>
+    </string-array>
+
+    <string name="adjust">تنظیم</string>
+    <string name="hijri_adjustment_description">تنظیم تاریخ قمری: %1$s</string>
+    <string name="match_local_moon_sighting">هماهنگ با رؤیت هلال در محل شما</string>
+    <string name="no_adjustment">بدون تنظیم</string>
+    <plurals name="adjustment_days">
+        <item quantity="one">%1$s روز</item>
+        <item quantity="other">%1$s روز</item>
+    </plurals>
+
+    <string name="more_options">گزینه‌های بیشتر</string>
+    <string name="share_month">اشتراک‌گذاری ماه</string>
+    <string name="share_app">اشتراک‌گذاری برنامه</string>
+    <string name="rate_app">امتیاز به برنامه</string>
+    <string name="language">زبان</string>
+    <string name="about">درباره</string>
+
+    <string name="language_system_default">زبان دستگاه</string>
+    <string name="cancel">لغو</string>
+
+    <string name="share_image_failed">ساخت تصویر ممکن نشد</string>
+    <string name="share_app_details">تقویم اسلامی: تقویم هجری قمری ساده و بدون تبلیغات، همراه با مناسبت‌ها و تاریخ میلادی.\nدانلود: %1$s</string>
+    <string name="no_app_for_link">برنامه‌ای برای باز کردن پیوند پیدا نشد</string>
+    <string name="no_email_app">برنامهٔ ایمیلی پیدا نشد</string>
+
+    <string name="back">بازگشت</string>
+    <string name="about_the_developer">دربارهٔ سازنده</string>
+    <string name="about_the_app">دربارهٔ برنامه</string>
+    <string name="developer_photo_description">عکس %1$s</string>
+    <string name="email">ایمیل</string>
+    <string name="app_version">نسخهٔ برنامه %1$s</string>
+
+    <string name="app_intro">تقویم اسلامی تاریخ هجری قمری را در کنار تاریخ میلادی نشان می‌دهد، همراه با مناسبت‌های اسلامی هر ماه. ساده است و تبلیغ ندارد. در ادامه راهنمای کوتاهی دربارهٔ تقویم هجری قمری آمده است.</string>
+
+    <string name="topic_what_title">تقویم هجری قمری چیست؟</string>
+    <string name="topic_what_p1">تقویم هجری قمری تقویمی قمری است که مسلمانان زمان روزه، عید، حج و دیگر عبادات را با آن تعیین می‌کنند. سال‌های آن از هجرت شمرده می‌شود، یعنی هجرت پیامبر اسلام حضرت محمد ﷺ از مکه به مدینه در سال ۶۲۲ میلادی. به همین دلیل سال‌ها را با «ه.ق» (هجری قمری) می‌نویسند.</string>
+    <string name="topic_what_p2">شمارش سال‌ها از هجرت در دوران خلافت عمر بن خطاب، حدود ۱۷ سال پس از هجرت، رسمی شد.</string>
+
+    <string name="topic_lunar_title">تقویمی قمری</string>
+    <string name="topic_lunar_p1">هر ماه یک دور کامل ماه را دنبال می‌کند. ماه با دیده شدن هلال تازه آغاز می‌شود و ۲۹ یا ۳۰ روز است، نه بیشتر و نه کمتر.</string>
+    <string name="topic_lunar_point1">سال دوازده ماه است، چنان‌که قرآن می‌فرماید (توبه، ۳۶).</string>
+    <string name="topic_lunar_point2">سال قمری ۳۵۴ یا ۳۵۵ روز است.</string>
+    <string name="topic_lunar_point3">هیچ‌گاه ماهی اضافه نمی‌شود تا با فصل‌ها هماهنگ بماند.</string>
+
+    <string name="topic_gregorian_title">تفاوت آن با تقویم میلادی</string>
+    <string name="topic_gregorian_p1">تقویم میلادی از خورشید پیروی می‌کند: سال آن ۳۶۵ یا ۳۶۶ روز است و طول ماه‌هایش ثابت است. سال قمری حدود ۱۱ روز کوتاه‌تر است.</string>
+    <string name="topic_gregorian_point1">هر سال، یک تاریخ قمری حدود ۱۱ روز زودتر در تقویم میلادی می‌افتد. اگر رمضان یک سال در ۱ مارس آغاز شود، سال بعد حدود ۱۸ یا ۱۹ فوریه آغاز می‌شود.</string>
+    <string name="topic_gregorian_point2">در طول حدود ۳۳ سال، رمضان و عید از همهٔ فصل‌ها می‌گذرند: تابستان، زمستان و دوباره بازمی‌گردند.</string>
+    <string name="topic_gregorian_point3">به همین دلیل، تاریخ قمری و میلادی تنها پس از سال‌ها دوباره بر هم منطبق می‌شوند، پس نمی‌توان این دو تقویم را با یک فاصلهٔ ثابت به هم تبدیل کرد.</string>
+
+    <string name="topic_day_title">روز چه زمانی عوض می‌شود؟</string>
+    <string name="topic_day_p1">در تقویم اسلامی، روز تازه با غروب آفتاب (مغرب) آغاز می‌شود، نه نیمه‌شب. شب پیش از روزِ خود می‌آید.</string>
+    <string name="topic_day_p2">بنابراین شبِ پیش از هر تاریخ جزو همان تاریخ است. برای نمونه، نخستین نماز تراویح در شب پیش از نخستین روزهٔ رمضان خوانده می‌شود، و شب عید با غروب آخرین روز رمضان آغاز می‌شود.</string>
+    <string name="topic_day_p3">این برنامه تاریخ قمری مربوط به روزِ هر تاریخ میلادی را نشان می‌دهد. پس از مغرب، تاریخ قمری بعدی آغاز شده است.</string>
+
+    <string name="topic_sighting_title">رؤیت هلال و چرا تاریخ‌ها ممکن است فرق کنند</string>
+    <string name="topic_sighting_p1">به‌طور سنتی، در غروب روز بیست‌ونهم ماه، مردم به دنبال هلال تازه می‌گردند. اگر دیده شود، ماه بعد از همان غروب آغاز می‌شود. اگر دیده نشود، ماه ۳۰ روز کامل می‌شود.</string>
+    <string name="topic_sighting_point1">دیده شدن هلال به محل شما، وضع هوا و موقعیت ماه بستگی دارد، پس کشورهای مختلف ممکن است ماه را در روزهای متفاوتی آغاز کنند.</string>
+    <string name="topic_sighting_point2">برخی کشورها و نهادها رؤیت محلی را ملاک می‌دانند، برخی از رؤیت کشوری دیگر پیروی می‌کنند و برخی محاسبات نجومی را به کار می‌برند.</string>
+    <string name="topic_sighting_point3">تاریخ‌های این برنامه از پیش محاسبه شده‌اند، پس ممکن است یک روز (و به‌ندرت دو روز) با آنچه در محل شما اعلام می‌شود فرق داشته باشند.</string>
+    <string name="topic_sighting_point4">اگر تاریخ محلی شما متفاوت است، در بالای صفحهٔ تقویم روی «تنظیم» بزنید و تاریخ‌های قمری را تا ۲ روز جلو یا عقب ببرید.</string>
+
+    <string name="twelve_months">دوازده ماه</string>
+    <string-array name="hijri_months">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربیع‌الاول</item>
+        <item>ربیع‌الثانی</item>
+        <item>جمادی‌الاول</item>
+        <item>جمادی‌الثانی</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذی‌القعده</item>
+        <item>ذی‌الحجه</item>
+    </string-array>
+    <string name="month_note_muharram">از ماه‌های حرام. روز دهم آن عاشوراست.</string>
+    <string name="month_note_rabi_al_awwal">ماه میلاد پیامبر ﷺ.</string>
+    <string name="month_note_sacred">از ماه‌های حرام.</string>
+    <string name="month_note_ramadan">ماه روزه. نزول قرآن در این ماه آغاز شد.</string>
+    <string name="month_note_shawwal">عید فطر روز اول آن است.</string>
+    <string name="month_note_dhu_al_hijjah">ماه حرام و ماه حج. عید قربان روز دهم آن است.</string>
+
+    <string name="holiday_ashura">عاشورا</string>
+    <string name="holiday_mawlid">میلاد پیامبر ﷺ</string>
+    <string name="holiday_holy_months_begin">آغاز ماه‌های حرام</string>
+    <string name="holiday_holy_months_end">پایان ماه‌های حرام</string>
+    <string name="holiday_raghaib">لیلة‌الرغائب</string>
+    <string name="holiday_miraj">شب معراج</string>
+    <string name="holiday_baraat">شب نیمهٔ شعبان</string>
+    <string name="holiday_ramadan_start">آغاز ماه رمضان</string>
+    <string name="holiday_qadr">شب قدر</string>
+    <string name="holiday_eid_fitr">عید فطر</string>
+    <string name="holiday_hajj">حج</string>
+    <string name="holiday_arafa">روز عرفه</string>
+    <string name="holiday_eid_adha">عید قربان</string>
+    <string name="holiday_first_adhan">نخستین اذان (۶۲۲ میلادی)</string>
+    <string name="holiday_hudaybiyya">صلح حدیبیه</string>
+</resources>

@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">ইসলামিক ক্যালেন্ডার</string>
+
+    <string name="loading">লোড হচ্ছে…</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+    <string name="error_loading">ক্যালেন্ডার লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="today">আজ</string>
+    <string name="previous_month">আগের মাস</string>
+    <string name="next_month">পরের মাস</string>
+    <string name="holiday">বিশেষ দিন</string>
+    <string name="swipe_hint">মাস বদলাতে বাঁয়ে বা ডানে সোয়াইপ করুন</string>
+    <string name="got_it">বুঝেছি</string>
+    <string-array name="weekdays_short">
+        <item>সোম</item>
+        <item>মঙ্গল</item>
+        <item>বুধ</item>
+        <item>বৃহঃ</item>
+        <item>শুক্র</item>
+        <item>শনি</item>
+        <item>রবি</item>
+    </string-array>
+
+    <string name="adjust">সমন্বয়</string>
+    <string name="hijri_adjustment_description">হিজরি তারিখ সমন্বয়: %1$s</string>
+    <string name="match_local_moon_sighting">স্থানীয় চাঁদ দেখার সাথে মেলান</string>
+    <string name="no_adjustment">কোনো সমন্বয় নেই</string>
+    <plurals name="adjustment_days">
+        <item quantity="one">%1$s দিন</item>
+        <item quantity="other">%1$s দিন</item>
+    </plurals>
+
+    <string name="more_options">আরও বিকল্প</string>
+    <string name="share_month">মাস শেয়ার করুন</string>
+    <string name="share_app">অ্যাপ শেয়ার করুন</string>
+    <string name="rate_app">অ্যাপটিকে রেটিং দিন</string>
+    <string name="language">ভাষা</string>
+    <string name="about">পরিচিতি</string>
+
+    <string name="language_system_default">সিস্টেমের ভাষা</string>
+    <string name="cancel">বাতিল</string>
+
+    <string name="share_image_failed">ছবি তৈরি করা যায়নি</string>
+    <string name="share_app_details">ইসলামিক ক্যালেন্ডার: বিজ্ঞাপনমুক্ত, সহজ একটি হিজরি ক্যালেন্ডার, ইসলামি বিশেষ দিন ও ইংরেজি তারিখসহ।\nডাউনলোড: %1$s</string>
+    <string name="no_app_for_link">লিংক খোলার মতো কোনো অ্যাপ পাওয়া যায়নি</string>
+    <string name="no_email_app">কোনো ইমেইল অ্যাপ পাওয়া যায়নি</string>
+
+    <string name="back">ফিরে যান</string>
+    <string name="about_the_developer">ডেভেলপার পরিচিতি</string>
+    <string name="about_the_app">অ্যাপ পরিচিতি</string>
+    <string name="developer_photo_description">%1$s-এর ছবি</string>
+    <string name="email">ইমেইল</string>
+    <string name="app_version">অ্যাপ সংস্করণ %1$s</string>
+
+    <string name="app_intro">ইসলামিক ক্যালেন্ডার হিজরি (ইসলামি) তারিখ ইংরেজি তারিখের পাশাপাশি দেখায়, সাথে প্রতি মাসের ইসলামি বিশেষ দিনগুলোও। এটি সহজ এবং বিজ্ঞাপনমুক্ত। নিচে হিজরি ক্যালেন্ডার কীভাবে কাজ করে তার একটি ছোট নির্দেশিকা দেওয়া হলো।</string>
+
+    <string name="topic_what_title">হিজরি ক্যালেন্ডার কী?</string>
+    <string name="topic_what_p1">হিজরি ক্যালেন্ডার হলো চান্দ্র ক্যালেন্ডার, যা দিয়ে মুসলমানরা রোজা, ঈদ, হজ ও অন্যান্য ইবাদতের সময় নির্ধারণ করেন। এর বছর গণনা শুরু হয় হিজরত থেকে, অর্থাৎ ৬২২ খ্রিস্টাব্দে মহানবী মুহাম্মাদ ﷺ-এর মক্কা থেকে মদিনায় হিজরত। এজন্যই বছরের সাথে \"হি.\" (হিজরি) লেখা হয়।</string>
+    <string name="topic_what_p2">হিজরত থেকে বছর গণনার নিয়ম চালু হয় হজরত উমর ইবনুল খাত্তাব (রা.)-এর খিলাফতকালে, হিজরতের প্রায় ১৭ বছর পর।</string>
+
+    <string name="topic_lunar_title">একটি চান্দ্র ক্যালেন্ডার</string>
+    <string name="topic_lunar_p1">প্রতিটি মাস চাঁদের একটি চক্র অনুসরণ করে। নতুন চাঁদ (হিলাল) দেখা দিয়ে মাস শুরু হয় এবং মাস হয় ২৯ বা ৩০ দিনের, এর বেশিও না, কমও না।</string>
+    <string name="topic_lunar_point1">কুরআনে যেমন বলা হয়েছে (সূরা তাওবা ৯:৩৬), ১২ মাসে এক বছর।</string>
+    <string name="topic_lunar_point2">একটি হিজরি বছর ৩৫৪ বা ৩৫৫ দিনের।</string>
+    <string name="topic_lunar_point3">ঋতুর সাথে মেলাতে কখনো কোনো বাড়তি মাস যোগ করা হয় না।</string>
+
+    <string name="topic_gregorian_title">ইংরেজি (গ্রেগরীয়) ক্যালেন্ডার থেকে পার্থক্য</string>
+    <string name="topic_gregorian_p1">ইংরেজি ক্যালেন্ডার সূর্যকে অনুসরণ করে: এর বছর ৩৬৫ বা ৩৬৬ দিনের এবং মাসগুলোর দৈর্ঘ্য নির্দিষ্ট। হিজরি বছর এর চেয়ে প্রায় ১১ দিন ছোট।</string>
+    <string name="topic_gregorian_point1">প্রতি বছর একটি হিজরি তারিখ ইংরেজি ক্যালেন্ডারে প্রায় ১১ দিন আগে আসে। কোনো বছর রমজান ১ মার্চ শুরু হলে পরের বছর তা শুরু হবে ১৮ বা ১৯ ফেব্রুয়ারির কাছাকাছি।</string>
+    <string name="topic_gregorian_point2">প্রায় ৩৩ বছরে রমজান ও ঈদ সব ঋতু ঘুরে আসে: গ্রীষ্ম, শীত এবং আবার আগের জায়গায়।</string>
+    <string name="topic_gregorian_point3">এ কারণে একটি হিজরি তারিখ ও একটি ইংরেজি তারিখ অনেক বছর পর আবার মেলে, তাই নির্দিষ্ট কোনো ব্যবধান দিয়ে দুই ক্যালেন্ডারের মধ্যে রূপান্তর করা যায় না।</string>
+
+    <string name="topic_day_title">দিন কখন বদলায়?</string>
+    <string name="topic_day_p1">ইসলামি ক্যালেন্ডারে নতুন দিন শুরু হয় সূর্যাস্তে (মাগরিব), মধ্যরাতে নয়। রাত তার দিনের আগে আসে।</string>
+    <string name="topic_day_p2">তাই কোনো তারিখের আগের সন্ধ্যা সেই তারিখেরই অংশ। যেমন, রমজানের প্রথম রোজার আগের রাতে প্রথম তারাবিহ পড়া হয়, আর রমজানের শেষ দিনের সূর্যাস্তে ঈদের রাত (চাঁদ রাত) শুরু হয়।</string>
+    <string name="topic_day_p3">এই অ্যাপ প্রতিটি ইংরেজি তারিখের দিনের বেলার হিজরি তারিখ দেখায়। মাগরিবের পর পরবর্তী হিজরি তারিখ শুরু হয়ে যায়।</string>
+
+    <string name="topic_sighting_title">চাঁদ দেখা এবং তারিখে পার্থক্য কেন হয়</string>
+    <string name="topic_sighting_p1">প্রচলিত নিয়মে মাসের ২৯ তারিখ সন্ধ্যায় মানুষ নতুন চাঁদ খোঁজে। চাঁদ দেখা গেলে সেই সূর্যাস্ত থেকে নতুন মাস শুরু হয়। দেখা না গেলে মাস ৩০ দিন পূর্ণ হয়।</string>
+    <string name="topic_sighting_point1">চাঁদ দেখা যাবে কি না তা নির্ভর করে আপনার অবস্থান, আবহাওয়া ও চাঁদের অবস্থানের ওপর, তাই বিভিন্ন দেশে ভিন্ন ভিন্ন দিনে মাস শুরু হতে পারে।</string>
+    <string name="topic_sighting_point2">কিছু দেশ ও সংস্থা স্থানীয়ভাবে চাঁদ দেখা অনুসরণ করে, কিছু অন্য দেশের চাঁদ দেখা অনুসরণ করে, আর কিছু জ্যোতির্বৈজ্ঞানিক হিসাব ব্যবহার করে।</string>
+    <string name="topic_sighting_point3">এই অ্যাপের তারিখগুলো আগে থেকে হিসাব করা, তাই আপনার এলাকায় ঘোষিত তারিখের সাথে এক দিন (কদাচিৎ দুই দিন) পার্থক্য হতে পারে।</string>
+    <string name="topic_sighting_point4">আপনার স্থানীয় তারিখ আলাদা হলে ক্যালেন্ডার স্ক্রিনের ওপরে \"সমন্বয়\"-এ ট্যাপ করুন এবং হিজরি তারিখ যেকোনো দিকে ২ দিন পর্যন্ত সরিয়ে নিন।</string>
+
+    <string name="twelve_months">বারো মাস</string>
+    <string-array name="hijri_months">
+        <item>মহররম</item>
+        <item>সফর</item>
+        <item>রবিউল আউয়াল</item>
+        <item>রবিউস সানি</item>
+        <item>জমাদিউল আউয়াল</item>
+        <item>জমাদিউস সানি</item>
+        <item>রজব</item>
+        <item>শাবান</item>
+        <item>রমজান</item>
+        <item>শাওয়াল</item>
+        <item>জিলকদ</item>
+        <item>জিলহজ</item>
+    </string-array>
+    <string name="month_note_muharram">সম্মানিত মাস। ১০ তারিখ আশুরা।</string>
+    <string name="month_note_rabi_al_awwal">মহানবী ﷺ-এর জন্মের মাস।</string>
+    <string name="month_note_sacred">সম্মানিত মাস।</string>
+    <string name="month_note_ramadan">রোজার মাস। এ মাসেই কুরআন নাজিল শুরু হয়।</string>
+    <string name="month_note_shawwal">১ তারিখে ঈদুল ফিতর।</string>
+    <string name="month_note_dhu_al_hijjah">হজের সম্মানিত মাস। ১০ তারিখে ঈদুল আজহা।</string>
+
+    <string name="holiday_ashura">আশুরা</string>
+    <string name="holiday_mawlid">ঈদে মিলাদুন্নবী ﷺ</string>
+    <string name="holiday_holy_months_begin">সম্মানিত মাসগুলোর শুরু</string>
+    <string name="holiday_holy_months_end">সম্মানিত মাসগুলোর শেষ</string>
+    <string name="holiday_raghaib">লাইলাতুর রাগায়েব</string>
+    <string name="holiday_miraj">শবে মেরাজ</string>
+    <string name="holiday_baraat">শবে বরাত</string>
+    <string name="holiday_ramadan_start">রমজানের প্রথম দিন</string>
+    <string name="holiday_qadr">শবে কদর</string>
+    <string name="holiday_eid_fitr">ঈদুল ফিতর</string>
+    <string name="holiday_hajj">হজ</string>
+    <string name="holiday_arafa">আরাফার দিন</string>
+    <string name="holiday_eid_adha">ঈদুল আজহা</string>
+    <string name="holiday_first_adhan">প্রথম আজান (৬২২ খ্রি.)</string>
+    <string name="holiday_hudaybiyya">হুদায়বিয়ার সন্ধি</string>
+</resources>

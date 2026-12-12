@@ -1,0 +1,120 @@
+<resources>
+    <string name="app_name">伊斯兰历</string>
+
+    <string name="loading">正在加载…</string>
+    <string name="retry">重试</string>
+    <string name="error_loading">无法加载日历。请检查网络连接后重试。</string>
+    <string name="today">今天</string>
+    <string name="previous_month">上个月</string>
+    <string name="next_month">下个月</string>
+    <string name="holiday">节日</string>
+    <string name="swipe_hint">向左或向右滑动以切换月份</string>
+    <string name="got_it">知道了</string>
+    <string-array name="weekdays_short">
+        <item>一</item>
+        <item>二</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+        <item>日</item>
+    </string-array>
+
+    <string name="adjust">调整</string>
+    <string name="hijri_adjustment_description">伊斯兰历日期调整：%1$s</string>
+    <string name="match_local_moon_sighting">按当地见新月调整</string>
+    <string name="no_adjustment">不调整</string>
+    <plurals name="adjustment_days">
+        <item quantity="other">%1$s 天</item>
+    </plurals>
+
+    <string name="more_options">更多选项</string>
+    <string name="share_month">分享本月</string>
+    <string name="share_app">分享应用</string>
+    <string name="rate_app">为应用评分</string>
+    <string name="language">语言</string>
+    <string name="about">关于</string>
+
+    <string name="language_system_default">跟随系统</string>
+    <string name="cancel">取消</string>
+
+    <string name="share_image_failed">无法生成图片</string>
+    <string name="share_app_details">伊斯兰历：简洁、无广告的伊斯兰历（希吉拉历），附节日和公历日期。\n下载：%1$s</string>
+    <string name="no_app_for_link">没有可打开此链接的应用</string>
+    <string name="no_email_app">没有可用的电子邮件应用</string>
+
+    <string name="back">返回</string>
+    <string name="about_the_developer">关于开发者</string>
+    <string name="about_the_app">关于本应用</string>
+    <string name="developer_photo_description">%1$s的照片</string>
+    <string name="email">电子邮件</string>
+    <string name="app_version">应用版本 %1$s</string>
+
+    <string name="app_intro">本应用将伊斯兰历（希吉拉历）日期与公历日期并排显示，并列出每个月的伊斯兰节日。简洁，无广告。以下是伊斯兰历的简要介绍。</string>
+
+    <string name="topic_what_title">什么是伊斯兰历？</string>
+    <string name="topic_what_p1">伊斯兰历（希吉拉历）是穆斯林用来确定斋戒、会礼（尔德）、朝觐和其他功修时间的阴历。它的纪年从“希吉拉”算起，即先知穆罕默德 ﷺ 于公元 622 年从麦加迁徙到麦地那。因此年份后面写“AH”（希吉拉纪元）。</string>
+    <string name="topic_what_p2">以希吉拉纪年是在欧麦尔·本·赫塔卜（愿主喜悦他）任哈里发期间确定的，约在迁徙后 17 年。</string>
+
+    <string name="topic_lunar_title">一种阴历</string>
+    <string name="topic_lunar_p1">每个月跟随月亮的一个周期。一个月从见到新月（希拉勒）开始，有 29 天或 30 天，不多也不少。</string>
+    <string name="topic_lunar_point1">一年有 12 个月，正如《古兰经》所说（9:36）。</string>
+    <string name="topic_lunar_point2">伊斯兰历一年有 354 或 355 天。</string>
+    <string name="topic_lunar_point3">从不设闰月来配合季节。</string>
+
+    <string name="topic_gregorian_title">与公历有何不同</string>
+    <string name="topic_gregorian_p1">公历以太阳为准：一年有 365 或 366 天，各月长度固定。伊斯兰历的一年约短 11 天。</string>
+    <string name="topic_gregorian_point1">每年，同一个伊斯兰历日期在公历中会提前约 11 天。如果某年斋月从 3 月 1 日开始，第二年大约从 2 月 18 日或 19 日开始。</string>
+    <string name="topic_gregorian_point2">大约 33 年间，斋月和开斋节会经历所有季节：夏天、冬天，再回到原处。</string>
+    <string name="topic_gregorian_point3">因此，伊斯兰历日期与公历日期要过很多年才会再次重合，两种历法无法用固定差值换算。</string>
+
+    <string name="topic_day_title">一天从何时开始？</string>
+    <string name="topic_day_p1">在伊斯兰历中，新的一天从日落（昏礼时间）开始，而不是从午夜开始。夜晚在白天之前。</string>
+    <string name="topic_day_p2">所以某个日期的前一天傍晚已经属于这个日期。例如，第一次泰拉维哈拜在斋月第一天封斋之前的夜晚举行，开斋节之夜从斋月最后一天的日落开始。</string>
+    <string name="topic_day_p3">本应用显示每个公历日期白天对应的伊斯兰历日期。昏礼之后，下一个伊斯兰历日期就已开始。</string>
+
+    <string name="topic_sighting_title">见新月以及日期为何会不同</string>
+    <string name="topic_sighting_p1">传统上，人们在每月第 29 天傍晚观察新月。如果看见新月，下个月从当晚日落开始；如果没看见，本月就满 30 天。</string>
+    <string name="topic_sighting_point1">能否看见新月取决于所在地点、天气和月亮的位置，所以不同国家可能在不同的日子开始一个月。</string>
+    <string name="topic_sighting_point2">有些国家和机构以本地见月为准，有些采用其他国家的见月结果，还有些使用天文计算。</string>
+    <string name="topic_sighting_point3">本应用中的日期是预先计算的，可能与您所在地宣布的日期相差一天（极少数情况下两天）。</string>
+    <string name="topic_sighting_point4">如果您当地的日期不同，请点按日历屏幕顶部的“调整”，将伊斯兰历日期向前或向后最多移动 2 天。</string>
+
+    <string name="twelve_months">十二个月</string>
+    <string-array name="hijri_months">
+        <item>穆哈兰姆月</item>
+        <item>色法尔月</item>
+        <item>赖比尔·敖外鲁月</item>
+        <item>赖比尔·阿色尼月</item>
+        <item>主马达·敖外鲁月</item>
+        <item>主马达·阿色尼月</item>
+        <item>赖哲卜月</item>
+        <item>舍尔邦月</item>
+        <item>莱麦丹月（斋月）</item>
+        <item>闪瓦鲁月</item>
+        <item>都尔喀尔德月</item>
+        <item>都尔黑哲月</item>
+    </string-array>
+    <string name="month_note_muharram">禁月。10 日是阿舒拉日。</string>
+    <string name="month_note_rabi_al_awwal">先知 ﷺ 诞生之月。</string>
+    <string name="month_note_sacred">禁月。</string>
+    <string name="month_note_ramadan">斋戒之月。《古兰经》在这个月开始降示。</string>
+    <string name="month_note_shawwal">1 日是开斋节。</string>
+    <string name="month_note_dhu_al_hijjah">朝觐的禁月。10 日是古尔邦节（宰牲节）。</string>
+
+    <string name="holiday_ashura">阿舒拉日</string>
+    <string name="holiday_mawlid">圣纪节 ﷺ</string>
+    <string name="holiday_holy_months_begin">禁月开始</string>
+    <string name="holiday_holy_months_end">禁月结束</string>
+    <string name="holiday_raghaib">拉加伊卜夜</string>
+    <string name="holiday_miraj">登霄节</string>
+    <string name="holiday_baraat">白拉提夜（舍尔邦月中旬之夜）</string>
+    <string name="holiday_ramadan_start">斋月第一天</string>
+    <string name="holiday_qadr">盖德尔夜</string>
+    <string name="holiday_eid_fitr">开斋节</string>
+    <string name="holiday_hajj">朝觐</string>
+    <string name="holiday_arafa">阿拉法特日</string>
+    <string name="holiday_eid_adha">古尔邦节</string>
+    <string name="holiday_first_adhan">首次宣礼（622 年）</string>
+    <string name="holiday_hudaybiyya">侯代比亚和约</string>
+</resources>

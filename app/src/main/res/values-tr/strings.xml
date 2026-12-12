@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">İslami Takvim</string>
+
+    <string name="loading">Yükleniyor…</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="error_loading">Takvim yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="today">Bugün</string>
+    <string name="previous_month">Önceki ay</string>
+    <string name="next_month">Sonraki ay</string>
+    <string name="holiday">Özel gün</string>
+    <string name="swipe_hint">Ayı değiştirmek için sola veya sağa kaydırın</string>
+    <string name="got_it">Anladım</string>
+    <string-array name="weekdays_short">
+        <item>PZT</item>
+        <item>SAL</item>
+        <item>ÇAR</item>
+        <item>PER</item>
+        <item>CUM</item>
+        <item>CMT</item>
+        <item>PAZ</item>
+    </string-array>
+
+    <string name="adjust">Ayarla</string>
+    <string name="hijri_adjustment_description">Hicri tarih ayarı: %1$s</string>
+    <string name="match_local_moon_sighting">Yerel hilal gözlemine uydur</string>
+    <string name="no_adjustment">Ayar yok</string>
+    <plurals name="adjustment_days">
+        <item quantity="one">%1$s gün</item>
+        <item quantity="other">%1$s gün</item>
+    </plurals>
+
+    <string name="more_options">Diğer seçenekler</string>
+    <string name="share_month">Ayı paylaş</string>
+    <string name="share_app">Uygulamayı paylaş</string>
+    <string name="rate_app">Uygulamayı değerlendir</string>
+    <string name="language">Dil</string>
+    <string name="about">Hakkında</string>
+
+    <string name="language_system_default">Sistem dili</string>
+    <string name="cancel">İptal</string>
+
+    <string name="share_image_failed">Görsel oluşturulamadı</string>
+    <string name="share_app_details">İslami Takvim: dini günler ve miladi tarihlerle birlikte reklamsız, sade bir Hicri takvim.\nİndir: %1$s</string>
+    <string name="no_app_for_link">Bağlantıyı açacak uygulama bulunamadı</string>
+    <string name="no_email_app">E-posta uygulaması bulunamadı</string>
+
+    <string name="back">Geri</string>
+    <string name="about_the_developer">Geliştirici hakkında</string>
+    <string name="about_the_app">Uygulama hakkında</string>
+    <string name="developer_photo_description">%1$s fotoğrafı</string>
+    <string name="email">E-posta</string>
+    <string name="app_version">Uygulama sürümü %1$s</string>
+
+    <string name="app_intro">İslami Takvim, Hicri (İslami) tarihi miladi tarihle yan yana ve her ayın dini günleriyle birlikte gösterir. Sadedir ve reklam içermez. Aşağıda Hicri takvimin nasıl işlediğine dair kısa bir rehber bulabilirsiniz.</string>
+
+    <string name="topic_what_title">Hicri takvim nedir?</string>
+    <string name="topic_what_p1">Hicri takvim, Müslümanların oruç, bayram, hac ve diğer ibadetlerin vaktini belirlemek için kullandığı ay takvimidir. Yılları, Hz. Muhammed\'in ﷺ 622 yılında Mekke\'den Medine\'ye hicretinden itibaren sayılır. Bu yüzden yıllar \"H\" (Hicri) ile yazılır.</string>
+    <string name="topic_what_p2">Hicretin başlangıç kabul edilmesi, hicretten yaklaşık 17 yıl sonra Hz. Ömer\'in (r.a.) halifeliği döneminde benimsendi.</string>
+
+    <string name="topic_lunar_title">Bir ay takvimi</string>
+    <string name="topic_lunar_p1">Her ay, Ay\'ın bir döngüsünü takip eder. Ay, yeni hilalin görülmesiyle başlar ve 29 ya da 30 gün sürer; ne daha fazla ne daha az.</string>
+    <string name="topic_lunar_point1">Kur\'an\'da belirtildiği gibi bir yıl 12 aydır (Tevbe, 9:36).</string>
+    <string name="topic_lunar_point2">Bir Hicri yıl 354 veya 355 gündür.</string>
+    <string name="topic_lunar_point3">Mevsimlere uyması için takvime asla fazladan ay eklenmez.</string>
+
+    <string name="topic_gregorian_title">Miladi takvimden farkı</string>
+    <string name="topic_gregorian_p1">Miladi takvim Güneş\'i takip eder: yılı 365 veya 366 gündür ve aylarının uzunluğu sabittir. Hicri yıl ise yaklaşık 11 gün daha kısadır.</string>
+    <string name="topic_gregorian_point1">Her yıl bir Hicri tarih, miladi takvimde yaklaşık 11 gün öne gelir. Ramazan bir yıl 1 Mart\'ta başlarsa, ertesi yıl 18 veya 19 Şubat civarında başlar.</string>
+    <string name="topic_gregorian_point2">Yaklaşık 33 yılda Ramazan ve bayramlar bütün mevsimleri dolaşır: yaz, kış ve yeniden başa.</string>
+    <string name="topic_gregorian_point3">Bu nedenle bir Hicri tarih ile bir miladi tarih ancak uzun yıllar sonra yeniden çakışır; iki takvim sabit bir farkla birbirine çevrilemez.</string>
+
+    <string name="topic_day_title">Gün ne zaman değişir?</string>
+    <string name="topic_day_p1">İslami takvimde yeni gün gece yarısı değil, güneş batınca (akşam namazı vakti) başlar. Gece, gündüzünden önce gelir.</string>
+    <string name="topic_day_p2">Yani bir tarihten önceki akşam o tarihe aittir. Örneğin ilk teravih namazı Ramazan\'ın ilk orucundan önceki gece kılınır ve bayram gecesi Ramazan\'ın son günü güneş batınca başlar.</string>
+    <string name="topic_day_p3">Bu uygulama, her miladi tarihin gündüzüne denk gelen Hicri tarihi gösterir. Akşam namazı vaktinden sonra bir sonraki Hicri gün başlamış olur.</string>
+
+    <string name="topic_sighting_title">Hilal gözlemi ve tarihlerin neden farklı olabildiği</string>
+    <string name="topic_sighting_p1">Geleneksel olarak, ayın 29. günü akşamı yeni hilal gözetlenir. Hilal görülürse yeni ay o akşam başlar. Görülmezse ay 30 güne tamamlanır.</string>
+    <string name="topic_sighting_point1">Hilalin görülebilmesi bulunduğunuz yere, havaya ve Ay\'ın konumuna bağlıdır; bu yüzden farklı ülkeler bir aya farklı günlerde başlayabilir.</string>
+    <string name="topic_sighting_point2">Bazı ülke ve kurumlar yerel gözlemi, bazıları başka bir ülkenin gözlemini esas alır, bazıları ise astronomik hesap kullanır.</string>
+    <string name="topic_sighting_point3">Bu uygulamadaki tarihler önceden hesaplanmıştır; bu yüzden yaşadığınız yerde ilan edilen tarihten bir gün (nadiren iki gün) farklı olabilir.</string>
+    <string name="topic_sighting_point4">Yerel tarihiniz farklıysa, takvim ekranının üstündeki \"Ayarla\"ya dokunun ve Hicri tarihleri iki yönde de 2 güne kadar kaydırın.</string>
+
+    <string name="twelve_months">On iki ay</string>
+    <string-array name="hijri_months">
+        <item>Muharrem</item>
+        <item>Safer</item>
+        <item>Rebiülevvel</item>
+        <item>Rebiülahir</item>
+        <item>Cemaziyelevvel</item>
+        <item>Cemaziyelahir</item>
+        <item>Recep</item>
+        <item>Şaban</item>
+        <item>Ramazan</item>
+        <item>Şevval</item>
+        <item>Zilkade</item>
+        <item>Zilhicce</item>
+    </string-array>
+    <string name="month_note_muharram">Haram aylardan. 10. günü Aşure\'dir.</string>
+    <string name="month_note_rabi_al_awwal">Peygamber Efendimiz\'in ﷺ doğduğu ay.</string>
+    <string name="month_note_sacred">Haram aylardan.</string>
+    <string name="month_note_ramadan">Oruç ayı. Kur\'an\'ın inmeye başladığı ay.</string>
+    <string name="month_note_shawwal">Ramazan Bayramı 1. gündedir.</string>
+    <string name="month_note_dhu_al_hijjah">Haram aylardan, hac ayı. Kurban Bayramı 10. gündedir.</string>
+
+    <string name="holiday_ashura">Aşure Günü</string>
+    <string name="holiday_mawlid">Mevlid Kandili</string>
+    <string name="holiday_holy_months_begin">Haram ayların başlangıcı</string>
+    <string name="holiday_holy_months_end">Haram ayların sonu</string>
+    <string name="holiday_raghaib">Regaip Kandili</string>
+    <string name="holiday_miraj">Miraç Kandili</string>
+    <string name="holiday_baraat">Berat Kandili</string>
+    <string name="holiday_ramadan_start">Ramazan\'ın ilk günü</string>
+    <string name="holiday_qadr">Kadir Gecesi</string>
+    <string name="holiday_eid_fitr">Ramazan Bayramı</string>
+    <string name="holiday_hajj">Hac</string>
+    <string name="holiday_arafa">Arefe Günü</string>
+    <string name="holiday_eid_adha">Kurban Bayramı</string>
+    <string name="holiday_first_adhan">İlk ezan (622)</string>
+    <string name="holiday_hudaybiyya">Hudeybiye Antlaşması</string>
+</resources>

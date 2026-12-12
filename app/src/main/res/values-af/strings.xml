@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">Islamitiese Kalender</string>
+
+    <string name="loading">Laai tans…</string>
+    <string name="retry">Probeer weer</string>
+    <string name="error_loading">Kon nie die kalender laai nie. Kyk na jou internetverbinding en probeer weer.</string>
+    <string name="today">Vandag</string>
+    <string name="previous_month">Vorige maand</string>
+    <string name="next_month">Volgende maand</string>
+    <string name="holiday">Spesiale dag</string>
+    <string name="swipe_hint">Swiep links of regs om die maand te verander</string>
+    <string name="got_it">Reg so</string>
+    <string-array name="weekdays_short">
+        <item>MA</item>
+        <item>DI</item>
+        <item>WO</item>
+        <item>DO</item>
+        <item>VR</item>
+        <item>SA</item>
+        <item>SO</item>
+    </string-array>
+
+    <string name="adjust">Verstel</string>
+    <string name="hijri_adjustment_description">Verstelling van die Hijri-datum: %1$s</string>
+    <string name="match_local_moon_sighting">Pas aan by plaaslike maansigting</string>
+    <string name="no_adjustment">Geen verstelling nie</string>
+    <plurals name="adjustment_days">
+        <item quantity="one">%1$s dag</item>
+        <item quantity="other">%1$s dae</item>
+    </plurals>
+
+    <string name="more_options">Meer opsies</string>
+    <string name="share_month">Deel maand</string>
+    <string name="share_app">Deel app</string>
+    <string name="rate_app">Gradeer hierdie app</string>
+    <string name="language">Taal</string>
+    <string name="about">Meer oor</string>
+
+    <string name="language_system_default">Stelseltaal</string>
+    <string name="cancel">Kanselleer</string>
+
+    <string name="share_image_failed">Kon nie die prent skep nie</string>
+    <string name="share_app_details">Islamitiese Kalender: \'n eenvoudige Hijri-kalender sonder advertensies, met Islamitiese dae en Gregoriaanse datums.\nLaai af: %1$s</string>
+    <string name="no_app_for_link">Geen app gevind om die skakel oop te maak nie</string>
+    <string name="no_email_app">Geen e-posapp gevind nie</string>
+
+    <string name="back">Terug</string>
+    <string name="about_the_developer">Oor die ontwikkelaar</string>
+    <string name="about_the_app">Oor die app</string>
+    <string name="developer_photo_description">Foto van %1$s</string>
+    <string name="email">E-pos</string>
+    <string name="app_version">Appweergawe %1$s</string>
+
+    <string name="app_intro">Islamitiese Kalender wys die Hijri- (Islamitiese) datum langs die Gregoriaanse datum, saam met die Islamitiese spesiale dae van elke maand. Dit is eenvoudig en sonder advertensies. Hier is \'n kort gids oor hoe die Hijri-kalender werk.</string>
+
+    <string name="topic_what_title">Wat is die Hijri-kalender?</string>
+    <string name="topic_what_p1">Die Hijri-kalender is die maankalender wat Moslems gebruik om die tyd van vas, Eid, Hajj en ander dade van aanbidding te bepaal. Sy jare word getel vanaf die Hijrah, die migrasie van die Profeet Muhammad ﷺ van Makkah na Madinah in 622 n.C. Daarom word jare met \"AH\" (ná die Hijrah) geskryf.</string>
+    <string name="topic_what_p2">Die telling vanaf die Hijrah is ingestel tydens die kalifaat van Umar ibn al-Khattab (mag Allah tevrede met hom wees), sowat 17 jaar ná die migrasie.</string>
+
+    <string name="topic_lunar_title">\'n Maankalender</string>
+    <string name="topic_lunar_p1">Elke maand volg een siklus van die maan. \'n Maand begin met die nuwe sekelmaan (hilal) en het 29 of 30 dae, nooit meer nie en nooit minder nie.</string>
+    <string name="topic_lunar_point1">12 maande maak \'n jaar, soos die Koran sê (9:36).</string>
+    <string name="topic_lunar_point2">\'n Hijri-jaar het 354 of 355 dae.</string>
+    <string name="topic_lunar_point3">Daar word nooit \'n ekstra maand bygevoeg om by die seisoene te bly nie.</string>
+
+    <string name="topic_gregorian_title">Hoe dit van die Gregoriaanse kalender verskil</string>
+    <string name="topic_gregorian_p1">Die Gregoriaanse kalender volg die son: sy jaar het 365 of 366 dae en sy maande het \'n vaste lengte. Die Hijri-jaar is sowat 11 dae korter.</string>
+    <string name="topic_gregorian_point1">Elke jaar val \'n Islamitiese datum sowat 11 dae vroeër in die Gregoriaanse kalender. As Ramadaan een jaar op 1 Maart begin, begin dit die volgende jaar rondom 18 of 19 Februarie.</string>
+    <string name="topic_gregorian_point2">Oor sowat 33 jaar beweeg Ramadaan en Eid deur elke seisoen: somer, winter en weer terug.</string>
+    <string name="topic_gregorian_point3">Daarom val \'n Hijri-datum en \'n Gregoriaanse datum eers ná baie jare weer saam, en kan die twee kalenders nie met \'n vaste verskil omgereken word nie.</string>
+
+    <string name="topic_day_title">Wanneer verander die dag?</string>
+    <string name="topic_day_p1">In die Islamitiese kalender begin \'n nuwe dag met sononder (Maghrib), nie om middernag nie. Die nag kom voor sy dag.</string>
+    <string name="topic_day_p2">Die aand voor \'n datum behoort dus reeds daaraan. Die eerste Taraweeh-gebed word byvoorbeeld in die nag voor die eerste vasdag van Ramadaan gehou, en die nag van Eid begin met sononder op die laaste dag van Ramadaan.</string>
+    <string name="topic_day_p3">Hierdie app wys die Hijri-datum vir die dag van elke Gregoriaanse datum. Ná Maghrib het die volgende Hijri-datum reeds begin.</string>
+
+    <string name="topic_sighting_title">Maansigting en waarom datums kan verskil</string>
+    <string name="topic_sighting_p1">Tradisioneel soek mense op die aand van die 29ste dag van \'n maand na die nuwe sekelmaan. As dit gesien word, begin die volgende maand by daardie sononder. As dit nie gesien word nie, word die maand 30 dae voltooi.</string>
+    <string name="topic_sighting_point1">Of die sekelmaan gesien kan word, hang af van waar jy is, die weer en die maan se posisie, dus kan verskillende lande \'n maand op verskillende dae begin.</string>
+    <string name="topic_sighting_point2">Sommige lande en organisasies volg plaaslike sigting, sommige volg sigting in \'n ander land, en sommige gebruik astronomiese berekening.</string>
+    <string name="topic_sighting_point3">Die datums in hierdie app is vooraf bereken, dus kan dit \'n dag (selde twee) verskil van wat waar jy woon aangekondig word.</string>
+    <string name="topic_sighting_point4">As jou plaaslike datum anders is, tik op \"Verstel\" bo-aan die kalenderskerm en skuif die Hijri-datums tot 2 dae vorentoe of agtertoe.</string>
+
+    <string name="twelve_months">Die twaalf maande</string>
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi al-Thani</item>
+        <item>Jumada al-Ula</item>
+        <item>Jumada al-Akhirah</item>
+        <item>Rajab</item>
+        <item>Sha\'baan</item>
+        <item>Ramadaan</item>
+        <item>Shawwal</item>
+        <item>Dhul-Qa\'dah</item>
+        <item>Dhul-Hijjah</item>
+    </string-array>
+    <string name="month_note_muharram">Heilige maand. Die 10de is Ashura.</string>
+    <string name="month_note_rabi_al_awwal">Maand van die Profeet ﷺ se geboorte.</string>
+    <string name="month_note_sacred">Heilige maand.</string>
+    <string name="month_note_ramadan">Maand van vas. Die Koran is die eerste keer daarin geopenbaar.</string>
+    <string name="month_note_shawwal">Eid-ul-Fitr is op die 1ste.</string>
+    <string name="month_note_dhu_al_hijjah">Heilige maand van Hajj. Eid-ul-Adha is op die 10de.</string>
+
+    <string name="holiday_ashura">Ashura</string>
+    <string name="holiday_mawlid">Moulood-un-Nabi ﷺ</string>
+    <string name="holiday_holy_months_begin">Begin van die heilige maande</string>
+    <string name="holiday_holy_months_end">Einde van die heilige maande</string>
+    <string name="holiday_raghaib">Nag van Raghaib</string>
+    <string name="holiday_miraj">Isra en Mi\'raj</string>
+    <string name="holiday_baraat">Nisf Sha\'baan</string>
+    <string name="holiday_ramadan_start">Eerste dag van Ramadaan</string>
+    <string name="holiday_qadr">Laylatul Qadr</string>
+    <string name="holiday_eid_fitr">Eid-ul-Fitr</string>
+    <string name="holiday_hajj">Hajj</string>
+    <string name="holiday_arafa">Dag van Arafah</string>
+    <string name="holiday_eid_adha">Eid-ul-Adha</string>
+    <string name="holiday_first_adhan">Eerste Adhaan (622 n.C.)</string>
+    <string name="holiday_hudaybiyya">Verdrag van Hudaybiyyah</string>
+</resources>

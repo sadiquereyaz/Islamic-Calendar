@@ -11,4 +11,7 @@
     <locale android:name="bn" />
     <locale android:name="hi" />
     <locale android:name="fr" />
+    <locale android:name="de" />
+    <locale android:name="zh-CN" />
+    <locale android:name="af" />
 </locale-config>

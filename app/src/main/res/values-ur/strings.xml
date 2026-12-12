@@ -1,0 +1,121 @@
+<resources>
+    <string name="app_name">اسلامی کیلنڈر</string>
+
+    <string name="loading">لوڈ ہو رہا ہے…</string>
+    <string name="retry">دوبارہ کوشش کریں</string>
+    <string name="error_loading">کیلنڈر لوڈ نہیں ہو سکا۔ اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="today">آج</string>
+    <string name="previous_month">پچھلا مہینہ</string>
+    <string name="next_month">اگلا مہینہ</string>
+    <string name="holiday">اہم دن</string>
+    <string name="swipe_hint">مہینہ بدلنے کے لیے دائیں یا بائیں سوائپ کریں</string>
+    <string name="got_it">ٹھیک ہے</string>
+    <string-array name="weekdays_short">
+        <item>پیر</item>
+        <item>منگل</item>
+        <item>بدھ</item>
+        <item>جمعرات</item>
+        <item>جمعہ</item>
+        <item>ہفتہ</item>
+        <item>اتوار</item>
+    </string-array>
+
+    <string name="adjust">تبدیلی</string>
+    <string name="hijri_adjustment_description">ہجری تاریخ میں تبدیلی: %1$s</string>
+    <string name="match_local_moon_sighting">مقامی رؤیتِ ہلال کے مطابق کریں</string>
+    <string name="no_adjustment">کوئی تبدیلی نہیں</string>
+    <plurals name="adjustment_days">
+        <item quantity="one">%1$s دن</item>
+        <item quantity="other">%1$s دن</item>
+    </plurals>
+
+    <string name="more_options">مزید اختیارات</string>
+    <string name="share_month">مہینہ شیئر کریں</string>
+    <string name="share_app">ایپ شیئر کریں</string>
+    <string name="rate_app">ایپ کی ریٹنگ دیں</string>
+    <string name="language">زبان</string>
+    <string name="about">تعارف</string>
+
+    <string name="language_system_default">سسٹم کی زبان</string>
+    <string name="cancel">منسوخ کریں</string>
+
+    <string name="share_image_failed">تصویر نہیں بن سکی</string>
+    <string name="share_app_details">اسلامی کیلنڈر: اشتہارات سے پاک، سادہ ہجری کیلنڈر، اسلامی ایام اور عیسوی تاریخوں کے ساتھ۔\nڈاؤن لوڈ کریں: %1$s</string>
+    <string name="no_app_for_link">لنک کھولنے کے لیے کوئی ایپ نہیں ملی</string>
+    <string name="no_email_app">کوئی ای میل ایپ نہیں ملی</string>
+
+    <string name="back">واپس</string>
+    <string name="about_the_developer">ڈویلپر کا تعارف</string>
+    <string name="about_the_app">ایپ کا تعارف</string>
+    <string name="developer_photo_description">%1$s کی تصویر</string>
+    <string name="email">ای میل</string>
+    <string name="app_version">ایپ ورژن %1$s</string>
+
+    <string name="app_intro">اسلامی کیلنڈر ہجری (اسلامی) تاریخ کو عیسوی تاریخ کے ساتھ ساتھ دکھاتا ہے، اور ہر مہینے کے اسلامی ایام بھی۔ یہ سادہ ہے اور اس میں اشتہارات نہیں ہیں۔ ذیل میں ہجری کیلنڈر کے بارے میں ایک مختصر رہنمائی ہے۔</string>
+
+    <string name="topic_what_title">ہجری کیلنڈر کیا ہے؟</string>
+    <string name="topic_what_p1">ہجری کیلنڈر وہ قمری کیلنڈر ہے جس سے مسلمان روزے، عید، حج اور دیگر عبادات کے اوقات طے کرتے ہیں۔ اس کے سال ہجرت سے شمار ہوتے ہیں، یعنی نبی کریم محمد ﷺ کی مکہ سے مدینہ کی طرف ہجرت، جو 622 عیسوی میں ہوئی۔ اسی لیے سالوں کے ساتھ \"ھ\" (ہجری) لکھا جاتا ہے۔</string>
+    <string name="topic_what_p2">ہجرت سے سالوں کا شمار حضرت عمر بن خطاب رضی اللہ عنہ کے دورِ خلافت میں، ہجرت کے تقریباً 17 سال بعد اختیار کیا گیا۔</string>
+
+    <string name="topic_lunar_title">قمری کیلنڈر</string>
+    <string name="topic_lunar_p1">ہر مہینہ چاند کے ایک چکر کے مطابق ہوتا ہے۔ مہینہ نئے چاند (ہلال) سے شروع ہوتا ہے اور 29 یا 30 دن کا ہوتا ہے، نہ اس سے زیادہ نہ کم۔</string>
+    <string name="topic_lunar_point1">سال میں 12 مہینے ہوتے ہیں، جیسا کہ قرآن میں ہے (التوبہ 9:36)۔</string>
+    <string name="topic_lunar_point2">ہجری سال 354 یا 355 دن کا ہوتا ہے۔</string>
+    <string name="topic_lunar_point3">موسموں سے ہم آہنگ رکھنے کے لیے اس میں کبھی کوئی اضافی مہینہ نہیں جوڑا جاتا۔</string>
+
+    <string name="topic_gregorian_title">یہ عیسوی کیلنڈر سے کیسے مختلف ہے</string>
+    <string name="topic_gregorian_p1">عیسوی کیلنڈر سورج کے مطابق چلتا ہے: اس کا سال 365 یا 366 دن کا ہوتا ہے اور مہینوں کی لمبائی مقرر ہے۔ ہجری سال اس سے تقریباً 11 دن چھوٹا ہوتا ہے۔</string>
+    <string name="topic_gregorian_point1">ہر سال کوئی اسلامی تاریخ عیسوی کیلنڈر میں تقریباً 11 دن پہلے آ جاتی ہے۔ اگر ایک سال رمضان یکم مارچ کو شروع ہو تو اگلے سال تقریباً 18 یا 19 فروری کو شروع ہوگا۔</string>
+    <string name="topic_gregorian_point2">تقریباً 33 سال میں رمضان اور عید ہر موسم سے گزرتے ہیں: گرمی، سردی اور پھر واپس۔</string>
+    <string name="topic_gregorian_point3">اسی وجہ سے ہجری اور عیسوی تاریخ کئی سال بعد ہی دوبارہ ایک ساتھ آتی ہیں، اس لیے دونوں کیلنڈروں کو کسی مقررہ فرق سے تبدیل نہیں کیا جا سکتا۔</string>
+
+    <string name="topic_day_title">دن کب بدلتا ہے؟</string>
+    <string name="topic_day_p1">اسلامی کیلنڈر میں نیا دن آدھی رات کو نہیں بلکہ غروبِ آفتاب (مغرب) سے شروع ہوتا ہے۔ رات اپنے دن سے پہلے آتی ہے۔</string>
+    <string name="topic_day_p2">یعنی کسی تاریخ سے پہلے کی شام اسی تاریخ میں شامل ہوتی ہے۔ مثلاً پہلی تراویح رمضان کے پہلے روزے سے پہلے والی رات کو پڑھی جاتی ہے، اور عید کی رات (چاند رات) رمضان کے آخری دن غروبِ آفتاب سے شروع ہوتی ہے۔</string>
+    <string name="topic_day_p3">یہ ایپ ہر عیسوی تاریخ کے دن کے وقت کی ہجری تاریخ دکھاتی ہے۔ مغرب کے بعد اگلی ہجری تاریخ شروع ہو چکی ہوتی ہے۔</string>
+
+    <string name="topic_sighting_title">رؤیتِ ہلال اور تاریخوں میں فرق کیوں ہوتا ہے</string>
+    <string name="topic_sighting_p1">روایتی طور پر مہینے کی 29 تاریخ کی شام کو لوگ نیا چاند دیکھتے ہیں۔ اگر چاند نظر آ جائے تو اسی غروب سے نیا مہینہ شروع ہو جاتا ہے، اور اگر نظر نہ آئے تو مہینہ 30 دن پورے کرتا ہے۔</string>
+    <string name="topic_sighting_point1">چاند نظر آنا آپ کے مقام، موسم اور چاند کی پوزیشن پر منحصر ہے، اس لیے مختلف ممالک میں مہینہ مختلف دنوں میں شروع ہو سکتا ہے۔</string>
+    <string name="topic_sighting_point2">کچھ ممالک اور ادارے مقامی رؤیت پر عمل کرتے ہیں، کچھ کسی دوسرے ملک کی رؤیت پر، اور کچھ فلکیاتی حساب استعمال کرتے ہیں۔</string>
+    <string name="topic_sighting_point3">اس ایپ کی تاریخیں پہلے سے حساب کی گئی ہیں، اس لیے آپ کے علاقے میں اعلان کردہ تاریخ سے ایک دن (کبھی کبھار دو دن) کا فرق ہو سکتا ہے۔</string>
+    <string name="topic_sighting_point4">اگر آپ کی مقامی تاریخ مختلف ہے تو کیلنڈر اسکرین کے اوپر \"تبدیلی\" پر ٹیپ کریں اور ہجری تاریخوں کو کسی بھی طرف 2 دن تک آگے یا پیچھے کریں۔</string>
+
+    <string name="twelve_months">بارہ مہینے</string>
+    <string-array name="hijri_months">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربیع الاول</item>
+        <item>ربیع الثانی</item>
+        <item>جمادی الاول</item>
+        <item>جمادی الثانی</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذوالقعدہ</item>
+        <item>ذوالحجہ</item>
+    </string-array>
+    <string name="month_note_muharram">حرمت والا مہینہ۔ 10 تاریخ کو عاشورہ ہے۔</string>
+    <string name="month_note_rabi_al_awwal">نبی کریم ﷺ کی ولادت کا مہینہ۔</string>
+    <string name="month_note_sacred">حرمت والا مہینہ۔</string>
+    <string name="month_note_ramadan">روزوں کا مہینہ۔ اسی میں قرآن کا نزول شروع ہوا۔</string>
+    <string name="month_note_shawwal">یکم شوال کو عید الفطر ہے۔</string>
+    <string name="month_note_dhu_al_hijjah">حج کا حرمت والا مہینہ۔ 10 تاریخ کو عید الاضحیٰ ہے۔</string>
+
+    <string name="holiday_ashura">عاشورہ</string>
+    <string name="holiday_mawlid">میلاد النبی ﷺ</string>
+    <string name="holiday_holy_months_begin">حرمت والے مہینوں کا آغاز</string>
+    <string name="holiday_holy_months_end">حرمت والے مہینوں کا اختتام</string>
+    <string name="holiday_raghaib">لیلۃ الرغائب</string>
+    <string name="holiday_miraj">شبِ معراج</string>
+    <string name="holiday_baraat">شبِ برات</string>
+    <string name="holiday_ramadan_start">پہلا روزہ</string>
+    <string name="holiday_qadr">شبِ قدر</string>
+    <string name="holiday_eid_fitr">عید الفطر</string>
+    <string name="holiday_hajj">حج</string>
+    <string name="holiday_arafa">یومِ عرفہ</string>
+    <string name="holiday_eid_adha">عید الاضحیٰ</string>
+    <string name="holiday_first_adhan">پہلی اذان (622ء)</string>
+    <string name="holiday_hudaybiyya">صلحِ حدیبیہ</string>
+</resources>

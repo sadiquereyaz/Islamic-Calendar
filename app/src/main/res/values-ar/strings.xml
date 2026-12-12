@@ -1,0 +1,125 @@
+<resources>
+    <string name="app_name">التقويم الإسلامي</string>
+
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="error_loading">تعذّر تحميل التقويم. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
+    <string name="today">اليوم</string>
+    <string name="previous_month">الشهر السابق</string>
+    <string name="next_month">الشهر التالي</string>
+    <string name="holiday">المناسبات</string>
+    <string name="swipe_hint">اسحب يمينًا أو يسارًا لتغيير الشهر</string>
+    <string name="got_it">حسنًا</string>
+    <string-array name="weekdays_short">
+        <item>إثنين</item>
+        <item>ثلاثاء</item>
+        <item>أربعاء</item>
+        <item>خميس</item>
+        <item>جمعة</item>
+        <item>سبت</item>
+        <item>أحد</item>
+    </string-array>
+
+    <string name="adjust">تعديل</string>
+    <string name="hijri_adjustment_description">تعديل التاريخ الهجري: %1$s</string>
+    <string name="match_local_moon_sighting">وافِق رؤية الهلال في بلدك</string>
+    <string name="no_adjustment">بدون تعديل</string>
+    <plurals name="adjustment_days">
+        <item quantity="zero">%1$s يوم</item>
+        <item quantity="one">%1$s يوم</item>
+        <item quantity="two">%1$s يوم</item>
+        <item quantity="few">%1$s أيام</item>
+        <item quantity="many">%1$s يومًا</item>
+        <item quantity="other">%1$s يوم</item>
+    </plurals>
+
+    <string name="more_options">خيارات إضافية</string>
+    <string name="share_month">مشاركة الشهر</string>
+    <string name="share_app">مشاركة التطبيق</string>
+    <string name="rate_app">تقييم التطبيق</string>
+    <string name="language">اللغة</string>
+    <string name="about">حول</string>
+
+    <string name="language_system_default">لغة النظام</string>
+    <string name="cancel">إلغاء</string>
+
+    <string name="share_image_failed">تعذّر إنشاء الصورة</string>
+    <string name="share_app_details">التقويم الإسلامي: تقويم هجري بسيط وخالٍ من الإعلانات، مع المناسبات والتواريخ الميلادية.\nللتنزيل: %1$s</string>
+    <string name="no_app_for_link">لا يوجد تطبيق لفتح الرابط</string>
+    <string name="no_email_app">لا يوجد تطبيق للبريد الإلكتروني</string>
+
+    <string name="back">رجوع</string>
+    <string name="about_the_developer">عن المطوّر</string>
+    <string name="about_the_app">عن التطبيق</string>
+    <string name="developer_photo_description">صورة %1$s</string>
+    <string name="email">البريد الإلكتروني</string>
+    <string name="app_version">إصدار التطبيق %1$s</string>
+
+    <string name="app_intro">يعرض التقويم الإسلامي التاريخ الهجري جنبًا إلى جنب مع التاريخ الميلادي، مع المناسبات الإسلامية في كل شهر. وهو بسيط وخالٍ من الإعلانات. وإليك دليلًا موجزًا لطريقة عمل التقويم الهجري.</string>
+
+    <string name="topic_what_title">ما هو التقويم الهجري؟</string>
+    <string name="topic_what_p1">التقويم الهجري هو التقويم القمري الذي يعتمد عليه المسلمون في مواقيت الصيام والعيدين والحج وغيرها من العبادات. وتُعدّ سنواته من الهجرة، أي هجرة النبي محمد ﷺ من مكة إلى المدينة سنة 622 م، ولهذا تُكتب السنوات مقرونة بحرف \"هـ\" (هجرية).</string>
+    <string name="topic_what_p2">اعتُمد التأريخ بالهجرة في خلافة عمر بن الخطاب رضي الله عنه، بعد نحو 17 عامًا من الهجرة.</string>
+
+    <string name="topic_lunar_title">تقويم قمري</string>
+    <string name="topic_lunar_p1">يتبع كل شهر دورةً واحدة للقمر، فيبدأ الشهر بظهور الهلال الجديد، ويكون 29 أو 30 يومًا، لا أكثر ولا أقل.</string>
+    <string name="topic_lunar_point1">السنة اثنا عشر شهرًا، كما جاء في القرآن الكريم (التوبة: 36).</string>
+    <string name="topic_lunar_point2">السنة الهجرية 354 أو 355 يومًا.</string>
+    <string name="topic_lunar_point3">لا يُضاف إليها شهر زائد أبدًا لتوافق الفصول.</string>
+
+    <string name="topic_gregorian_title">كيف يختلف عن التقويم الميلادي</string>
+    <string name="topic_gregorian_p1">يتبع التقويم الميلادي الشمس، فسنته 365 أو 366 يومًا وأشهره ثابتة الطول. أما السنة الهجرية فأقصر منها بنحو 11 يومًا.</string>
+    <string name="topic_gregorian_point1">في كل عام يأتي التاريخ الهجري قبل موعده في العام السابق بنحو 11 يومًا في التقويم الميلادي. فإذا بدأ رمضان في 1 مارس في عامٍ ما، فإنه يبدأ في العام التالي نحو 18 أو 19 فبراير.</string>
+    <string name="topic_gregorian_point2">وعلى مدى نحو 33 عامًا يمرّ رمضان والعيدان بجميع الفصول: الصيف ثم الشتاء ثم يعودان من جديد.</string>
+    <string name="topic_gregorian_point3">ولهذا لا يتوافق التاريخ الهجري مع التاريخ الميلادي مرة أخرى إلا بعد سنوات كثيرة، فلا يمكن التحويل بين التقويمين بفارق ثابت.</string>
+
+    <string name="topic_day_title">متى يبدأ اليوم؟</string>
+    <string name="topic_day_p1">في التقويم الإسلامي يبدأ اليوم الجديد عند غروب الشمس (المغرب) لا عند منتصف الليل، فالليلة تسبق نهارها.</string>
+    <string name="topic_day_p2">فمساء اليوم السابق لتاريخٍ ما يُعدّ من ذلك التاريخ. فمثلًا تُصلّى أول تراويح في الليلة التي تسبق أول صيام في رمضان، وتبدأ ليلة العيد عند غروب شمس آخر يوم من رمضان.</string>
+    <string name="topic_day_p3">يعرض هذا التطبيق التاريخ الهجري لنهار كل يوم ميلادي. وبعد المغرب يكون التاريخ الهجري التالي قد بدأ.</string>
+
+    <string name="topic_sighting_title">رؤية الهلال ولماذا تختلف التواريخ أحيانًا</string>
+    <string name="topic_sighting_p1">جرت العادة أن يتحرّى الناس الهلال مساء اليوم التاسع والعشرين من الشهر، فإن رُئي بدأ الشهر الجديد من ذلك الغروب، وإن لم يُرَ أُكمل الشهر ثلاثين يومًا.</string>
+    <string name="topic_sighting_point1">تعتمد إمكانية رؤية الهلال على مكانك والأحوال الجوية وموقع القمر، لذا قد تبدأ الدول الشهر في أيام مختلفة.</string>
+    <string name="topic_sighting_point2">بعض الدول والهيئات تعتمد الرؤية المحلية، وبعضها يتبع رؤية بلد آخر، وبعضها يعتمد الحساب الفلكي.</string>
+    <string name="topic_sighting_point3">التواريخ في هذا التطبيق محسوبة مسبقًا، لذا قد تختلف بيوم (ونادرًا بيومين) عمّا يُعلن في بلدك.</string>
+    <string name="topic_sighting_point4">إذا كان التاريخ في بلدك مختلفًا، فانقر على \"تعديل\" أعلى شاشة التقويم وقدّم التواريخ الهجرية أو أخّرها بما يصل إلى يومين.</string>
+
+    <string name="twelve_months">الأشهر الاثنا عشر</string>
+    <string-array name="hijri_months">
+        <item>محرّم</item>
+        <item>صفر</item>
+        <item>ربيع الأول</item>
+        <item>ربيع الآخر</item>
+        <item>جمادى الأولى</item>
+        <item>جمادى الآخرة</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوّال</item>
+        <item>ذو القعدة</item>
+        <item>ذو الحجة</item>
+    </string-array>
+    <string name="month_note_muharram">من الأشهر الحرم، وعاشوراء في العاشر منه.</string>
+    <string name="month_note_rabi_al_awwal">شهر مولد النبي ﷺ.</string>
+    <string name="month_note_sacred">من الأشهر الحرم.</string>
+    <string name="month_note_ramadan">شهر الصيام، وفيه بدأ نزول القرآن.</string>
+    <string name="month_note_shawwal">عيد الفطر في الأول منه.</string>
+    <string name="month_note_dhu_al_hijjah">من الأشهر الحرم وشهر الحج، وعيد الأضحى في العاشر منه.</string>
+
+    <string name="holiday_ashura">عاشوراء</string>
+    <string name="holiday_mawlid">المولد النبوي ﷺ</string>
+    <string name="holiday_holy_months_begin">بداية الأشهر الحرم</string>
+    <string name="holiday_holy_months_end">نهاية الأشهر الحرم</string>
+    <string name="holiday_raghaib">ليلة الرغائب</string>
+    <string name="holiday_miraj">ليلة الإسراء والمعراج</string>
+    <string name="holiday_baraat">ليلة النصف من شعبان</string>
+    <string name="holiday_ramadan_start">أول أيام رمضان</string>
+    <string name="holiday_qadr">ليلة القدر</string>
+    <string name="holiday_eid_fitr">عيد الفطر</string>
+    <string name="holiday_hajj">الحج</string>
+    <string name="holiday_arafa">يوم عرفة</string>
+    <string name="holiday_eid_adha">عيد الأضحى</string>
+    <string name="holiday_first_adhan">أول أذان (622 م)</string>
+    <string name="holiday_hudaybiyya">صلح الحديبية</string>
+</resources>

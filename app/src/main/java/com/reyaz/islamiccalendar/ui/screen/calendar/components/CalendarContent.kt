@@ -38,6 +38,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import com.reyaz.islamiccalendar.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -79,7 +83,7 @@ fun CalendarContent(
         modifier = modifier
             .fillMaxWidth()
     ) {
-        val dayList = listOf("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
+        val dayList = stringArrayResource(R.array.weekdays_short)
         Column(modifier = gridModifier) {
             // week days row
             Row(
@@ -95,6 +99,8 @@ fun CalendarContent(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
                             .padding(horizontal = 4.dp)
                             .weight(1f)
@@ -142,11 +148,11 @@ fun CalendarContent(
 
                     is MonthPage.Failed -> MonthMessage {
                         Text(
-                            text = page.message,
+                            text = stringResource(R.string.error_loading),
                             textAlign = TextAlign.Center,
                             color = MaterialTheme.colorScheme.error
                         )
-                        TextButton(onClick = { onRetryMonth(month) }) { Text(text = "Retry") }
+                        TextButton(onClick = { onRetryMonth(month) }) { Text(text = stringResource(R.string.retry)) }
                     }
 
                     null -> MonthMessage { CircularProgressIndicator(modifier = Modifier.size(32.dp)) }
@@ -290,7 +296,7 @@ private fun MonthNavigationRow(
         FilledTonalIconButton(onClick = { changeMonth(-1) }) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                contentDescription = "Previous month"
+                contentDescription = stringResource(R.string.previous_month)
             )
         }
         if (showTodayButton) {
@@ -300,13 +306,13 @@ private fun MonthNavigationRow(
                     alpha = abs(pagerState.distanceTo(todayMonth)).coerceAtMost(1f)
                 }
             ) {
-                Text(text = "Today")
+                Text(text = stringResource(R.string.today))
             }
         }
         FilledTonalIconButton(onClick = { changeMonth(1) }) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = "Next month"
+                contentDescription = stringResource(R.string.next_month)
             )
         }
     }

@@ -1,15 +1,15 @@
 package com.reyaz.islamiccalendar
 
-import com.reyaz.islamiccalendar.ui.components.adjustmentLabel
+import com.reyaz.islamiccalendar.ui.components.signedDays
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class AdjustmentLabelTest {
     @Test
-    fun `labels carry a sign and the right plural`() {
+    fun `day counts carry a sign`() {
         assertEquals(
-            listOf("-2 days", "-1 day", "No adjustment", "+1 day", "+2 days"),
-            (-2..2).map(::adjustmentLabel)
+            listOf("-2", "-1", "0", "+1", "+2"),
+            (-2..2).map(::signedDays)
         )
     }
 }

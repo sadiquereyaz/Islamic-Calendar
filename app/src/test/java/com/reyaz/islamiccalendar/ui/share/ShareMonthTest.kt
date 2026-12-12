@@ -20,6 +20,12 @@ class ShareMonthTest {
         isIncluded = isIncluded
     )
 
+    private val monthNames = listOf(
+        "Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Ula",
+        "Jumada al-Akhirah", "Rajab", "Shaban", "Ramadan", "Shawwal", "Dhu al-Qadah",
+        "Dhu al-Hijjah"
+    )
+
     private fun calendar(vararg days: CalDate) = CompleteCalendar(
         hijriMonth = 7,
         hijriMonthNames = mapOf(6 to "Jumada II", 7 to "Rajab"),
@@ -30,7 +36,7 @@ class ShareMonthTest {
 
     @Test
     fun `heading names the month being shared`() {
-        assertEquals("Rajab 1448", calendar().title())
+        assertEquals("Rajab 1448", calendar().title(monthNames))
     }
 
     @Test
@@ -48,7 +54,11 @@ class ShareMonthTest {
 
     @Test
     fun `text has the month, the app and its download link`() {
-        val text = calendar(day("December", 2026)).shareText()
+        val text = calendar(day("December", 2026)).shareText(
+            monthNames = monthNames,
+            gregorianMonthName = { it },
+            appDetails = "Islamic Calendar\nDownload: https://play.google.com/store/apps/details?id=com.reyaz.islamiccalendar"
+        )
 
         assertTrue(text, text.startsWith("Rajab 1448 (December 2026)"))
         assertTrue(text, text.contains("Islamic Calendar"))

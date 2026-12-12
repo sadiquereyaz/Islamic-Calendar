@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -48,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import com.reyaz.islamiccalendar.BuildConfig
 import com.reyaz.islamiccalendar.R
 import com.reyaz.islamiccalendar.data.remote.DeveloperPhotoLoader
+import com.reyaz.islamiccalendar.ui.text.hijriMonthNames
 import com.reyaz.islamiccalendar.utils.DEVELOPER_EMAIL
 import com.reyaz.islamiccalendar.utils.DEVELOPER_LINKEDIN
 import com.reyaz.islamiccalendar.utils.DEVELOPER_NAME
@@ -62,10 +64,10 @@ fun AboutScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = "About", fontWeight = FontWeight.Bold) },
+                title = { Text(text = stringResource(R.string.about), fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 }
             )
@@ -79,12 +81,12 @@ fun AboutScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            item { SectionTitle("About the developer") }
+            item { SectionTitle(stringResource(R.string.about_the_developer)) }
             item { DeveloperCard() }
-            item { SectionTitle("About the app", modifier = Modifier.padding(top = 12.dp)) }
+            item { SectionTitle(stringResource(R.string.about_the_app), modifier = Modifier.padding(top = 12.dp)) }
             item {
                 Text(
-                    text = APP_INTRO,
+                    text = stringResource(R.string.app_intro),
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.contentWidth()
                 )
@@ -93,7 +95,7 @@ fun AboutScreen(onBack: () -> Unit) {
             item { MonthsCard() }
             item {
                 Text(
-                    text = "App version ${BuildConfig.VERSION_NAME}",
+                    text = stringResource(R.string.app_version, BuildConfig.VERSION_NAME),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 16.dp)
@@ -137,7 +139,7 @@ private fun DeveloperCard(photoLoader: DeveloperPhotoLoader = koinInject()) {
             Image(
                 painter = photo?.let { BitmapPainter(it) }
                     ?: painterResource(R.drawable.developer_photo),
-                contentDescription = "Photo of $DEVELOPER_NAME",
+                contentDescription = stringResource(R.string.developer_photo_description, DEVELOPER_NAME),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(96.dp)
@@ -149,8 +151,8 @@ private fun DeveloperCard(photoLoader: DeveloperPhotoLoader = koinInject()) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 12.dp, bottom = 4.dp)
             )
-            ContactRow("Email", DEVELOPER_EMAIL) { context.emailDeveloper() }
-            ContactRow("LinkedIn", DEVELOPER_LINKEDIN.shortUrl()) {
+            ContactRow(stringResource(R.string.email), DEVELOPER_EMAIL) { context.emailDeveloper() }
+            ContactRow(stringResource(R.string.linkedin), DEVELOPER_LINKEDIN.shortUrl()) {
                 context.openLink(DEVELOPER_LINKEDIN)
             }
         }
@@ -185,7 +187,7 @@ private fun TopicCard(topic: Topic) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = topic.title,
+                text = stringResource(topic.title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.semantics { heading() }
@@ -193,12 +195,12 @@ private fun TopicCard(topic: Topic) {
             Spacer(Modifier.height(8.dp))
             topic.paragraphs.forEach { paragraph ->
                 Text(
-                    text = paragraph,
+                    text = stringResource(paragraph),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(bottom = 6.dp)
                 )
             }
-            topic.points.forEach { point -> Bullet(point) }
+            topic.points.forEach { point -> Bullet(stringResource(point)) }
         }
     }
 }
@@ -222,13 +224,13 @@ private fun MonthsCard() {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "The twelve months",
+                text = stringResource(R.string.twelve_months),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.semantics { heading() }
             )
             Spacer(Modifier.height(8.dp))
-            HIJRI_MONTHS.forEachIndexed { index, month ->
+            hijriMonthNames().forEachIndexed { index, name ->
                 if (index > 0) HorizontalDivider()
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -243,10 +245,10 @@ private fun MonthsCard() {
                         modifier = Modifier.width(28.dp)
                     )
                     Column {
-                        Text(text = month.name, style = MaterialTheme.typography.bodyLarge)
-                        month.note?.let {
+                        Text(text = name, style = MaterialTheme.typography.bodyLarge)
+                        HIJRI_MONTH_NOTES[index]?.let {
                             Text(
-                                text = it,
+                                text = stringResource(it),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

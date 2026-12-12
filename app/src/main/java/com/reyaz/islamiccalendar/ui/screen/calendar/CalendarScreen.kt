@@ -26,6 +26,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.reyaz.islamiccalendar.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.reyaz.islamiccalendar.ui.components.IslamicCalendarTopAppBar
@@ -120,7 +122,7 @@ fun CalendarScreen(
                                 modifier = snapshot.titleModifier
                             )
                         } else {
-                            Text(text = "Islamic Calendar", fontWeight = FontWeight.Bold)
+                            Text(text = stringResource(R.string.app_name), fontWeight = FontWeight.Bold)
                         }
                     },
                     hijriAdjustment = hijriAdjustment,
@@ -155,7 +157,7 @@ fun CalendarScreen(
                                 .heightIn(min = PLACEHOLDER_MIN_HEIGHT)
                         ) {
                             CircularProgressIndicator(modifier = Modifier.size(32.dp))
-                            Text(text = "Loading...", modifier = Modifier.padding(top = 16.dp))
+                            Text(text = stringResource(R.string.loading), modifier = Modifier.padding(top = 16.dp))
                         }
                     }
 
@@ -189,15 +191,16 @@ fun CalendarScreen(
                             verticalArrangement = Arrangement.Center,
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
+                            // The cause is technical; the user only needs to know to retry.
                             Text(
-                                text = uiState.message,
+                                text = stringResource(R.string.error_loading),
                                 modifier = Modifier.padding(16.dp),
                                 color = MaterialTheme.colorScheme.error
                             )
                             Button(
                                 onClick = { retry() }
                             ) {
-                                Text(text = "Retry")
+                                Text(text = stringResource(R.string.retry))
                             }
                         }
                     }

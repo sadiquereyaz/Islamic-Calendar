@@ -25,11 +25,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarUiState
+import com.reyaz.islamiccalendar.ui.text.hijriMonthNames
+import com.reyaz.islamiccalendar.ui.text.rememberGregorianMonthNamer
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -51,6 +55,10 @@ fun MonthPagerTitle(
     modifier: Modifier = Modifier
 ) {
     val months by remember(pagerState) { derivedStateOf { pagerState.visibleMonths() } }
+    val monthNames = hijriMonthNames()
+    val gregorianMonthName = rememberGregorianMonthNamer()
+    // Later months come in from the left in a right-to-left language.
+    val towardsLater = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1f else -1f
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val titleWidth = with(LocalDensity.current) { maxWidth.toPx() }
@@ -63,8 +71,14 @@ fun MonthPagerTitle(
                     key(month) {
                         // A neighbouring month's day can be selected without leaving this month.
                         val shownMonth = uiState.loaded(month)?.selectedMonthOrdinal ?: month
-                        Box(Modifier.wheel(radius) { pagerState.distanceTo(month) * 90f }) {
-                            HijriMonthName(uiState, shownMonth, nameWidth, radius)
+                        Box(Modifier.wheel(radius) { pagerState.distanceTo(month) * 90f * towardsLater }) {
+                            HijriMonthName(
+                                monthTitle = { uiState.hijriMonthYear(it, monthNames) },
+                                month = shownMonth,
+                                maxNameWidth = nameWidth,
+                                radius = radius,
+                                towardsLater = towardsLater
+                            )
                         }
                     }
                 }
@@ -77,14 +91,14 @@ fun MonthPagerTitle(
                 months.forEach { month ->
                     key(month) {
                         Text(
-                            text = uiState.loaded(month)?.selectedGregorianDate.orEmpty(),
+                            text = uiState.loaded(month)?.selectedGregorianDate(gregorianMonthName).orEmpty(),
                             fontSize = 16.sp,
                             maxLines = 1,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .graphicsLayer {
                                     val distance = pagerState.distanceTo(month)
-                                    translationX = distance * size.width
+                                    translationX = distance * size.width * towardsLater
                                     alpha = (1f - abs(distance)).coerceIn(0f, 1f)
                                 }
                         )
@@ -98,15 +112,16 @@ fun MonthPagerTitle(
 /** Turns the wheel on its own when picking a day changes the month without a drag. */
 @Composable
 private fun HijriMonthName(
-    uiState: CalendarUiState.Success,
+    monthTitle: (month: Int) -> String,
     month: Int,
     maxNameWidth: Float,
-    radius: Float
+    radius: Float,
+    towardsLater: Float
 ) {
     val textMeasurer = rememberTextMeasurer()
     val style = LocalTextStyle.current.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold)
     val transition = updateTransition(month, label = "selectedMonth")
-    val direction = with(transition.segment) { if (targetState >= initialState) 1 else -1 }
+    val direction = with(transition.segment) { if (targetState >= initialState) towardsLater else -towardsLater }
 
     transition.AnimatedContent(
         transitionSpec = {
@@ -125,7 +140,7 @@ private fun HijriMonthName(
                 EnterExitState.PostExit -> -90f * direction
             }
         }
-        val name = uiState.hijriMonthYear(shownMonth)
+        val name = monthTitle(shownMonth)
         // Shrinks a long name, so its year is never cut off.
         val fit = remember(name, style, maxNameWidth) {
             val width = textMeasurer.measure(name, style, maxLines = 1, softWrap = false).size.width

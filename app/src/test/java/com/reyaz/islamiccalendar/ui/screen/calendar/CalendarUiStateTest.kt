@@ -33,7 +33,8 @@ class CalendarUiStateTest {
         val state = MonthPage.Loaded(month(todayIndex = null))
 
         assertEquals(2, state.selectedIndex)
-        assertEquals("1 December 2026", state.selectedGregorianDate)
+        assertEquals("1 December 2026", state.selectedGregorianDate())
+        assertEquals("1 décembre 2026", state.selectedGregorianDate { "décembre" })
     }
 
     @Test
@@ -42,8 +43,9 @@ class CalendarUiStateTest {
         val padding = page.copy(selectedIndex = 0)
         val state = CalendarUiState.Success(page.monthOrdinal, mapOf(page.monthOrdinal to padding))
 
-        assertEquals("Rajab 1448", state.hijriMonthYear(page.selectedMonthOrdinal))
-        assertEquals("Jumada II 1448", state.hijriMonthYear(padding.selectedMonthOrdinal))
+        val names = (1..12).map { "M$it" }
+        assertEquals("M7 1448", state.hijriMonthYear(page.selectedMonthOrdinal, names))
+        assertEquals("M6 1448", state.hijriMonthYear(padding.selectedMonthOrdinal, names))
         assertEquals("the grid stays on its month", page.monthOrdinal, padding.monthOrdinal)
     }
 

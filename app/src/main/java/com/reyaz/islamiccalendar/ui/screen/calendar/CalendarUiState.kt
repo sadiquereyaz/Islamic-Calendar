@@ -16,13 +16,10 @@ sealed class CalendarUiState {
 
         fun loaded(month: Int): MonthPage.Loaded? = months[month] as? MonthPage.Loaded
 
-        /** For example "Rajab 1448". Neighbouring months supply the name while one loads. */
-        fun hijriMonthYear(month: Int): String {
+        /** For example "Rajab 1448". [monthNames] are the twelve names, Muharram first. */
+        fun hijriMonthYear(month: Int, monthNames: List<String>): String {
             val (number, year) = hijriMonthFromOrdinal(month)
-            val name = months.values.firstNotNullOfOrNull {
-                (it as? MonthPage.Loaded)?.data?.hijriMonthNames?.get(number)
-            }
-            return "${name.orEmpty()} $year".trim()
+            return "${monthNames.getOrNull(number - 1).orEmpty()} $year".trim()
         }
     }
 
@@ -47,8 +44,9 @@ sealed class MonthPage {
         val selectedMonthOrdinal: Int
             get() = selectedDay?.let { hijriMonthOrdinal(it.hijriMonth, it.hijriYear) } ?: monthOrdinal
 
-        val selectedGregorianDate: String?
-            get() = selectedDay?.let { "${it.gregorianDate} ${it.gregorianMonthName} ${it.gregorianYear}" }
+        /** For example "1 December 2026", with the month named by [monthName]. */
+        fun selectedGregorianDate(monthName: (String) -> String = { it }): String? =
+            selectedDay?.let { "${it.gregorianDate} ${monthName(it.gregorianMonthName)} ${it.gregorianYear}" }
 
         val selectedHolidayList: List<String>
             get() = selectedDay?.holidays.orEmpty()

@@ -2,7 +2,7 @@ package com.reyaz.islamiccalendar
 
 import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -22,7 +22,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.reyaz.islamiccalendar.ui.navigation.IslamicCalendarApp
 import com.reyaz.islamiccalendar.ui.theme.IslamicCalendarTheme
 
-class MainActivity : ComponentActivity() {
+// AppCompatActivity applies the in-app language chosen with AppCompatDelegate.
+class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 

@@ -20,7 +20,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import com.reyaz.islamiccalendar.R
+import com.reyaz.islamiccalendar.ui.text.holidayName
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -30,7 +33,7 @@ fun HolidayContent(modifier: Modifier, holidayList: List<String>) {
 //        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
     ) {
         Text(
-            text = "Holiday",
+            text = stringResource(R.string.holiday),
             fontWeight = FontWeight.Light,
             modifier = Modifier
                 .fillMaxWidth()
@@ -69,7 +72,7 @@ fun HolidayContent(modifier: Modifier, holidayList: List<String>) {
                             modifier = Modifier
                                 .padding(horizontal = 8.dp),
                             fontWeight = FontWeight.Medium,
-                            text = holiday,
+                            text = holidayName(holiday),
 //                        color = color
                         )
                     }

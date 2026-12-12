@@ -50,6 +50,8 @@ dependencies {
 
 
     implementation(libs.androidx.core.ktx)
+    // Per-app language, stored for the user on Android 12 and older
+    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))

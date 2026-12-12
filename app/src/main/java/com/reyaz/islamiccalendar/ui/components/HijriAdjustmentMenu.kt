@@ -19,10 +19,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.reyaz.islamiccalendar.R
+import kotlin.math.abs
 
 private val ADJUSTMENT_OPTIONS = listOf(-2, -1, 0, 1, 2)
 
@@ -38,17 +42,16 @@ fun HijriAdjustmentMenu(
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     val isAdjusted = currentAdjustment != 0
+    val currentLabel = adjustmentLabel(currentAdjustment)
+    val description = stringResource(R.string.hijri_adjustment_description, currentLabel)
 
     Box(modifier = modifier) {
         AssistChip(
             onClick = { expanded = true },
             label = {
                 Text(
-                    text = if (isAdjusted) adjustmentLabel(currentAdjustment) else "Adjust",
-                    modifier = Modifier.semantics {
-                        contentDescription =
-                            "Hijri date adjustment: ${adjustmentLabel(currentAdjustment)}"
-                    }
+                    text = if (isAdjusted) currentLabel else stringResource(R.string.adjust),
+                    modifier = Modifier.semantics { contentDescription = description }
                 )
             },
             trailingIcon = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null) },
@@ -62,7 +65,7 @@ fun HijriAdjustmentMenu(
         )
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             Text(
-                text = "Match local moon sighting",
+                text = stringResource(R.string.match_local_moon_sighting),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
@@ -85,10 +88,14 @@ fun HijriAdjustmentMenu(
     }
 }
 
-internal fun adjustmentLabel(days: Int): String = when {
-    days == 0 -> "No adjustment"
-    days == 1 -> "+1 day"
-    days == -1 -> "-1 day"
-    days > 0 -> "+$days days"
-    else -> "$days days"
-}
+@Composable
+private fun adjustmentLabel(days: Int): String =
+    if (days == 0) {
+        stringResource(R.string.no_adjustment)
+    } else {
+        pluralStringResource(R.plurals.adjustment_days, abs(days), signedDays(days))
+    }
+
+/** "+2" or "-1". Built here, not by the formatter, so digits stay as they are on the calendar. */
+internal fun signedDays(days: Int): String = if (days > 0) "+$days" else "$days"
+

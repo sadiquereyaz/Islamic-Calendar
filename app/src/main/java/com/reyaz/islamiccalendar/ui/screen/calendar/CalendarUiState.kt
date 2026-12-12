@@ -1,6 +1,8 @@
 package com.reyaz.islamiccalendar.ui.screen.calendar
 
+import com.reyaz.islamiccalendar.domain.model.CalDate
 import com.reyaz.islamiccalendar.domain.model.CompleteCalendar
+
 sealed class CalendarUiState {
     data object Loading : CalendarUiState()
 
@@ -17,8 +19,20 @@ sealed class CalendarUiState {
         val monthOrdinal: Int
             get() = data.hijriYear * 12 + data.hijriMonth
 
-        val currCalHijriMonthYear: String
-            get() = "${data.hijriMonthName} ${data.hijriYear}"
+        private val selectedDay: CalDate?
+            get() = selectedIndex?.let { data.dateList[it] }
+
+        /** Hijri month of the selected day, which for a padding day is a neighbouring month. */
+        val selectedHijriMonthYear: String
+            get() {
+                val month = selectedDay?.hijriMonth ?: data.hijriMonth
+                val year = selectedDay?.hijriYear ?: data.hijriYear
+                return "${data.hijriMonthNames[month].orEmpty()} $year"
+            }
+
+        /** Like [monthOrdinal], for the selected day's own month. */
+        val selectedMonthOrdinal: Int
+            get() = selectedDay?.let { it.hijriYear * 12 + it.hijriMonth } ?: monthOrdinal
 
         val selectedGregorianDate: String?
             get() {

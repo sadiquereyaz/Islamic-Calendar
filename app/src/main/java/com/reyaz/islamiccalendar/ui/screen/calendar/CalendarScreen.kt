@@ -58,9 +58,9 @@ fun CalendarScreen(
     val lastMonthOrdinal = rememberSaveable { mutableIntStateOf(0) }
 
     if (uiState is CalendarUiState.Success) {
-        lastTitle.value = uiState.currCalHijriMonthYear
+        lastTitle.value = uiState.selectedHijriMonthYear
         lastSubtitle.value = uiState.selectedGregorianDate
-        lastMonthOrdinal.intValue = uiState.monthOrdinal
+        lastMonthOrdinal.intValue = uiState.selectedMonthOrdinal
     }
 
     // Wait for a calendar, so there is something to swipe.

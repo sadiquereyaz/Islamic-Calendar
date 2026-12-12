@@ -5,8 +5,11 @@ import com.reyaz.islamiccalendar.data.remote.dto.HijriCalendarWithGeorgianDto
 import com.reyaz.islamiccalendar.domain.model.CalDate
 
 fun CalDateEntity.toEntity(isIncluded: Boolean): CalDate {
+    val (hijriDay, hijriMonth, hijriYear) = this.hijriDate.split("-").map { it.toInt() }
     return CalDate(
-        hijriDate = this.hijriDate.take(2).toInt(),
+        hijriDate = hijriDay,
+        hijriMonth = hijriMonth,
+        hijriYear = hijriYear,
 //        weekday = this.hijriDate,
         weekday = this.weekday,
         holidays = this.holidays,

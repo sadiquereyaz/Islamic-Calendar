@@ -107,7 +107,8 @@ class CalendarRepositoryImpl(
                 Result.success(
                     CompleteCalendar(
                         hijriMonth = targetMonth,
-                        hijriMonthName = localCurrentDates.month.monthName,
+                        hijriMonthNames = listOf(localLeadingDates, localCurrentDates, localTrailingDates)
+                            .associate { it.month.month to it.month.monthName },
 //                        hijriYear = localCurrentDates.month.year,
                         hijriYear = targetYear,
                         dateList = calendarGrid,

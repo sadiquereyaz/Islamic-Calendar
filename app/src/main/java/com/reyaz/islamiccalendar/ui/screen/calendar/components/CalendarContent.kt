@@ -20,9 +20,9 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -291,18 +291,13 @@ private fun MonthNavigationRow(
             )
         }
         if (showTodayButton) {
-            TextButton(
+            OutlinedButton(
                 onClick = onTodayClick,
                 modifier = Modifier.graphicsLayer {
                     alpha = abs(pagerState.distanceTo(todayMonth)).coerceAtMost(1f)
                 }
             ) {
-                Icon(
-                    imageVector = Icons.Filled.DateRange,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
-                )
-                Text(text = "Today", modifier = Modifier.padding(start = 8.dp))
+                Text(text = "Today")
             }
         }
         FilledTonalIconButton(onClick = { changeMonth(1) }) {

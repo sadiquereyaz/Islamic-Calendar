@@ -6,7 +6,9 @@ sealed class CalendarUiState {
 
     data class Success(
         val data: CompleteCalendar,
-        val selectedIndex: Int? = data.currentHijriMonthDayIndex,
+        /** A newly opened month selects today, or its first day when today is in another month. */
+        val selectedIndex: Int? = data.currentHijriMonthDayIndex
+            ?: data.dateList.indexOfFirst { it.isIncluded }.takeIf { it != -1 },
         /** Another month is being loaded; this one stays on screen until it is ready. */
         val isLoadingMonth: Boolean = false
     ) : CalendarUiState() {

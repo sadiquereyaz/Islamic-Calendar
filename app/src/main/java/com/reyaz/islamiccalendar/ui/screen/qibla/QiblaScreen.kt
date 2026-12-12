@@ -56,8 +56,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.batoulapps.adhan.Coordinates
-import com.batoulapps.adhan.Qibla
+import com.reyaz.islamiccalendar.data.prayer.QiblaDirection
 import com.reyaz.islamiccalendar.R
 import com.reyaz.islamiccalendar.ui.screen.prayer.LocationPermissionRequest
 import com.reyaz.islamiccalendar.ui.screen.prayer.LocationStateMessage
@@ -146,7 +145,7 @@ private fun CompassContent(mode: CompassMode, latitude: Double?, longitude: Doub
     }
     val qibla = remember(latitude, longitude) {
         if (latitude == null || longitude == null) null
-        else Qibla(Coordinates(latitude, longitude)).direction.toFloat()
+        else QiblaDirection.from(latitude, longitude).toFloat()
     }
     val distanceKm = remember(latitude, longitude) {
         if (latitude == null || longitude == null) null

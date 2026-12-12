@@ -116,6 +116,4 @@ dependencies {
 
     implementation(libs.kotlinx.serialization.json)
 
-    // Prayer times, calculated on the device
-    implementation(libs.adhan)
 }

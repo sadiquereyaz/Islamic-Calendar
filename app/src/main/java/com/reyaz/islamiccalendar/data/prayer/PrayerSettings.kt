@@ -1,21 +1,26 @@
 package com.reyaz.islamiccalendar.data.prayer
 
-import com.batoulapps.adhan.CalculationMethod
-import com.batoulapps.adhan.Madhab
-
-/** How Fajr and Isha are calculated. [AUTO] picks the one used in the user's country. */
-enum class PrayerMethod(val adhan: CalculationMethod?) {
-    AUTO(null),
-    KARACHI(CalculationMethod.KARACHI),
-    MUSLIM_WORLD_LEAGUE(CalculationMethod.MUSLIM_WORLD_LEAGUE),
-    UMM_AL_QURA(CalculationMethod.UMM_AL_QURA),
-    EGYPTIAN(CalculationMethod.EGYPTIAN),
-    NORTH_AMERICA(CalculationMethod.NORTH_AMERICA),
-    MOON_SIGHTING_COMMITTEE(CalculationMethod.MOON_SIGHTING_COMMITTEE),
-    DUBAI(CalculationMethod.DUBAI),
-    KUWAIT(CalculationMethod.KUWAIT),
-    QATAR(CalculationMethod.QATAR),
-    SINGAPORE(CalculationMethod.SINGAPORE);
+/**
+ * How Fajr and Isha are calculated: the sun's angle below the horizon at dawn and at nightfall,
+ * or for Isha a fixed time after Maghrib. [AUTO] picks the one used in the user's country.
+ */
+enum class PrayerMethod(
+    val fajrAngle: Double,
+    val ishaAngle: Double,
+    /** Minutes after Maghrib, used instead of [ishaAngle] when above 0. */
+    val ishaIntervalMinutes: Int = 0
+) {
+    AUTO(Double.NaN, Double.NaN),
+    KARACHI(18.0, 18.0),
+    MUSLIM_WORLD_LEAGUE(18.0, 17.0),
+    UMM_AL_QURA(18.5, 0.0, ishaIntervalMinutes = 90),
+    EGYPTIAN(19.5, 17.5),
+    NORTH_AMERICA(15.0, 15.0),
+    MOON_SIGHTING_COMMITTEE(18.0, 18.0),
+    DUBAI(18.2, 18.2),
+    KUWAIT(18.0, 17.5),
+    QATAR(18.0, 0.0, ishaIntervalMinutes = 90),
+    SINGAPORE(20.0, 18.0);
 
     /** This method, or the one for [countryCode] when it is [AUTO]. Never [AUTO]. */
     fun resolve(countryCode: String): PrayerMethod =
@@ -26,11 +31,11 @@ enum class PrayerMethod(val adhan: CalculationMethod?) {
     }
 }
 
-/** Decides when Asr begins. Hanafi waits until a shadow is twice an object's length. */
-enum class AsrMadhab(val adhan: Madhab?) {
-    AUTO(null),
-    HANAFI(Madhab.HANAFI),
-    SHAFI(Madhab.SHAFI);
+/** Decides when Asr begins: when a shadow is [shadowFactor] times an object's length, plus its noon shadow. */
+enum class AsrMadhab(val shadowFactor: Int) {
+    AUTO(0),
+    HANAFI(2),
+    SHAFI(1);
 
     fun resolve(countryCode: String): AsrMadhab =
         if (this != AUTO) this else RegionDefaults.madhab(countryCode)

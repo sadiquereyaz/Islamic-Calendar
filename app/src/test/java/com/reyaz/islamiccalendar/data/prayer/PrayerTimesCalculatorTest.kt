@@ -70,6 +70,12 @@ class PrayerTimesCalculatorTest {
         assertEquals(PrayerMethod.QATAR, PrayerMethod.QATAR.resolve("IN"))
     }
 
+    @Test
+    fun qiblaFromDelhiIsWestSouthWest() {
+        assertEquals(266.6, QiblaDirection.from(28.61, 77.21), 0.1)
+        assertEquals(58.5, QiblaDirection.from(40.7128, -74.0060), 0.5)
+    }
+
     private fun assertNear(prefix: String, actual: String) =
         assertTrue("Expected $prefix*, was $actual", actual.startsWith(prefix))
 }

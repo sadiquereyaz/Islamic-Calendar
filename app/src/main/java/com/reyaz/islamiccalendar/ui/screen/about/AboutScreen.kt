@@ -1,0 +1,259 @@
+package com.reyaz.islamiccalendar.ui.screen.about
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.reyaz.islamiccalendar.BuildConfig
+import com.reyaz.islamiccalendar.R
+import com.reyaz.islamiccalendar.data.remote.DeveloperPhotoLoader
+import com.reyaz.islamiccalendar.utils.DEVELOPER_EMAIL
+import com.reyaz.islamiccalendar.utils.DEVELOPER_LINKEDIN
+import com.reyaz.islamiccalendar.utils.DEVELOPER_NAME
+import com.reyaz.islamiccalendar.utils.emailDeveloper
+import com.reyaz.islamiccalendar.utils.openLink
+import org.koin.compose.koinInject
+
+/** About screen: the developer first, then what the Islamic (Hijri) calendar is. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AboutScreen(onBack: () -> Unit) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(text = "About", fontWeight = FontWeight.Bold) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                }
+            )
+        }
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            item { SectionTitle("About the developer") }
+            item { DeveloperCard() }
+            item { SectionTitle("About the app", modifier = Modifier.padding(top = 12.dp)) }
+            item {
+                Text(
+                    text = APP_INTRO,
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.contentWidth()
+                )
+            }
+            items(HIJRI_TOPICS.size) { index -> TopicCard(HIJRI_TOPICS[index]) }
+            item { MonthsCard() }
+            item {
+                Text(
+                    text = "App version ${BuildConfig.VERSION_NAME}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 16.dp)
+                )
+            }
+        }
+    }
+}
+
+/** Keeps long text readable on tablets and in landscape. */
+private fun Modifier.contentWidth(): Modifier = widthIn(max = 600.dp).fillMaxWidth()
+
+@Composable
+private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleLarge,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = modifier
+            .contentWidth()
+            .semantics { heading() }
+    )
+}
+
+@Composable
+private fun DeveloperCard(photoLoader: DeveloperPhotoLoader = koinInject()) {
+    val context = LocalContext.current
+    // Null until a photo is loaded, and offline on a first visit: the bundled one shows instead.
+    val photo by produceState<ImageBitmap?>(initialValue = null, photoLoader) {
+        photoLoader.cached()?.let { value = it.asImageBitmap() }
+        photoLoader.latest()?.let { value = it.asImageBitmap() }
+    }
+    Card(modifier = Modifier.contentWidth()) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+        ) {
+            Image(
+                painter = photo?.let { BitmapPainter(it) }
+                    ?: painterResource(R.drawable.developer_photo),
+                contentDescription = "Photo of $DEVELOPER_NAME",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(96.dp)
+                    .clip(CircleShape)
+            )
+            Text(
+                text = DEVELOPER_NAME,
+                style = MaterialTheme.typography.titleLarge,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 12.dp, bottom = 4.dp)
+            )
+            ContactRow("Email", DEVELOPER_EMAIL) { context.emailDeveloper() }
+            ContactRow("LinkedIn", DEVELOPER_LINKEDIN.shortUrl()) {
+                context.openLink(DEVELOPER_LINKEDIN)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ContactRow(label: String, value: String, onClick: () -> Unit) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.small)
+            .clickable(onClick = onClick)
+            .padding(8.dp)
+    ) {
+        Text(text = label, style = MaterialTheme.typography.labelMedium)
+        Text(text = value, color = MaterialTheme.colorScheme.primary)
+    }
+}
+
+private fun String.shortUrl(): String =
+    removePrefix("https://").removePrefix("www.").trimEnd('/')
+
+@Composable
+private fun TopicCard(topic: Topic) {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        ),
+        modifier = Modifier.contentWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = topic.title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.semantics { heading() }
+            )
+            Spacer(Modifier.height(8.dp))
+            topic.paragraphs.forEach { paragraph ->
+                Text(
+                    text = paragraph,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(bottom = 6.dp)
+                )
+            }
+            topic.points.forEach { point -> Bullet(point) }
+        }
+    }
+}
+
+@Composable
+private fun Bullet(text: String) {
+    Row(modifier = Modifier.padding(bottom = 4.dp)) {
+        Text(text = "•", style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.width(8.dp))
+        Text(text = text, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun MonthsCard() {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        ),
+        modifier = Modifier.contentWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = "The twelve months",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.semantics { heading() }
+            )
+            Spacer(Modifier.height(8.dp))
+            HIJRI_MONTHS.forEachIndexed { index, month ->
+                if (index > 0) HorizontalDivider()
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 8.dp)
+                ) {
+                    Text(
+                        text = "${index + 1}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.width(28.dp)
+                    )
+                    Column {
+                        Text(text = month.name, style = MaterialTheme.typography.bodyLarge)
+                        month.note?.let {
+                            Text(
+                                text = it,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

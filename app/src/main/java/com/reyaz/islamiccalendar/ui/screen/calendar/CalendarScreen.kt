@@ -61,7 +61,8 @@ fun CalendarScreen(
     hijriAdjustment: Int = 0,
     onHijriAdjustmentChange: (Int) -> Unit = {},
     showSwipeHint: Boolean = false,
-    onSwipeHintDismiss: () -> Unit = {}
+    onSwipeHintDismiss: () -> Unit = {},
+    onAboutClick: () -> Unit = {}
 ) {
     // Only exists once there is a month to open on.
     val pagerState = (uiState as? CalendarUiState.Success)?.let { state ->
@@ -124,6 +125,7 @@ fun CalendarScreen(
                     },
                     hijriAdjustment = hijriAdjustment,
                     onHijriAdjustmentChange = onHijriAdjustmentChange,
+                    onAboutClick = onAboutClick,
                     onShareMonth = shownMonth?.let { month ->
                         {
                             scope.launch {

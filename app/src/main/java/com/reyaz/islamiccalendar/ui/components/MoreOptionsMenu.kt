@@ -3,7 +3,7 @@ package com.reyaz.islamiccalendar.ui.components
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.DropdownMenu
@@ -22,12 +22,14 @@ import com.reyaz.islamiccalendar.R
 import com.reyaz.islamiccalendar.utils.rateApp
 import com.reyaz.islamiccalendar.utils.shareApp
 
-/** Three dot menu. [onShareMonth] is null while there is no month to share. */
+/**
+ * Three dot menu. [onShareMonth] is null while there is no month to share.
+ * [onAboutClick] opens the About screen.
+ */
 @Composable
-fun MoreOptionsMenu(onShareMonth: (() -> Unit)?) {
+fun MoreOptionsMenu(onShareMonth: (() -> Unit)?, onAboutClick: () -> Unit) {
     val context = LocalContext.current
     var expanded by rememberSaveable { mutableStateOf(false) }
-    var showAbout by rememberSaveable { mutableStateOf(false) }
 
     Box {
         IconButton(onClick = { expanded = true }) {
@@ -60,15 +62,13 @@ fun MoreOptionsMenu(onShareMonth: (() -> Unit)?) {
                 }
             )
             DropdownMenuItem(
-                text = { Text(text = "About the developer") },
-                leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null) },
+                text = { Text(text = "About") },
+                leadingIcon = { Icon(Icons.Filled.Info, contentDescription = null) },
                 onClick = {
                     expanded = false
-                    showAbout = true
+                    onAboutClick()
                 }
             )
         }
     }
-
-    if (showAbout) AboutDeveloperDialog(onDismiss = { showAbout = false })
 }

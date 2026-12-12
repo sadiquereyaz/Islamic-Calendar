@@ -9,6 +9,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.reyaz.islamiccalendar.ui.screen.about.AboutScreen
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarScreen
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -47,8 +48,14 @@ fun IslamicCalendarApp(
                     showSwipeHint = showSwipeHint,
                     onSwipeHintDismiss = {
                         viewmodel.onSwipeHintDismissed()
+                    },
+                    onAboutClick = {
+                        navController.navigate(Route.About) { launchSingleTop = true }
                     }
                 )
+            }
+            composable<Route.About> {
+                AboutScreen(onBack = { navController.popBackStack() })
             }
         }
 

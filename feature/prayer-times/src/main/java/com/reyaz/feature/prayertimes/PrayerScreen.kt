@@ -4,6 +4,18 @@ import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.Canvas
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -103,6 +115,7 @@ fun PrayerScreen(
 ) {
     var date by rememberSaveable(stateSaver = PrayerDateSaver) { mutableStateOf(PrayerDate.today()) }
     Surface(color = MaterialTheme.colorScheme.background, modifier = modifier) {
+    Box {
     Column {
         CenterAlignedTopAppBar(
             title = { Text(text = stringResource(R.string.prayer_times), fontWeight = FontWeight.Bold) },
@@ -134,7 +147,25 @@ fun PrayerScreen(
 
                 else -> PrayerContent(date, settings, place, onReminderChange)
             }
+            // Room for the today button over the last card.
+            if (!date.isToday()) Spacer(modifier = Modifier.height(72.dp))
         }
+    }
+    AnimatedVisibility(
+        visible = !date.isToday(),
+        enter = scaleIn() + fadeIn(),
+        exit = scaleOut() + fadeOut(),
+        modifier = Modifier
+            .align(Alignment.BottomEnd)
+            .padding(contentPadding)
+            .padding(16.dp)
+    ) {
+        ExtendedFloatingActionButton(
+            onClick = { date = PrayerDate.today() },
+            icon = { Icon(Icons.Filled.DateRange, contentDescription = null) },
+            text = { Text(text = stringResource(R.string.back_to_today)) }
+        )
+    }
     }
     }
 }
@@ -160,20 +191,15 @@ private fun PrayerContent(
     val shown = remember(date, settings, place) {
         PrayerTimesCalculator.day(date, place.latitude, place.longitude, settings)
     }
-    val current = nearby.flatMap { it.windows }.firstOrNull { now in it }
-    val next = nearby.flatMap { it.windows }
-        .firstOrNull { it.slot in REMINDER_SLOTS && it.start.after(now) }
+    val all = nearby.flatMap { it.windows }
+    val current = all.firstOrNull { now in it }
+    val next = all.firstOrNull { it.slot in REMINDER_SLOTS && it.start.after(now) }
+    // Between sunrise and Zawal no window is running: the bar shows that gap instead.
+    val span = current?.let { it.start to it.end }
+        ?: (all.lastOrNull { !it.end.after(now) }?.end to all.firstOrNull { it.start.after(now) }?.start)
 
     val formatTime = rememberTimeFormatter()
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-    ) {
-        NowCard(current, now, Modifier.weight(1f).fillMaxHeight())
-        NextCard(next, now, formatTime, Modifier.weight(1f).fillMaxHeight())
-    }
+    NowCard(current = current, span = span, next = next, now = now, formatTime = formatTime)
     FastingCard(
         suhoor = formatTime(shown.window(PrayerSlot.FAJR).start),
         iftar = formatTime(shown.window(PrayerSlot.MAGHRIB).start)
@@ -276,89 +302,203 @@ private fun DateSwitcher(date: PrayerDate, hijriAdjustment: Int, onDateChange: (
             )
         }
     }
-    if (!date.isToday()) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth()) {
-            TextButton(onClick = { onDateChange(PrayerDate.today()) }) {
-                Text(text = stringResource(R.string.back_to_today))
+}
+
+/**
+ * The prayer time running now, with a bar of how much of it has passed,
+ * and the next prayer underneath.
+ */
+@Composable
+private fun NowCard(
+    current: PrayerWindow?,
+    span: Pair<Date?, Date?>,
+    next: PrayerWindow?,
+    now: Date,
+    formatTime: (Date) -> String
+) {
+    val colors = MaterialTheme.colorScheme
+    val (start, end) = span
+    val progress = if (start != null && end != null && end.after(start)) {
+        ((now.time - start.time).toFloat() / (end.time - start.time)).coerceIn(0f, 1f)
+    } else {
+        0f
+    }
+    val animatedProgress by animateFloatAsState(targetValue = progress, animationSpec = tween(900), label = "progress")
+    val forbidden = current?.isForbidden == true
+    val background = Brush.linearGradient(
+        listOf(colors.primaryContainer, colors.secondaryContainer, colors.tertiaryContainer)
+    )
+    Surface(shape = CARD_SHAPE, color = Color.Transparent, contentColor = colors.onPrimaryContainer, modifier = Modifier.fillMaxWidth()) {
+        Box(modifier = Modifier.background(background)) {
+            Icon(
+                imageVector = PrayerIcons.Mosque,
+                contentDescription = null,
+                tint = colors.onPrimaryContainer.copy(alpha = 0.08f),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 12.dp, end = 12.dp)
+                    .size(112.dp)
+            )
+            Column(modifier = Modifier.padding(20.dp)) {
+                Text(
+                    text = stringResource(R.string.now_time_is),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.onPrimaryContainer.copy(alpha = 0.75f)
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = current?.slot?.label() ?: stringResource(R.string.nafl_time),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    StatusChip(
+                        text = when {
+                            current == null -> stringResource(R.string.nafl_time_detail)
+                            forbidden -> stringResource(R.string.no_salah_now)
+                            else -> stringResource(R.string.prayer_live)
+                        },
+                        warning = forbidden
+                    )
+                }
+                Spacer(modifier = Modifier.height(20.dp))
+                GradientProgressBar(progress = animatedProgress, warning = forbidden)
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = start?.let { leftToRight(formatTime(it)) }.orEmpty(),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onPrimaryContainer.copy(alpha = 0.75f)
+                    )
+                    Text(
+                        text = end?.let { stringResource(R.string.prayer_ends_in, formatDuration(it.time - now.time)) }.orEmpty(),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        text = end?.let { leftToRight(formatTime(it)) }.orEmpty(),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onPrimaryContainer.copy(alpha = 0.75f)
+                    )
+                }
+                if (next != null) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    NextPrayerRow(next, now, formatTime)
+                }
             }
         }
     }
 }
 
 @Composable
-private fun NowCard(current: PrayerWindow?, now: Date, modifier: Modifier) {
+private fun StatusChip(text: String, warning: Boolean) {
     val colors = MaterialTheme.colorScheme
-    HighlightCard(
-        label = stringResource(R.string.now_time_is),
-        title = current?.slot?.label() ?: stringResource(R.string.nafl_time),
-        value = if (current?.isForbidden == true) stringResource(R.string.no_salah_now) else stringResource(R.string.prayer_live),
-        detail = when {
-            current == null -> stringResource(R.string.nafl_time_detail)
-            else -> stringResource(R.string.prayer_ends_in, formatDuration(current.end.time - now.time))
-        },
-        container = colors.primary,
-        content = colors.onPrimary,
-        accent = colors.onPrimary,
-        modifier = modifier
-    )
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(if (warning) colors.errorContainer else colors.surface.copy(alpha = 0.55f))
+            .padding(horizontal = 10.dp, vertical = 4.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(7.dp)
+                .clip(CircleShape)
+                .background(if (warning) colors.error else colors.primary)
+        )
+        Spacer(modifier = Modifier.width(6.dp))
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = if (warning) colors.onErrorContainer else colors.onSurface,
+            maxLines = 1
+        )
+    }
 }
 
+/** A rounded bar whose filled part runs through a gradient, with a glowing dot at its tip. */
 @Composable
-private fun NextCard(next: PrayerWindow?, now: Date, formatTime: (Date) -> String, modifier: Modifier) {
+private fun GradientProgressBar(progress: Float, warning: Boolean) {
     val colors = MaterialTheme.colorScheme
-    HighlightCard(
-        label = stringResource(R.string.next_prayer_is),
-        title = next?.slot?.label().orEmpty(),
-        value = next?.let { leftToRight(formatTime(it.start)) }.orEmpty(),
-        detail = next?.let { stringResource(R.string.prayer_starts_in, formatDuration(it.start.time - now.time)) }.orEmpty(),
-        container = colors.primaryContainer,
-        content = colors.onPrimaryContainer,
-        accent = colors.primary,
-        modifier = modifier
-    )
-}
-
-@Composable
-private fun HighlightCard(
-    label: String,
-    title: String,
-    value: String,
-    detail: String,
-    container: Color,
-    content: Color,
-    accent: Color,
-    modifier: Modifier
-) {
-    Surface(shape = CARD_SHAPE, color = container, contentColor = content, modifier = modifier) {
-        Box {
-            Icon(
-                imageVector = PrayerIcons.Mosque,
-                contentDescription = null,
-                tint = content.copy(alpha = 0.12f),
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = 8.dp, bottom = 8.dp)
-                    .size(88.dp)
+    val fill = if (warning) listOf(colors.tertiary, colors.error) else listOf(colors.tertiary, colors.primary)
+    val track = colors.onPrimaryContainer.copy(alpha = 0.12f)
+    val glow = fill.last()
+    Canvas(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(14.dp)
+    ) {
+        val barHeight = 8.dp.toPx()
+        val top = (size.height - barHeight) / 2
+        val radius = CornerRadius(barHeight / 2)
+        drawRoundRect(color = track, topLeft = Offset(0f, top), size = Size(size.width, barHeight), cornerRadius = radius)
+        val filled = size.width * progress
+        if (filled > 0f) {
+            drawRoundRect(
+                brush = Brush.horizontalGradient(fill, startX = 0f, endX = size.width),
+                topLeft = Offset(0f, top),
+                size = Size(filled.coerceAtLeast(barHeight), barHeight),
+                cornerRadius = radius
             )
-            Column(modifier = Modifier.padding(18.dp)) {
-                Text(text = label, style = MaterialTheme.typography.bodyMedium, color = content.copy(alpha = 0.8f))
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = accent,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(modifier = Modifier.height(32.dp))
-                Text(
-                    text = value,
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1
-                )
-                Text(text = detail, style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = 0.8f))
-            }
+            val tip = Offset(filled.coerceIn(size.height / 2, size.width - size.height / 2), size.height / 2)
+            drawCircle(color = glow.copy(alpha = 0.3f), radius = size.height / 2, center = tip)
+            drawCircle(color = Color.White, radius = barHeight / 2 - 1.dp.toPx(), center = tip)
+        }
+    }
+}
+
+@Composable
+private fun NextPrayerRow(next: PrayerWindow, now: Date, formatTime: (Date) -> String) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(colors.surface.copy(alpha = 0.5f))
+            .padding(horizontal = 14.dp, vertical = 12.dp)
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(Brush.linearGradient(listOf(colors.primary, colors.tertiary)))
+        ) {
+            Icon(next.slot.icon(), contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(22.dp))
+        }
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.next_prayer_is),
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.onSurfaceVariant
+            )
+            Text(
+                text = next.slot.label(),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.onSurface
+            )
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                text = leftToRight(formatTime(next.start)),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.primary
+            )
+            Text(
+                text = stringResource(R.string.prayer_starts_in, formatDuration(next.start.time - now.time)),
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.onSurfaceVariant
+            )
         }
     }
 }

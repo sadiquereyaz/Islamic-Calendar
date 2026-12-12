@@ -141,7 +141,7 @@ fun IslamicCalendarApp(
                         val date = day?.let { EventDate(it.year, it.month, it.day) }
                         val events by remember(date) { date?.let(eventsViewModel::eventsOn) ?: flowOf(emptyList()) }
                             .collectAsStateWithLifecycle(initialValue = emptyList())
-                        EventsSection(
+                        if (events.isNotEmpty()) EventsSection(
                             date = date,
                             events = events,
                             onEventClick = { event -> editing = event.date to event }

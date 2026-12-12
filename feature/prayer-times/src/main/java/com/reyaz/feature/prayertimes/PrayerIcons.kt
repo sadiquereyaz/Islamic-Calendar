@@ -143,4 +143,57 @@ object PrayerIcons {
             }
         }
     }
+
+    /** A crescent and a star above the horizon, for the dawn prayer. */
+    val Dawn: ImageVector by lazy {
+        icon("Dawn") {
+            path(fill = ink) {
+                // Crescent: an outer circle with an offset circle taken out.
+                moveTo(10.2f, 3.2f)
+                arcTo(7f, 7f, 0f, isMoreThanHalf = true, isPositiveArc = false, x1 = 16.8f, y1 = 14.2f)
+                arcTo(5.6f, 5.6f, 0f, isMoreThanHalf = false, isPositiveArc = true, x1 = 10.2f, y1 = 3.2f)
+                close()
+                // Four-point star
+                moveTo(18f, 3f)
+                lineTo(18.8f, 5.2f)
+                lineTo(21f, 6f)
+                lineTo(18.8f, 6.8f)
+                lineTo(18f, 9f)
+                lineTo(17.2f, 6.8f)
+                lineTo(15f, 6f)
+                lineTo(17.2f, 5.2f)
+                close()
+            }
+            path(stroke = ink, strokeLineWidth = 1.8f, strokeLineCap = StrokeCap.Round) {
+                moveTo(3f, 18.5f)
+                lineTo(21f, 18.5f)
+                moveTo(7f, 21.5f)
+                lineTo(17f, 21.5f)
+            }
+        }
+    }
+
+    /** A steaming bowl, for the meal before dawn. */
+    val Bowl: ImageVector by lazy {
+        icon("Bowl") {
+            path(fill = ink) {
+                moveTo(2.5f, 12f)
+                lineTo(21.5f, 12f)
+                arcTo(9.5f, 8f, 0f, isMoreThanHalf = false, isPositiveArc = true, x1 = 2.5f, y1 = 12f)
+                close()
+                moveTo(8f, 20.5f)
+                lineTo(16f, 20.5f)
+                lineTo(16f, 22f)
+                lineTo(8f, 22f)
+                close()
+            }
+            path(stroke = ink, strokeLineWidth = 1.6f, strokeLineCap = StrokeCap.Round) {
+                for (x in listOf(8f, 12f, 16f)) {
+                    moveTo(x, 9.5f)
+                    curveTo(x - 1.5f, 8f, x + 1.5f, 6.5f, x, 5f)
+                    curveTo(x - 1.2f, 4f, x + 0.6f, 3f, x, 2.2f)
+                }
+            }
+        }
+    }
 }

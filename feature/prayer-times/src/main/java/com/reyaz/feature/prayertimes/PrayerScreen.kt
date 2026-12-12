@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -48,7 +49,6 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.rememberDatePickerState
@@ -61,7 +61,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -117,22 +116,13 @@ fun PrayerScreen(
     Surface(color = MaterialTheme.colorScheme.background, modifier = modifier) {
     Box {
     Column {
-        CenterAlignedTopAppBar(
-            title = { Text(text = stringResource(R.string.prayer_times), fontWeight = FontWeight.Bold) },
-            actions = {
-                if (onOpenSettings != null) {
-                    IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.prayer_time_settings))
-                    }
-                }
-            },
-            colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color.Transparent)
-        )
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
+                .statusBarsPadding()
+                .padding(top = 8.dp)
                 .padding(contentPadding)
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 16.dp)
@@ -145,7 +135,7 @@ fun PrayerScreen(
                     LocationStateMessage(location, permission, onRetryLocation)
                 }
 
-                else -> PrayerContent(date, settings, place, onReminderChange)
+                else -> PrayerContent(date, settings, place, onReminderChange, onOpenSettings)
             }
             // Room for the today button over the last card.
             if (!date.isToday()) Spacer(modifier = Modifier.height(72.dp))
@@ -175,7 +165,8 @@ private fun PrayerContent(
     date: PrayerDate,
     settings: PrayerSettingsState,
     place: SavedLocation,
-    onReminderChange: (PrayerSlot, Boolean) -> Unit
+    onReminderChange: (PrayerSlot, Boolean) -> Unit,
+    onOpenSettings: (() -> Unit)?
 ) {
     val now by produceState(initialValue = Date()) {
         while (true) {
@@ -209,7 +200,8 @@ private fun PrayerContent(
         settings = settings,
         now = now,
         formatTime = formatTime,
-        onReminderChange = onReminderChange
+        onReminderChange = onReminderChange,
+        onOpenSettings = onOpenSettings
     )
 }
 
@@ -512,7 +504,7 @@ private fun FastingCard(suhoor: String, iftar: String) {
                 .height(IntrinsicSize.Min)
                 .padding(vertical = 16.dp)
         ) {
-            FastingTime(PrayerIcons.Moon, stringResource(R.string.suhoor), suhoor, Modifier.weight(1f))
+            FastingTime(PrayerIcons.Bowl, stringResource(R.string.suhoor), suhoor, Modifier.weight(1f))
             VerticalDivider(modifier = Modifier.padding(vertical = 4.dp))
             FastingTime(PrayerIcons.Meal, stringResource(R.string.iftar), iftar, Modifier.weight(1f))
         }
@@ -549,7 +541,8 @@ private fun TimesCard(
     settings: PrayerSettingsState,
     now: Date,
     formatTime: (Date) -> String,
-    onReminderChange: (PrayerSlot, Boolean) -> Unit
+    onReminderChange: (PrayerSlot, Boolean) -> Unit,
+    onOpenSettings: (() -> Unit)?
 ) {
     val context = LocalContext.current
     var pendingSlot by remember { mutableStateOf<PrayerSlot?>(null) }
@@ -561,13 +554,27 @@ private fun TimesCard(
     }
     Surface(shape = CARD_SHAPE, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
         Column {
-            Column(modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)
+            ) {
+              Column(modifier = Modifier.weight(1f)) {
                 Text(text = stringResource(R.string.prayer_times), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(
                     text = "${settings.resolvedMethod.label()} · ${settings.resolvedMadhab.label()}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+              }
+              if (onOpenSettings != null) {
+                IconButton(onClick = onOpenSettings) {
+                    Icon(
+                        Icons.Filled.Settings,
+                        contentDescription = stringResource(R.string.prayer_time_settings),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+              }
             }
             Column(modifier = Modifier.padding(horizontal = 8.dp)) {
                 day.windows.forEach { window ->
@@ -684,7 +691,8 @@ private fun SunTime(label: String, icon: ImageVector, time: String, modifier: Mo
 }
 
 private fun PrayerSlot.icon(): ImageVector = when (this) {
-    PrayerSlot.FAJR, PrayerSlot.ISHA -> PrayerIcons.Moon
+    PrayerSlot.FAJR -> PrayerIcons.Dawn
+    PrayerSlot.ISHA -> PrayerIcons.Moon
     PrayerSlot.SUNRISE, PrayerSlot.MAGHRIB -> PrayerIcons.Horizon
     PrayerSlot.ZAWAL, PrayerSlot.DHUHR -> PrayerIcons.Sun
     PrayerSlot.ASR -> PrayerIcons.SunFilled

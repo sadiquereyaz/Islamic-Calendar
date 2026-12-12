@@ -19,10 +19,7 @@
         <item>SAB</item>
         <item>MIN</item>
     </string-array>
-
-    <string name="adjust">Sesuaikan</string>
     <string name="hijri_adjustment_description">Penyesuaian tanggal Hijriah: %1$s</string>
-    <string name="match_local_moon_sighting">Sesuaikan dengan rukyat hilal setempat</string>
     <string name="no_adjustment">Tanpa penyesuaian</string>
     <plurals name="adjustment_days">
         <item quantity="other">%1$s hari</item>
@@ -127,4 +124,7 @@
     <string name="hijri_adjustment_title">Penyesuaian tanggal Hijriah</string>
     <string name="hijri_adjustment_explanation">Tanggal hasil perhitungan bisa berbeda sehari dari rukyatul hilal yang diumumkan di tempat Anda. Geser tanggal Hijriah agar sesuai.</string>
     <string name="nav_prayer">Salat</string>
+    <string name="done">Selesai</string>
+    <string name="adjust_earlier">Satu hari lebih awal</string>
+    <string name="adjust_later">Satu hari lebih lambat</string>
 </resources>

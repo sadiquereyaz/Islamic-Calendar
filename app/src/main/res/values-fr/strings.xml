@@ -19,10 +19,7 @@
         <item>SAM</item>
         <item>DIM</item>
     </string-array>
-
-    <string name="adjust">Ajuster</string>
     <string name="hijri_adjustment_description">Ajustement de la date hégirienne : %1$s</string>
-    <string name="match_local_moon_sighting">Suivre l\'observation locale du croissant</string>
     <string name="no_adjustment">Aucun ajustement</string>
     <plurals name="adjustment_days">
         <item quantity="one">%1$s jour</item>
@@ -129,4 +126,7 @@
     <string name="hijri_adjustment_title">Ajustement de la date hégirienne</string>
     <string name="hijri_adjustment_explanation">Les dates calculées peuvent avoir un jour d\'écart avec l\'observation du croissant annoncée chez vous. Décalez les dates hégiriennes pour qu\'elles correspondent.</string>
     <string name="nav_prayer">Prière</string>
+    <string name="done">OK</string>
+    <string name="adjust_earlier">Un jour plus tôt</string>
+    <string name="adjust_later">Un jour plus tard</string>
 </resources>

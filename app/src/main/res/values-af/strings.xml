@@ -19,10 +19,7 @@
         <item>SA</item>
         <item>SO</item>
     </string-array>
-
-    <string name="adjust">Verstel</string>
     <string name="hijri_adjustment_description">Verstelling van die Hijri-datum: %1$s</string>
-    <string name="match_local_moon_sighting">Pas aan by plaaslike maansigting</string>
     <string name="no_adjustment">Geen verstelling nie</string>
     <plurals name="adjustment_days">
         <item quantity="one">%1$s dag</item>
@@ -128,4 +125,7 @@
     <string name="hijri_adjustment_title">Hijri-datum aanpassing</string>
     <string name="hijri_adjustment_explanation">Berekende datums kan \'n dag verskil van die maansig wat waar jy woon aangekondig word. Skuif die Hijri-datums sodat dit ooreenstem.</string>
     <string name="nav_prayer">Gebed</string>
+    <string name="done">Klaar</string>
+    <string name="adjust_earlier">Een dag vroeër</string>
+    <string name="adjust_later">Een dag later</string>
 </resources>

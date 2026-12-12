@@ -23,9 +23,7 @@
     </string-array>
 
     <!-- Hijri adjustment -->
-    <string name="adjust">Adjust</string>
     <string name="hijri_adjustment_description">Hijri date adjustment: %1$s</string>
-    <string name="match_local_moon_sighting">Match local moon sighting</string>
     <string name="no_adjustment">No adjustment</string>
     <!-- %1$s is the signed number of days, such as +1 or -2 -->
     <plurals name="adjustment_days">
@@ -140,4 +138,7 @@
     <string name="hijri_adjustment_title">Hijri date adjustment</string>
     <string name="hijri_adjustment_explanation">Calculated dates can be a day away from the moon sighting announced where you live. Shift the Hijri dates to match it.</string>
     <string name="nav_prayer">Prayer</string>
+    <string name="done">Done</string>
+    <string name="adjust_earlier">One day earlier</string>
+    <string name="adjust_later">One day later</string>
 </resources>

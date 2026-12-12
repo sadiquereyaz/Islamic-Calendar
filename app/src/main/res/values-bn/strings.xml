@@ -19,10 +19,7 @@
         <item>শনি</item>
         <item>রবি</item>
     </string-array>
-
-    <string name="adjust">সমন্বয়</string>
     <string name="hijri_adjustment_description">হিজরি তারিখ সমন্বয়: %1$s</string>
-    <string name="match_local_moon_sighting">স্থানীয় চাঁদ দেখার সাথে মেলান</string>
     <string name="no_adjustment">কোনো সমন্বয় নেই</string>
     <plurals name="adjustment_days">
         <item quantity="one">%1$s দিন</item>
@@ -128,4 +125,7 @@
     <string name="hijri_adjustment_title">হিজরি তারিখ সমন্বয়</string>
     <string name="hijri_adjustment_explanation">হিসাব করা তারিখ আপনার এলাকায় ঘোষিত চাঁদ দেখার সাথে এক দিন আগে-পিছে হতে পারে। মেলাতে হিজরি তারিখ সরিয়ে নিন।</string>
     <string name="nav_prayer">নামাজ</string>
+    <string name="done">হয়ে গেছে</string>
+    <string name="adjust_earlier">এক দিন আগে</string>
+    <string name="adjust_later">এক দিন পরে</string>
 </resources>

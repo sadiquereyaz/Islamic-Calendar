@@ -19,10 +19,7 @@
         <item>CMT</item>
         <item>PAZ</item>
     </string-array>
-
-    <string name="adjust">Ayarla</string>
     <string name="hijri_adjustment_description">Hicri tarih ayarı: %1$s</string>
-    <string name="match_local_moon_sighting">Yerel hilal gözlemine uydur</string>
     <string name="no_adjustment">Ayar yok</string>
     <plurals name="adjustment_days">
         <item quantity="one">%1$s gün</item>
@@ -128,4 +125,7 @@
     <string name="hijri_adjustment_title">Hicri tarih düzeltmesi</string>
     <string name="hijri_adjustment_explanation">Hesaplanan tarihler, bulunduğunuz yerde ilan edilen hilal gözleminden bir gün farklı olabilir. Eşleşmesi için Hicri tarihleri kaydırın.</string>
     <string name="nav_prayer">Namaz</string>
+    <string name="done">Tamam</string>
+    <string name="adjust_earlier">Bir gün önce</string>
+    <string name="adjust_later">Bir gün sonra</string>
 </resources>

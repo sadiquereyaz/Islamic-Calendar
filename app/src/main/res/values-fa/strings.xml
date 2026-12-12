@@ -19,10 +19,7 @@
         <item>ش</item>
         <item>ی</item>
     </string-array>
-
-    <string name="adjust">تنظیم</string>
     <string name="hijri_adjustment_description">تنظیم تاریخ قمری: %1$s</string>
-    <string name="match_local_moon_sighting">هماهنگ با رؤیت هلال در محل شما</string>
     <string name="no_adjustment">بدون تنظیم</string>
     <plurals name="adjustment_days">
         <item quantity="one">%1$s روز</item>
@@ -128,4 +125,7 @@
     <string name="hijri_adjustment_title">تنظیم تاریخ هجری</string>
     <string name="hijri_adjustment_explanation">تاریخ‌های محاسبه‌شده ممکن است یک روز با رؤیت هلالِ اعلام‌شده در محل شما فرق داشته باشند. تاریخ‌های هجری را جابه‌جا کنید تا مطابق شوند.</string>
     <string name="nav_prayer">نماز</string>
+    <string name="done">تمام</string>
+    <string name="adjust_earlier">یک روز زودتر</string>
+    <string name="adjust_later">یک روز دیرتر</string>
 </resources>

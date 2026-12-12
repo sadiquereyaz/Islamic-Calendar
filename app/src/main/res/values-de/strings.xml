@@ -19,10 +19,7 @@
         <item>SA</item>
         <item>SO</item>
     </string-array>
-
-    <string name="adjust">Anpassen</string>
     <string name="hijri_adjustment_description">Anpassung des Hidschra-Datums: %1$s</string>
-    <string name="match_local_moon_sighting">An die örtliche Mondsichtung anpassen</string>
     <string name="no_adjustment">Keine Anpassung</string>
     <plurals name="adjustment_days">
         <item quantity="one">%1$s Tag</item>
@@ -128,4 +125,7 @@
     <string name="hijri_adjustment_title">Hidschri-Datum anpassen</string>
     <string name="hijri_adjustment_explanation">Berechnete Daten können einen Tag von der Mondsichtung abweichen, die bei Ihnen verkündet wird. Verschieben Sie die Hidschri-Daten, damit sie übereinstimmen.</string>
     <string name="nav_prayer">Gebet</string>
+    <string name="done">Fertig</string>
+    <string name="adjust_earlier">Einen Tag früher</string>
+    <string name="adjust_later">Einen Tag später</string>
 </resources>

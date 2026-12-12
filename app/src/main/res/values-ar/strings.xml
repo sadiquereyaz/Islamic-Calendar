@@ -19,10 +19,7 @@
         <item>سبت</item>
         <item>أحد</item>
     </string-array>
-
-    <string name="adjust">تعديل</string>
     <string name="hijri_adjustment_description">تعديل التاريخ الهجري: %1$s</string>
-    <string name="match_local_moon_sighting">وافِق رؤية الهلال في بلدك</string>
     <string name="no_adjustment">بدون تعديل</string>
     <plurals name="adjustment_days">
         <item quantity="zero">%1$s يوم</item>
@@ -132,4 +129,7 @@
     <string name="hijri_adjustment_title">تعديل التاريخ الهجري</string>
     <string name="hijri_adjustment_explanation">قد تختلف التواريخ المحسوبة بيوم عن رؤية الهلال المعلنة في بلدك. حرّك التواريخ الهجرية لتطابقها.</string>
     <string name="nav_prayer">الصلاة</string>
+    <string name="done">تم</string>
+    <string name="adjust_earlier">يوم أبكر</string>
+    <string name="adjust_later">يوم أخر</string>
 </resources>

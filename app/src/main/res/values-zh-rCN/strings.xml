@@ -19,10 +19,7 @@
         <item>六</item>
         <item>日</item>
     </string-array>
-
-    <string name="adjust">调整</string>
     <string name="hijri_adjustment_description">伊斯兰历日期调整：%1$s</string>
-    <string name="match_local_moon_sighting">按当地见新月调整</string>
     <string name="no_adjustment">不调整</string>
     <plurals name="adjustment_days">
         <item quantity="other">%1$s 天</item>
@@ -127,4 +124,7 @@
     <string name="hijri_adjustment_title">伊斯兰历日期调整</string>
     <string name="hijri_adjustment_explanation">计算出的日期可能与您当地宣布的见月结果相差一天。可平移伊斯兰历日期使之一致。</string>
     <string name="nav_prayer">礼拜</string>
+    <string name="done">完成</string>
+    <string name="adjust_earlier">提前一天</string>
+    <string name="adjust_later">推后一天</string>
 </resources>

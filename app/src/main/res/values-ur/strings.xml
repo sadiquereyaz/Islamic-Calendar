@@ -19,10 +19,7 @@
         <item>ہفتہ</item>
         <item>اتوار</item>
     </string-array>
-
-    <string name="adjust">تبدیلی</string>
     <string name="hijri_adjustment_description">ہجری تاریخ میں تبدیلی: %1$s</string>
-    <string name="match_local_moon_sighting">مقامی رؤیتِ ہلال کے مطابق کریں</string>
     <string name="no_adjustment">کوئی تبدیلی نہیں</string>
     <plurals name="adjustment_days">
         <item quantity="one">%1$s دن</item>
@@ -128,4 +125,7 @@
     <string name="hijri_adjustment_title">ہجری تاریخ میں تبدیلی</string>
     <string name="hijri_adjustment_explanation">حساب سے نکالی گئی تاریخیں آپ کے علاقے میں اعلان کردہ رویتِ ہلال سے ایک دن آگے پیچھے ہو سکتی ہیں۔ انہیں ملانے کے لیے ہجری تاریخیں آگے پیچھے کریں۔</string>
     <string name="nav_prayer">نماز</string>
+    <string name="done">ہو گیا</string>
+    <string name="adjust_earlier">ایک دن پہلے</string>
+    <string name="adjust_later">ایک دن بعد</string>
 </resources>

@@ -19,10 +19,7 @@
         <item>SAB</item>
         <item>AHD</item>
     </string-array>
-
-    <string name="adjust">Laraskan</string>
     <string name="hijri_adjustment_description">Pelarasan tarikh Hijrah: %1$s</string>
-    <string name="match_local_moon_sighting">Ikut rukyah hilal tempatan</string>
     <string name="no_adjustment">Tiada pelarasan</string>
     <plurals name="adjustment_days">
         <item quantity="other">%1$s hari</item>
@@ -127,4 +124,7 @@
     <string name="hijri_adjustment_title">Pelarasan tarikh Hijrah</string>
     <string name="hijri_adjustment_explanation">Tarikh yang dikira boleh berbeza sehari daripada rukyah hilal yang diumumkan di tempat anda. Anjakkan tarikh Hijrah supaya sepadan.</string>
     <string name="nav_prayer">Solat</string>
+    <string name="done">Selesai</string>
+    <string name="adjust_earlier">Sehari lebih awal</string>
+    <string name="adjust_later">Sehari lebih lewat</string>
 </resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location">مقام</string>
+    <string name="location_permission_required">مقام کی اجازت درکار ہے</string>
+    <string name="location_permission_reason">نماز کے اوقات اور قبلہ آپ کے مقام پر منحصر ہیں۔ صرف آپ کا تقریبی مقام استعمال ہوتا ہے اور وہ آپ کے فون پر ہی رہتا ہے۔</string>
+    <string name="location_permission_denied">مقام کی اجازت نہیں دی گئی۔ نماز کے اوقات اور قبلہ دیکھنے کے لیے ایپ کی ترتیبات میں اجازت دیں۔</string>
+    <string name="allow_location">مقام کی اجازت دیں</string>
+    <string name="allow">اجازت دیں</string>
+    <string name="open_settings">ترتیبات کھولیں</string>
+    <string name="finding_location">آپ کا مقام تلاش کیا جا رہا ہے…</string>
+    <string name="location_off">مقام بند ہے</string>
+    <string name="location_off_reason">مقام آن کریں تاکہ آپ کی جگہ کے حساب سے اوقات نکالے جا سکیں۔</string>
+    <string name="turn_on_location">مقام آن کریں</string>
+    <string name="location_not_found">آپ کا مقام نہیں مل سکا</string>
+    <string name="location_approximate">تقریبی: %1$s</string>
+    <string name="update_location">مقام اپ ڈیٹ کریں</string>
+    <string name="location_retry">دوبارہ کوشش کریں</string>
+</resources>

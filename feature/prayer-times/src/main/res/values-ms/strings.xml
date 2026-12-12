@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_times">Waktu solat</string>
+    <string name="prayer_time_settings">Tetapan waktu solat</string>
+    <string name="prayer_fajr">Subuh</string>
+    <string name="prayer_sunrise">Syuruk</string>
+    <string name="prayer_zawal">Zawal</string>
+    <string name="prayer_dhuhr">Zohor</string>
+    <string name="prayer_asr">Asar</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isyak</string>
+    <string name="prayer_now">Sekarang</string>
+    <string name="prayer_forbidden">Tiada solat pada waktu ini</string>
+    <string name="asr_madhab">Waktu Asar (mazhab)</string>
+    <string name="madhab_hanafi">Hanafi</string>
+    <string name="madhab_hanafi_detail">Asar lewat, apabila bayang dua kali panjang objek</string>
+    <string name="madhab_shafi">Syafie, Maliki, Hanbali</string>
+    <string name="madhab_shafi_detail">Asar awal, apabila bayang sama panjang dengan objek</string>
+    <string name="calculation_method">Kaedah pengiraan</string>
+    <string name="automatic">Automatik (%1$s)</string>
+    <string name="method_karachi">Universiti Sains Islam, Karachi</string>
+    <string name="method_mwl">Liga Dunia Islam</string>
+    <string name="method_umm_al_qura">Umm al-Qura, Makkah</string>
+    <string name="method_egyptian">Pihak Berkuasa Ukur Am Mesir</string>
+    <string name="method_isna">Persatuan Islam Amerika Utara</string>
+    <string name="method_moonsighting">Jawatankuasa Rukyah Hilal</string>
+    <string name="method_dubai">Dubai</string>
+    <string name="method_kuwait">Kuwait</string>
+    <string name="method_qatar">Qatar</string>
+    <string name="method_singapore">Singapura</string>
+</resources>

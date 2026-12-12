@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Location -->
+    <string name="location">Location</string>
+    <string name="location_permission_required">Location permission required</string>
+    <string name="location_permission_reason">Prayer times and the Qibla depend on where you are. Only your approximate location is used, and it stays on your phone.</string>
+    <string name="location_permission_denied">Location permission was denied. Allow it in the app\'s settings to see prayer times and the Qibla.</string>
+    <string name="allow_location">Allow location</string>
+    <string name="allow">Allow</string>
+    <string name="open_settings">Open settings</string>
+    <string name="finding_location">Finding your location…</string>
+    <string name="location_off">Location is turned off</string>
+    <string name="location_off_reason">Turn on location so times can be calculated for where you are.</string>
+    <string name="turn_on_location">Turn on location</string>
+    <string name="location_not_found">Couldn\'t find your location</string>
+    <!-- %1$s is the coordinates, such as 28.61° N, 77.21° E -->
+    <string name="location_approximate">Approximate: %1$s</string>
+    <string name="update_location">Update location</string>
+    <string name="location_retry">Retry</string>
+</resources>

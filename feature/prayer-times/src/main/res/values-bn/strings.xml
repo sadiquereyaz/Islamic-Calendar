@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_times">নামাজের সময়</string>
+    <string name="prayer_time_settings">নামাজের সময়ের সেটিংস</string>
+    <string name="prayer_fajr">ফজর</string>
+    <string name="prayer_sunrise">সূর্যোদয়</string>
+    <string name="prayer_zawal">জাওয়াল</string>
+    <string name="prayer_dhuhr">যোহর</string>
+    <string name="prayer_asr">আসর</string>
+    <string name="prayer_maghrib">মাগরিব</string>
+    <string name="prayer_isha">এশা</string>
+    <string name="prayer_now">এখন</string>
+    <string name="prayer_forbidden">এই সময়ে নামাজ নেই</string>
+    <string name="asr_madhab">আসরের সময় (মাযহাব)</string>
+    <string name="madhab_hanafi">হানাফি</string>
+    <string name="madhab_hanafi_detail">দেরিতে আসর, যখন ছায়া বস্তুর দ্বিগুণ হয়</string>
+    <string name="madhab_shafi">শাফেয়ি, মালিকি, হাম্বলি</string>
+    <string name="madhab_shafi_detail">আগে আসর, যখন ছায়া বস্তুর সমান হয়</string>
+    <string name="calculation_method">হিসাবের পদ্ধতি</string>
+    <string name="automatic">স্বয়ংক্রিয় (%1$s)</string>
+    <string name="method_karachi">ইসলামিক বিজ্ঞান বিশ্ববিদ্যালয়, করাচি</string>
+    <string name="method_mwl">মুসলিম ওয়ার্ল্ড লীগ</string>
+    <string name="method_umm_al_qura">উম্মুল কুরা, মক্কা</string>
+    <string name="method_egyptian">মিশরীয় জেনারেল সার্ভে কর্তৃপক্ষ</string>
+    <string name="method_isna">ইসলামিক সোসাইটি অব নর্থ আমেরিকা</string>
+    <string name="method_moonsighting">চাঁদ দেখা কমিটি</string>
+    <string name="method_dubai">দুবাই</string>
+    <string name="method_kuwait">কুয়েত</string>
+    <string name="method_qatar">কাতার</string>
+    <string name="method_singapore">সিঙ্গাপুর</string>
+</resources>

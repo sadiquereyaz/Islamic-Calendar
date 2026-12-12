@@ -122,73 +122,9 @@
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">Takvim</string>
     <string name="settings">Ayarlar</string>
-    <string name="prayer_times">Namaz vakitleri</string>
-    <string name="prayer_time_settings">Namaz vakti ayarları</string>
-    <string name="prayer_fajr">Sabah</string>
-    <string name="prayer_sunrise">Güneş</string>
-    <string name="prayer_zawal">Zeval</string>
-    <string name="prayer_dhuhr">Öğle</string>
-    <string name="prayer_asr">İkindi</string>
-    <string name="prayer_maghrib">Akşam</string>
-    <string name="prayer_isha">Yatsı</string>
-    <string name="prayer_now">Şimdi</string>
-    <string name="prayer_forbidden">Bu vakitte namaz kılınmaz</string>
-    <string name="location">Konum</string>
-    <string name="location_permission_required">Konum izni gerekli</string>
-    <string name="location_permission_reason">Namaz vakitleri ve kıble bulunduğunuz yere bağlıdır. Yalnızca yaklaşık konumunuz kullanılır ve telefonunuzda kalır.</string>
-    <string name="location_permission_denied">Konum izni reddedildi. Namaz vakitlerini ve kıbleyi görmek için uygulama ayarlarından izin verin.</string>
-    <string name="allow_location">Konuma izin ver</string>
-    <string name="allow">İzin ver</string>
-    <string name="open_settings">Ayarları aç</string>
-    <string name="finding_location">Konumunuz bulunuyor…</string>
-    <string name="location_off">Konum kapalı</string>
-    <string name="location_off_reason">Vakitlerin bulunduğunuz yere göre hesaplanması için konumu açın.</string>
-    <string name="turn_on_location">Konumu aç</string>
-    <string name="location_not_found">Konumunuz bulunamadı</string>
-    <string name="location_approximate">Yaklaşık: %1$s</string>
-    <string name="update_location">Konumu güncelle</string>
     <string name="settings_section_prayer">Namaz vakitleri</string>
     <string name="settings_section_hijri">Hicri tarih</string>
     <string name="settings_section_general">Genel</string>
-    <string name="asr_madhab">İkindi vakti (mezhep)</string>
-    <string name="madhab_hanafi">Hanefi</string>
-    <string name="madhab_hanafi_detail">Geç ikindi: gölge, cismin iki katı olduğunda</string>
-    <string name="madhab_shafi">Şafii, Maliki, Hanbeli</string>
-    <string name="madhab_shafi_detail">Erken ikindi: gölge, cismin boyuna eşit olduğunda</string>
-    <string name="calculation_method">Hesaplama yöntemi</string>
-    <string name="automatic">Otomatik (%1$s)</string>
-    <string name="method_karachi">İslami İlimler Üniversitesi, Karaçi</string>
-    <string name="method_mwl">Dünya Müslüman Birliği</string>
-    <string name="method_umm_al_qura">Ümmü\'l-Kurâ, Mekke</string>
-    <string name="method_egyptian">Mısır Genel Harita Kurumu</string>
-    <string name="method_isna">Kuzey Amerika İslam Cemiyeti</string>
-    <string name="method_moonsighting">Hilal Gözlem Komitesi</string>
-    <string name="method_dubai">Dubai</string>
-    <string name="method_kuwait">Kuveyt</string>
-    <string name="method_qatar">Katar</string>
-    <string name="method_singapore">Singapur</string>
     <string name="hijri_adjustment_title">Hicri tarih düzeltmesi</string>
     <string name="hijri_adjustment_explanation">Hesaplanan tarihler, bulunduğunuz yerde ilan edilen hilal gözleminden bir gün farklı olabilir. Eşleşmesi için Hicri tarihleri kaydırın.</string>
-    <string name="qibla">Kıble</string>
-    <string name="compass">Pusula</string>
-    <string name="facing_qibla">Kıbleye dönüksünüz</string>
-    <string name="turn_right">Sağa %1$s dönün</string>
-    <string name="turn_left">Sola %1$s dönün</string>
-    <string name="qibla_direction">Kıble kuzeyden %1$s</string>
-    <string name="distance_to_makkah">Mekke\'ye %1$s km</string>
-    <string name="magnetic_north_note">Manyetik kuzey gösteriliyor. Gerçek kuzey için konuma izin verin.</string>
-    <string name="compass_tip">Telefonunuzu düz tutun, metal ve mıknatıslardan uzak.</string>
-    <string name="compass_calibrate">Pusulanın kalibre edilmesi gerekiyor. Telefonunuzu birkaç kez 8 şeklinde hareket ettirin.</string>
-    <string name="compass_starting">Pusula başlatılıyor…</string>
-    <string name="no_compass">Bu telefonda pusula sensörü yok.</string>
-    <string-array name="compass_points">
-        <item>K</item>
-        <item>KD</item>
-        <item>D</item>
-        <item>GD</item>
-        <item>G</item>
-        <item>GB</item>
-        <item>B</item>
-        <item>KB</item>
-    </string-array>
 </resources>

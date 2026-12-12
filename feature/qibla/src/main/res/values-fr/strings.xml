@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qibla">Qibla</string>
+    <string name="compass">Boussole</string>
+    <string name="facing_qibla">Vous faites face à la qibla</string>
+    <string name="turn_right">Tournez à droite de %1$s</string>
+    <string name="turn_left">Tournez à gauche de %1$s</string>
+    <string name="qibla_direction">La qibla est à %1$s du nord</string>
+    <string name="distance_to_makkah">%1$s km jusqu\'à La Mecque</string>
+    <string name="magnetic_north_note">Nord magnétique affiché. Autorisez la localisation pour le nord géographique.</string>
+    <string name="compass_tip">Tenez votre téléphone à plat, loin du métal et des aimants.</string>
+    <string name="compass_calibrate">La boussole doit être étalonnée. Faites quelques 8 avec votre téléphone.</string>
+    <string name="compass_starting">Démarrage de la boussole…</string>
+    <string name="no_compass">Ce téléphone n\'a pas de capteur de boussole.</string>
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NE</item>
+        <item>E</item>
+        <item>SE</item>
+        <item>S</item>
+        <item>SO</item>
+        <item>O</item>
+        <item>NO</item>
+    </string-array>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location">Standort</string>
+    <string name="location_permission_required">Standortberechtigung erforderlich</string>
+    <string name="location_permission_reason">Gebetszeiten und Qibla hängen davon ab, wo Sie sind. Es wird nur Ihr ungefährer Standort verwendet, und er bleibt auf Ihrem Telefon.</string>
+    <string name="location_permission_denied">Die Standortberechtigung wurde verweigert. Erlauben Sie sie in den App-Einstellungen, um Gebetszeiten und Qibla zu sehen.</string>
+    <string name="allow_location">Standort erlauben</string>
+    <string name="allow">Erlauben</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="finding_location">Ihr Standort wird ermittelt…</string>
+    <string name="location_off">Standort ist ausgeschaltet</string>
+    <string name="location_off_reason">Schalten Sie den Standort ein, damit die Zeiten für Ihren Ort berechnet werden können.</string>
+    <string name="turn_on_location">Standort einschalten</string>
+    <string name="location_not_found">Ihr Standort wurde nicht gefunden</string>
+    <string name="location_approximate">Ungefähr: %1$s</string>
+    <string name="update_location">Standort aktualisieren</string>
+    <string name="location_retry">Erneut versuchen</string>
+</resources>

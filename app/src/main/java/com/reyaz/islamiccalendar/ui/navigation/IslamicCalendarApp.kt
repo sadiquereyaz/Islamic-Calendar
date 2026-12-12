@@ -36,10 +36,13 @@ import com.reyaz.islamiccalendar.R
 import com.reyaz.islamiccalendar.ui.screen.about.AboutScreen
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarScreen
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarViewModel
-import com.reyaz.islamiccalendar.ui.screen.prayer.PrayerTimesSection
-import com.reyaz.islamiccalendar.ui.screen.prayer.PrayerViewModel
-import com.reyaz.islamiccalendar.ui.screen.prayer.rememberLocationPermission
-import com.reyaz.islamiccalendar.ui.screen.qibla.QiblaScreen
+import com.reyaz.core.location.LocationViewModel
+import com.reyaz.core.location.rememberLocationPermission
+import com.reyaz.feature.prayertimes.PrayerDate
+import com.reyaz.feature.prayertimes.PrayerTimesSection
+import com.reyaz.feature.prayertimes.PrayerViewModel
+import com.reyaz.feature.qibla.QiblaScreen
+import androidx.compose.foundation.layout.PaddingValues
 import com.reyaz.islamiccalendar.ui.screen.settings.SettingsScreen
 import com.reyaz.islamiccalendar.ui.screen.settings.SettingsViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -47,7 +50,7 @@ import kotlin.reflect.KClass
 
 private enum class Tab(val route: Route, val routeClass: KClass<out Route>, @StringRes val label: Int) {
     CALENDAR(Route.Calendar, Route.Calendar::class, R.string.nav_calendar),
-    QIBLA(Route.Qibla, Route.Qibla::class, R.string.qibla),
+    QIBLA(Route.Qibla, Route.Qibla::class, com.reyaz.feature.qibla.R.string.qibla),
     SETTINGS(Route.Settings, Route.Settings::class, R.string.settings)
 }
 
@@ -89,11 +92,10 @@ fun IslamicCalendarApp(
                 val hijriAdjustment by viewmodel.hijriAdjustment.collectAsStateWithLifecycle()
                 val showSwipeHint by viewmodel.showSwipeHint.collectAsStateWithLifecycle()
                 val prayerViewModel: PrayerViewModel = koinViewModel()
-                val prayerState by prayerViewModel.uiState.collectAsStateWithLifecycle()
-                val permission = rememberLocationPermission(
-                    prayerViewModel,
-                    deniedForGood = prayerState.config?.permissionDenied == true
-                )
+                val prayerSettings by prayerViewModel.settings.collectAsStateWithLifecycle()
+                val locationViewModel: LocationViewModel = koinViewModel()
+                val location by locationViewModel.uiState.collectAsStateWithLifecycle()
+                val permission = rememberLocationPermission(locationViewModel)
                 CalendarScreen(
                     modifier = Modifier.fillMaxSize(),
                     uiState = uiState,
@@ -121,25 +123,24 @@ fun IslamicCalendarApp(
                     },
                     prayerTimes = { date ->
                         PrayerTimesSection(
-                            date = date,
-                            state = prayerState,
+                            date = date?.let { PrayerDate(it.year, it.month, it.day) },
+                            settings = prayerSettings,
+                            location = location,
                             permission = permission,
-                            onRetryLocation = prayerViewModel::refreshLocation,
+                            onRetryLocation = locationViewModel::refresh,
                             onOpenSettings = { openTab(Tab.SETTINGS) }
                         )
                     }
                 )
             }
             composable<Route.Qibla> {
-                val prayerViewModel: PrayerViewModel = koinViewModel()
-                val prayerState by prayerViewModel.uiState.collectAsStateWithLifecycle()
+                val locationViewModel: LocationViewModel = koinViewModel()
+                val location by locationViewModel.uiState.collectAsStateWithLifecycle()
                 QiblaScreen(
-                    prayerState = prayerState,
-                    permission = rememberLocationPermission(
-                        prayerViewModel,
-                        deniedForGood = prayerState.config?.permissionDenied == true
-                    ),
-                    onRetryLocation = prayerViewModel::refreshLocation,
+                    location = location,
+                    permission = rememberLocationPermission(locationViewModel),
+                    onRetryLocation = locationViewModel::refresh,
+                    contentPadding = PaddingValues(bottom = FloatingNavBarSpace),
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -147,16 +148,16 @@ fun IslamicCalendarApp(
                 val settingsViewModel: SettingsViewModel = koinViewModel()
                 val hijriAdjustment by settingsViewModel.hijriAdjustment.collectAsStateWithLifecycle()
                 val prayerViewModel: PrayerViewModel = koinViewModel()
-                val prayerState by prayerViewModel.uiState.collectAsStateWithLifecycle()
+                val prayerSettings by prayerViewModel.settings.collectAsStateWithLifecycle()
+                val locationViewModel: LocationViewModel = koinViewModel()
+                val location by locationViewModel.uiState.collectAsStateWithLifecycle()
                 SettingsScreen(
-                    prayerState = prayerState,
-                    permission = rememberLocationPermission(
-                        prayerViewModel,
-                        deniedForGood = prayerState.config?.permissionDenied == true
-                    ),
+                    prayerSettings = prayerSettings,
+                    location = location,
+                    permission = rememberLocationPermission(locationViewModel),
                     onMethodChange = prayerViewModel::setMethod,
                     onMadhabChange = prayerViewModel::setMadhab,
-                    onUpdateLocation = prayerViewModel::refreshLocation,
+                    onUpdateLocation = locationViewModel::refresh,
                     hijriAdjustment = hijriAdjustment,
                     onHijriAdjustmentChange = settingsViewModel::setHijriAdjustment,
                     onAboutClick = { navController.navigate(Route.About) { launchSingleTop = true } },

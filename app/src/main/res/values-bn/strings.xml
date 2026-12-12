@@ -122,73 +122,9 @@
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">ক্যালেন্ডার</string>
     <string name="settings">সেটিংস</string>
-    <string name="prayer_times">নামাজের সময়</string>
-    <string name="prayer_time_settings">নামাজের সময়ের সেটিংস</string>
-    <string name="prayer_fajr">ফজর</string>
-    <string name="prayer_sunrise">সূর্যোদয়</string>
-    <string name="prayer_zawal">জাওয়াল</string>
-    <string name="prayer_dhuhr">যোহর</string>
-    <string name="prayer_asr">আসর</string>
-    <string name="prayer_maghrib">মাগরিব</string>
-    <string name="prayer_isha">এশা</string>
-    <string name="prayer_now">এখন</string>
-    <string name="prayer_forbidden">এই সময়ে নামাজ নেই</string>
-    <string name="location">অবস্থান</string>
-    <string name="location_permission_required">অবস্থানের অনুমতি প্রয়োজন</string>
-    <string name="location_permission_reason">নামাজের সময় ও কিবলা আপনার অবস্থানের উপর নির্ভর করে। শুধু আপনার আনুমানিক অবস্থান ব্যবহার করা হয়, এবং তা আপনার ফোনেই থাকে।</string>
-    <string name="location_permission_denied">অবস্থানের অনুমতি দেওয়া হয়নি। নামাজের সময় ও কিবলা দেখতে অ্যাপের সেটিংসে অনুমতি দিন।</string>
-    <string name="allow_location">অবস্থানের অনুমতি দিন</string>
-    <string name="allow">অনুমতি দিন</string>
-    <string name="open_settings">সেটিংস খুলুন</string>
-    <string name="finding_location">আপনার অবস্থান খোঁজা হচ্ছে…</string>
-    <string name="location_off">অবস্থান বন্ধ আছে</string>
-    <string name="location_off_reason">অবস্থান চালু করুন, যাতে আপনার জায়গা অনুযায়ী সময় হিসাব করা যায়।</string>
-    <string name="turn_on_location">অবস্থান চালু করুন</string>
-    <string name="location_not_found">আপনার অবস্থান পাওয়া যায়নি</string>
-    <string name="location_approximate">আনুমানিক: %1$s</string>
-    <string name="update_location">অবস্থান আপডেট করুন</string>
     <string name="settings_section_prayer">নামাজের সময়</string>
     <string name="settings_section_hijri">হিজরি তারিখ</string>
     <string name="settings_section_general">সাধারণ</string>
-    <string name="asr_madhab">আসরের সময় (মাযহাব)</string>
-    <string name="madhab_hanafi">হানাফি</string>
-    <string name="madhab_hanafi_detail">দেরিতে আসর, যখন ছায়া বস্তুর দ্বিগুণ হয়</string>
-    <string name="madhab_shafi">শাফেয়ি, মালিকি, হাম্বলি</string>
-    <string name="madhab_shafi_detail">আগে আসর, যখন ছায়া বস্তুর সমান হয়</string>
-    <string name="calculation_method">হিসাবের পদ্ধতি</string>
-    <string name="automatic">স্বয়ংক্রিয় (%1$s)</string>
-    <string name="method_karachi">ইসলামিক বিজ্ঞান বিশ্ববিদ্যালয়, করাচি</string>
-    <string name="method_mwl">মুসলিম ওয়ার্ল্ড লীগ</string>
-    <string name="method_umm_al_qura">উম্মুল কুরা, মক্কা</string>
-    <string name="method_egyptian">মিশরীয় জেনারেল সার্ভে কর্তৃপক্ষ</string>
-    <string name="method_isna">ইসলামিক সোসাইটি অব নর্থ আমেরিকা</string>
-    <string name="method_moonsighting">চাঁদ দেখা কমিটি</string>
-    <string name="method_dubai">দুবাই</string>
-    <string name="method_kuwait">কুয়েত</string>
-    <string name="method_qatar">কাতার</string>
-    <string name="method_singapore">সিঙ্গাপুর</string>
     <string name="hijri_adjustment_title">হিজরি তারিখ সমন্বয়</string>
     <string name="hijri_adjustment_explanation">হিসাব করা তারিখ আপনার এলাকায় ঘোষিত চাঁদ দেখার সাথে এক দিন আগে-পিছে হতে পারে। মেলাতে হিজরি তারিখ সরিয়ে নিন।</string>
-    <string name="qibla">কিবলা</string>
-    <string name="compass">কম্পাস</string>
-    <string name="facing_qibla">আপনি কিবলার দিকে মুখ করে আছেন</string>
-    <string name="turn_right">ডানে ঘুরুন %1$s</string>
-    <string name="turn_left">বামে ঘুরুন %1$s</string>
-    <string name="qibla_direction">কিবলা উত্তর থেকে %1$s</string>
-    <string name="distance_to_makkah">মক্কা পর্যন্ত %1$s কিমি</string>
-    <string name="magnetic_north_note">চৌম্বক উত্তর দেখানো হচ্ছে। প্রকৃত উত্তরের জন্য অবস্থানের অনুমতি দিন।</string>
-    <string name="compass_tip">ফোনটি সমানভাবে ধরুন, ধাতু ও চুম্বক থেকে দূরে।</string>
-    <string name="compass_calibrate">কম্পাস ক্যালিব্রেট করা দরকার। ফোনটি কয়েকবার ৮ আকারে ঘোরান।</string>
-    <string name="compass_starting">কম্পাস চালু হচ্ছে…</string>
-    <string name="no_compass">এই ফোনে কম্পাস সেন্সর নেই।</string>
-    <string-array name="compass_points">
-        <item>উত্তর</item>
-        <item>উত্তর-পূর্ব</item>
-        <item>পূর্ব</item>
-        <item>দক্ষিণ-পূর্ব</item>
-        <item>দক্ষিণ</item>
-        <item>দক্ষিণ-পশ্চিম</item>
-        <item>পশ্চিম</item>
-        <item>উত্তর-পশ্চিম</item>
-    </string-array>
 </resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location">Ligging</string>
+    <string name="location_permission_required">Liggingtoestemming nodig</string>
+    <string name="location_permission_reason">Gebedstye en die Qibla hang af van waar jy is. Net jou benaderde ligging word gebruik, en dit bly op jou foon.</string>
+    <string name="location_permission_denied">Liggingtoestemming is geweier. Laat dit in die app se instellings toe om gebedstye en die Qibla te sien.</string>
+    <string name="allow_location">Laat ligging toe</string>
+    <string name="allow">Laat toe</string>
+    <string name="open_settings">Maak instellings oop</string>
+    <string name="finding_location">Soek jou ligging…</string>
+    <string name="location_off">Ligging is af</string>
+    <string name="location_off_reason">Skakel ligging aan sodat tye vir jou plek bereken kan word.</string>
+    <string name="turn_on_location">Skakel ligging aan</string>
+    <string name="location_not_found">Kon nie jou ligging vind nie</string>
+    <string name="location_approximate">Benaderd: %1$s</string>
+    <string name="update_location">Werk ligging by</string>
+    <string name="location_retry">Probeer weer</string>
+</resources>

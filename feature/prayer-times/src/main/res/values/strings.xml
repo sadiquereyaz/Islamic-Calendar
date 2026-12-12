@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Prayer times -->
+    <string name="prayer_times">Namaz times</string>
+    <string name="prayer_time_settings">Prayer time settings</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_zawal">Zawal</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_now">Now</string>
+    <!-- Under Sunrise and Zawal, when salah is not offered -->
+    <string name="prayer_forbidden">No salah at this time</string>
+    <string name="asr_madhab">Asr time (madhab)</string>
+    <string name="madhab_hanafi">Hanafi</string>
+    <string name="madhab_hanafi_detail">Later Asr, when a shadow is twice an object\'s length</string>
+    <string name="madhab_shafi">Shafi\'i, Maliki, Hanbali</string>
+    <string name="madhab_shafi_detail">Earlier Asr, when a shadow equals an object\'s length</string>
+    <string name="calculation_method">Calculation method</string>
+    <!-- %1$s is the option chosen for the user's region -->
+    <string name="automatic">Automatic (%1$s)</string>
+    <string name="method_karachi">University of Islamic Sciences, Karachi</string>
+    <string name="method_mwl">Muslim World League</string>
+    <string name="method_umm_al_qura">Umm al-Qura, Makkah</string>
+    <string name="method_egyptian">Egyptian General Authority of Survey</string>
+    <string name="method_isna">Islamic Society of North America</string>
+    <string name="method_moonsighting">Moonsighting Committee</string>
+    <string name="method_dubai">Dubai</string>
+    <string name="method_kuwait">Kuwait</string>
+    <string name="method_qatar">Qatar</string>
+    <string name="method_singapore">Singapore</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_times">Namaz vakitleri</string>
+    <string name="prayer_time_settings">Namaz vakti ayarları</string>
+    <string name="prayer_fajr">Sabah</string>
+    <string name="prayer_sunrise">Güneş</string>
+    <string name="prayer_zawal">Zeval</string>
+    <string name="prayer_dhuhr">Öğle</string>
+    <string name="prayer_asr">İkindi</string>
+    <string name="prayer_maghrib">Akşam</string>
+    <string name="prayer_isha">Yatsı</string>
+    <string name="prayer_now">Şimdi</string>
+    <string name="prayer_forbidden">Bu vakitte namaz kılınmaz</string>
+    <string name="asr_madhab">İkindi vakti (mezhep)</string>
+    <string name="madhab_hanafi">Hanefi</string>
+    <string name="madhab_hanafi_detail">Geç ikindi: gölge, cismin iki katı olduğunda</string>
+    <string name="madhab_shafi">Şafii, Maliki, Hanbeli</string>
+    <string name="madhab_shafi_detail">Erken ikindi: gölge, cismin boyuna eşit olduğunda</string>
+    <string name="calculation_method">Hesaplama yöntemi</string>
+    <string name="automatic">Otomatik (%1$s)</string>
+    <string name="method_karachi">İslami İlimler Üniversitesi, Karaçi</string>
+    <string name="method_mwl">Dünya Müslüman Birliği</string>
+    <string name="method_umm_al_qura">Ümmü\'l-Kurâ, Mekke</string>
+    <string name="method_egyptian">Mısır Genel Harita Kurumu</string>
+    <string name="method_isna">Kuzey Amerika İslam Cemiyeti</string>
+    <string name="method_moonsighting">Hilal Gözlem Komitesi</string>
+    <string name="method_dubai">Dubai</string>
+    <string name="method_kuwait">Kuveyt</string>
+    <string name="method_qatar">Katar</string>
+    <string name="method_singapore">Singapur</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_times">Gebetszeiten</string>
+    <string name="prayer_time_settings">Einstellungen für Gebetszeiten</string>
+    <string name="prayer_fajr">Fadschr</string>
+    <string name="prayer_sunrise">Sonnenaufgang</string>
+    <string name="prayer_zawal">Zawal</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Ischa</string>
+    <string name="prayer_now">Jetzt</string>
+    <string name="prayer_forbidden">Zu dieser Zeit kein Gebet</string>
+    <string name="asr_madhab">Asr-Zeit (Madhhab)</string>
+    <string name="madhab_hanafi">Hanafitisch</string>
+    <string name="madhab_hanafi_detail">Späteres Asr, wenn der Schatten doppelt so lang wie der Gegenstand ist</string>
+    <string name="madhab_shafi">Schafiitisch, malikitisch, hanbalitisch</string>
+    <string name="madhab_shafi_detail">Früheres Asr, wenn der Schatten so lang wie der Gegenstand ist</string>
+    <string name="calculation_method">Berechnungsmethode</string>
+    <string name="automatic">Automatisch (%1$s)</string>
+    <string name="method_karachi">Universität für Islamwissenschaften, Karatschi</string>
+    <string name="method_mwl">Islamische Weltliga</string>
+    <string name="method_umm_al_qura">Umm al-Qura, Mekka</string>
+    <string name="method_egyptian">Ägyptische Vermessungsbehörde</string>
+    <string name="method_isna">Islamische Gesellschaft Nordamerikas</string>
+    <string name="method_moonsighting">Mondsichtungskomitee</string>
+    <string name="method_dubai">Dubai</string>
+    <string name="method_kuwait">Kuwait</string>
+    <string name="method_qatar">Katar</string>
+    <string name="method_singapore">Singapur</string>
+</resources>

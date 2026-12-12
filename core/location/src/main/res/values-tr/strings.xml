@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location">Konum</string>
+    <string name="location_permission_required">Konum izni gerekli</string>
+    <string name="location_permission_reason">Namaz vakitleri ve kıble bulunduğunuz yere bağlıdır. Yalnızca yaklaşık konumunuz kullanılır ve telefonunuzda kalır.</string>
+    <string name="location_permission_denied">Konum izni reddedildi. Namaz vakitlerini ve kıbleyi görmek için uygulama ayarlarından izin verin.</string>
+    <string name="allow_location">Konuma izin ver</string>
+    <string name="allow">İzin ver</string>
+    <string name="open_settings">Ayarları aç</string>
+    <string name="finding_location">Konumunuz bulunuyor…</string>
+    <string name="location_off">Konum kapalı</string>
+    <string name="location_off_reason">Vakitlerin bulunduğunuz yere göre hesaplanması için konumu açın.</string>
+    <string name="turn_on_location">Konumu aç</string>
+    <string name="location_not_found">Konumunuz bulunamadı</string>
+    <string name="location_approximate">Yaklaşık: %1$s</string>
+    <string name="update_location">Konumu güncelle</string>
+    <string name="location_retry">Tekrar dene</string>
+</resources>

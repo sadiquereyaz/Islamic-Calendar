@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qibla">Qibla</string>
+    <string name="compass">Kompas</string>
+    <string name="facing_qibla">Jy kyk na die Qibla</string>
+    <string name="turn_right">Draai regs %1$s</string>
+    <string name="turn_left">Draai links %1$s</string>
+    <string name="qibla_direction">Die Qibla is %1$s van noord</string>
+    <string name="distance_to_makkah">%1$s km na Makkah</string>
+    <string name="magnetic_north_note">Wys magnetiese noord. Laat ligging toe vir ware noord.</string>
+    <string name="compass_tip">Hou jou foon plat, weg van metaal en magnete.</string>
+    <string name="compass_calibrate">Die kompas moet gekalibreer word. Beweeg jou foon \'n paar keer in \'n 8-vorm.</string>
+    <string name="compass_starting">Kompas begin…</string>
+    <string name="no_compass">Hierdie foon het nie \'n kompassensor nie.</string>
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NO</item>
+        <item>O</item>
+        <item>SO</item>
+        <item>S</item>
+        <item>SW</item>
+        <item>W</item>
+        <item>NW</item>
+    </string-array>
+</resources>

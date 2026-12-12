@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qibla">Qibla</string>
+    <string name="compass">Kompass</string>
+    <string name="facing_qibla">Sie sind zur Qibla ausgerichtet</string>
+    <string name="turn_right">%1$s nach rechts drehen</string>
+    <string name="turn_left">%1$s nach links drehen</string>
+    <string name="qibla_direction">Die Qibla liegt %1$s von Norden</string>
+    <string name="distance_to_makkah">%1$s km bis Mekka</string>
+    <string name="magnetic_north_note">Magnetischer Norden wird angezeigt. Erlauben Sie den Standort für den geografischen Norden.</string>
+    <string name="compass_tip">Halten Sie das Telefon flach, fern von Metall und Magneten.</string>
+    <string name="compass_calibrate">Der Kompass muss kalibriert werden. Bewegen Sie das Telefon einige Male in Form einer 8.</string>
+    <string name="compass_starting">Kompass wird gestartet…</string>
+    <string name="no_compass">Dieses Telefon hat keinen Kompasssensor.</string>
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NO</item>
+        <item>O</item>
+        <item>SO</item>
+        <item>S</item>
+        <item>SW</item>
+        <item>W</item>
+        <item>NW</item>
+    </string-array>
+</resources>

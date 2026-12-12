@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_times">Gebedstye</string>
+    <string name="prayer_time_settings">Gebedstyd-instellings</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sonop</string>
+    <string name="prayer_zawal">Zawaal</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_now">Nou</string>
+    <string name="prayer_forbidden">Geen salah op hierdie tyd nie</string>
+    <string name="asr_madhab">Asr-tyd (madhab)</string>
+    <string name="madhab_hanafi">Hanafi</string>
+    <string name="madhab_hanafi_detail">Later Asr, wanneer \'n skaduwee twee keer so lank soos die voorwerp is</string>
+    <string name="madhab_shafi">Shafi\'i, Maliki, Hanbali</string>
+    <string name="madhab_shafi_detail">Vroeër Asr, wanneer \'n skaduwee so lank soos die voorwerp is</string>
+    <string name="calculation_method">Berekeningsmetode</string>
+    <string name="automatic">Outomaties (%1$s)</string>
+    <string name="method_karachi">Universiteit vir Islamitiese Wetenskappe, Karachi</string>
+    <string name="method_mwl">Moslem-Wêreldliga</string>
+    <string name="method_umm_al_qura">Umm al-Qura, Makkah</string>
+    <string name="method_egyptian">Egiptiese Algemene Opmetingsowerheid</string>
+    <string name="method_isna">Islamitiese Vereniging van Noord-Amerika</string>
+    <string name="method_moonsighting">Maansigkomitee</string>
+    <string name="method_dubai">Dubai</string>
+    <string name="method_kuwait">Koeweit</string>
+    <string name="method_qatar">Katar</string>
+    <string name="method_singapore">Singapoer</string>
+</resources>

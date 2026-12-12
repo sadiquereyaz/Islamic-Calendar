@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qibla">Kiblat</string>
+    <string name="compass">Kompas</string>
+    <string name="facing_qibla">Anda menghadap kiblat</string>
+    <string name="turn_right">Pusing ke kanan %1$s</string>
+    <string name="turn_left">Pusing ke kiri %1$s</string>
+    <string name="qibla_direction">Kiblat %1$s dari utara</string>
+    <string name="distance_to_makkah">%1$s km ke Makkah</string>
+    <string name="magnetic_north_note">Menunjukkan utara magnet. Benarkan lokasi untuk utara benar.</string>
+    <string name="compass_tip">Pegang telefon secara rata, jauh dari logam dan magnet.</string>
+    <string name="compass_calibrate">Kompas perlu ditentukur. Gerakkan telefon dalam bentuk angka 8 beberapa kali.</string>
+    <string name="compass_starting">Memulakan kompas…</string>
+    <string name="no_compass">Telefon ini tiada sensor kompas.</string>
+    <string-array name="compass_points">
+        <item>U</item>
+        <item>TL</item>
+        <item>T</item>
+        <item>TG</item>
+        <item>S</item>
+        <item>BD</item>
+        <item>B</item>
+        <item>BL</item>
+    </string-array>
+</resources>

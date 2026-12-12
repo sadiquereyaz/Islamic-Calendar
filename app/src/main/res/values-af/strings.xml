@@ -122,73 +122,9 @@
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">Kalender</string>
     <string name="settings">Instellings</string>
-    <string name="prayer_times">Gebedstye</string>
-    <string name="prayer_time_settings">Gebedstyd-instellings</string>
-    <string name="prayer_fajr">Fajr</string>
-    <string name="prayer_sunrise">Sonop</string>
-    <string name="prayer_zawal">Zawaal</string>
-    <string name="prayer_dhuhr">Dhuhr</string>
-    <string name="prayer_asr">Asr</string>
-    <string name="prayer_maghrib">Maghrib</string>
-    <string name="prayer_isha">Isha</string>
-    <string name="prayer_now">Nou</string>
-    <string name="prayer_forbidden">Geen salah op hierdie tyd nie</string>
-    <string name="location">Ligging</string>
-    <string name="location_permission_required">Liggingtoestemming nodig</string>
-    <string name="location_permission_reason">Gebedstye en die Qibla hang af van waar jy is. Net jou benaderde ligging word gebruik, en dit bly op jou foon.</string>
-    <string name="location_permission_denied">Liggingtoestemming is geweier. Laat dit in die app se instellings toe om gebedstye en die Qibla te sien.</string>
-    <string name="allow_location">Laat ligging toe</string>
-    <string name="allow">Laat toe</string>
-    <string name="open_settings">Maak instellings oop</string>
-    <string name="finding_location">Soek jou ligging…</string>
-    <string name="location_off">Ligging is af</string>
-    <string name="location_off_reason">Skakel ligging aan sodat tye vir jou plek bereken kan word.</string>
-    <string name="turn_on_location">Skakel ligging aan</string>
-    <string name="location_not_found">Kon nie jou ligging vind nie</string>
-    <string name="location_approximate">Benaderd: %1$s</string>
-    <string name="update_location">Werk ligging by</string>
     <string name="settings_section_prayer">Gebedstye</string>
     <string name="settings_section_hijri">Hijri-datum</string>
     <string name="settings_section_general">Algemeen</string>
-    <string name="asr_madhab">Asr-tyd (madhab)</string>
-    <string name="madhab_hanafi">Hanafi</string>
-    <string name="madhab_hanafi_detail">Later Asr, wanneer \'n skaduwee twee keer so lank soos die voorwerp is</string>
-    <string name="madhab_shafi">Shafi\'i, Maliki, Hanbali</string>
-    <string name="madhab_shafi_detail">Vroeër Asr, wanneer \'n skaduwee so lank soos die voorwerp is</string>
-    <string name="calculation_method">Berekeningsmetode</string>
-    <string name="automatic">Outomaties (%1$s)</string>
-    <string name="method_karachi">Universiteit vir Islamitiese Wetenskappe, Karachi</string>
-    <string name="method_mwl">Moslem-Wêreldliga</string>
-    <string name="method_umm_al_qura">Umm al-Qura, Makkah</string>
-    <string name="method_egyptian">Egiptiese Algemene Opmetingsowerheid</string>
-    <string name="method_isna">Islamitiese Vereniging van Noord-Amerika</string>
-    <string name="method_moonsighting">Maansigkomitee</string>
-    <string name="method_dubai">Dubai</string>
-    <string name="method_kuwait">Koeweit</string>
-    <string name="method_qatar">Katar</string>
-    <string name="method_singapore">Singapoer</string>
     <string name="hijri_adjustment_title">Hijri-datum aanpassing</string>
     <string name="hijri_adjustment_explanation">Berekende datums kan \'n dag verskil van die maansig wat waar jy woon aangekondig word. Skuif die Hijri-datums sodat dit ooreenstem.</string>
-    <string name="qibla">Qibla</string>
-    <string name="compass">Kompas</string>
-    <string name="facing_qibla">Jy kyk na die Qibla</string>
-    <string name="turn_right">Draai regs %1$s</string>
-    <string name="turn_left">Draai links %1$s</string>
-    <string name="qibla_direction">Die Qibla is %1$s van noord</string>
-    <string name="distance_to_makkah">%1$s km na Makkah</string>
-    <string name="magnetic_north_note">Wys magnetiese noord. Laat ligging toe vir ware noord.</string>
-    <string name="compass_tip">Hou jou foon plat, weg van metaal en magnete.</string>
-    <string name="compass_calibrate">Die kompas moet gekalibreer word. Beweeg jou foon \'n paar keer in \'n 8-vorm.</string>
-    <string name="compass_starting">Kompas begin…</string>
-    <string name="no_compass">Hierdie foon het nie \'n kompassensor nie.</string>
-    <string-array name="compass_points">
-        <item>N</item>
-        <item>NO</item>
-        <item>O</item>
-        <item>SO</item>
-        <item>S</item>
-        <item>SW</item>
-        <item>W</item>
-        <item>NW</item>
-    </string-array>
 </resources>

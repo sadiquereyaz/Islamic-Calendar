@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_times">نماز کے اوقات</string>
+    <string name="prayer_time_settings">نماز کے اوقات کی ترتیبات</string>
+    <string name="prayer_fajr">فجر</string>
+    <string name="prayer_sunrise">طلوعِ آفتاب</string>
+    <string name="prayer_zawal">زوال</string>
+    <string name="prayer_dhuhr">ظہر</string>
+    <string name="prayer_asr">عصر</string>
+    <string name="prayer_maghrib">مغرب</string>
+    <string name="prayer_isha">عشاء</string>
+    <string name="prayer_now">ابھی</string>
+    <string name="prayer_forbidden">اس وقت نماز نہیں</string>
+    <string name="asr_madhab">عصر کا وقت (مسلک)</string>
+    <string name="madhab_hanafi">حنفی</string>
+    <string name="madhab_hanafi_detail">عصر دیر سے، جب سایہ چیز سے دو گنا ہو جائے</string>
+    <string name="madhab_shafi">شافعی، مالکی، حنبلی</string>
+    <string name="madhab_shafi_detail">عصر جلدی، جب سایہ چیز کے برابر ہو جائے</string>
+    <string name="calculation_method">حساب کا طریقہ</string>
+    <string name="automatic">خودکار (%1$s)</string>
+    <string name="method_karachi">جامعہ علومِ اسلامیہ، کراچی</string>
+    <string name="method_mwl">مسلم ورلڈ لیگ</string>
+    <string name="method_umm_al_qura">ام القریٰ، مکہ مکرمہ</string>
+    <string name="method_egyptian">مصری جنرل اتھارٹی آف سروے</string>
+    <string name="method_isna">اسلامک سوسائٹی آف نارتھ امریکہ</string>
+    <string name="method_moonsighting">رویتِ ہلال کمیٹی</string>
+    <string name="method_dubai">دبئی</string>
+    <string name="method_kuwait">کویت</string>
+    <string name="method_qatar">قطر</string>
+    <string name="method_singapore">سنگاپور</string>
+</resources>

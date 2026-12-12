@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_times">नमाज़ के समय</string>
+    <string name="prayer_time_settings">नमाज़ के समय की सेटिंग्स</string>
+    <string name="prayer_fajr">फ़ज्र</string>
+    <string name="prayer_sunrise">सूर्योदय</string>
+    <string name="prayer_zawal">ज़वाल</string>
+    <string name="prayer_dhuhr">ज़ुहर</string>
+    <string name="prayer_asr">अस्र</string>
+    <string name="prayer_maghrib">मग़रिब</string>
+    <string name="prayer_isha">इशा</string>
+    <string name="prayer_now">अभी</string>
+    <string name="prayer_forbidden">इस समय नमाज़ नहीं</string>
+    <string name="asr_madhab">अस्र का समय (मसलक)</string>
+    <string name="madhab_hanafi">हनफ़ी</string>
+    <string name="madhab_hanafi_detail">देर से अस्र, जब साया चीज़ से दोगुना हो जाए</string>
+    <string name="madhab_shafi">शाफ़ई, मालिकी, हंबली</string>
+    <string name="madhab_shafi_detail">जल्दी अस्र, जब साया चीज़ के बराबर हो जाए</string>
+    <string name="calculation_method">गणना का तरीक़ा</string>
+    <string name="automatic">अपने आप (%1$s)</string>
+    <string name="method_karachi">यूनिवर्सिटी ऑफ़ इस्लामिक साइंसेज़, कराची</string>
+    <string name="method_mwl">मुस्लिम वर्ल्ड लीग</string>
+    <string name="method_umm_al_qura">उम्मुल क़ुरा, मक्का</string>
+    <string name="method_egyptian">मिस्र का जनरल सर्वे प्राधिकरण</string>
+    <string name="method_isna">इस्लामिक सोसाइटी ऑफ़ नॉर्थ अमेरिका</string>
+    <string name="method_moonsighting">रुयत-ए-हिलाल कमेटी</string>
+    <string name="method_dubai">दुबई</string>
+    <string name="method_kuwait">कुवैत</string>
+    <string name="method_qatar">क़तर</string>
+    <string name="method_singapore">सिंगापुर</string>
+</resources>

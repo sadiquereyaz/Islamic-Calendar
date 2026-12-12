@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location">অবস্থান</string>
+    <string name="location_permission_required">অবস্থানের অনুমতি প্রয়োজন</string>
+    <string name="location_permission_reason">নামাজের সময় ও কিবলা আপনার অবস্থানের উপর নির্ভর করে। শুধু আপনার আনুমানিক অবস্থান ব্যবহার করা হয়, এবং তা আপনার ফোনেই থাকে।</string>
+    <string name="location_permission_denied">অবস্থানের অনুমতি দেওয়া হয়নি। নামাজের সময় ও কিবলা দেখতে অ্যাপের সেটিংসে অনুমতি দিন।</string>
+    <string name="allow_location">অবস্থানের অনুমতি দিন</string>
+    <string name="allow">অনুমতি দিন</string>
+    <string name="open_settings">সেটিংস খুলুন</string>
+    <string name="finding_location">আপনার অবস্থান খোঁজা হচ্ছে…</string>
+    <string name="location_off">অবস্থান বন্ধ আছে</string>
+    <string name="location_off_reason">অবস্থান চালু করুন, যাতে আপনার জায়গা অনুযায়ী সময় হিসাব করা যায়।</string>
+    <string name="turn_on_location">অবস্থান চালু করুন</string>
+    <string name="location_not_found">আপনার অবস্থান পাওয়া যায়নি</string>
+    <string name="location_approximate">আনুমানিক: %1$s</string>
+    <string name="update_location">অবস্থান আপডেট করুন</string>
+    <string name="location_retry">আবার চেষ্টা করুন</string>
+</resources>

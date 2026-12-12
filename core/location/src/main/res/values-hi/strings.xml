@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location">लोकेशन</string>
+    <string name="location_permission_required">लोकेशन की अनुमति चाहिए</string>
+    <string name="location_permission_reason">नमाज़ के समय और क़िबला आपकी जगह पर निर्भर करते हैं। सिर्फ़ आपकी अनुमानित लोकेशन इस्तेमाल होती है, और वह आपके फ़ोन पर ही रहती है।</string>
+    <string name="location_permission_denied">लोकेशन की अनुमति नहीं दी गई। नमाज़ के समय और क़िबला देखने के लिए ऐप की सेटिंग्स में अनुमति दें।</string>
+    <string name="allow_location">लोकेशन की अनुमति दें</string>
+    <string name="allow">अनुमति दें</string>
+    <string name="open_settings">सेटिंग्स खोलें</string>
+    <string name="finding_location">आपकी लोकेशन ढूँढी जा रही है…</string>
+    <string name="location_off">लोकेशन बंद है</string>
+    <string name="location_off_reason">लोकेशन चालू करें ताकि आपकी जगह के हिसाब से समय निकाला जा सके।</string>
+    <string name="turn_on_location">लोकेशन चालू करें</string>
+    <string name="location_not_found">आपकी लोकेशन नहीं मिल सकी</string>
+    <string name="location_approximate">अनुमानित: %1$s</string>
+    <string name="update_location">लोकेशन अपडेट करें</string>
+    <string name="location_retry">फिर से कोशिश करें</string>
+</resources>

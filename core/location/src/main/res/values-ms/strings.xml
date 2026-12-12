@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location">Lokasi</string>
+    <string name="location_permission_required">Kebenaran lokasi diperlukan</string>
+    <string name="location_permission_reason">Waktu solat dan kiblat bergantung pada tempat anda. Hanya lokasi anggaran anda digunakan, dan ia kekal dalam telefon anda.</string>
+    <string name="location_permission_denied">Kebenaran lokasi ditolak. Benarkannya dalam tetapan apl untuk melihat waktu solat dan kiblat.</string>
+    <string name="allow_location">Benarkan lokasi</string>
+    <string name="allow">Benarkan</string>
+    <string name="open_settings">Buka tetapan</string>
+    <string name="finding_location">Mencari lokasi anda…</string>
+    <string name="location_off">Lokasi dimatikan</string>
+    <string name="location_off_reason">Hidupkan lokasi supaya waktu dapat dikira untuk tempat anda.</string>
+    <string name="turn_on_location">Hidupkan lokasi</string>
+    <string name="location_not_found">Tidak dapat mencari lokasi anda</string>
+    <string name="location_approximate">Anggaran: %1$s</string>
+    <string name="update_location">Kemas kini lokasi</string>
+    <string name="location_retry">Cuba lagi</string>
+</resources>

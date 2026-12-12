@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location">مکان</string>
+    <string name="location_permission_required">اجازهٔ دسترسی به مکان لازم است</string>
+    <string name="location_permission_reason">اوقات نماز و قبله به مکان شما بستگی دارد. فقط مکان تقریبی شما استفاده می‌شود و روی گوشی شما می‌ماند.</string>
+    <string name="location_permission_denied">اجازهٔ مکان رد شد. برای دیدن اوقات نماز و قبله، آن را در تنظیمات برنامه مجاز کنید.</string>
+    <string name="allow_location">اجازهٔ مکان</string>
+    <string name="allow">اجازه</string>
+    <string name="open_settings">باز کردن تنظیمات</string>
+    <string name="finding_location">در حال یافتن مکان شما…</string>
+    <string name="location_off">مکان خاموش است</string>
+    <string name="location_off_reason">مکان را روشن کنید تا اوقات برای جای شما محاسبه شود.</string>
+    <string name="turn_on_location">روشن کردن مکان</string>
+    <string name="location_not_found">مکان شما یافت نشد</string>
+    <string name="location_approximate">تقریبی: %1$s</string>
+    <string name="update_location">به‌روزرسانی مکان</string>
+    <string name="location_retry">تلاش دوباره</string>
+</resources>

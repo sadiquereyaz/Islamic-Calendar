@@ -47,6 +47,8 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":feature:prayer-times"))
+    implementation(project(":feature:qibla"))
 
 
     implementation(libs.androidx.core.ktx)

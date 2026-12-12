@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qibla">قبلہ</string>
+    <string name="compass">قطب نما</string>
+    <string name="facing_qibla">آپ کا رخ قبلہ کی طرف ہے</string>
+    <string name="turn_right">دائیں مڑیں %1$s</string>
+    <string name="turn_left">بائیں مڑیں %1$s</string>
+    <string name="qibla_direction">قبلہ شمال سے %1$s پر ہے</string>
+    <string name="distance_to_makkah">مکہ مکرمہ تک %1$s کلومیٹر</string>
+    <string name="magnetic_north_note">مقناطیسی شمال دکھایا جا رہا ہے۔ اصل شمال کے لیے مقام کی اجازت دیں۔</string>
+    <string name="compass_tip">فون کو سیدھا رکھیں، دھات اور مقناطیس سے دور۔</string>
+    <string name="compass_calibrate">قطب نما کو کیلیبریٹ کرنے کی ضرورت ہے۔ فون کو چند بار 8 کی شکل میں گھمائیں۔</string>
+    <string name="compass_starting">قطب نما شروع ہو رہا ہے…</string>
+    <string name="no_compass">اس فون میں قطب نما کا سینسر نہیں ہے۔</string>
+    <string-array name="compass_points">
+        <item>شمال</item>
+        <item>شمال مشرق</item>
+        <item>مشرق</item>
+        <item>جنوب مشرق</item>
+        <item>جنوب</item>
+        <item>جنوب مغرب</item>
+        <item>مغرب</item>
+        <item>شمال مغرب</item>
+    </string-array>
+</resources>

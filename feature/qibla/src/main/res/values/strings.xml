@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Qibla and compass -->
+    <string name="qibla">Qibla</string>
+    <string name="compass">Compass</string>
+    <string name="facing_qibla">You are facing the Qibla</string>
+    <!-- %1$s is degrees, such as 12° -->
+    <string name="turn_right">Turn right %1$s</string>
+    <string name="turn_left">Turn left %1$s</string>
+    <string name="qibla_direction">Qibla is %1$s from north</string>
+    <!-- %1$s is a whole number of kilometres -->
+    <string name="distance_to_makkah">%1$s km to Makkah</string>
+    <string name="magnetic_north_note">Showing magnetic north. Allow location for true north.</string>
+    <string name="compass_tip">Hold your phone flat, away from metal and magnets.</string>
+    <string name="compass_calibrate">The compass needs calibrating. Move your phone in a figure 8 a few times.</string>
+    <string name="compass_starting">Starting the compass…</string>
+    <string name="no_compass">This phone has no compass sensor.</string>
+    <!-- Clockwise from north -->
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NE</item>
+        <item>E</item>
+        <item>SE</item>
+        <item>S</item>
+        <item>SW</item>
+        <item>W</item>
+        <item>NW</item>
+    </string-array>
+</resources>

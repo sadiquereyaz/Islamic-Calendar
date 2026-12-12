@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qibla">কিবলা</string>
+    <string name="compass">কম্পাস</string>
+    <string name="facing_qibla">আপনি কিবলার দিকে মুখ করে আছেন</string>
+    <string name="turn_right">ডানে ঘুরুন %1$s</string>
+    <string name="turn_left">বামে ঘুরুন %1$s</string>
+    <string name="qibla_direction">কিবলা উত্তর থেকে %1$s</string>
+    <string name="distance_to_makkah">মক্কা পর্যন্ত %1$s কিমি</string>
+    <string name="magnetic_north_note">চৌম্বক উত্তর দেখানো হচ্ছে। প্রকৃত উত্তরের জন্য অবস্থানের অনুমতি দিন।</string>
+    <string name="compass_tip">ফোনটি সমানভাবে ধরুন, ধাতু ও চুম্বক থেকে দূরে।</string>
+    <string name="compass_calibrate">কম্পাস ক্যালিব্রেট করা দরকার। ফোনটি কয়েকবার ৮ আকারে ঘোরান।</string>
+    <string name="compass_starting">কম্পাস চালু হচ্ছে…</string>
+    <string name="no_compass">এই ফোনে কম্পাস সেন্সর নেই।</string>
+    <string-array name="compass_points">
+        <item>উত্তর</item>
+        <item>উত্তর-পূর্ব</item>
+        <item>পূর্ব</item>
+        <item>দক্ষিণ-পূর্ব</item>
+        <item>দক্ষিণ</item>
+        <item>দক্ষিণ-পশ্চিম</item>
+        <item>পশ্চিম</item>
+        <item>উত্তর-পশ্চিম</item>
+    </string-array>
+</resources>

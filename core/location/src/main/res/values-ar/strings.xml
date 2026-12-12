@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location">الموقع</string>
+    <string name="location_permission_required">يلزم إذن الموقع</string>
+    <string name="location_permission_reason">تعتمد مواقيت الصلاة والقبلة على مكانك. يُستخدم موقعك التقريبي فقط، ويبقى على هاتفك.</string>
+    <string name="location_permission_denied">تم رفض إذن الموقع. اسمح به من إعدادات التطبيق لعرض مواقيت الصلاة والقبلة.</string>
+    <string name="allow_location">السماح بالموقع</string>
+    <string name="allow">سماح</string>
+    <string name="open_settings">فتح الإعدادات</string>
+    <string name="finding_location">جارٍ تحديد موقعك…</string>
+    <string name="location_off">الموقع مُتوقف</string>
+    <string name="location_off_reason">شغّل الموقع لحساب المواقيت حسب مكانك.</string>
+    <string name="turn_on_location">تشغيل الموقع</string>
+    <string name="location_not_found">تعذّر تحديد موقعك</string>
+    <string name="location_approximate">تقريبي: %1$s</string>
+    <string name="update_location">تحديث الموقع</string>
+    <string name="location_retry">إعادة المحاولة</string>
+</resources>

@@ -126,73 +126,9 @@
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">التقويم</string>
     <string name="settings">الإعدادات</string>
-    <string name="prayer_times">مواقيت الصلاة</string>
-    <string name="prayer_time_settings">إعدادات مواقيت الصلاة</string>
-    <string name="prayer_fajr">الفجر</string>
-    <string name="prayer_sunrise">الشروق</string>
-    <string name="prayer_zawal">الزوال</string>
-    <string name="prayer_dhuhr">الظهر</string>
-    <string name="prayer_asr">العصر</string>
-    <string name="prayer_maghrib">المغرب</string>
-    <string name="prayer_isha">العشاء</string>
-    <string name="prayer_now">الآن</string>
-    <string name="prayer_forbidden">لا صلاة في هذا الوقت</string>
-    <string name="location">الموقع</string>
-    <string name="location_permission_required">يلزم إذن الموقع</string>
-    <string name="location_permission_reason">تعتمد مواقيت الصلاة والقبلة على مكانك. يُستخدم موقعك التقريبي فقط، ويبقى على هاتفك.</string>
-    <string name="location_permission_denied">تم رفض إذن الموقع. اسمح به من إعدادات التطبيق لعرض مواقيت الصلاة والقبلة.</string>
-    <string name="allow_location">السماح بالموقع</string>
-    <string name="allow">سماح</string>
-    <string name="open_settings">فتح الإعدادات</string>
-    <string name="finding_location">جارٍ تحديد موقعك…</string>
-    <string name="location_off">الموقع مُتوقف</string>
-    <string name="location_off_reason">شغّل الموقع لحساب المواقيت حسب مكانك.</string>
-    <string name="turn_on_location">تشغيل الموقع</string>
-    <string name="location_not_found">تعذّر تحديد موقعك</string>
-    <string name="location_approximate">تقريبي: %1$s</string>
-    <string name="update_location">تحديث الموقع</string>
     <string name="settings_section_prayer">مواقيت الصلاة</string>
     <string name="settings_section_hijri">التاريخ الهجري</string>
     <string name="settings_section_general">عام</string>
-    <string name="asr_madhab">وقت العصر (المذهب)</string>
-    <string name="madhab_hanafi">الحنفي</string>
-    <string name="madhab_hanafi_detail">عصر متأخر، حين يصير ظل الشيء مثليه</string>
-    <string name="madhab_shafi">الشافعي، المالكي، الحنبلي</string>
-    <string name="madhab_shafi_detail">عصر مبكر، حين يصير ظل الشيء مثله</string>
-    <string name="calculation_method">طريقة الحساب</string>
-    <string name="automatic">تلقائي (%1$s)</string>
-    <string name="method_karachi">جامعة العلوم الإسلامية، كراتشي</string>
-    <string name="method_mwl">رابطة العالم الإسلامي</string>
-    <string name="method_umm_al_qura">أم القرى، مكة المكرمة</string>
-    <string name="method_egyptian">الهيئة المصرية العامة للمساحة</string>
-    <string name="method_isna">الجمعية الإسلامية لأمريكا الشمالية</string>
-    <string name="method_moonsighting">لجنة رؤية الهلال</string>
-    <string name="method_dubai">دبي</string>
-    <string name="method_kuwait">الكويت</string>
-    <string name="method_qatar">قطر</string>
-    <string name="method_singapore">سنغافورة</string>
     <string name="hijri_adjustment_title">تعديل التاريخ الهجري</string>
     <string name="hijri_adjustment_explanation">قد تختلف التواريخ المحسوبة بيوم عن رؤية الهلال المعلنة في بلدك. حرّك التواريخ الهجرية لتطابقها.</string>
-    <string name="qibla">القبلة</string>
-    <string name="compass">البوصلة</string>
-    <string name="facing_qibla">أنت متجه نحو القبلة</string>
-    <string name="turn_right">استدر يمينًا %1$s</string>
-    <string name="turn_left">استدر يسارًا %1$s</string>
-    <string name="qibla_direction">القبلة على %1$s من الشمال</string>
-    <string name="distance_to_makkah">%1$s كم إلى مكة المكرمة</string>
-    <string name="magnetic_north_note">يُعرض الشمال المغناطيسي. اسمح بالموقع لعرض الشمال الحقيقي.</string>
-    <string name="compass_tip">أمسك هاتفك بشكل مستوٍ، بعيدًا عن المعادن والمغناطيس.</string>
-    <string name="compass_calibrate">البوصلة تحتاج إلى معايرة. حرّك هاتفك على شكل رقم 8 عدة مرات.</string>
-    <string name="compass_starting">جارٍ تشغيل البوصلة…</string>
-    <string name="no_compass">لا يحتوي هذا الهاتف على مستشعر بوصلة.</string>
-    <string-array name="compass_points">
-        <item>شمال</item>
-        <item>شمال شرق</item>
-        <item>شرق</item>
-        <item>جنوب شرق</item>
-        <item>جنوب</item>
-        <item>جنوب غرب</item>
-        <item>غرب</item>
-        <item>شمال غرب</item>
-    </string-array>
 </resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qibla">朝向</string>
+    <string name="compass">指南针</string>
+    <string name="facing_qibla">您正对着朝向（克尔白）</string>
+    <string name="turn_right">向右转 %1$s</string>
+    <string name="turn_left">向左转 %1$s</string>
+    <string name="qibla_direction">朝向位于正北偏 %1$s</string>
+    <string name="distance_to_makkah">距麦加 %1$s 公里</string>
+    <string name="magnetic_north_note">显示的是磁北。允许获取位置以显示真北。</string>
+    <string name="compass_tip">请将手机放平，远离金属和磁铁。</string>
+    <string name="compass_calibrate">指南针需要校准。请将手机按 8 字形移动几次。</string>
+    <string name="compass_starting">正在启动指南针…</string>
+    <string name="no_compass">此手机没有指南针传感器。</string>
+    <string-array name="compass_points">
+        <item>北</item>
+        <item>东北</item>
+        <item>东</item>
+        <item>东南</item>
+        <item>南</item>
+        <item>西南</item>
+        <item>西</item>
+        <item>西北</item>
+    </string-array>
+</resources>

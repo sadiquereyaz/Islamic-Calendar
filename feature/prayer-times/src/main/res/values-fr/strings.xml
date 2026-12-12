@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_times">Horaires de prière</string>
+    <string name="prayer_time_settings">Paramètres des horaires de prière</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Lever du soleil</string>
+    <string name="prayer_zawal">Zawal</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_now">Maintenant</string>
+    <string name="prayer_forbidden">Pas de salat à ce moment</string>
+    <string name="asr_madhab">Heure de l\'Asr (madhhab)</string>
+    <string name="madhab_hanafi">Hanafite</string>
+    <string name="madhab_hanafi_detail">Asr plus tardif, quand l\'ombre fait deux fois la longueur de l\'objet</string>
+    <string name="madhab_shafi">Chaféite, malékite, hanbalite</string>
+    <string name="madhab_shafi_detail">Asr plus tôt, quand l\'ombre égale la longueur de l\'objet</string>
+    <string name="calculation_method">Méthode de calcul</string>
+    <string name="automatic">Automatique (%1$s)</string>
+    <string name="method_karachi">Université des sciences islamiques, Karachi</string>
+    <string name="method_mwl">Ligue islamique mondiale</string>
+    <string name="method_umm_al_qura">Umm al-Qura, La Mecque</string>
+    <string name="method_egyptian">Autorité générale égyptienne d\'arpentage</string>
+    <string name="method_isna">Société islamique d\'Amérique du Nord</string>
+    <string name="method_moonsighting">Comité d\'observation du croissant</string>
+    <string name="method_dubai">Dubaï</string>
+    <string name="method_kuwait">Koweït</string>
+    <string name="method_qatar">Qatar</string>
+    <string name="method_singapore">Singapour</string>
+</resources>

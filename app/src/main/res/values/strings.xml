@@ -128,90 +128,15 @@
     <string name="holiday_eid_adha">Eid al-Adha</string>
     <string name="holiday_first_adhan">First Adhan called (622 CE)</string>
     <string name="holiday_hudaybiyya">Treaty of Hudaybiyyah</string>
+
     <!-- Bottom navigation -->
     <string name="nav_calendar">Calendar</string>
     <string name="settings">Settings</string>
-
-    <!-- Prayer times -->
-    <string name="prayer_times">Namaz times</string>
-    <string name="prayer_time_settings">Prayer time settings</string>
-    <string name="prayer_fajr">Fajr</string>
-    <string name="prayer_sunrise">Sunrise</string>
-    <string name="prayer_zawal">Zawal</string>
-    <string name="prayer_dhuhr">Dhuhr</string>
-    <string name="prayer_asr">Asr</string>
-    <string name="prayer_maghrib">Maghrib</string>
-    <string name="prayer_isha">Isha</string>
-    <string name="prayer_now">Now</string>
-    <!-- Under Sunrise and Zawal, when salah is not offered -->
-    <string name="prayer_forbidden">No salah at this time</string>
-
-    <!-- Location -->
-    <string name="location">Location</string>
-    <string name="location_permission_required">Location permission required</string>
-    <string name="location_permission_reason">Prayer times and the Qibla depend on where you are. Only your approximate location is used, and it stays on your phone.</string>
-    <string name="location_permission_denied">Location permission was denied. Allow it in the app\'s settings to see prayer times and the Qibla.</string>
-    <string name="allow_location">Allow location</string>
-    <string name="allow">Allow</string>
-    <string name="open_settings">Open settings</string>
-    <string name="finding_location">Finding your location…</string>
-    <string name="location_off">Location is turned off</string>
-    <string name="location_off_reason">Turn on location so times can be calculated for where you are.</string>
-    <string name="turn_on_location">Turn on location</string>
-    <string name="location_not_found">Couldn\'t find your location</string>
-    <!-- %1$s is the coordinates, such as 28.61° N, 77.21° E -->
-    <string name="location_approximate">Approximate: %1$s</string>
-    <string name="update_location">Update location</string>
 
     <!-- Settings -->
     <string name="settings_section_prayer">Prayer times</string>
     <string name="settings_section_hijri">Hijri date</string>
     <string name="settings_section_general">General</string>
-    <string name="asr_madhab">Asr time (madhab)</string>
-    <string name="madhab_hanafi">Hanafi</string>
-    <string name="madhab_hanafi_detail">Later Asr, when a shadow is twice an object\'s length</string>
-    <string name="madhab_shafi">Shafi\'i, Maliki, Hanbali</string>
-    <string name="madhab_shafi_detail">Earlier Asr, when a shadow equals an object\'s length</string>
-    <string name="calculation_method">Calculation method</string>
-    <!-- %1$s is the option chosen for the user's region -->
-    <string name="automatic">Automatic (%1$s)</string>
-    <string name="method_karachi">University of Islamic Sciences, Karachi</string>
-    <string name="method_mwl">Muslim World League</string>
-    <string name="method_umm_al_qura">Umm al-Qura, Makkah</string>
-    <string name="method_egyptian">Egyptian General Authority of Survey</string>
-    <string name="method_isna">Islamic Society of North America</string>
-    <string name="method_moonsighting">Moonsighting Committee</string>
-    <string name="method_dubai">Dubai</string>
-    <string name="method_kuwait">Kuwait</string>
-    <string name="method_qatar">Qatar</string>
-    <string name="method_singapore">Singapore</string>
     <string name="hijri_adjustment_title">Hijri date adjustment</string>
     <string name="hijri_adjustment_explanation">Calculated dates can be a day away from the moon sighting announced where you live. Shift the Hijri dates to match it.</string>
-
-    <!-- Qibla and compass -->
-    <string name="qibla">Qibla</string>
-    <string name="compass">Compass</string>
-    <string name="facing_qibla">You are facing the Qibla</string>
-    <!-- %1$s is degrees, such as 12° -->
-    <string name="turn_right">Turn right %1$s</string>
-    <string name="turn_left">Turn left %1$s</string>
-    <string name="qibla_direction">Qibla is %1$s from north</string>
-    <!-- %1$s is a whole number of kilometres -->
-    <string name="distance_to_makkah">%1$s km to Makkah</string>
-    <string name="magnetic_north_note">Showing magnetic north. Allow location for true north.</string>
-    <string name="compass_tip">Hold your phone flat, away from metal and magnets.</string>
-    <string name="compass_calibrate">The compass needs calibrating. Move your phone in a figure 8 a few times.</string>
-    <string name="compass_starting">Starting the compass…</string>
-    <string name="no_compass">This phone has no compass sensor.</string>
-    <!-- Clockwise from north -->
-    <string-array name="compass_points">
-        <item>N</item>
-        <item>NE</item>
-        <item>E</item>
-        <item>SE</item>
-        <item>S</item>
-        <item>SW</item>
-        <item>W</item>
-        <item>NW</item>
-    </string-array>
 </resources>

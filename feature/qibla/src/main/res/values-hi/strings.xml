@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qibla">क़िबला</string>
+    <string name="compass">कम्पास</string>
+    <string name="facing_qibla">आपका रुख़ क़िबले की ओर है</string>
+    <string name="turn_right">दाएँ मुड़ें %1$s</string>
+    <string name="turn_left">बाएँ मुड़ें %1$s</string>
+    <string name="qibla_direction">क़िबला उत्तर से %1$s पर है</string>
+    <string name="distance_to_makkah">मक्का तक %1$s किमी</string>
+    <string name="magnetic_north_note">चुंबकीय उत्तर दिखाया जा रहा है। सही उत्तर के लिए लोकेशन की अनुमति दें।</string>
+    <string name="compass_tip">फ़ोन को सीधा रखें, धातु और चुंबक से दूर।</string>
+    <string name="compass_calibrate">कम्पास को कैलिब्रेट करना है। फ़ोन को कुछ बार 8 के आकार में घुमाएँ।</string>
+    <string name="compass_starting">कम्पास शुरू हो रहा है…</string>
+    <string name="no_compass">इस फ़ोन में कम्पास सेंसर नहीं है।</string>
+    <string-array name="compass_points">
+        <item>उत्तर</item>
+        <item>उत्तर-पूर्व</item>
+        <item>पूर्व</item>
+        <item>दक्षिण-पूर्व</item>
+        <item>दक्षिण</item>
+        <item>दक्षिण-पश्चिम</item>
+        <item>पश्चिम</item>
+        <item>उत्तर-पश्चिम</item>
+    </string-array>
+</resources>

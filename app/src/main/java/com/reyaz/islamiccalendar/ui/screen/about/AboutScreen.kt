@@ -1,5 +1,9 @@
 package com.reyaz.islamiccalendar.ui.screen.about
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -130,11 +134,11 @@ private fun DeveloperCard(photoLoader: DeveloperPhotoLoader = koinInject()) {
         photoLoader.latest()?.let { value = it.asImageBitmap() }
     }
     Card(modifier = Modifier.contentWidth()) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(horizontal = 16.dp, vertical = 14.dp)
         ) {
             Image(
                 painter = photo?.let { BitmapPainter(it) }
@@ -142,40 +146,44 @@ private fun DeveloperCard(photoLoader: DeveloperPhotoLoader = koinInject()) {
                 contentDescription = stringResource(R.string.developer_photo_description, DEVELOPER_NAME),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(96.dp)
+                    .size(68.dp)
                     .clip(CircleShape)
             )
-            Text(
-                text = DEVELOPER_NAME,
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 12.dp, bottom = 4.dp)
-            )
-            ContactRow(stringResource(R.string.email), DEVELOPER_EMAIL) { context.emailDeveloper() }
-            ContactRow(stringResource(R.string.linkedin), DEVELOPER_LINKEDIN.shortUrl()) {
-                context.openLink(DEVELOPER_LINKEDIN)
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = DEVELOPER_NAME,
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(start = 4.dp)
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ContactLink(stringResource(R.string.linkedin).lowercase()) { context.openLink(DEVELOPER_LINKEDIN) }
+                    Spacer(Modifier.width(4.dp))
+                    ContactLink(DEVELOPER_EMAIL, modifier = Modifier.weight(1f, fill = false)) { context.emailDeveloper() }
+                }
             }
         }
     }
 }
 
+/** An underlined link, the way contact details read on a business card. */
 @Composable
-private fun ContactRow(label: String, value: String, onClick: () -> Unit) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .fillMaxWidth()
+private fun ContactLink(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium.copy(
+            fontStyle = FontStyle.Italic,
+            textDecoration = TextDecoration.Underline
+        ),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier
             .clip(MaterialTheme.shapes.small)
-            .clickable(onClick = onClick)
-            .padding(8.dp)
-    ) {
-        Text(text = label, style = MaterialTheme.typography.labelMedium)
-        Text(text = value, color = MaterialTheme.colorScheme.primary)
-    }
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 4.dp, vertical = 8.dp)
+    )
 }
-
-private fun String.shortUrl(): String =
-    removePrefix("https://").removePrefix("www.").trimEnd('/')
 
 @Composable
 private fun TopicCard(topic: Topic) {

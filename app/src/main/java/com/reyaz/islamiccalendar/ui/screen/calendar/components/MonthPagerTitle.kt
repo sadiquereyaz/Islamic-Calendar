@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.pager.PagerState
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -25,6 +26,8 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarUiState
 import kotlin.math.PI
@@ -50,7 +53,10 @@ fun MonthPagerTitle(
     val months by remember(pagerState) { derivedStateOf { pagerState.visibleMonths() } }
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val radius = with(LocalDensity.current) { maxWidth.toPx() } * WHEEL_RADIUS
+        val titleWidth = with(LocalDensity.current) { maxWidth.toPx() }
+        // Keeps a long name clear of the buttons beside it.
+        val nameWidth = with(LocalDensity.current) { (maxWidth - 12.dp).toPx() }
+        val radius = titleWidth * WHEEL_RADIUS
         Column {
             Box {
                 months.forEach { month ->
@@ -58,7 +64,7 @@ fun MonthPagerTitle(
                         // A neighbouring month's day can be selected without leaving this month.
                         val shownMonth = uiState.loaded(month)?.selectedMonthOrdinal ?: month
                         Box(Modifier.wheel(radius) { pagerState.distanceTo(month) * 90f }) {
-                            HijriMonthName(uiState, shownMonth, radius)
+                            HijriMonthName(uiState, shownMonth, nameWidth, radius)
                         }
                     }
                 }
@@ -91,7 +97,14 @@ fun MonthPagerTitle(
 
 /** Turns the wheel on its own when picking a day changes the month without a drag. */
 @Composable
-private fun HijriMonthName(uiState: CalendarUiState.Success, month: Int, radius: Float) {
+private fun HijriMonthName(
+    uiState: CalendarUiState.Success,
+    month: Int,
+    maxNameWidth: Float,
+    radius: Float
+) {
+    val textMeasurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold)
     val transition = updateTransition(month, label = "selectedMonth")
     val direction = with(transition.segment) { if (targetState >= initialState) 1 else -1 }
 
@@ -112,10 +125,18 @@ private fun HijriMonthName(uiState: CalendarUiState.Success, month: Int, radius:
                 EnterExitState.PostExit -> -90f * direction
             }
         }
+        val name = uiState.hijriMonthYear(shownMonth)
+        // Shrinks a long name, so its year is never cut off.
+        val fit = remember(name, style, maxNameWidth) {
+            val width = textMeasurer.measure(name, style, maxLines = 1, softWrap = false).size.width
+            if (width > maxNameWidth) maxNameWidth / width * 0.98f else 1f
+        }
         Text(
-            text = uiState.hijriMonthYear(shownMonth),
-            fontWeight = FontWeight.Bold,
+            text = name,
+            style = style,
+            fontSize = style.fontSize * fit,
             maxLines = 1,
+            softWrap = false,
             modifier = Modifier.wheel(radius) { angle }
         )
     }

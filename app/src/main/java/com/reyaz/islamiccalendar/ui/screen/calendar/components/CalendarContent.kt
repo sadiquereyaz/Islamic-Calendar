@@ -67,6 +67,7 @@ private fun gridHeight(rows: Int): Dp =
 @Composable
 fun CalendarContent(
     modifier: Modifier = Modifier,
+    gridModifier: Modifier = Modifier,
     uiState: CalendarUiState.Success,
     pagerState: PagerState,
     onCellClick: (month: Int, cellIndex: Int) -> Unit,
@@ -79,75 +80,77 @@ fun CalendarContent(
             .fillMaxWidth()
     ) {
         val dayList = listOf("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
-        // week days row
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp, horizontal = 4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
+        Column(modifier = gridModifier) {
             // week days row
-            dayList.forEachIndexed { column, day ->
-                Text(
-                    text = day,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .padding(horizontal = 4.dp)
-                        .weight(1f)
-                        .background(
-                            color = if (column == FRIDAY_COLUMN) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surface,
-                            shape = CircleShape
-                        )
-                        .padding(vertical = 2.dp)
-
-                )
-            }
-
-        }
-        HorizontalPager(
-            state = pagerState,
-            // The whole screen handles the drag, see monthDrag.
-            userScrollEnabled = false,
-            // Build the neighbouring months in advance, so a drag starts without a hitch.
-            beyondViewportPageCount = 1,
-            verticalAlignment = Alignment.Top,
-            modifier = Modifier.layout { measurable, constraints ->
-                // Between a 5 and a 6 week month the height changes along with the drag.
-                fun heightOf(month: Int): Float {
-                    val rows = uiState.loaded(month)?.let { it.data.dateList.size / 7 } ?: DEFAULT_ROWS
-                    return gridHeight(rows).toPx()
-                }
-
-                val months = pagerState.visibleMonths()
-                val height = lerp(
-                    heightOf(months.first()),
-                    heightOf(months.last()),
-                    abs(pagerState.distanceTo(months.first())).coerceIn(0f, 1f)
-                ).roundToInt()
-                val placeable = measurable.measure(
-                    constraints.copy(minHeight = height, maxHeight = height)
-                )
-                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
-            }
-        ) { month ->
-            when (val page = uiState.months[month]) {
-                is MonthPage.Loaded -> MonthGrid(
-                    page = page,
-                    onCellClick = { index -> onCellClick(month, index) }
-                )
-
-                is MonthPage.Failed -> MonthMessage {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp, horizontal = 4.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                // week days row
+                dayList.forEachIndexed { column, day ->
                     Text(
-                        text = page.message,
+                        text = day,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.error
+                        modifier = Modifier
+                            .padding(horizontal = 4.dp)
+                            .weight(1f)
+                            .background(
+                                color = if (column == FRIDAY_COLUMN) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surface,
+                                shape = CircleShape
+                            )
+                            .padding(vertical = 2.dp)
+
                     )
-                    TextButton(onClick = { onRetryMonth(month) }) { Text(text = "Retry") }
                 }
 
-                null -> MonthMessage { CircularProgressIndicator(modifier = Modifier.size(32.dp)) }
+            }
+            HorizontalPager(
+                state = pagerState,
+                // The whole screen handles the drag, see monthDrag.
+                userScrollEnabled = false,
+                // Build the neighbouring months in advance, so a drag starts without a hitch.
+                beyondViewportPageCount = 1,
+                verticalAlignment = Alignment.Top,
+                modifier = Modifier.layout { measurable, constraints ->
+                    // Between a 5 and a 6 week month the height changes along with the drag.
+                    fun heightOf(month: Int): Float {
+                        val rows = uiState.loaded(month)?.let { it.data.dateList.size / 7 } ?: DEFAULT_ROWS
+                        return gridHeight(rows).toPx()
+                    }
+
+                    val months = pagerState.visibleMonths()
+                    val height = lerp(
+                        heightOf(months.first()),
+                        heightOf(months.last()),
+                        abs(pagerState.distanceTo(months.first())).coerceIn(0f, 1f)
+                    ).roundToInt()
+                    val placeable = measurable.measure(
+                        constraints.copy(minHeight = height, maxHeight = height)
+                    )
+                    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+                }
+            ) { month ->
+                when (val page = uiState.months[month]) {
+                    is MonthPage.Loaded -> MonthGrid(
+                        page = page,
+                        onCellClick = { index -> onCellClick(month, index) }
+                    )
+
+                    is MonthPage.Failed -> MonthMessage {
+                        Text(
+                            text = page.message,
+                            textAlign = TextAlign.Center,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                        TextButton(onClick = { onRetryMonth(month) }) { Text(text = "Retry") }
+                    }
+
+                    null -> MonthMessage { CircularProgressIndicator(modifier = Modifier.size(32.dp)) }
+                }
             }
         }
         MonthNavigationRow(

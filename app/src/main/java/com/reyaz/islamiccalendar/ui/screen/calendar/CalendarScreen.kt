@@ -25,9 +25,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.reyaz.islamiccalendar.ui.components.IslamicCalendarTopAppBar
+import com.reyaz.islamiccalendar.ui.share.rememberMonthSnapshot
+import com.reyaz.islamiccalendar.ui.share.shareMonth
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.CalendarContent
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.HolidayContent
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.MONTH_PAGE_COUNT
@@ -65,6 +68,11 @@ fun CalendarScreen(
         rememberPagerState(initialPage = state.todayMonth) { MONTH_PAGE_COUNT }
     }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val snapshot = rememberMonthSnapshot()
+    val shownMonth = pagerState?.let {
+        (uiState as? CalendarUiState.Success)?.loaded(it.currentPage)
+    }
 
     if (pagerState != null) {
         LaunchedEffect(pagerState) {
@@ -105,13 +113,27 @@ fun CalendarScreen(
                 IslamicCalendarTopAppBar(
                     title = {
                         if (uiState is CalendarUiState.Success && pagerState != null) {
-                            MonthPagerTitle(uiState = uiState, pagerState = pagerState)
+                            MonthPagerTitle(
+                                uiState = uiState,
+                                pagerState = pagerState,
+                                modifier = snapshot.titleModifier
+                            )
                         } else {
                             Text(text = "Islamic Calendar", fontWeight = FontWeight.Bold)
                         }
                     },
                     hijriAdjustment = hijriAdjustment,
-                    onHijriAdjustmentChange = onHijriAdjustmentChange
+                    onHijriAdjustmentChange = onHijriAdjustmentChange,
+                    onShareMonth = shownMonth?.let { month ->
+                        {
+                            scope.launch {
+                                val image = snapshot.capture(
+                                    withHolidays = month.selectedHolidayList.isNotEmpty()
+                                )
+                                context.shareMonth(month.data, image)
+                            }
+                        }
+                    }
                 )
             },
         ) { innerPadding ->
@@ -139,6 +161,7 @@ fun CalendarScreen(
                         CalendarContent(
                             uiState = uiState,
                             pagerState = pagerState,
+                            gridModifier = snapshot.gridModifier,
                             onCellClick = onCellClick,
                             onRetryMonth = onRetryMonth,
                             changeMonth = { changeBy ->
@@ -151,7 +174,7 @@ fun CalendarScreen(
 
                         val holidays = uiState.loaded(pagerState.currentPage)?.selectedHolidayList
                         if (!holidays.isNullOrEmpty()) {
-                            HolidayContent(modifier = Modifier, holidayList = holidays)
+                            HolidayContent(modifier = snapshot.holidaysModifier, holidayList = holidays)
                         }
                     }
 

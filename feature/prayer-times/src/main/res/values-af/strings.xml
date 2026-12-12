@@ -30,9 +30,9 @@
     <string name="previous_day">Vorige dag</string>
     <string name="next_day">Volgende dag</string>
     <string name="back_to_today">Terug na vandag</string>
-    <string name="now_time_is">Nou is dit tyd vir</string>
+    <string name="now_time_is">Huidige gebedstyd</string>
     <string name="next_prayer_is">Volgende gebed</string>
-    <string name="prayer_live">Nou</string>
+    <string name="prayer_live">Aan die gang</string>
     <string name="no_salah_now">Geen salah</string>
     <string name="prayer_ends_in">Eindig oor %1$s</string>
     <string name="prayer_starts_in">Begin oor %1$s</string>

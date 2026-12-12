@@ -30,7 +30,7 @@
     <string name="previous_day">Jour précédent</string>
     <string name="next_day">Jour suivant</string>
     <string name="back_to_today">Revenir à aujourd\'hui</string>
-    <string name="now_time_is">C\'est l\'heure de</string>
+    <string name="now_time_is">Prière en cours</string>
     <string name="next_prayer_is">Prochaine prière</string>
     <string name="prayer_live">En cours</string>
     <string name="no_salah_now">Pas de salat</string>

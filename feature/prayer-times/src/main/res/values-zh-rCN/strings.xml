@@ -30,7 +30,7 @@
     <string name="previous_day">前一天</string>
     <string name="next_day">后一天</string>
     <string name="back_to_today">回到今天</string>
-    <string name="now_time_is">当前时间</string>
+    <string name="now_time_is">当前礼拜时间</string>
     <string name="next_prayer_is">下一次礼拜</string>
     <string name="prayer_live">进行中</string>
     <string name="no_salah_now">不宜礼拜</string>

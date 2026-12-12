@@ -30,9 +30,9 @@
     <string name="previous_day">Önceki gün</string>
     <string name="next_day">Sonraki gün</string>
     <string name="back_to_today">Bugüne dön</string>
-    <string name="now_time_is">Şu anki vakit</string>
+    <string name="now_time_is">Şu anki namaz vakti</string>
     <string name="next_prayer_is">Sonraki namaz</string>
-    <string name="prayer_live">Şimdi</string>
+    <string name="prayer_live">Devam ediyor</string>
     <string name="no_salah_now">Namaz yok</string>
     <string name="prayer_ends_in">%1$s sonra bitiyor</string>
     <string name="prayer_starts_in">%1$s sonra başlıyor</string>

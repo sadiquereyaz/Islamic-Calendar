@@ -30,7 +30,7 @@
     <string name="previous_day">पिछला दिन</string>
     <string name="next_day">अगला दिन</string>
     <string name="back_to_today">आज पर लौटें</string>
-    <string name="now_time_is">अभी का वक़्त</string>
+    <string name="now_time_is">मौजूदा नमाज़ का वक़्त</string>
     <string name="next_prayer_is">अगली नमाज़</string>
     <string name="prayer_live">जारी</string>
     <string name="no_salah_now">नमाज़ नहीं</string>

@@ -30,9 +30,9 @@
     <string name="previous_day">روز قبل</string>
     <string name="next_day">روز بعد</string>
     <string name="back_to_today">بازگشت به امروز</string>
-    <string name="now_time_is">اکنون وقت</string>
+    <string name="now_time_is">وقت نماز کنونی</string>
     <string name="next_prayer_is">نماز بعدی</string>
-    <string name="prayer_live">اکنون</string>
+    <string name="prayer_live">در جریان</string>
     <string name="no_salah_now">بدون نماز</string>
     <string name="prayer_ends_in">پایان تا %1$s</string>
     <string name="prayer_starts_in">شروع تا %1$s</string>

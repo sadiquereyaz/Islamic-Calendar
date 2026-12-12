@@ -33,9 +33,9 @@
     <string name="previous_day">Previous day</string>
     <string name="next_day">Next day</string>
     <string name="back_to_today">Back to today</string>
-    <string name="now_time_is">Now time is</string>
-    <string name="next_prayer_is">Next prayer is</string>
-    <string name="prayer_live">Live</string>
+    <string name="now_time_is">Current prayer time</string>
+    <string name="next_prayer_is">Next prayer</string>
+    <string name="prayer_live">Ongoing</string>
     <!-- Under Sunrise or Zawal in the current prayer card -->
     <string name="no_salah_now">No salah</string>
     <!-- %1$s is a duration, such as 1 hr, 20 min -->

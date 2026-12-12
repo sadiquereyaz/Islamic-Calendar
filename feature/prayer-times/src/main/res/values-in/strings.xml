@@ -30,9 +30,9 @@
     <string name="previous_day">Hari sebelumnya</string>
     <string name="next_day">Hari berikutnya</string>
     <string name="back_to_today">Kembali ke hari ini</string>
-    <string name="now_time_is">Sekarang waktu</string>
+    <string name="now_time_is">Waktu salat saat ini</string>
     <string name="next_prayer_is">Salat berikutnya</string>
-    <string name="prayer_live">Sekarang</string>
+    <string name="prayer_live">Berlangsung</string>
     <string name="no_salah_now">Tidak salat</string>
     <string name="prayer_ends_in">Berakhir dalam %1$s</string>
     <string name="prayer_starts_in">Mulai dalam %1$s</string>

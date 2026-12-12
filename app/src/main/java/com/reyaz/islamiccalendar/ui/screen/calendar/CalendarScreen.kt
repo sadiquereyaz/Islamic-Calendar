@@ -40,6 +40,7 @@ import com.reyaz.islamiccalendar.ui.screen.calendar.components.CalendarContent
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.HolidayContent
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.MONTH_PAGE_COUNT
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.MonthPagerTitle
+import com.reyaz.islamiccalendar.ui.screen.calendar.components.SHOW_HOLIDAYS
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.SwipeHintOverlay
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.isCentredOn
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.monthDrag
@@ -137,7 +138,7 @@ fun CalendarScreen(
                         {
                             scope.launch {
                                 val image = snapshot.capture(
-                                    withHolidays = month.selectedHolidayList.isNotEmpty()
+                                    withHolidays = SHOW_HOLIDAYS && month.selectedHolidayList.isNotEmpty()
                                 )
                                 context.shareMonth(month.data, image)
                             }
@@ -182,7 +183,7 @@ fun CalendarScreen(
                         )
 
                         val holidays = uiState.loaded(pagerState.currentPage)?.selectedHolidayList
-                        if (!holidays.isNullOrEmpty()) {
+                        if (SHOW_HOLIDAYS && !holidays.isNullOrEmpty()) {
                             HolidayContent(modifier = snapshot.holidaysModifier, holidayList = holidays)
                         }
                         prayerTimes(uiState.loaded(pagerState.currentPage)?.selectedGregorianDay)

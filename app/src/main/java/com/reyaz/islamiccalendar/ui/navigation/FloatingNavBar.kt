@@ -34,10 +34,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
-private val BAR_HEIGHT = 76.dp
+private val BAR_HEIGHT = 62.dp
 private val BAR_MARGIN = 16.dp
-private val BAR_SHAPE = RoundedCornerShape(38.dp)
-private val ITEM_SHAPE = RoundedCornerShape(30.dp)
+private val BAR_SHAPE = RoundedCornerShape(31.dp)
+private val ITEM_SHAPE = RoundedCornerShape(25.dp)
 
 /** Room to leave at the end of scrolling content, so its last item can scroll clear of the bar. */
 val FloatingNavBarSpace = BAR_HEIGHT + BAR_MARGIN * 2
@@ -80,7 +80,7 @@ fun FloatingNavBar(
                         verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxHeight()
-                .padding(6.dp)
+                .padding(5.dp)
                 .selectableGroup()
         ) {
             items.forEachIndexed { index, item ->
@@ -116,16 +116,16 @@ fun FloatingNavBar(
                         painter = item.icon,
                         contentDescription = null,
                         tint = content,
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(22.dp)
                     )
                     Text(
                         text = item.label,
                         color = content,
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelSmall,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp)
+                        modifier = Modifier.padding(top = 2.dp, start = 4.dp, end = 4.dp)
                     )
                 }
             }

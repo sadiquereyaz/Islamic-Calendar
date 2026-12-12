@@ -56,7 +56,10 @@ import kotlin.math.roundToInt
 
 private const val LOADER_DELAY_MILLIS = 200L
 
-private val CELL_HEIGHT = 80.dp
+/** Holidays are on hold for now: the section and the dots on each day are not shown. */
+const val SHOW_HOLIDAYS = false
+
+private val CELL_HEIGHT = 56.dp
 private val CELL_SPACING = 4.dp
 private val GRID_PADDING = 8.dp
 private const val DEFAULT_ROWS = 5
@@ -257,7 +260,7 @@ private fun DayCell(
             color = colors.outline,
             modifier = Modifier.padding(start = 4.dp)
         )
-        if (day.holidays.isNotEmpty()) {
+        if (SHOW_HOLIDAYS && day.holidays.isNotEmpty()) {
             Spacer(modifier = Modifier.weight(1f))
             Row(
                 modifier = Modifier.fillMaxWidth(),

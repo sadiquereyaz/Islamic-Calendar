@@ -4,7 +4,8 @@ import com.reyaz.islamiccalendar.domain.model.CompleteCalendar
 import kotlinx.coroutines.flow.Flow
 
 interface CalendarRepository {
-    fun observeCalendar(month: Int?, year: Int?): Flow<Result<CompleteCalendar>>
+    /** Loads a Hijri month, or the month containing today when [month] or [year] is null. */
+    suspend fun getCalendar(month: Int?, year: Int?): Result<CompleteCalendar>
     suspend fun getHijriCalendarWithGeorgianAndSave(month: Int, year: Int): Result<Unit>
 
     /** The saved Hijri date adjustment in days, from -2 to +2. */

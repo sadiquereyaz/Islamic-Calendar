@@ -3,7 +3,6 @@ package com.reyaz.islamiccalendar.ui.screen.calendar
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -20,22 +20,26 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.reyaz.islamiccalendar.ui.components.IslamicCalendarTopAppBar
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.CalendarContent
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.HolidayContent
+import com.reyaz.islamiccalendar.ui.screen.calendar.components.MONTH_PAGE_COUNT
+import com.reyaz.islamiccalendar.ui.screen.calendar.components.MonthPagerTitle
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.SwipeHintOverlay
-
-/** How far a horizontal drag must travel to change the month. */
-private val SWIPE_THRESHOLD = 56.dp
+import com.reyaz.islamiccalendar.ui.screen.calendar.components.isCentredOn
+import com.reyaz.islamiccalendar.ui.screen.calendar.components.monthDrag
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /** Keeps the loading and error content near the middle of the screen. */
 private val PLACEHOLDER_MIN_HEIGHT = 400.dp
@@ -43,9 +47,12 @@ private val PLACEHOLDER_MIN_HEIGHT = 400.dp
 @Composable
 fun CalendarScreen(
     modifier: Modifier = Modifier,
-    onCellClick: (Int) -> Unit,
     uiState: CalendarUiState,
-    onNavigateClick: (Int) -> Unit,
+    scrollToMonth: Flow<Int>,
+    onCellClick: (month: Int, cellIndex: Int) -> Unit,
+    onMonthVisible: (Int) -> Unit,
+    onMonthSettled: (Int) -> Unit,
+    onRetryMonth: (Int) -> Unit,
     onTodayClick: () -> Unit,
     retry: () -> Unit,
     hijriAdjustment: Int = 0,
@@ -53,51 +60,56 @@ fun CalendarScreen(
     showSwipeHint: Boolean = false,
     onSwipeHintDismiss: () -> Unit = {}
 ) {
-    val lastTitle = rememberSaveable { mutableStateOf("Islamic Calendar") }
-    val lastSubtitle = rememberSaveable { mutableStateOf<String?>(null) }
-    val lastMonthOrdinal = rememberSaveable { mutableIntStateOf(0) }
+    // Only exists once there is a month to open on.
+    val pagerState = (uiState as? CalendarUiState.Success)?.let { state ->
+        rememberPagerState(initialPage = state.todayMonth) { MONTH_PAGE_COUNT }
+    }
+    val scope = rememberCoroutineScope()
 
-    if (uiState is CalendarUiState.Success) {
-        lastTitle.value = uiState.selectedHijriMonthYear
-        lastSubtitle.value = uiState.selectedGregorianDate
-        lastMonthOrdinal.intValue = uiState.selectedMonthOrdinal
+    if (pagerState != null) {
+        LaunchedEffect(pagerState) {
+            snapshotFlow { pagerState.currentPage }.collect { onMonthVisible(it) }
+        }
+        LaunchedEffect(pagerState) {
+            // Wait until the other months are out of sight before resetting their selection.
+            snapshotFlow { pagerState.currentPage.takeIf { pagerState.isCentredOn(it) } }
+                .filterNotNull()
+                .collect { onMonthSettled(it) }
+        }
+        LaunchedEffect(pagerState, scrollToMonth) {
+            // collectLatest: a new target replaces a scroll that is still running.
+            scrollToMonth.collectLatest { month ->
+                if (month != pagerState.currentPage || pagerState.isScrollInProgress) {
+                    pagerState.animateScrollToPage(month)
+                }
+            }
+        }
     }
 
     // Wait for a calendar, so there is something to swipe.
-    val isSwipeHintVisible = showSwipeHint && uiState is CalendarUiState.Success
-
-    val onSwipe by rememberUpdatedState { changeBy: Int ->
-        if (isSwipeHintVisible) onSwipeHintDismiss()
-        onNavigateClick(changeBy)
+    val isSwipeHintVisible = showSwipeHint && pagerState != null
+    if (isSwipeHintVisible) {
+        LaunchedEffect(pagerState) {
+            // Trying the swipe counts as having learned it.
+            val openedOn = pagerState.currentPage
+            snapshotFlow { pagerState.currentPage }.first { it != openedOn }
+            onSwipeHintDismiss()
+        }
     }
 
     Box(
-        modifier = modifier.pointerInput(Unit) {
-            var dragged = 0f
-            detectHorizontalDragGestures(
-                onDragStart = { dragged = 0f },
-                onDragEnd = {
-                    val threshold = SWIPE_THRESHOLD.toPx()
-                    if (dragged > threshold) {
-                        // Swiped right, go to previous month
-                        onSwipe(-1)
-                    } else if (dragged < -threshold) {
-                        // Swiped left, go to next month
-                        onSwipe(1)
-                    }
-                }
-            ) { change, dragAmount ->
-                change.consume()
-                dragged += dragAmount
-            }
-        }
+        modifier = if (pagerState != null) modifier.monthDrag(pagerState) else modifier
     ) {
         Scaffold(
             topBar = {
                 IslamicCalendarTopAppBar(
-                    title = lastTitle.value,
-                    subtitle = lastSubtitle.value,
-                    monthOrdinal = lastMonthOrdinal.intValue,
+                    title = {
+                        if (uiState is CalendarUiState.Success && pagerState != null) {
+                            MonthPagerTitle(uiState = uiState, pagerState = pagerState)
+                        } else {
+                            Text(text = "Islamic Calendar", fontWeight = FontWeight.Bold)
+                        }
+                    },
                     hijriAdjustment = hijriAdjustment,
                     onHijriAdjustmentChange = onHijriAdjustmentChange
                 )
@@ -123,13 +135,24 @@ fun CalendarScreen(
                         }
                     }
 
-                    is CalendarUiState.Success -> {
+                    is CalendarUiState.Success -> if (pagerState != null) {
                         CalendarContent(
                             uiState = uiState,
+                            pagerState = pagerState,
                             onCellClick = onCellClick,
-                            changeMonth = onNavigateClick,
+                            onRetryMonth = onRetryMonth,
+                            changeMonth = { changeBy ->
+                                // From the target, so quick taps add up.
+                                val target = pagerState.targetPage + changeBy
+                                scope.launch { pagerState.animateScrollToPage(target) }
+                            },
                             onTodayClick = onTodayClick
                         )
+
+                        val holidays = uiState.loaded(pagerState.currentPage)?.selectedHolidayList
+                        if (!holidays.isNullOrEmpty()) {
+                            HolidayContent(modifier = Modifier, holidayList = holidays)
+                        }
                     }
 
                     is CalendarUiState.Error -> {
@@ -153,11 +176,6 @@ fun CalendarScreen(
                             }
                         }
                     }
-                }
-
-                val holidays = (uiState as? CalendarUiState.Success)?.selectedHolidayList
-                if (!holidays.isNullOrEmpty()) {
-                    HolidayContent(modifier = Modifier, holidayList = holidays)
                 }
             }
         }

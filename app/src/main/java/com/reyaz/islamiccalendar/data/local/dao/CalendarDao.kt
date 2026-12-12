@@ -18,6 +18,13 @@ interface CalendarDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertDates(dates: List<CalDateEntity>)
 
+    /** Saved together, so a month can never be read without its days. */
+    @Transaction
+    suspend fun insertMonthWithDates(month: CalMonthEntity, dates: List<CalDateEntity>) {
+        insertMonth(month)
+        insertDates(dates)
+    }
+
     @Transaction
     @Query("SELECT * FROM cal_month WHERE month = :month AND year = :year LIMIT 1")
     suspend fun getMonthWithDates(month: Int, year: Int): MonthWithDates?

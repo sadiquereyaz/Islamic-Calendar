@@ -10,16 +10,12 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IslamicCalendarTopAppBar(
-    title: String,
-    subtitle: String?,
-    monthOrdinal: Int,
+    title: @Composable () -> Unit,
     hijriAdjustment: Int,
     onHijriAdjustmentChange: (Int) -> Unit
 ) {
     TopAppBar(
-        title = {
-            AnimatedMonthTitle(title = title, subtitle = subtitle, monthOrdinal = monthOrdinal)
-        },
+        title = title,
         actions = {
             HijriAdjustmentMenu(
                 currentAdjustment = hijriAdjustment,

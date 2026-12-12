@@ -49,4 +49,12 @@ class MonthNavigationTest {
         repeat(12) { monthYear = shiftHijriMonth(monthYear.first, monthYear.second, 1) }
         assertEquals(9 to 1448, monthYear)
     }
+
+    @Test
+    fun `month ordinals are consecutive across years and convert back`() {
+        assertEquals(hijriMonthOrdinal(12, 1447) + 1, hijriMonthOrdinal(1, 1448))
+        for (month in 1..12) {
+            assertEquals(month to 1448, hijriMonthFromOrdinal(hijriMonthOrdinal(month, 1448)))
+        }
+    }
 }

@@ -18,11 +18,12 @@ import com.reyaz.islamiccalendar.domain.repository.CalendarRepository
 import com.reyaz.islamiccalendar.utils.NetworkUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.Clock
 import kotlinx.datetime.DateTimeUnit
@@ -31,6 +32,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import java.util.concurrent.CancellationException
+import java.util.concurrent.ConcurrentHashMap
 
 private const val TAG = "CALENDAR_REPOSITORY_IMPL"
 
@@ -41,7 +43,13 @@ class CalendarRepositoryImpl(
     private val dataStore: PrefDataStore
 ) : CalendarRepository {
 
-    override fun observeCalendar(month: Int?, year: Int?): Flow<Result<CompleteCalendar>> = flow {
+    /** Neighbouring months are loaded together and share months, so fetch each one only once. */
+    private val fetchLocks = ConcurrentHashMap<Pair<Int, Int>, Mutex>()
+
+    override suspend fun getCalendar(
+        month: Int?,
+        year: Int?
+    ): Result<CompleteCalendar> = withContext(Dispatchers.IO) {
         try {
             val hijriAdjustment = dataStore.hijriAdjustment.first()
             val today = Clock.System.now()
@@ -59,28 +67,9 @@ class CalendarRepositoryImpl(
             val trailingMonthYear = shiftHijriMonth(targetMonth, targetYear, 1)
 
             coroutineScope {
-                val fetchResults = listOf(
-                    async {
-                        getHijriCalendarWithGeorgianAndSave(
-                            leadingMonthYear.first,
-                            leadingMonthYear.second
-                        )
-                    },
-
-                    async {
-                        getHijriCalendarWithGeorgianAndSave(
-                            trailingMonthYear.first,
-                            trailingMonthYear.second
-                        )
-                    }
-                ).map { it.await() }
-
-                if (fetchResults.any { it.isFailure }) {
-                    Log.d(TAG, "Calendar fetch failed}")
-                    emit(Result.failure(Exception("Calendar fetch failed")))
-                    return@coroutineScope
-//                    throw Exception("No Internet")
-                }
+                listOf(leadingMonthYear, trailingMonthYear)
+                    .map { (m, y) -> async { getHijriCalendarWithGeorgianAndSave(m, y) } }
+                    .awaitAll()
             }
 
             val localCurrentDates = calendarDao.getMonthWithDates(targetMonth, targetYear)
@@ -103,25 +92,25 @@ class CalendarRepositoryImpl(
 
             //Log.d(TAG, "Current Hijri Month Day Index: $currentHijriMonthDayIndex")
 
-            emit(
-                Result.success(
-                    CompleteCalendar(
-                        hijriMonth = targetMonth,
-                        hijriMonthNames = listOf(localLeadingDates, localCurrentDates, localTrailingDates)
-                            .associate { it.month.month to it.month.monthName },
+            Result.success(
+                CompleteCalendar(
+                    hijriMonth = targetMonth,
+                    hijriMonthNames = listOf(localLeadingDates, localCurrentDates, localTrailingDates)
+                        .associate { it.month.month to it.month.monthName },
 //                        hijriYear = localCurrentDates.month.year,
-                        hijriYear = targetYear,
-                        dateList = calendarGrid,
-                        currentHijriMonthDayIndex = currentHijriMonthDayIndex
-                    )
+                    hijriYear = targetYear,
+                    dateList = calendarGrid,
+                    currentHijriMonthDayIndex = currentHijriMonthDayIndex
                 )
             )
 
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            Log.e(TAG, "observeCalendar error", e)
-            emit(Result.failure(e))
+            Log.e(TAG, "getCalendar error", e)
+            Result.failure(e)
         }
-    }.flowOn(Dispatchers.IO)
+    }
 
     override fun observeHijriAdjustment(): Flow<Int> = dataStore.hijriAdjustment
 
@@ -157,12 +146,16 @@ class CalendarRepositoryImpl(
         month: Int,
         year: Int
     ): Result<Unit> = withContext(Dispatchers.IO) {
+        fetchLocks.getOrPut(month to year) { Mutex() }.withLock { fetchAndSave(month, year) }
+    }
+
+    private suspend fun fetchAndSave(month: Int, year: Int): Result<Unit> {
         try {
             val isExists = calendarDao.isCalExists(month, year)
 
             if (isExists) {
                 Log.d(TAG, "Cache Present")
-                return@withContext Result.success(Unit)
+                return Result.success(Unit)
             }
 
             Log.d(TAG, "No Cache Present")
@@ -188,14 +181,16 @@ class CalendarRepositoryImpl(
                     hijriMonthName = monthName,
                     dtoList = calendarData
                 )
-                return@withContext Result.success(Unit)
+                return Result.success(Unit)
             } else {
                 throw IllegalStateException("Calendar fetch failed: ${calendarResult.code()}")
             }
 
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "getHijriCalendarWithGeorgian error", e)
-            Result.failure(Exception("Error while fetching for $month, $year : $e"))
+            return Result.failure(Exception("Error while fetching for $month, $year : $e"))
         }
     }
 
@@ -212,8 +207,6 @@ class CalendarRepositoryImpl(
             monthName = hijriMonthName,
             year = hijriYear
         )
-        calendarDao.insertMonth(monthEntity)
-        val dateEntities = dtoList.map { it.toEntity(monthId) }
-        calendarDao.insertDates(dateEntities)
+        calendarDao.insertMonthWithDates(monthEntity, dtoList.map { it.toEntity(monthId) })
     }
 }

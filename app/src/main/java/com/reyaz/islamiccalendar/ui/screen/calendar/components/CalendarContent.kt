@@ -1,7 +1,8 @@
 package com.reyaz.islamiccalendar.ui.screen.calendar.components
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,8 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -24,50 +23,54 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.draw.alpha
-import kotlinx.coroutines.delay
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.lerp
+import com.reyaz.islamiccalendar.domain.model.CalDate
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarUiState
+import com.reyaz.islamiccalendar.ui.screen.calendar.MonthPage
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 private const val LOADER_DELAY_MILLIS = 200L
+
+private val CELL_HEIGHT = 80.dp
+private val CELL_SPACING = 4.dp
+private val GRID_PADDING = 8.dp
+private const val DEFAULT_ROWS = 5
+private val CELL_SHAPE = RoundedCornerShape(6.dp)
+
+private fun gridHeight(rows: Int): Dp =
+    CELL_HEIGHT * rows + CELL_SPACING * (rows - 1) + GRID_PADDING * 2
 
 @Composable
 fun CalendarContent(
     modifier: Modifier = Modifier,
     uiState: CalendarUiState.Success,
-    onCellClick: (Int) -> Unit,
+    pagerState: PagerState,
+    onCellClick: (month: Int, cellIndex: Int) -> Unit,
+    onRetryMonth: (Int) -> Unit,
     changeMonth: (Int) -> Unit,
     onTodayClick: () -> Unit
 ) {
-    // Saved months load almost instantly, so only show the loader for slower ones.
-    var showLoader by remember { mutableStateOf(false) }
-    LaunchedEffect(uiState.isLoadingMonth) {
-        if (uiState.isLoadingMonth) delay(LOADER_DELAY_MILLIS)
-        showLoader = uiState.isLoadingMonth
-    }
-
     CustomCardContainer(
         modifier = modifier
             .fillMaxWidth()
@@ -100,107 +103,156 @@ fun CalendarContent(
             }
 
         }
-        Box(contentAlignment = Alignment.Center) {
-            AnimatedContent(
-                targetState = uiState,
-                contentKey = { it.monthOrdinal },
-                transitionSpec = {
-                    // A later month comes in from the right, an earlier one from the left.
-                    val direction =
-                        if (targetState.monthOrdinal > initialState.monthOrdinal) 1 else -1
-                    (slideInHorizontally { width -> direction * width } + fadeIn())
-                        .togetherWith(slideOutHorizontally { width -> -direction * width } + fadeOut())
-                        .using(SizeTransform(clip = true))
-                },
-                modifier = Modifier.alpha(if (showLoader) 0.4f else 1f),
-                label = "month"
-            ) { state ->
-                MonthGrid(uiState = state, onCellClick = onCellClick)
+        HorizontalPager(
+            state = pagerState,
+            // The whole screen handles the drag, see monthDrag.
+            userScrollEnabled = false,
+            // Build the neighbouring months in advance, so a drag starts without a hitch.
+            beyondViewportPageCount = 1,
+            verticalAlignment = Alignment.Top,
+            modifier = Modifier.layout { measurable, constraints ->
+                // Between a 5 and a 6 week month the height changes along with the drag.
+                fun heightOf(month: Int): Float {
+                    val rows = uiState.loaded(month)?.let { it.data.dateList.size / 7 } ?: DEFAULT_ROWS
+                    return gridHeight(rows).toPx()
+                }
+
+                val months = pagerState.visibleMonths()
+                val height = lerp(
+                    heightOf(months.first()),
+                    heightOf(months.last()),
+                    abs(pagerState.distanceTo(months.first())).coerceIn(0f, 1f)
+                ).roundToInt()
+                val placeable = measurable.measure(
+                    constraints.copy(minHeight = height, maxHeight = height)
+                )
+                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
             }
-            if (showLoader) {
-                CircularProgressIndicator(modifier = Modifier.size(32.dp))
+        ) { month ->
+            when (val page = uiState.months[month]) {
+                is MonthPage.Loaded -> MonthGrid(
+                    page = page,
+                    onCellClick = { index -> onCellClick(month, index) }
+                )
+
+                is MonthPage.Failed -> MonthMessage {
+                    Text(
+                        text = page.message,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                    TextButton(onClick = { onRetryMonth(month) }) { Text(text = "Retry") }
+                }
+
+                null -> MonthMessage { CircularProgressIndicator(modifier = Modifier.size(32.dp)) }
             }
         }
         MonthNavigationRow(
             changeMonth = changeMonth,
-            // Today is only in the grid when the current Hijri month is on screen, so a
-            // missing index means the user has moved to another month.
-            showTodayButton = uiState.data.currentHijriMonthDayIndex == null,
+            pagerState = pagerState,
+            todayMonth = uiState.todayMonth,
             onTodayClick = onTodayClick
         )
     }
 }
 
+/** Centred content for a month that has no grid to show, as tall as a usual month. */
+@Composable
+private fun MonthMessage(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(gridHeight(DEFAULT_ROWS))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        content = content
+    )
+}
+
 @Composable
 private fun MonthGrid(
-    uiState: CalendarUiState.Success,
+    page: MonthPage.Loaded,
     onCellClick: (Int) -> Unit
 ) {
     // Plain rows, not a lazy grid: the whole screen scrolls vertically and a month is
     // at most 6 rows.
     Column(
-        modifier = Modifier.padding(8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        // Keeps its full height while the card is still growing or shrinking.
+        modifier = Modifier
+            .wrapContentHeight(align = Alignment.Top, unbounded = true)
+            .padding(GRID_PADDING),
+        verticalArrangement = Arrangement.spacedBy(CELL_SPACING)
     ) {
-        uiState.data.dateList.withIndex().chunked(7).forEach { week ->
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        page.data.dateList.withIndex().chunked(7).forEach { week ->
+            Row(horizontalArrangement = Arrangement.spacedBy(CELL_SPACING)) {
                 week.forEach { (index, calCell) ->
-                    Card(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(80.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (index == uiState.data.currentHijriMonthDayIndex && calCell.isIncluded) MaterialTheme.colorScheme.primary else if (calCell.isIncluded) Color.Unspecified else Color.Transparent,
-                        ),
-                        shape = RoundedCornerShape(6.dp),
-                        border = if (index == uiState.selectedIndex) BorderStroke(
-                            width = 2.dp,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        else BorderStroke(width = 0.dp, color = Color.Transparent),
-                        onClick = { onCellClick(index) }
-                    ) {
-                        Text(
-                            text = "${calCell.hijriDate}",
-                            fontSize = 14.sp,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(start = 4.dp, top = 4.dp),
-                            //                            .weight(1f)
-                            color = if (calCell.isIncluded) Color.Unspecified else MaterialTheme.colorScheme.outline
-                        )
+                    DayCell(
+                        day = calCell,
+                        isToday = index == page.data.currentHijriMonthDayIndex && calCell.isIncluded,
+                        isSelected = index == page.selectedIndex,
+                        onClick = { onCellClick(index) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+    }
+}
 
-                        Text(
-                            text = "(${calCell.gregorianDate})",
-                            fontSize = 12.sp,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier
-                                .padding(start = 4.dp)
-                            //                                .weight(1f)
-                            ,
-                            color = MaterialTheme.colorScheme.outline,
-                            lineHeight = 12.sp
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
-                        Row(
-                            modifier = Modifier
-                                .align(Alignment.End)
-                                .fillMaxWidth()
-                                .padding(bottom = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly
-                        ) {
-                            repeat(calCell.holidays.size) { index ->
-                                Box(
-                                    modifier = Modifier
-                                        .size(8.dp)
-//                                        .padding(horizontal = 8.dp)
-                                        .clip(CircleShape)
-                                        .background(
-                                            getPaletteColorByIndex(index)
-                                        )
-                                )
-                            }
-                        }
-                    }
+/** Built from plain layouts rather than a Card, because up to 126 of these exist at once. */
+@Composable
+private fun DayCell(
+    day: CalDate,
+    isToday: Boolean,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = MaterialTheme.colorScheme
+    val background = when {
+        isToday -> colors.primary
+        day.isIncluded -> colors.surfaceVariant
+        else -> Color.Transparent
+    }
+    Column(
+        modifier = modifier
+            .height(CELL_HEIGHT)
+            .clip(CELL_SHAPE)
+            .background(background)
+            .then(if (isSelected) Modifier.border(2.dp, colors.primary, CELL_SHAPE) else Modifier)
+            .clickable(onClick = onClick)
+            .padding(top = 4.dp, bottom = 4.dp)
+    ) {
+        Text(
+            text = "${day.hijriDate}",
+            fontSize = 14.sp,
+            color = when {
+                isToday -> colors.onPrimary
+                day.isIncluded -> colors.onSurface
+                else -> colors.outline
+            },
+            modifier = Modifier.padding(start = 4.dp)
+        )
+        Text(
+            text = "(${day.gregorianDate})",
+            fontSize = 12.sp,
+            lineHeight = 12.sp,
+            color = colors.outline,
+            modifier = Modifier.padding(start = 4.dp)
+        )
+        if (day.holidays.isNotEmpty()) {
+            Spacer(modifier = Modifier.weight(1f))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                repeat(day.holidays.size) { index ->
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .background(getPaletteColorByIndex(index), CircleShape)
+                    )
                 }
             }
         }
@@ -210,9 +262,14 @@ private fun MonthGrid(
 @Composable
 private fun MonthNavigationRow(
     changeMonth: (Int) -> Unit,
-    showTodayButton: Boolean,
+    pagerState: PagerState,
+    todayMonth: Int,
     onTodayClick: () -> Unit
 ) {
+    // Fades with the drag as today's month leaves or comes back.
+    val showTodayButton by remember(pagerState, todayMonth) {
+        derivedStateOf { !pagerState.isCentredOn(todayMonth) }
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -226,8 +283,13 @@ private fun MonthNavigationRow(
                 contentDescription = "Previous month"
             )
         }
-        AnimatedVisibility(visible = showTodayButton, enter = fadeIn(), exit = fadeOut()) {
-            TextButton(onClick = onTodayClick) {
+        if (showTodayButton) {
+            TextButton(
+                onClick = onTodayClick,
+                modifier = Modifier.graphicsLayer {
+                    alpha = abs(pagerState.distanceTo(todayMonth)).coerceAtMost(1f)
+                }
+            ) {
                 Icon(
                     imageVector = Icons.Filled.DateRange,
                     contentDescription = null,

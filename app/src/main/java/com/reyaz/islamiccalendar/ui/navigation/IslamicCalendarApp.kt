@@ -29,15 +29,14 @@ fun IslamicCalendarApp(
                 CalendarScreen(
                     modifier = Modifier.fillMaxSize(),
                     uiState = uiState,
-                    onNavigateClick = { changeBy: Int->
-                        viewmodel.changeMonth(changeBy)
-                    },
+                    scrollToMonth = viewmodel.scrollToMonth,
+                    onMonthVisible = viewmodel::onMonthVisible,
+                    onMonthSettled = viewmodel::onMonthSettled,
+                    onRetryMonth = viewmodel::loadMonth,
                     onTodayClick = {
                         viewmodel.goToToday()
                     },
-                    onCellClick = {
-                        viewmodel.onCellClick(it)
-                    },
+                    onCellClick = viewmodel::onCellClick,
                     retry = {
                         viewmodel.retry()
                     },

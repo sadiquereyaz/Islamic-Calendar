@@ -30,7 +30,7 @@ class CalendarUiStateTest {
 
     @Test
     fun `another month selects its first day, not a padding day`() {
-        val state = CalendarUiState.Success(month(todayIndex = null))
+        val state = MonthPage.Loaded(month(todayIndex = null))
 
         assertEquals(2, state.selectedIndex)
         assertEquals("1 December 2026", state.selectedGregorianDate)
@@ -38,17 +38,17 @@ class CalendarUiStateTest {
 
     @Test
     fun `title follows the selected day into a neighbouring month`() {
-        val state = CalendarUiState.Success(month(todayIndex = 4))
-        assertEquals("Rajab 1448", state.selectedHijriMonthYear)
+        val page = MonthPage.Loaded(month(todayIndex = 4))
+        val padding = page.copy(selectedIndex = 0)
+        val state = CalendarUiState.Success(page.monthOrdinal, mapOf(page.monthOrdinal to padding))
 
-        val padding = state.copy(selectedIndex = 0)
-        assertEquals("Jumada II 1448", padding.selectedHijriMonthYear)
-        assertEquals(state.selectedMonthOrdinal - 1, padding.selectedMonthOrdinal)
-        assertEquals("the grid stays on its month", state.monthOrdinal, padding.monthOrdinal)
+        assertEquals("Rajab 1448", state.hijriMonthYear(page.selectedMonthOrdinal))
+        assertEquals("Jumada II 1448", state.hijriMonthYear(padding.selectedMonthOrdinal))
+        assertEquals("the grid stays on its month", page.monthOrdinal, padding.monthOrdinal)
     }
 
     @Test
     fun `the current month selects today`() {
-        assertEquals(4, CalendarUiState.Success(month(todayIndex = 4)).selectedIndex)
+        assertEquals(4, MonthPage.Loaded(month(todayIndex = 4)).selectedIndex)
     }
 }

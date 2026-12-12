@@ -18,14 +18,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -34,16 +30,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.reyaz.islamiccalendar.ui.components.IslamicCalendarTopAppBar
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.CalendarContent
-import com.reyaz.islamiccalendar.ui.screen.calendar.components.HijriAdjustmentCard
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.HolidayContent
 import com.reyaz.islamiccalendar.ui.screen.calendar.components.SwipeHintOverlay
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.emptyFlow
 
 /** How far a horizontal drag must travel to change the month. */
 private val SWIPE_THRESHOLD = 56.dp
 
-/** Keeps the adjustment card from jumping to the top while there is no calendar to show. */
+/** Keeps the loading and error content near the middle of the screen. */
 private val PLACEHOLDER_MIN_HEIGHT = 400.dp
 
 @Composable
@@ -57,14 +50,8 @@ fun CalendarScreen(
     hijriAdjustment: Int = 0,
     onHijriAdjustmentChange: (Int) -> Unit = {},
     showSwipeHint: Boolean = false,
-    onSwipeHintDismiss: () -> Unit = {},
-    messages: Flow<String> = emptyFlow()
+    onSwipeHintDismiss: () -> Unit = {}
 ) {
-    val snackbarHostState = remember { SnackbarHostState() }
-    LaunchedEffect(messages) {
-        messages.collect { snackbarHostState.showSnackbar(it) }
-    }
-
     val lastTitle = rememberSaveable { mutableStateOf("Islamic Calendar") }
     val lastSubtitle = rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -107,10 +94,10 @@ fun CalendarScreen(
                 IslamicCalendarTopAppBar(
                     title = lastTitle.value,
                     subtitle = lastSubtitle.value,
-                    hijriAdjustment = hijriAdjustment
+                    hijriAdjustment = hijriAdjustment,
+                    onHijriAdjustmentChange = onHijriAdjustmentChange
                 )
             },
-            snackbarHost = { SnackbarHost(snackbarHostState) },
         ) { innerPadding ->
             Column(
                 modifier = Modifier
@@ -163,12 +150,6 @@ fun CalendarScreen(
                         }
                     }
                 }
-
-                HijriAdjustmentCard(
-                    currentAdjustment = hijriAdjustment,
-                    enabled = uiState !is CalendarUiState.Loading,
-                    onAdjustmentChange = onHijriAdjustmentChange
-                )
 
                 val holidays = (uiState as? CalendarUiState.Success)?.selectedHolidayList
                 if (!holidays.isNullOrEmpty()) {

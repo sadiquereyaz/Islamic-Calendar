@@ -172,4 +172,35 @@ class CalendarGridBuilderTest {
         assertNull(findTodayIndex(grid, LocalDate(2026, 7, 10)))
         assertNull(findTodayIndex(grid, LocalDate(2025, 9, 15)))
     }
+
+    /** Real case: the standard calendar has 1 Rajab 1448 on 10 Dec 2026, so 12 Dec is 3 Rajab. */
+    private fun hijriDayOn12Dec2026(adjustment: Int): Int? {
+        val start = LocalDate(2026, 12, 10)
+        val grid = buildCalendarGrid(
+            leading = days(start.plus(DatePeriod(days = -30)), 30).withHijriAdjustment(adjustment),
+            current = days(start, 30).withHijriAdjustment(adjustment),
+            trailing = days(start.plus(DatePeriod(days = 30)), 30).withHijriAdjustment(adjustment)
+        )
+        assertEquals("Monday", grid.first().weekday)
+        assertEquals(0, grid.size % 7)
+        return findTodayIndex(grid, LocalDate(2026, 12, 12))?.let { grid[it].hijriDate }
+    }
+
+    @Test
+    fun `each adjustment moves today's Hijri date by that many days`() {
+        assertEquals(listOf(1, 2, 3, 4, 5), (-2..2).map { hijriDayOn12Dec2026(it) })
+    }
+
+    @Test
+    fun `adjustment crosses a Gregorian year and keeps holidays on their Hijri day`() {
+        val jan1 = days(LocalDate(2027, 1, 1), 1).map { it.copy(holidays = listOf("Holiday")) }
+
+        val shifted = jan1.withHijriAdjustment(1).single()
+
+        assertEquals("31-12-2026", shifted.gregorianDate)
+        assertEquals("December", shifted.gregorianMonthName)
+        assertEquals("Thursday", shifted.weekday)
+        assertEquals(jan1.single().hijriDate, shifted.hijriDate)
+        assertEquals(listOf("Holiday"), shifted.holidays)
+    }
 }

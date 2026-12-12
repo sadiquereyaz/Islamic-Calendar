@@ -3,7 +3,9 @@ package com.reyaz.islamiccalendar.data.calendar
 import com.reyaz.islamiccalendar.data.local.entity.CalDateEntity
 import com.reyaz.islamiccalendar.data.mapper.toEntity
 import com.reyaz.islamiccalendar.domain.model.CalDate
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
 
 private val MONDAY_FIRST_COLUMN = mapOf(
     "Monday" to 0, "Tuesday" to 1, "Wednesday" to 2, "Thursday" to 3,
@@ -41,3 +43,26 @@ fun findTodayIndex(grid: List<CalDate>, today: LocalDate): Int? =
             day.gregorianMonthName.equals(today.month.name, ignoreCase = true) &&
             day.gregorianYear == today.year
     }.takeIf { it != -1 }
+
+/**
+ * Applies the user's Hijri adjustment to a month from AlAdhan's standard calendar. With +1,
+ * every Gregorian day shows the Hijri date one day later, so each Hijri day falls one Gregorian
+ * day earlier. Holidays belong to the Hijri day and move with it.
+ */
+fun List<CalDateEntity>.withHijriAdjustment(days: Int): List<CalDateEntity> =
+    if (days == 0) this else map { entity ->
+        val (day, month, year) = entity.gregorianDate.split("-").map { it.toInt() }
+        val shifted = LocalDate(year, month, day).plus(-days, DateTimeUnit.DAY)
+        entity.copy(
+            gregorianDate = shifted.toAlAdhanDate(),
+            weekday = shifted.dayOfWeek.name.toEnglishName(),
+            gregorianMonthName = shifted.month.name.toEnglishName()
+        )
+    }
+
+/** AlAdhan's date format, "dd-MM-yyyy". */
+fun LocalDate.toAlAdhanDate(): String =
+    "${dayOfMonth.toString().padStart(2, '0')}-${monthNumber.toString().padStart(2, '0')}-$year"
+
+/** "MONDAY" -> "Monday", as AlAdhan spells it. */
+private fun String.toEnglishName(): String = lowercase().replaceFirstChar { it.uppercase() }

@@ -10,7 +10,7 @@ import com.reyaz.islamiccalendar.data.local.entity.CalMonthEntity
 
 @Database(
     entities = [CalMonthEntity::class, CalDateEntity::class],
-    version = 4
+    version = 5 // 5: no schema change; drops months older versions cached already adjusted
 )
 @TypeConverters(Converters::class)
 abstract class AppLocalDatabase : RoomDatabase() {

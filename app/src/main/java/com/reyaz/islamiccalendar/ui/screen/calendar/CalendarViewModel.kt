@@ -12,10 +12,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -36,13 +33,13 @@ class CalendarViewModel(
         .map { seen -> !seen }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
-    /** One-off messages for the snackbar. */
-    private val _messages = Channel<String>(Channel.BUFFERED)
-    val messages: Flow<String> = _messages.receiveAsFlow()
-
     // The collector for the month currently on screen. Cancelled whenever a new month
     // is requested so a slower, older load can never overwrite the newer month.
     private var observeJob: Job? = null
+
+    // The (month, year) last asked for, or null for the current month. Lets quick swipes
+    // add up while the first one is still loading.
+    private var requestedMonth: Pair<Int, Int>? = null
 
     init {
         observeCalendar(month = null, year = null)
@@ -50,10 +47,15 @@ class CalendarViewModel(
 
     private fun observeCalendar(month: Int?, year: Int?) {
         observeJob?.cancel()
+        requestedMonth = if (month != null && year != null) month to year else null
         observeJob = viewModelScope.launch {
             Log.d(TAG, "observeCalendar called with month: $month, year: $year")
             try {
-                _uiState.value = CalendarUiState.Loading
+                // Keep the month on screen while the next one loads, so the screen doesn't flicker.
+                _uiState.update { state ->
+                    if (state is CalendarUiState.Success) state.copy(isLoadingMonth = true)
+                    else CalendarUiState.Loading
+                }
                 calendarRepository.observeCalendar(month, year).collect { result ->
                     result.fold(
                         onSuccess = { completeCalendar ->
@@ -77,8 +79,9 @@ class CalendarViewModel(
     fun changeMonth(changeBy: Int) {
         if (uiState.value is CalendarUiState.Success) {
             val current = (_uiState.value as CalendarUiState.Success).data
-            val (targetMonth, targetYear) =
-                shiftHijriMonth(current.hijriMonth, current.hijriYear, changeBy)
+            val (baseMonth, baseYear) =
+                requestedMonth ?: (current.hijriMonth to current.hijriYear)
+            val (targetMonth, targetYear) = shiftHijriMonth(baseMonth, baseYear, changeBy)
             observeCalendar(month = targetMonth, year = targetYear)
 //            Log.d(TAG, "changeMonth called with targetMonth: $targetMonth, targetYear: $targetYear")
 
@@ -98,19 +101,10 @@ class CalendarViewModel(
     }
 
     fun setHijriAdjustment(days: Int) {
-        val previousState = _uiState.value
-        // Wait for a running load, so months fetched with the old adjustment are never cached
-        // after the cache has been cleared.
-        if (days == hijriAdjustment.value || previousState is CalendarUiState.Loading) return
-        observeJob?.cancel()
-        _uiState.value = CalendarUiState.Loading
+        if (days == hijriAdjustment.value) return
         viewModelScope.launch {
-            if (calendarRepository.setHijriAdjustment(days)) {
-                observeCalendar(month = null, year = null)
-            } else {
-                _uiState.value = previousState
-                _messages.send("Connect to the internet to change the adjustment")
-            }
+            calendarRepository.setHijriAdjustment(days)
+            observeCalendar(month = null, year = null)
         }
     }
 

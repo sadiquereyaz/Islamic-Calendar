@@ -48,8 +48,7 @@ fun IslamicCalendarApp(
                     showSwipeHint = showSwipeHint,
                     onSwipeHintDismiss = {
                         viewmodel.onSwipeHintDismissed()
-                    },
-                    messages = viewmodel.messages
+                    }
                 )
             }
         }

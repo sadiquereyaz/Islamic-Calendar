@@ -6,7 +6,9 @@ sealed class CalendarUiState {
 
     data class Success(
         val data: CompleteCalendar,
-        val selectedIndex: Int? = data.currentHijriMonthDayIndex
+        val selectedIndex: Int? = data.currentHijriMonthDayIndex,
+        /** Another month is being loaded; this one stays on screen until it is ready. */
+        val isLoadingMonth: Boolean = false
     ) : CalendarUiState() {
 
         val currCalHijriMonthYear: String

@@ -1,6 +1,6 @@
 package com.reyaz.islamiccalendar
 
-import com.reyaz.islamiccalendar.ui.screen.calendar.components.adjustmentLabel
+import com.reyaz.islamiccalendar.ui.components.adjustmentLabel
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

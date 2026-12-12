@@ -1,18 +1,21 @@
 package com.reyaz.islamiccalendar.ui.navigation
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -63,6 +66,9 @@ fun IslamicCalendarApp(
     val destination = backStackEntry?.destination
     val currentTab = Tab.entries.firstOrNull { tab -> destination?.hierarchy?.any { it.hasRoute(tab.routeClass) } == true }
 
+    var lastTab by remember { mutableIntStateOf(0) }
+    SideEffect { if (currentTab != null) lastTab = currentTab.ordinal }
+
     fun openTab(tab: Tab) {
         navController.navigate(tab.route) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -71,30 +77,11 @@ fun IslamicCalendarApp(
         }
     }
 
-    Scaffold(
-        // Each screen handles the status bar itself.
-        contentWindowInsets = WindowInsets(0),
-        bottomBar = {
-            if (currentTab != null) {
-                NavigationBar {
-                    Tab.entries.forEach { tab ->
-                        NavigationBarItem(
-                            selected = tab == currentTab,
-                            onClick = { openTab(tab) },
-                            icon = { Icon(painter = tab.icon(), contentDescription = null) },
-                            label = { Text(text = stringResource(tab.label)) }
-                        )
-                    }
-                }
-            }
-        }
-    ) { innerPadding ->
+    Box(modifier = Modifier.fillMaxSize()) {
         NavHost(
             navController = navController,
             startDestination = Route.Calendar,
-            modifier = Modifier
-                .padding(innerPadding)
-                .consumeWindowInsets(innerPadding)
+            modifier = Modifier.fillMaxSize()
         ) {
             composable<Route.Calendar> {
                 val viewmodel: CalendarViewModel = koinViewModel()
@@ -179,6 +166,21 @@ fun IslamicCalendarApp(
             composable<Route.About> {
                 AboutScreen(onBack = { navController.popBackStack() })
             }
+        }
+
+        AnimatedVisibility(
+            visible = currentTab != null,
+            enter = slideInVertically { it } + fadeIn(),
+            exit = slideOutVertically { it } + fadeOut(),
+            modifier = Modifier.align(Alignment.BottomCenter)
+        ) {
+            val items = Tab.entries.map { FloatingNavItem(stringResource(it.label), it.icon()) }
+            FloatingNavBar(
+                items = items,
+                // Keeps the last tab while the bar slides away.
+                selectedIndex = currentTab?.ordinal ?: lastTab,
+                onSelect = { openTab(Tab.entries[it]) }
+            )
         }
     }
 }

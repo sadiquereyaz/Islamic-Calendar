@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.reyaz.islamiccalendar.data.prayer.QiblaDirection
 import com.reyaz.islamiccalendar.R
+import com.reyaz.islamiccalendar.ui.navigation.FloatingNavBarSpace
 import com.reyaz.islamiccalendar.ui.screen.prayer.LocationPermissionRequest
 import com.reyaz.islamiccalendar.ui.screen.prayer.LocationStateMessage
 import com.reyaz.islamiccalendar.ui.screen.prayer.PrayerUiState
@@ -98,7 +99,7 @@ fun QiblaScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(innerPadding)
-                .padding(16.dp)
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = FloatingNavBarSpace)
         ) {
             val modes = CompassMode.entries
             SingleChoiceSegmentedButtonRow(modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth()) {

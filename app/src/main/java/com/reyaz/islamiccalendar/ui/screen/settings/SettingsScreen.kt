@@ -52,6 +52,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.reyaz.islamiccalendar.R
+import com.reyaz.islamiccalendar.ui.navigation.FloatingNavBarSpace
 import com.reyaz.islamiccalendar.data.prayer.AsrMadhab
 import com.reyaz.islamiccalendar.data.prayer.PrayerMethod
 import com.reyaz.islamiccalendar.ui.components.signedDays
@@ -91,7 +92,7 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(innerPadding)
-                .padding(bottom = 16.dp)
+                .padding(bottom = FloatingNavBarSpace)
         ) {
             SectionHeader(stringResource(R.string.settings_section_prayer))
             SettingsCard {

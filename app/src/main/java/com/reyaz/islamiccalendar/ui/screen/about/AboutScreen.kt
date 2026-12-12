@@ -58,6 +58,7 @@ import com.reyaz.islamiccalendar.utils.DEVELOPER_EMAIL
 import com.reyaz.islamiccalendar.utils.DEVELOPER_LINKEDIN
 import com.reyaz.islamiccalendar.utils.DEVELOPER_NAME
 import com.reyaz.islamiccalendar.utils.emailDeveloper
+import com.reyaz.islamiccalendar.utils.PRIVACY_POLICY_URL
 import com.reyaz.islamiccalendar.utils.openLink
 import org.koin.compose.koinInject
 
@@ -65,6 +66,7 @@ import org.koin.compose.koinInject
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
     Scaffold(
         topBar = {
             TopAppBar(
@@ -98,11 +100,17 @@ fun AboutScreen(onBack: () -> Unit) {
             items(HIJRI_TOPICS.size) { index -> TopicCard(HIJRI_TOPICS[index]) }
             item { MonthsCard() }
             item {
+                ContactLink(
+                    text = stringResource(R.string.privacy_policy),
+                    modifier = Modifier.padding(top = 16.dp)
+                ) { context.openLink(PRIVACY_POLICY_URL) }
+            }
+            item {
                 Text(
                     text = stringResource(R.string.app_version, BuildConfig.VERSION_NAME),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 16.dp)
+                    modifier = Modifier.padding(bottom = 16.dp)
                 )
             }
         }

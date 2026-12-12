@@ -9,8 +9,10 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
@@ -21,7 +23,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 
-/** Rings a [BroadcastReceiver] at an exact time, even when the phone is idle. */
+/** Rings a [BroadcastReceiver] at an exact time when allowed, even when the phone is idle. */
 object ReminderAlarms {
     fun schedule(
         context: Context,
@@ -32,8 +34,7 @@ object ReminderAlarms {
     ) {
         val alarms = context.getSystemService(AlarmManager::class.java) ?: return
         val intent = pendingIntent(context, requestCode, receiver, extras)
-        val canBeExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()
-        if (canBeExact) {
+        if (canScheduleExactAlarms(context)) {
             alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMillis, intent)
         } else {
             // A few minutes late at worst, when the system has not allowed exact alarms.
@@ -97,20 +98,46 @@ object ReminderNotifications {
     }
 }
 
+/** Whether reminders can ring at the exact minute (Android 12+ lets the user turn this off). */
+fun canScheduleExactAlarms(context: Context): Boolean =
+    Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+        context.getSystemService(AlarmManager::class.java)?.canScheduleExactAlarms() == true
+
+private const val PREFS = "reminder_permissions"
+private const val ASKED_EXACT_ALARMS = "asked_exact_alarms"
+
 /**
- * Asks for the notification permission where Android needs it (13 and newer).
+ * Asks for the notification permission where Android needs it (13 and newer), then,
+ * the first time only, opens the system page that allows exact alarms (12 and newer).
+ * Reminders still work without exact alarms, just possibly a few minutes late.
  * The returned function calls [onResult] with whether reminders can be shown.
  */
 @Composable
 fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit): () -> Unit {
     val context = LocalContext.current
     val callback = rememberUpdatedState(onResult)
+    val exactAlarmsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        callback.value(true)
+    }
+    val finishGranted = {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            !canScheduleExactAlarms(context) &&
+            !prefs.getBoolean(ASKED_EXACT_ALARMS, false)
+        ) {
+            prefs.edit().putBoolean(ASKED_EXACT_ALARMS, true).apply()
+            val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${context.packageName}"))
+            runCatching { exactAlarmsLauncher.launch(intent) }.onFailure { callback.value(true) }
+        } else {
+            callback.value(true)
+        }
+    }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        callback.value(granted && ReminderNotifications.canPost(context))
+        if (granted && ReminderNotifications.canPost(context)) finishGranted() else callback.value(false)
     }
     return {
         if (ReminderNotifications.canPost(context)) {
-            callback.value(true)
+            finishGranted()
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
         } else {

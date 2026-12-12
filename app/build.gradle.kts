@@ -14,14 +14,33 @@ android {
         applicationId = "com.reyaz.islamiccalendar"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Release signing reads its secrets from ~/.gradle/gradle.properties (never this repo):
+    //   ISLAMIC_CALENDAR_STORE_FILE=/absolute/path/to/islamic_calendar_key.jks
+    //   ISLAMIC_CALENDAR_STORE_PASSWORD=...
+    //   ISLAMIC_CALENDAR_KEY_ALIAS=...
+    //   ISLAMIC_CALENDAR_KEY_PASSWORD=...
+    // Without them the release build is left unsigned.
+    val releaseStoreFile = providers.gradleProperty("ISLAMIC_CALENDAR_STORE_FILE").orNull
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = providers.gradleProperty("ISLAMIC_CALENDAR_STORE_PASSWORD").get()
+                keyAlias = providers.gradleProperty("ISLAMIC_CALENDAR_KEY_ALIAS").get()
+                keyPassword = providers.gradleProperty("ISLAMIC_CALENDAR_KEY_PASSWORD").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

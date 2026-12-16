@@ -10,7 +10,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
@@ -67,8 +68,6 @@ import com.reyaz.islamiccalendar.ui.screen.settings.SettingsViewModel
 import org.koin.androidx.compose.koinViewModel
 import kotlin.reflect.KClass
 
-private const val TAB_FADE_MS = 200
-
 private enum class Tab(val route: Route, val routeClass: KClass<out Route>, @StringRes val label: Int) {
     CALENDAR(Route.Calendar, Route.Calendar::class, R.string.nav_calendar),
     PRAYER(Route.Prayer, Route.Prayer::class, R.string.nav_prayer),
@@ -103,8 +102,8 @@ fun IslamicCalendarApp(
         }
     }
 
-    // The theme's background sits under every screen, so the cross-fade between tabs
-    // blends two screens over it instead of over the white window behind Compose.
+    // The theme's background sits under every screen, so a tab switch never shows
+    // the white window behind Compose.
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -114,11 +113,11 @@ fun IslamicCalendarApp(
             navController = navController,
             startDestination = Route.Calendar,
             modifier = Modifier.fillMaxSize(),
-            // A short fade instead of the default 700 ms one, so a tab change feels instant.
-            enterTransition = { fadeIn(tween(TAB_FADE_MS)) },
-            exitTransition = { fadeOut(tween(TAB_FADE_MS)) },
-            popEnterTransition = { fadeIn(tween(TAB_FADE_MS)) },
-            popExitTransition = { fadeOut(tween(TAB_FADE_MS)) }
+            // No animation: a tab change swaps screens instantly.
+            enterTransition = { EnterTransition.None },
+            exitTransition = { ExitTransition.None },
+            popEnterTransition = { EnterTransition.None },
+            popExitTransition = { ExitTransition.None }
         ) {
             composable<Route.Calendar> {
                 val viewmodel: CalendarViewModel = koinViewModel()

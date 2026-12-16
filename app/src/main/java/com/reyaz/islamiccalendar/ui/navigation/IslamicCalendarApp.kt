@@ -2,7 +2,11 @@ package com.reyaz.islamiccalendar.ui.navigation
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -136,13 +140,29 @@ fun IslamicCalendarApp(
                     },
                     selectedDayContent = { day ->
                         val date = day?.let { EventDate(it.year, it.month, it.day) }
-                        val events by remember(date) { date?.let(eventsViewModel::eventsOn) ?: flowOf(emptyList()) }
-                            .collectAsStateWithLifecycle(initialValue = emptyList())
-                        if (events.isNotEmpty()) EventsSection(
-                            date = date,
-                            events = events,
-                            onEventClick = { event -> editing = event.date to event }
-                        )
+                        // The card keeps its last list while the next day's events load, and
+                        // through its exit, so it only opens or closes when that really changes.
+                        var hasEvents by remember { mutableStateOf(false) }
+                        var shown by remember { mutableStateOf<Pair<EventDate?, List<Event>>>(null to emptyList()) }
+                        LaunchedEffect(date) {
+                            (date?.let(eventsViewModel::eventsOn) ?: flowOf(emptyList())).collect { events ->
+                                hasEvents = events.isNotEmpty()
+                                if (events.isNotEmpty()) shown = date to events
+                            }
+                        }
+                        AnimatedVisibility(
+                            visible = hasEvents,
+                            enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
+                            exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut()
+                        ) {
+                            EventsSection(
+                                date = shown.first,
+                                events = shown.second,
+                                onEventClick = { event -> editing = event.date to event },
+                                // Grows or shrinks when the next day has more or fewer events.
+                                modifier = Modifier.animateContentSize()
+                            )
+                        }
                     },
                     floatingActionButton = { day ->
                         if (day != null) {

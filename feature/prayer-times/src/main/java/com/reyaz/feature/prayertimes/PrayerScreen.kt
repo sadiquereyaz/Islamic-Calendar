@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -122,6 +123,8 @@ fun PrayerScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .statusBarsPadding()
+                // The floating bar sits above the system navigation bar, so leave room for both.
+                .navigationBarsPadding()
                 .padding(top = 8.dp)
                 .padding(contentPadding)
                 .padding(horizontal = 16.dp)
@@ -147,6 +150,7 @@ fun PrayerScreen(
         exit = scaleOut() + fadeOut(),
         modifier = Modifier
             .align(Alignment.BottomEnd)
+            .navigationBarsPadding()
             .padding(contentPadding)
             .padding(16.dp)
     ) {

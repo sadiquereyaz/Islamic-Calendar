@@ -37,7 +37,7 @@
     <string name="cancel">منسوخ کریں</string>
 
     <string name="share_image_failed">تصویر نہیں بن سکی</string>
-    <string name="share_app_details">اسلامی کیلنڈر: اشتہارات سے پاک، سادہ ہجری کیلنڈر، اسلامی ایام اور عیسوی تاریخوں کے ساتھ۔\nڈاؤن لوڈ کریں: %1$s</string>
+    <string name="share_app_details">اسلامی کیلنڈر، نماز کے اوقات اور قبلہ ایک ہی ایپ میں۔ نہ اشتہارات، نہ سائن اپ۔\n\nڈاؤن لوڈ کریں: %1$s</string>
     <string name="no_app_for_link">لنک کھولنے کے لیے کوئی ایپ نہیں ملی</string>
     <string name="no_email_app">کوئی ای میل ایپ نہیں ملی</string>
 

@@ -37,7 +37,7 @@
     <string name="cancel">İptal</string>
 
     <string name="share_image_failed">Görsel oluşturulamadı</string>
-    <string name="share_app_details">İslami Takvim: dini günler ve miladi tarihlerle birlikte reklamsız, sade bir Hicri takvim.\nİndir: %1$s</string>
+    <string name="share_app_details">İslami Takvim, Namaz Vakitleri ve Kıble tek uygulamada. Reklam yok, kayıt yok.\n\nİndir: %1$s</string>
     <string name="no_app_for_link">Bağlantıyı açacak uygulama bulunamadı</string>
     <string name="no_email_app">E-posta uygulaması bulunamadı</string>
 

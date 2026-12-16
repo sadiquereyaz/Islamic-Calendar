@@ -45,7 +45,7 @@
 
     <!-- Sharing and links -->
     <string name="share_image_failed">Couldn\'t create the image</string>
-    <string name="share_app_details">Islamic Calendar: an ad-free, simple Hijri calendar with holidays and Gregorian dates.\nDownload: %1$s</string>
+    <string name="share_app_details">Islamic Calendar, Prayer Times and Qibla in one app. No ads, no sign-up.\n\nDownload: %1$s</string>
     <string name="no_app_for_link">No app found to open the link</string>
     <string name="no_email_app">No email app found</string>
 

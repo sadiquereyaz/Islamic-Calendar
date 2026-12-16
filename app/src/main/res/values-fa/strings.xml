@@ -37,7 +37,7 @@
     <string name="cancel">لغو</string>
 
     <string name="share_image_failed">ساخت تصویر ممکن نشد</string>
-    <string name="share_app_details">تقویم اسلامی: تقویم هجری قمری ساده و بدون تبلیغات، همراه با مناسبت‌ها و تاریخ میلادی.\nدانلود: %1$s</string>
+    <string name="share_app_details">تقویم اسلامی، اوقات نماز و قبله در یک برنامه. بدون تبلیغات، بدون ثبت‌نام.\n\nدانلود: %1$s</string>
     <string name="no_app_for_link">برنامه‌ای برای باز کردن پیوند پیدا نشد</string>
     <string name="no_email_app">برنامهٔ ایمیلی پیدا نشد</string>
 

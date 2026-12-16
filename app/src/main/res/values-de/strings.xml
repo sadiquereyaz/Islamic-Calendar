@@ -37,7 +37,7 @@
     <string name="cancel">Abbrechen</string>
 
     <string name="share_image_failed">Das Bild konnte nicht erstellt werden</string>
-    <string name="share_app_details">Islamischer Kalender: ein einfacher, werbefreier Hidschra-Kalender mit Feiertagen und gregorianischen Daten.\nHerunterladen: %1$s</string>
+    <string name="share_app_details">Islamischer Kalender, Gebetszeiten und Qibla in einer App. Ohne Werbung, ohne Anmeldung.\n\nHerunterladen: %1$s</string>
     <string name="no_app_for_link">Keine App zum Öffnen des Links gefunden</string>
     <string name="no_email_app">Keine E-Mail-App gefunden</string>
 

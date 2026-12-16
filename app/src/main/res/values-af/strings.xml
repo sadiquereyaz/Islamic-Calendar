@@ -37,7 +37,7 @@
     <string name="cancel">Kanselleer</string>
 
     <string name="share_image_failed">Kon nie die prent skep nie</string>
-    <string name="share_app_details">Islamitiese Kalender: \'n eenvoudige Hijri-kalender sonder advertensies, met Islamitiese dae en Gregoriaanse datums.\nLaai af: %1$s</string>
+    <string name="share_app_details">Islamitiese Kalender, Gebedstye en Qibla in een app. Geen advertensies, geen registrasie nie.\n\nLaai af: %1$s</string>
     <string name="no_app_for_link">Geen app gevind om die skakel oop te maak nie</string>
     <string name="no_email_app">Geen e-posapp gevind nie</string>
 

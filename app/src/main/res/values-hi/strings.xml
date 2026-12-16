@@ -37,7 +37,7 @@
     <string name="cancel">रद्द करें</string>
 
     <string name="share_image_failed">तस्वीर नहीं बन सकी</string>
-    <string name="share_app_details">इस्लामी कैलेंडर: विज्ञापन-मुक्त, सरल हिजरी कैलेंडर, इस्लामी ख़ास दिनों और अंग्रेज़ी तारीख़ों के साथ।\nडाउनलोड करें: %1$s</string>
+    <string name="share_app_details">इस्लामी कैलेंडर, नमाज़ के समय और क़िबला एक ही ऐप में। न विज्ञापन, न साइन-अप।\n\nडाउनलोड करें: %1$s</string>
     <string name="no_app_for_link">लिंक खोलने के लिए कोई ऐप नहीं मिला</string>
     <string name="no_email_app">कोई ईमेल ऐप नहीं मिला</string>
 

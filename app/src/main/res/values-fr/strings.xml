@@ -38,7 +38,7 @@
     <string name="cancel">Annuler</string>
 
     <string name="share_image_failed">Impossible de créer l\'image</string>
-    <string name="share_app_details">Calendrier islamique : un calendrier hégirien simple et sans publicité, avec les fêtes et les dates grégoriennes.\nTélécharger : %1$s</string>
+    <string name="share_app_details">Calendrier islamique, horaires de prière et qibla dans une seule application. Sans publicité, sans inscription.\n\nTélécharger : %1$s</string>
     <string name="no_app_for_link">Aucune application pour ouvrir le lien</string>
     <string name="no_email_app">Aucune application de messagerie</string>
 

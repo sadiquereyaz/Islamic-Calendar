@@ -36,7 +36,7 @@
     <string name="cancel">Batal</string>
 
     <string name="share_image_failed">Gambar tidak dapat dibuat</string>
-    <string name="share_app_details">Kalender Islam: kalender Hijriah yang sederhana dan bebas iklan, lengkap dengan hari besar Islam dan tanggal Masehi.\nUnduh: %1$s</string>
+    <string name="share_app_details">Kalender Islam, Waktu Salat, dan Kiblat dalam satu aplikasi. Tanpa iklan, tanpa daftar.\n\nUnduh: %1$s</string>
     <string name="no_app_for_link">Tidak ada aplikasi untuk membuka tautan</string>
     <string name="no_email_app">Tidak ada aplikasi email</string>
 

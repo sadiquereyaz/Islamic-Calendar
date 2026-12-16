@@ -37,7 +37,7 @@
     <string name="cancel">বাতিল</string>
 
     <string name="share_image_failed">ছবি তৈরি করা যায়নি</string>
-    <string name="share_app_details">ইসলামিক ক্যালেন্ডার: বিজ্ঞাপনমুক্ত, সহজ একটি হিজরি ক্যালেন্ডার, ইসলামি বিশেষ দিন ও ইংরেজি তারিখসহ।\nডাউনলোড: %1$s</string>
+    <string name="share_app_details">ইসলামিক ক্যালেন্ডার, নামাজের সময় ও কিবলা এক অ্যাপে। কোনো বিজ্ঞাপন নেই, সাইন-আপ লাগে না।\n\nডাউনলোড: %1$s</string>
     <string name="no_app_for_link">লিংক খোলার মতো কোনো অ্যাপ পাওয়া যায়নি</string>
     <string name="no_email_app">কোনো ইমেইল অ্যাপ পাওয়া যায়নি</string>
 

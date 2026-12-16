@@ -36,7 +36,7 @@
     <string name="cancel">取消</string>
 
     <string name="share_image_failed">无法生成图片</string>
-    <string name="share_app_details">伊斯兰历：简洁、无广告的伊斯兰历（希吉拉历），附节日和公历日期。\n下载：%1$s</string>
+    <string name="share_app_details">伊斯兰历、礼拜时间和朝向，尽在一个应用。无广告，无需注册。\n\n下载：%1$s</string>
     <string name="no_app_for_link">没有可打开此链接的应用</string>
     <string name="no_email_app">没有可用的电子邮件应用</string>
 

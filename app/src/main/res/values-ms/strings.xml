@@ -36,7 +36,7 @@
     <string name="cancel">Batal</string>
 
     <string name="share_image_failed">Imej tidak dapat dibuat</string>
-    <string name="share_app_details">Kalendar Islam: kalendar Hijrah yang ringkas dan bebas iklan, dengan hari kebesaran Islam dan tarikh Masihi.\nMuat turun: %1$s</string>
+    <string name="share_app_details">Kalendar Islam, Waktu Solat dan Kiblat dalam satu aplikasi. Tiada iklan, tiada pendaftaran.\n\nMuat turun: %1$s</string>
     <string name="no_app_for_link">Tiada aplikasi untuk membuka pautan</string>
     <string name="no_email_app">Tiada aplikasi e-mel</string>
 

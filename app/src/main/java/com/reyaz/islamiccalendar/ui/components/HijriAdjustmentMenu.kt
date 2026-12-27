@@ -42,12 +42,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.reyaz.core.location.leftToRight
-import com.reyaz.feature.prayertimes.PrayerIcons
 import com.reyaz.islamiccalendar.R
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -83,7 +83,7 @@ fun HijriAdjustmentMenu(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(start = 10.dp, end = 12.dp, top = 6.dp, bottom = 6.dp)
             ) {
-                Icon(imageVector = PrayerIcons.Moon, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(painter = painterResource(R.drawable.ic_adjust_date), contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = if (isAdjusted) leftToRight(signedDays(currentAdjustment)) else stringResource(R.string.adjust),

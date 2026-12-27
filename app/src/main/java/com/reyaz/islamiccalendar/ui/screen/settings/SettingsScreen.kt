@@ -10,7 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -29,6 +28,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -92,7 +92,7 @@ fun SettingsScreen(
             SectionHeader(stringResource(R.string.settings_section_hijri))
             SettingsCard {
                 ListItem(
-                    leadingContent = { Icon(Icons.Filled.DateRange, contentDescription = null) },
+                    leadingContent = { Icon(painterResource(R.drawable.ic_adjust_date), contentDescription = null) },
                     headlineContent = { Text(text = stringResource(R.string.hijri_adjustment_title)) },
                     supportingContent = { Text(text = stringResource(R.string.hijri_adjustment_explanation)) },
                     colors = itemColors

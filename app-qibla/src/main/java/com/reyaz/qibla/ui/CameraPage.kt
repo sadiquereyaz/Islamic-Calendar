@@ -33,8 +33,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.res.stringResource
@@ -45,7 +45,9 @@ import com.reyaz.core.camera.CameraAccess
 import com.reyaz.core.camera.CameraLens
 import com.reyaz.core.camera.CameraView
 import com.reyaz.core.camera.DefaultLens
+import com.reyaz.core.camera.R as CameraR
 import com.reyaz.core.camera.rememberCameraPermission
+import com.reyaz.feature.qibla.CalibrationHint
 import com.reyaz.feature.qibla.QiblaReading
 import com.reyaz.feature.qibla.R
 import com.reyaz.feature.qibla.drawKaaba
@@ -54,8 +56,6 @@ import com.reyaz.feature.qibla.instruction
 import kotlin.math.atan
 import kotlin.math.cos
 import kotlin.math.sin
-import com.reyaz.core.camera.R as CameraR
-import com.reyaz.core.sensors.R as SensorsR
 
 /** The Kaaba's direction and a prayer mat on the floor, drawn over the live camera. The camera is only asked for here. */
 @Composable
@@ -123,13 +123,9 @@ private fun LiveView(reading: QiblaReading, onError: () -> Unit) {
                 color = if (reading.isAligned) Gold else Ivory,
                 textAlign = TextAlign.Center
             )
-            val hint = when {
-                reading.orientation.needsCalibration -> stringResource(SensorsR.string.compass_calibrate)
-                !reading.orientation.isUpright -> stringResource(R.string.camera_hint)
-                else -> null
-            }
-            if (hint != null) Text(
-                text = hint,
+            if (reading.orientation.needsCalibration) CalibrationHint(accent = Gold)
+            else if (!reading.orientation.isUpright) Text(
+                text = stringResource(R.string.camera_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 6.dp)

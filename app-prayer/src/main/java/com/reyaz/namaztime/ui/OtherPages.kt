@@ -53,6 +53,7 @@ import com.reyaz.feature.prayertimes.PrayerSettingRows
 import com.reyaz.feature.prayertimes.PrayerSettingsState
 import com.reyaz.feature.prayertimes.PrayerSlot
 import com.reyaz.feature.prayertimes.R as PrayerR
+import com.reyaz.feature.qibla.CalibrationHint
 import com.reyaz.feature.qibla.PrayerMat
 import com.reyaz.feature.qibla.QiblaReading
 import com.reyaz.feature.qibla.R as QiblaR
@@ -134,10 +135,11 @@ private fun Finder(reading: QiblaReading) {
                 .widthIn(max = 420.dp)
                 .fillMaxWidth()
         )
-        Text(
-            text = stringResource(if (calibrate) SensorsR.string.compass_calibrate else QiblaR.string.mat_hint),
+        if (calibrate) CalibrationHint(accent = Sun, modifier = Modifier.padding(top = 8.dp))
+        else Text(
+            text = stringResource(QiblaR.string.mat_hint),
             style = MaterialTheme.typography.bodyMedium,
-            color = if (calibrate) Sun else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()

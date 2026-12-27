@@ -26,9 +26,12 @@ import com.reyaz.core.location.LocationPermissionRequest
 import com.reyaz.core.location.LocationStateMessage
 import com.reyaz.core.location.LocationUiState
 import com.reyaz.core.location.leftToRight
+import com.reyaz.core.sensors.R as SensorsR
 import com.reyaz.core.sensors.SensorReading
 import com.reyaz.core.sensors.hasCompass
 import com.reyaz.core.ui.MoreApps
+import com.reyaz.core.ui.R as UiR
+import com.reyaz.feature.qibla.CalibrationHint
 import com.reyaz.feature.qibla.PrayerMat
 import com.reyaz.feature.qibla.QiblaReading
 import com.reyaz.feature.qibla.QiblaRing
@@ -44,8 +47,6 @@ import com.reyaz.feature.settings.PlainRateRow
 import com.reyaz.feature.settings.PrivacyPolicyLink
 import kotlin.math.abs
 import kotlin.math.roundToInt
-import com.reyaz.core.sensors.R as SensorsR
-import com.reyaz.core.ui.R as UiR
 
 /** Shows [content] once there is a compass, a place and a first reading, and otherwise what is missing. */
 @Composable
@@ -141,10 +142,11 @@ private fun FinderLayout(reading: QiblaReading, hint: String, drawing: @Composab
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center
             )
-            Text(
-                text = if (reading.orientation.needsCalibration) stringResource(SensorsR.string.compass_calibrate) else hint,
+            if (reading.orientation.needsCalibration) CalibrationHint(accent = Gold)
+            else Text(
+                text = hint,
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (reading.orientation.needsCalibration) Gold else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 6.dp).heightIn(min = 44.dp)
             )

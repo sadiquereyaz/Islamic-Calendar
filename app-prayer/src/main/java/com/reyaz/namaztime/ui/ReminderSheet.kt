@@ -41,20 +41,21 @@ import androidx.compose.ui.unit.dp
 import androidx.core.os.ConfigurationCompat
 import com.reyaz.core.reminders.rememberNotificationPermission
 import com.reyaz.feature.prayertimes.PrayerSlot
+import com.reyaz.feature.prayertimes.R as PrayerR
 import com.reyaz.feature.prayertimes.label
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.azaan.ReminderSound
 import com.reyaz.namaztime.azaan.SoundChoices
+import com.reyaz.namaztime.fasting.FastingReminder
+import com.reyaz.namaztime.fasting.FastingTime
 import com.reyaz.namaztime.masjid.JamaatReminder
 import com.reyaz.namaztime.masjid.Masjid
 import com.reyaz.namaztime.masjid.MasjidState
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
-import com.reyaz.feature.prayertimes.R as PrayerR
 
 /** Everything about one prayer's reminder. It is the same on every tab: a prayer has one reminder, not one for each masjid. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReminderSheet(
     slot: PrayerSlot,
@@ -68,6 +69,58 @@ fun ReminderSheet(
     sounds: SoundChoices,
     onSoundChange: (ReminderSound?) -> Unit,
     onDismiss: () -> Unit
+) = ReminderFrame(slot.label(), isOn, onChange, onDismiss) {
+    val reminder = state.reminders[slot]
+    if (masjid != null || reminder != null) ReminderTime(reminder, state, masjid, onTimeChange)
+    Title(stringResource(R.string.reminder_days))
+    Days(state.daysOf(slot), onDaysChange)
+    Title(stringResource(R.string.azaan_sound))
+    SoundList(OWN_SOUNDS, sounds.own[slot], onSoundChange)
+}
+
+/** The reminder of a fast's end or beginning. */
+@Composable
+fun FastingSheet(time: FastingTime, reminder: FastingReminder, onChange: (FastingReminder) -> Unit, onDismiss: () -> Unit) =
+    ReminderFrame(time.label(), reminder.isOn, { onChange(reminder.copy(isOn = it)) }, onDismiss) {
+        if (time == FastingTime.SUHOOR) {
+            Title(stringResource(R.string.reminder_time))
+            Text(
+                text = stringResource(R.string.suhoor_before, reminder.minutesBefore.toString()),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(horizontal = 24.dp)
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp)
+                    .selectableGroup()
+            ) {
+                SUHOOR_MINUTES.forEach { minutes ->
+                    Pill(minutes.toString(), isSelected = minutes == reminder.minutesBefore) { onChange(reminder.copy(minutesBefore = minutes)) }
+                }
+            }
+        }
+        Title(stringResource(R.string.reminder_days))
+        Days(reminder.days) { onChange(reminder.copy(days = it)) }
+        Title(stringResource(R.string.azaan_sound))
+        SoundList(ReminderSound.entries, reminder.sound) { sound -> if (sound != null) onChange(reminder.copy(sound = sound)) }
+    }
+
+private val SUHOOR_MINUTES = listOf(15, 20, 30, 45, 60)
+
+@Composable
+internal fun FastingTime.label(): String = stringResource(if (this == FastingTime.SUHOOR) PrayerR.string.suhoor else PrayerR.string.iftar)
+
+/** A sheet with the switch of a reminder, and [content] below it while the reminder is on. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ReminderFrame(
+    name: String,
+    isOn: Boolean,
+    onChange: (Boolean) -> Unit,
+    onDismiss: () -> Unit,
+    content: @Composable () -> Unit
 ) = ModalBottomSheet(
     onDismissRequest = onDismiss,
     sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -79,7 +132,6 @@ fun ReminderSheet(
     val askNotifications = rememberNotificationPermission { granted ->
         if (granted) onChange(true) else Toast.makeText(context, denied, Toast.LENGTH_LONG).show()
     }
-    val label = stringResource(PrayerR.string.prayer_reminder, slot.label())
     Column(modifier = Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 16.dp)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -89,19 +141,14 @@ fun ReminderSheet(
                 .heightIn(min = 56.dp)
                 .padding(horizontal = 24.dp)
         ) {
-            Text(label, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(
+                text = stringResource(PrayerR.string.prayer_reminder, name),
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.weight(1f)
+            )
             Switch(checked = isOn, onCheckedChange = null)
         }
-        AnimatedVisibility(visible = isOn) {
-            Column {
-                val reminder = state.reminders[slot]
-                if (masjid != null || reminder != null) ReminderTime(reminder, state, masjid, onTimeChange)
-                Title(stringResource(R.string.reminder_days))
-                Days(state.daysOf(slot), onDaysChange)
-                Title(stringResource(R.string.azaan_sound))
-                SoundList(OWN_SOUNDS, sounds.own[slot], onSoundChange)
-            }
-        }
+        AnimatedVisibility(visible = isOn) { Column { content() } }
     }
 }
 

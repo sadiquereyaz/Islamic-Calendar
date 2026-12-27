@@ -34,4 +34,10 @@
     <string name="no_salah_right_now">এখন নামাজ নেই</string>
     <string name="asr_if_missed">আসর না পড়ে থাকলে এখনই পড়ুন · সূর্যাস্ত %1$s পরে</string>
     <string name="reminder_days">দিন</string>
+    <string name="suhoor_ends">সাহরি শেষ</string>
+    <string name="suhoor_before">সাহরি শেষের %1$s মিনিট আগে</string>
+    <string name="suhoor_reminder_title">সাহরি শেষ হতে %1$s মিনিট বাকি</string>
+    <string name="fasting_times">সাহরি ও ইফতার</string>
+    <string name="fasting_every_day">প্রতিদিন সাহরি ও ইফতার দেখান</string>
+    <string name="fasting_every_day_detail">রমজানের বাইরের রোজার জন্য। রমজানে সব সময় দেখায়।</string>
 </resources>

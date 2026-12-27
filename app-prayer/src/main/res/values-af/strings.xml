@@ -34,4 +34,10 @@
     <string name="no_salah_right_now">Geen salah nou nie</string>
     <string name="asr_if_missed">Bid Asr nou indien nog nie gebid nie · Sononder oor %1$s</string>
     <string name="reminder_days">Dae</string>
+    <string name="suhoor_ends">Suhoor eindig</string>
+    <string name="suhoor_before">%1$s min voor suhoor eindig</string>
+    <string name="suhoor_reminder_title">Suhoor eindig oor %1$s min</string>
+    <string name="fasting_times">Suhoor en iftar</string>
+    <string name="fasting_every_day">Wys suhoor en iftar elke dag</string>
+    <string name="fasting_every_day_detail">Vir vas buite Ramadan. In Ramadan wys hulle altyd.</string>
 </resources>

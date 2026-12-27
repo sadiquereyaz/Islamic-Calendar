@@ -81,6 +81,10 @@ import com.reyaz.feature.prayertimes.rememberTimeFormatter
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.azaan.ReminderSound
 import com.reyaz.namaztime.azaan.SoundChoices
+import com.reyaz.namaztime.fasting.FastingReminder
+import com.reyaz.namaztime.fasting.FastingState
+import com.reyaz.namaztime.fasting.FastingTime
+import com.reyaz.namaztime.fasting.isRamadan
 import com.reyaz.namaztime.masjid.Jamaat
 import com.reyaz.namaztime.masjid.JamaatReminder
 import com.reyaz.namaztime.masjid.Masjid
@@ -106,6 +110,8 @@ fun PrayerPage(
     onSoundChange: (PrayerSlot, ReminderSound?) -> Unit,
     onReminderTimeChange: (PrayerSlot, JamaatReminder?) -> Unit,
     onReminderDaysChange: (PrayerSlot, Set<Int>) -> Unit,
+    fasting: FastingState,
+    onFastingChange: (FastingTime, FastingReminder) -> Unit,
     /** Null until they have been read. */
     masjids: MasjidState?,
     onSelectMasjid: (String?) -> Unit,
@@ -119,7 +125,7 @@ fun PrayerPage(
             place == null -> LocationStateMessage(location, permission, onRetryLocation)
             else -> Times(
                 settings, place, sounds, onReminderChange, onSoundChange, onReminderTimeChange, onReminderDaysChange,
-                masjids, onSelectMasjid, onSaveMasjid, onDeleteMasjid
+                fasting, onFastingChange, masjids, onSelectMasjid, onSaveMasjid, onDeleteMasjid
             )
         }
     }
@@ -134,6 +140,8 @@ private fun Times(
     onSoundChange: (PrayerSlot, ReminderSound?) -> Unit,
     onReminderTimeChange: (PrayerSlot, JamaatReminder?) -> Unit,
     onReminderDaysChange: (PrayerSlot, Set<Int>) -> Unit,
+    fasting: FastingState,
+    onFastingChange: (FastingTime, FastingReminder) -> Unit,
     masjids: MasjidState,
     onSelectMasjid: (String?) -> Unit,
     onSaveMasjid: (Masjid) -> Unit,
@@ -158,6 +166,8 @@ private fun Times(
     // The masjid being added or edited, and the one time being changed from the list.
     var edited by remember { mutableStateOf<Masjid?>(null) }
     var quickEdit by remember { mutableStateOf<Jamaat?>(null) }
+    var fastingOf by rememberSaveable { mutableStateOf<FastingTime?>(null) }
+    val showFasting = remember(date, fasting.everyDay) { fasting.everyDay || isRamadan(date) }
     var reminderOf by rememberSaveable { mutableStateOf<PrayerSlot?>(null) }
     Column(
         verticalArrangement = Arrangement.SpaceBetween,
@@ -179,11 +189,13 @@ private fun Times(
             formatTime = formatTime,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(180.dp)
+                // Lower when suhoor and iftar need the room, so that Isha still fits on the screen.
+                .height(if (masjid == null && showFasting) 144.dp else 180.dp)
                 .padding(vertical = 12.dp)
         )
         if (masjid == null) {
             DateLine(date, isToday = daysAhead == 0, onMove = { browsedDays += it }, onToday = { browsedDays = 0 })
+            if (showFasting) FastingLine(day, fasting, formatTime) { fastingOf = it }
         }
         PrayerList(
             day = day,
@@ -219,6 +231,9 @@ private fun Times(
         onChange = { time -> onSaveMasjid(masjid.copy(times = masjid.times + (jamaat to time))) },
         onDismiss = { quickEdit = null }
     )
+    fastingOf?.let { time ->
+        FastingSheet(time, fasting.of(time), onChange = { onFastingChange(time, it) }, onDismiss = { fastingOf = null })
+    }
     reminderOf?.let { slot ->
         ReminderSheet(
             slot = slot,
@@ -494,20 +509,26 @@ private fun PrayerRow(
             else Text(stringResource(R.string.jamaat_set), style = MaterialTheme.typography.labelLarge, color = Sun)
         }
         Box(contentAlignment = Alignment.CenterEnd, modifier = Modifier.width(38.dp)) {
-            val soundName = stringResource(sound.label)
-            Icon(
-                painter = painterResource(
-                    when {
-                        !hasReminder -> R.drawable.ic_bell_off
-                        sound.isAzaan -> R.drawable.ic_azaan
-                        sound == ReminderSound.SILENT -> R.drawable.ic_bell_vibrate
-                        else -> R.drawable.ic_bell
-                    }
-                ),
-                contentDescription = if (hasReminder) "$reminder, $soundName" else reminder,
-                tint = if (hasReminder) Sun else Color.White.copy(alpha = 0.55f),
-                modifier = Modifier.size(22.dp)
-            )
+            ReminderBell(hasReminder, sound, reminder)
         }
     }
+}
+
+/** Whether a reminder is on, and how it sounds. */
+@Composable
+internal fun ReminderBell(isOn: Boolean, sound: ReminderSound, label: String) {
+    val soundName = stringResource(sound.label)
+    Icon(
+        painter = painterResource(
+            when {
+                !isOn -> R.drawable.ic_bell_off
+                sound.isAzaan -> R.drawable.ic_azaan
+                sound == ReminderSound.SILENT -> R.drawable.ic_bell_vibrate
+                else -> R.drawable.ic_bell
+            }
+        ),
+        contentDescription = if (isOn) "$label, $soundName" else label,
+        tint = if (isOn) Sun else Color.White.copy(alpha = 0.55f),
+        modifier = Modifier.size(22.dp)
+    )
 }

@@ -34,4 +34,10 @@
     <string name="no_salah_right_now">Şimdi namaz kılınmaz</string>
     <string name="asr_if_missed">İkindiyi kılmadıysanız şimdi kılın · Gün batımına %1$s</string>
     <string name="reminder_days">Günler</string>
+    <string name="suhoor_ends">Sahur biter</string>
+    <string name="suhoor_before">Sahur bitmeden %1$s dk önce</string>
+    <string name="suhoor_reminder_title">Sahurun bitmesine %1$s dk</string>
+    <string name="fasting_times">Sahur ve iftar</string>
+    <string name="fasting_every_day">Sahur ve iftarı her gün göster</string>
+    <string name="fasting_every_day_detail">Ramazan dışındaki oruçlar için. Ramazanda hep görünür.</string>
 </resources>

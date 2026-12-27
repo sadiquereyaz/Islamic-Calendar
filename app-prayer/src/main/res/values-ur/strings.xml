@@ -34,4 +34,10 @@
     <string name="no_salah_right_now">ابھی نماز نہیں</string>
     <string name="asr_if_missed">عصر نہیں پڑھی تو ابھی پڑھ لیں · غروب %1$s میں</string>
     <string name="reminder_days">دن</string>
+    <string name="suhoor_ends">سحری ختم</string>
+    <string name="suhoor_before">سحری ختم ہونے سے %1$s منٹ پہلے</string>
+    <string name="suhoor_reminder_title">سحری ختم ہونے میں %1$s منٹ</string>
+    <string name="fasting_times">سحری اور افطار</string>
+    <string name="fasting_every_day">سحری اور افطار روز دکھائیں</string>
+    <string name="fasting_every_day_detail">رمضان کے علاوہ روزوں کے لیے۔ رمضان میں ہمیشہ دکھتے ہیں۔</string>
 </resources>

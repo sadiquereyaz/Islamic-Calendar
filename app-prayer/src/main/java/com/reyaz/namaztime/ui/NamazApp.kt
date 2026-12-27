@@ -50,6 +50,7 @@ import com.reyaz.feature.prayertimes.day
 import com.reyaz.feature.prayertimes.rememberPrayerMoment
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.azaan.SoundViewModel
+import com.reyaz.namaztime.fasting.FastingViewModel
 import com.reyaz.namaztime.masjid.MasjidViewModel
 import org.koin.androidx.compose.koinViewModel
 import com.reyaz.core.ui.R as UiR
@@ -82,6 +83,9 @@ fun NamazApp() {
 
     val soundViewModel: SoundViewModel = koinViewModel()
     val sounds by soundViewModel.choices.collectAsStateWithLifecycle()
+
+    val fastingViewModel: FastingViewModel = koinViewModel()
+    val fasting by fastingViewModel.state.collectAsStateWithLifecycle()
 
     val masjidViewModel: MasjidViewModel = koinViewModel()
     val masjids by masjidViewModel.state.collectAsStateWithLifecycle()
@@ -125,6 +129,8 @@ fun NamazApp() {
                     onSoundChange = soundViewModel::setOwn,
                     onReminderTimeChange = masjidViewModel::setReminder,
                     onReminderDaysChange = masjidViewModel::setReminderDays,
+                    fasting = fasting,
+                    onFastingChange = fastingViewModel::setReminder,
                     masjids = masjids,
                     onSelectMasjid = masjidViewModel::select,
                     onSaveMasjid = masjidViewModel::save,
@@ -139,6 +145,8 @@ fun NamazApp() {
                     onUpdateLocation = locationViewModel::refresh,
                     onMethodChange = prayerViewModel::setMethod,
                     onMadhabChange = prayerViewModel::setMadhab,
+                    showFastingEveryDay = fasting.everyDay,
+                    onShowFastingEveryDayChange = fastingViewModel::setEveryDay,
                     sounds = sounds,
                     onMainSoundChange = soundViewModel::setMain,
                     onOwnSoundChange = soundViewModel::setOwn,

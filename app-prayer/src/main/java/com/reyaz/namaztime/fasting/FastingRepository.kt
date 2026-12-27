@@ -1,0 +1,57 @@
+package com.reyaz.namaztime.fasting
+
+import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import com.reyaz.namaztime.azaan.ReminderSound
+import com.reyaz.namaztime.masjid.EVERY_DAY
+import com.reyaz.namaztime.masjid.decodeDays
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+
+private val Context.fastingDataStore by preferencesDataStore(name = "fasting")
+
+/** Whether suhoor and iftar show every day, and their reminders. */
+class FastingRepository(context: Context) {
+    private val dataStore = context.applicationContext.fastingDataStore
+
+    val state: Flow<FastingState> = dataStore.data.map { pref ->
+        val usual = FastingReminder()
+        FastingState(
+            everyDay = pref[SHOW_EVERY_DAY] ?: false,
+            reminders = FastingTime.entries.associateWith { time ->
+                FastingReminder(
+                    isOn = pref[on(time)] ?: usual.isOn,
+                    days = decodeDays(pref[days(time)]) ?: EVERY_DAY,
+                    minutesBefore = pref[minutes(time)] ?: usual.minutesBefore,
+                    sound = ReminderSound.fromName(pref[sound(time)]) ?: usual.sound
+                )
+            }
+        )
+    }.distinctUntilChanged()
+
+    suspend fun setEveryDay(show: Boolean) {
+        dataStore.edit { it[SHOW_EVERY_DAY] = show }
+    }
+
+    suspend fun setReminder(time: FastingTime, reminder: FastingReminder) {
+        dataStore.edit { pref ->
+            pref[on(time)] = reminder.isOn
+            pref[days(time)] = reminder.days.sorted().joinToString("")
+            pref[minutes(time)] = reminder.minutesBefore
+            pref[sound(time)] = reminder.sound.name
+        }
+    }
+
+    private companion object {
+        val SHOW_EVERY_DAY = booleanPreferencesKey("every_day")
+        fun on(time: FastingTime) = booleanPreferencesKey("on_${time.name}")
+        fun days(time: FastingTime) = stringPreferencesKey("days_${time.name}")
+        fun minutes(time: FastingTime) = intPreferencesKey("minutes_${time.name}")
+        fun sound(time: FastingTime) = stringPreferencesKey("sound_${time.name}")
+    }
+}

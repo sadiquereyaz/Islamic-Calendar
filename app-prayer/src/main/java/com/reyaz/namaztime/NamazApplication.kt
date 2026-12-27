@@ -11,6 +11,9 @@ import com.reyaz.feature.qibla.QiblaFeature
 import com.reyaz.namaztime.azaan.PrayerRinger
 import com.reyaz.namaztime.azaan.SoundRepository
 import com.reyaz.namaztime.azaan.SoundViewModel
+import com.reyaz.namaztime.fasting.FastingReminderScheduler
+import com.reyaz.namaztime.fasting.FastingRepository
+import com.reyaz.namaztime.fasting.FastingViewModel
 import com.reyaz.namaztime.masjid.MasjidRepository
 import com.reyaz.namaztime.masjid.MasjidSchedule
 import com.reyaz.namaztime.masjid.MasjidViewModel
@@ -30,6 +33,10 @@ private val namazModule = module {
     viewModel { SoundViewModel(get()) }
     single { MasjidRepository(androidContext()) }
     viewModel { MasjidViewModel(get()) }
+    single { PrayerRinger(get()) }
+    single { FastingRepository(androidContext()) }
+    single { FastingReminderScheduler(androidContext(), get(), get(), get()) }
+    viewModel { FastingViewModel(get()) }
 }
 
 class NamazApplication : Application() {
@@ -40,10 +47,11 @@ class NamazApplication : Application() {
             // Both features bring the location.
             modules((PrayerTimesFeature.modules + QiblaFeature.modules).distinct() + namazModule)
         }.koin
-        PrayerTimesFeature.ringer = PrayerRinger(koin.get())
+        PrayerTimesFeature.ringer = koin.get<PrayerRinger>()
         PrayerTimesFeature.schedule = MasjidSchedule(koin.get())
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         PrayerTimesFeature.start(koin, scope)
+        koin.get<FastingReminderScheduler>().keepScheduled(scope)
         scope.launch {
             val place = koin.get<LocationRepository>().savedLocation.filterNotNull().first()
             val settings = koin.get<PrayerRepository>().settings.first()

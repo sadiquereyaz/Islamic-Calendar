@@ -25,20 +25,23 @@ import com.reyaz.feature.prayertimes.R as PrayerR
 
 private const val FADE_MILLIS = 12_000L
 
-/** Rings each prayer with the sound chosen for it. */
+/** Rings each prayer with the sound chosen for it, and other reminders with a given sound. */
 class PrayerRinger(private val sounds: SoundRepository) : ReminderRinger {
-    override suspend fun ring(context: Context, reminder: PrayerReminder): Boolean {
-        val choices = sounds.choices.first()
-        val sound = choices.of(reminder.slot)
+    override suspend fun ring(context: Context, reminder: PrayerReminder): Boolean =
+        ring(context, reminder.notificationId, reminder.title, reminder.text, sounds.choices.first().of(reminder.slot))
+
+    /** Returns false when the reminder is to be shown the usual way. */
+    suspend fun ring(context: Context, id: Int, title: String, text: String, sound: ReminderSound): Boolean {
+        val playWhenQuiet = sounds.choices.first().playWhenQuiet
         // The usual reminder has the phone's own sound.
         if (sound == ReminderSound.PHONE || !ReminderNotifications.canPost(context)) return false
-        if (sound == ReminderSound.SILENT || isHeldBack(context, choices.playWhenQuiet)) {
-            ReminderNotice.show(context, reminder.notificationId, reminder.title, reminder.text)
+        if (sound == ReminderSound.SILENT || isHeldBack(context, playWhenQuiet)) {
+            ReminderNotice.show(context, id, title, text)
             return true
         }
         // Android 12 and newer only allow this after an exact alarm. Without one, the usual reminder rings.
         return runCatching {
-            ContextCompat.startForegroundService(context, AzaanService.intent(context, reminder, sound, asAlarm = choices.playWhenQuiet))
+            ContextCompat.startForegroundService(context, AzaanService.intent(context, id, title, text, sound, asAlarm = playWhenQuiet))
         }.isSuccess
     }
 
@@ -166,13 +169,13 @@ class AzaanService : Service() {
         private const val EXTRA_TITLE = "title"
         private const val EXTRA_TEXT = "text"
 
-        fun intent(context: Context, reminder: PrayerReminder, sound: ReminderSound, asAlarm: Boolean): Intent =
+        fun intent(context: Context, id: Int, title: String, text: String, sound: ReminderSound, asAlarm: Boolean): Intent =
             Intent(context, AzaanService::class.java)
                 .putExtra(EXTRA_SOUND, sound.name)
                 .putExtra(EXTRA_AS_ALARM, asAlarm)
-                .putExtra(EXTRA_ID, reminder.notificationId)
-                .putExtra(EXTRA_TITLE, reminder.title)
-                .putExtra(EXTRA_TEXT, reminder.text)
+                .putExtra(EXTRA_ID, id)
+                .putExtra(EXTRA_TITLE, title)
+                .putExtra(EXTRA_TEXT, text)
 
         fun stopIntent(context: Context): PendingIntent = PendingIntent.getService(
             context,

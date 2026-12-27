@@ -18,12 +18,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -62,27 +60,6 @@ fun SoundsRow(choices: SoundChoices, onClick: () -> Unit) {
     )
 }
 
-@Composable
-private fun PlayWhenQuietRow(isOn: Boolean, onChange: (Boolean) -> Unit) = Row(
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(16.dp),
-    modifier = Modifier
-        .fillMaxWidth()
-        .toggleable(isOn, role = Role.Switch, onValueChange = onChange)
-        .heightIn(min = 56.dp)
-        .padding(horizontal = 24.dp, vertical = 10.dp)
-) {
-    Column(modifier = Modifier.weight(1f)) {
-        Text(stringResource(R.string.azaan_when_quiet), style = MaterialTheme.typography.bodyLarge)
-        Text(
-            text = stringResource(R.string.azaan_alarm_volume),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-    Switch(checked = isOn, onCheckedChange = null)
-}
-
 /** The sounds, each with a button to hear it, for all prayers or for one. */
 @Composable
 fun SoundsPage(
@@ -116,7 +93,7 @@ fun SoundsPage(
         if (slot == null) SoundList(ReminderSound.entries, choices.main) { sound -> sound?.let(onMainChange) }
         else SoundList(OWN_SOUNDS, choices.own[slot]) { onOwnChange(slot, it) }
         Separator()
-        PlayWhenQuietRow(choices.playWhenQuiet, onPlayWhenQuietChange)
+        SwitchRow(stringResource(R.string.azaan_when_quiet), stringResource(R.string.azaan_alarm_volume), choices.playWhenQuiet, onPlayWhenQuietChange)
         Separator()
         AzaanCredits()
     }

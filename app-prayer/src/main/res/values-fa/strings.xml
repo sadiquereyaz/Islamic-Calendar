@@ -34,4 +34,10 @@
     <string name="no_salah_right_now">اکنون وقت نماز نیست</string>
     <string name="asr_if_missed">اگر عصر را نخوانده‌اید اکنون بخوانید · غروب تا %1$s دیگر</string>
     <string name="reminder_days">روزها</string>
+    <string name="suhoor_ends">پایان سحری</string>
+    <string name="suhoor_before">%1$s دقیقه پیش از پایان سحری</string>
+    <string name="suhoor_reminder_title">%1$s دقیقه تا پایان سحری</string>
+    <string name="fasting_times">سحری و افطار</string>
+    <string name="fasting_every_day">نمایش سحری و افطار در همهٔ روزها</string>
+    <string name="fasting_every_day_detail">برای روزه‌های غیر رمضان. در رمضان همیشه دیده می‌شود.</string>
 </resources>

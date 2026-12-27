@@ -18,12 +18,26 @@ class AndroidApplicationPlugin : Plugin<Project> {
             buildFeatures.buildConfig = true
             // kotlinx-datetime needs java.time, which Android 7 (API 24 and 25) does not have.
             compileOptions.isCoreLibraryDesugaringEnabled = true
+            configureDebug(this)
             configureRelease(this)
         }
         dependencies {
             add("coreLibraryDesugaring", lib("desugar-jdk-libs"))
             // Per-app language, stored for the user on Android 12 and older
             add("implementation", lib("androidx-appcompat"))
+        }
+    }
+
+    /**
+     * Debug builds get their own id, so they install beside the app from the Play Store with their
+     * own data. Manifests use ${appLabel} as the launcher name: the translated app_name, unless
+     * the app gives its debug build another one.
+     */
+    private fun configureDebug(android: ApplicationExtension) {
+        android.defaultConfig.manifestPlaceholders["appLabel"] = "@string/app_name"
+        android.buildTypes.getByName("debug").apply {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
         }
     }
 

@@ -34,7 +34,8 @@ fun Context.shareApp() {
 /** Opens the app's Play Store page, in the browser when there is no Play Store. */
 fun Context.rateApp() {
     // Names the Play Store, because other app stores answer market links too.
-    val playStore = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName"))
+    // The debug build has its own id, which is not on the Play Store.
+    val playStore = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${packageName.removeSuffix(".debug")}"))
         .setPackage("com.android.vending")
     if (!tryStart(playStore)) {
         openLink(APP_URL)

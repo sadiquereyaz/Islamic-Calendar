@@ -14,6 +14,12 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    buildTypes {
+        debug {
+            manifestPlaceholders["appLabel"] = "Hijri Calendar Debug"
+        }
+    }
 }
 
 dependencies {

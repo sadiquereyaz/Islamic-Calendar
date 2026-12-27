@@ -29,6 +29,12 @@ private const val CHANNEL_ID = "prayer_reminders"
 /** Request codes 7100 to 7106, one alarm for each prayer. */
 private fun requestCode(slot: PrayerSlot) = 7100 + slot.ordinal
 
+/** The first time after [now] on the days [daysAhead], some of which may have none. */
+internal suspend fun firstReminderAfter(now: Long, daysAhead: IntRange, timeOf: suspend (daysAhead: Int) -> Date?): Date? {
+    for (offset in daysAhead) timeOf(offset)?.takeIf { it.time > now }?.let { return it }
+    return null
+}
+
 /** Keeps one alarm set for the next start of each prayer that has its reminder on. */
 class PrayerReminderScheduler(
     private val context: Context,
@@ -58,16 +64,15 @@ class PrayerReminderScheduler(
             }
             // An app's own times may fall after midnight, so yesterday's can still be ahead.
             val own = PrayerTimesFeature.schedule
-            var next: Date? = null
-            for (offset in (if (own == null) 0 else -1)..1) {
-                val day = dayAt(offset, settings, latitude, longitude)
-                val time = own?.timeOf(slot, day) ?: day.window(slot).start
-                if (time.time > now) {
-                    next = time
-                    break
-                }
+            val next = if (own == null) {
+                firstReminderAfter(now, 0..1) { dayAt(it, settings, latitude, longitude).window(slot).start }
+            } else {
+                firstReminderAfter(now, -1..7) { own.timeOf(slot, dayAt(it, settings, latitude, longitude)) }
             }
-            if (next == null) return@forEach
+            if (next == null) {
+                ReminderAlarms.cancel(context, requestCode(slot), PrayerReminderReceiver::class.java)
+                return@forEach
+            }
             ReminderAlarms.schedule(
                 context,
                 requestCode(slot),
@@ -106,8 +111,8 @@ interface ReminderSchedule {
     /** Emits at once, and again whenever the times may be different. */
     val changes: Flow<Any?>
 
-    /** When to remind of the prayer on [day]. */
-    suspend fun timeOf(slot: PrayerSlot, day: PrayerDay): Date
+    /** When to remind of the prayer on [day], or null for no reminder that day. */
+    suspend fun timeOf(slot: PrayerSlot, day: PrayerDay): Date?
 
     /** The title and text for a reminder set for [time], or null for the usual ones. */
     suspend fun words(context: Context, slot: PrayerSlot, time: Date): Pair<String, String>?

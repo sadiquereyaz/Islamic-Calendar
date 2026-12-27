@@ -18,9 +18,6 @@
     <string name="jumuah">Cuma</string>
     <string name="jamaat_title">%1$s cemaati</string>
     <string name="jamaat_set">Saat belirle</string>
-    <string name="masjid_changed">Caminizin saatleri değişti mi?</string>
-    <string name="masjid_still_right">Hâlâ doğru</string>
-    <string name="masjid_update">Güncelle</string>
     <string name="reminder_time">Hatırlatma zamanı</string>
     <string name="reminder_at_azaan">Ezanda</string>
     <string name="reminder_before">Cemaatten %1$s dk önce</string>

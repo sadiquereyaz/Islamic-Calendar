@@ -3,7 +3,6 @@ package com.reyaz.namaztime.masjid
 import android.content.Context
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.reyaz.feature.prayertimes.PrayerDay
@@ -40,8 +39,7 @@ class MasjidRepository(context: Context) {
                 name = pref[name(id)].orEmpty(),
                 times = Jamaat.entries.mapNotNull { jamaat ->
                     decodeMinute(pref[time(id, jamaat)])?.let { jamaat to it }
-                }.toMap(),
-                updatedAt = pref[updated(id)] ?: 0L
+                }.toMap()
             )
         }
         MasjidState(
@@ -69,7 +67,6 @@ class MasjidRepository(context: Context) {
                 pref[SELECTED] = masjid.id
             }
             pref[name(masjid.id)] = masjid.name
-            pref[updated(masjid.id)] = masjid.updatedAt
             Jamaat.entries.forEach { jamaat ->
                 val time = masjid.times[jamaat]
                 if (time == null) pref.remove(time(masjid.id, jamaat)) else pref[time(masjid.id, jamaat)] = "F$time"
@@ -79,10 +76,12 @@ class MasjidRepository(context: Context) {
 
     /**
      * Times could once be set as minutes after the azaan. They become times by the clock, as of [day].
-     * To be taken out before the first release: only test versions saved such times.
+     * When a masjid was last changed is not kept any more either.
+     * To be taken out before the first release: only test versions saved these.
      */
-    suspend fun fixTimesAfterAzaan(day: PrayerDay) {
+    suspend fun upgradeSaved(day: PrayerDay) {
         dataStore.edit { pref ->
+            for (old in pref.asMap().keys.filter { it.name.startsWith("updated_") }) pref.remove(old)
             for (id in pref.ids()) for (jamaat in Jamaat.entries) {
                 val minutes = pref[time(id, jamaat)]?.takeIf { it.startsWith("A") }?.drop(1)?.toIntOrNull() ?: continue
                 val stands = Date(day.window(jamaat.slot).start.time + minutes * 60_000L)
@@ -97,7 +96,6 @@ class MasjidRepository(context: Context) {
             pref[IDS] = (pref.ids() - id).joinToString(" ")
             if (pref[SELECTED] == id) pref.remove(SELECTED)
             pref.remove(name(id))
-            pref.remove(updated(id))
             Jamaat.entries.forEach { pref.remove(time(id, it)) }
             REMINDER_SLOTS.forEach { if (pref[reminder(it)]?.startsWith("$id ") == true) pref.remove(reminder(it)) }
         }
@@ -120,7 +118,6 @@ class MasjidRepository(context: Context) {
         val IDS = stringPreferencesKey("ids")
         val SELECTED = stringPreferencesKey("selected")
         fun name(id: String) = stringPreferencesKey("name_$id")
-        fun updated(id: String) = longPreferencesKey("updated_$id")
         fun time(id: String, jamaat: Jamaat) = stringPreferencesKey("time_${id}_${jamaat.name}")
         fun days(slot: PrayerSlot) = stringPreferencesKey("days_${slot.name}")
         fun reminder(slot: PrayerSlot) = stringPreferencesKey("reminder_${slot.name}")

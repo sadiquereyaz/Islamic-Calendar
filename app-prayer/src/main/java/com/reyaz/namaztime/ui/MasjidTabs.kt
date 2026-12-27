@@ -19,18 +19,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,7 +38,6 @@ import androidx.compose.ui.unit.dp
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.masjid.Masjid
 import com.reyaz.namaztime.masjid.MasjidState
-import kotlinx.coroutines.launch
 
 /**
  * The times worked out for where the phone is, then the user's masjids, then a way to add one. Holding a masjid,
@@ -54,11 +46,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun MasjidTabs(
     state: MasjidState,
-    /** The masjids whose times may have changed. */
-    inQuestion: Set<String>,
     onSelect: (String?) -> Unit,
     onEdit: (Masjid) -> Unit,
-    onStillRight: (Masjid) -> Unit,
     onAdd: () -> Unit
 ) {
     Row(
@@ -78,7 +67,6 @@ fun MasjidTabs(
                 holdLabel = stringResource(R.string.masjid_edit, masjid.name),
                 onHold = { onEdit(masjid) }
             ) { if (isSelected) onEdit(masjid) else onSelect(masjid.id) }
-            if (masjid.id in inQuestion) TimesQuestion(onUpdate = { onEdit(masjid) }, onStillRight = { onStillRight(masjid) })
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -128,53 +116,6 @@ internal fun Pill(
         ) {
             if (icon != null) Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(16.dp))
             Text(text = text, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-    }
-}
-
-/** A small sign that asks, when tapped, about times that are a month old or that the azaan has overtaken. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun TimesQuestion(onUpdate: () -> Unit, onStillRight: () -> Unit) {
-    val tooltip = rememberTooltipState(isPersistent = true)
-    val scope = rememberCoroutineScope()
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberRichTooltipPositionProvider(),
-        state = tooltip,
-        tooltip = {
-            RichTooltip(
-                colors = TooltipDefaults.richTooltipColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = MaterialTheme.colorScheme.onSurface
-                ),
-                action = {
-                    Row {
-                        for ((label, action) in listOf(R.string.masjid_still_right to onStillRight, R.string.masjid_update to onUpdate)) {
-                            TextButton(
-                                onClick = {
-                                    tooltip.dismiss()
-                                    action()
-                                }
-                            ) { Text(stringResource(label)) }
-                        }
-                    }
-                }
-            ) { Text(stringResource(R.string.masjid_changed), style = MaterialTheme.typography.bodyMedium) }
-        }
-    ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(width = 40.dp, height = 48.dp)
-                .clip(CircleShape)
-                .clickable(role = Role.Button) { scope.launch { tooltip.show() } }
-        ) {
-            Icon(
-                painterResource(R.drawable.ic_question),
-                contentDescription = stringResource(R.string.masjid_changed),
-                tint = Sun,
-                modifier = Modifier.size(20.dp)
-            )
         }
     }
 }

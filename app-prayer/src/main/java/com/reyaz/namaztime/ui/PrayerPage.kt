@@ -155,10 +155,6 @@ private fun Times(
         val days = (-1..1).map { PrayerTimesCalculator.day(today.plusDays(it), place.latitude, place.longitude, settings) }
         masjid?.next(days, moment.now)
     }
-    val inQuestion = remember(masjids.masjids, today, settings, place, moment.now) {
-        val todaysTimes = PrayerTimesCalculator.day(today, place.latitude, place.longitude, settings)
-        masjids.masjids.filter { it.mayHaveChanged(moment.now, todaysTimes) }.map { it.id }.toSet()
-    }
     // The masjid being added or edited, and the one time being changed from the list.
     var edited by remember { mutableStateOf<Masjid?>(null) }
     var quickEdit by remember { mutableStateOf<Jamaat?>(null) }
@@ -172,11 +168,9 @@ private fun Times(
     ) {
         MasjidTabs(
             state = masjids,
-            inQuestion = inQuestion,
             onSelect = onSelectMasjid,
             onEdit = { edited = it },
-            onStillRight = onSaveMasjid,
-            onAdd = { edited = Masjid(UUID.randomUUID().toString(), "", suggestedTimes(day), 0L) }
+            onAdd = { edited = Masjid(UUID.randomUUID().toString(), "", suggestedTimes(day)) }
         )
         Next(moment, nextJamaat)
         SunPath(

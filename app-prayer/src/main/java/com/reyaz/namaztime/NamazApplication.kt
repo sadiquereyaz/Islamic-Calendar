@@ -48,7 +48,7 @@ class NamazApplication : Application() {
             val place = koin.get<LocationRepository>().savedLocation.filterNotNull().first()
             val settings = koin.get<PrayerRepository>().settings.first()
             val today = PrayerTimesCalculator.day(PrayerDate.today(), place.latitude, place.longitude, settings)
-            koin.get<MasjidRepository>().fixTimesAfterAzaan(today)
+            koin.get<MasjidRepository>().upgradeSaved(today)
         }
     }
 }

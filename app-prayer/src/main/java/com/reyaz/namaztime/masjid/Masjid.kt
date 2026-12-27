@@ -27,19 +27,12 @@ fun roundedMinute(time: Date): Int {
 fun suggestedTimes(day: PrayerDay): Map<Jamaat, Int> = Jamaat.entries.associateWith { roundedMinute(day.window(it.slot).start) }
 
 internal const val MINUTES_A_DAY = 24 * 60
-private const val DAY_MILLIS = 24L * 60 * 60 * 1000
-private const val STALE_AFTER_MILLIS = 30 * DAY_MILLIS
-
-/** How long the user's word that the times are right holds, even with one before its azaan. */
-private const val TRUSTED_FOR_MILLIS = 7 * DAY_MILLIS
 
 data class Masjid(
     val id: String,
     val name: String,
     /** The minute of the day each congregation stands, for those the masjid has. */
-    val times: Map<Jamaat, Int>,
-    /** When the user last changed the times or said they are still right. */
-    val updatedAt: Long
+    val times: Map<Jamaat, Int>
 ) {
     /** Which congregation the prayer has on [day]. */
     fun jamaat(slot: PrayerSlot, day: Date): Jamaat {
@@ -61,11 +54,6 @@ data class Masjid(
             set(Calendar.MILLISECOND, 0)
         }.time
     }
-
-    /** Whether the times are old, or one has come to stand before its azaan as the days have moved. */
-    fun mayHaveChanged(now: Date, day: PrayerDay): Boolean = times.isNotEmpty() &&
-        (now.time - updatedAt > STALE_AFTER_MILLIS || now.time - updatedAt > TRUSTED_FOR_MILLIS &&
-            REMINDER_SLOTS.any { slot -> timeOf(slot, day)?.before(day.window(slot).start) == true })
 }
 
 /** The prayer to get ready for. */

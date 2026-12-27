@@ -43,8 +43,7 @@ class MasjidTest {
             Jamaat.JUMUAH to 13 * 60 + 45,
             Jamaat.MAGHRIB to 17 * 60 + 40,
             Jamaat.ISHA to 20 * 60
-        ),
-        updatedAt = at(20, 9, 0).time
+        )
     )
 
     @Test
@@ -111,16 +110,6 @@ class MasjidTest {
         for (slot in listOf(PrayerSlot.ASR, PrayerSlot.ISHA, PrayerSlot.FAJR)) {
             assertEquals(day.window(slot).start, state.reminderTime(slot, day))
         }
-    }
-
-    @Test
-    fun asksAgainAfterAMonthOrWhenTheAzaanHasOvertakenATime() {
-        assertFalse(masjid.mayHaveChanged(at(27, 9, 0), december(27)))
-        assertTrue(masjid.copy(updatedAt = at(27, 9, 0).time - 31L * 86_400_000).mayHaveChanged(at(27, 9, 0), december(27)))
-        val early = masjid.copy(times = mapOf(Jamaat.FAJR to 4 * 60))
-        val now = at(27, 9, 0)
-        assertFalse(early.copy(updatedAt = now.time - 86_400_000L).mayHaveChanged(now, december(27)))
-        assertTrue(early.copy(updatedAt = now.time - 8 * 86_400_000L).mayHaveChanged(now, december(27)))
     }
 
     @Test

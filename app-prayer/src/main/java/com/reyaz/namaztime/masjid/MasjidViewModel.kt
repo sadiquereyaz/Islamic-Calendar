@@ -17,9 +17,8 @@ class MasjidViewModel(private val repository: MasjidRepository) : ViewModel() {
         viewModelScope.launch { repository.select(id) }
     }
 
-    /** Saves the masjid with its times as right from now. */
     fun save(masjid: Masjid) {
-        viewModelScope.launch { repository.save(masjid.copy(updatedAt = System.currentTimeMillis())) }
+        viewModelScope.launch { repository.save(masjid) }
     }
 
     fun delete(id: String) {

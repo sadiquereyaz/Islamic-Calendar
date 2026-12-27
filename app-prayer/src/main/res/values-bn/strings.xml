@@ -18,9 +18,6 @@
     <string name="jumuah">জুমা</string>
     <string name="jamaat_title">%1$s জামাত</string>
     <string name="jamaat_set">সময় দিন</string>
-    <string name="masjid_changed">আপনার মসজিদের সময় কি বদলেছে?</string>
-    <string name="masjid_still_right">এখনও ঠিক</string>
-    <string name="masjid_update">আপডেট</string>
     <string name="reminder_time">রিমাইন্ডারের সময়</string>
     <string name="reminder_at_azaan">আজানের সময়</string>
     <string name="reminder_before">জামাতের %1$s মিনিট আগে</string>

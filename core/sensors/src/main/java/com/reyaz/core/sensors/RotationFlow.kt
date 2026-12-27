@@ -57,12 +57,17 @@ internal fun Context.rotationFlow(): Flow<SensorReading<Rotation>> = callbackFlo
             }
         }
     }
-    if (rotationSensor != null) {
-        manager.registerListener(listener, rotationSensor, SensorManager.SENSOR_DELAY_GAME)
+    val started = if (rotationSensor != null) {
+        // Only the accuracy comes from the magnetometer here, so the compass works without it.
         magnetometer?.let { manager.registerListener(listener, it, SensorManager.SENSOR_DELAY_UI) }
+        manager.registerListener(listener, rotationSensor, SensorManager.SENSOR_DELAY_GAME)
     } else {
-        manager.registerListener(listener, accelerometer, SensorManager.SENSOR_DELAY_GAME)
-        manager.registerListener(listener, magnetometer, SensorManager.SENSOR_DELAY_GAME)
+        manager.registerListener(listener, accelerometer, SensorManager.SENSOR_DELAY_GAME) &&
+            manager.registerListener(listener, magnetometer, SensorManager.SENSOR_DELAY_GAME)
+    }
+    if (!started) {
+        send(SensorReading.Unavailable)
+        close()
     }
     awaitClose { manager.unregisterListener(listener) }
 }

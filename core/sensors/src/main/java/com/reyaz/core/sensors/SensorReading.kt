@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 
-/** What a sensor gives: a value, or word that this phone does not have the sensor. */
+/** What a sensor gives: a value, or word that this phone does not have the sensor or could not start it. */
 sealed interface SensorReading<out T> {
     data object Unavailable : SensorReading<Nothing>
     data class Value<T>(val value: T) : SensorReading<T>
@@ -56,6 +56,9 @@ internal fun <T> Context.singleSensorFlow(
 
         override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) = Unit
     }
-    manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)
+    if (!manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)) {
+        send(SensorReading.Unavailable)
+        close()
+    }
     awaitClose { manager.unregisterListener(listener) }
 }.conflate()

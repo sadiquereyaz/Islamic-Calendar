@@ -51,6 +51,7 @@ import com.reyaz.feature.prayertimes.rememberPrayerMoment
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.azaan.SoundViewModel
 import com.reyaz.namaztime.masjid.MasjidViewModel
+import com.reyaz.namaztime.place.PlaceNameViewModel
 import org.koin.androidx.compose.koinViewModel
 import com.reyaz.core.ui.R as UiR
 import com.reyaz.feature.prayertimes.R as PrayerR
@@ -85,6 +86,9 @@ fun NamazApp() {
 
     val masjidViewModel: MasjidViewModel = koinViewModel()
     val masjids by masjidViewModel.state.collectAsStateWithLifecycle()
+
+    val placeNameViewModel: PlaceNameViewModel = koinViewModel()
+    val placeName by placeNameViewModel.name.collectAsStateWithLifecycle()
 
     // One sky behind every page. It is night until the place, and so the sun, is known.
     val place = location.location
@@ -125,7 +129,8 @@ fun NamazApp() {
                     masjids = masjids,
                     onSelectMasjid = masjidViewModel::select,
                     onSaveMasjid = masjidViewModel::save,
-                    onDeleteMasjid = masjidViewModel::delete
+                    onDeleteMasjid = masjidViewModel::delete,
+                    placeName = placeName
                 )
 
                 Page.QIBLA -> QiblaPage(location, permission, locationViewModel::refresh)

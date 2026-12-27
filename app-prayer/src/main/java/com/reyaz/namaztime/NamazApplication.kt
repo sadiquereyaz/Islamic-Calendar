@@ -9,6 +9,8 @@ import com.reyaz.namaztime.azaan.SoundViewModel
 import com.reyaz.namaztime.masjid.MasjidRepository
 import com.reyaz.namaztime.masjid.MasjidSchedule
 import com.reyaz.namaztime.masjid.MasjidViewModel
+import com.reyaz.namaztime.place.PlaceNameViewModel
+import com.reyaz.namaztime.place.PlaceNames
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -22,6 +24,8 @@ private val namazModule = module {
     viewModel { SoundViewModel(get()) }
     single { MasjidRepository(androidContext()) }
     viewModel { MasjidViewModel(get()) }
+    single { PlaceNames(androidContext(), get()) }
+    viewModel { PlaceNameViewModel(get()) }
 }
 
 class NamazApplication : Application() {

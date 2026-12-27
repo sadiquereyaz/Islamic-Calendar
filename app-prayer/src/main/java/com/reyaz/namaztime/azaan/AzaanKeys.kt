@@ -14,13 +14,17 @@ import androidx.core.content.ContextCompat
 private const val MAX_MILLIS = 15 * 60_000L
 
 /** A screen that was already turning off as the azaan began does not count. */
-private const val IGNORED_MILLIS = 1_500L
+private const val IGNORED_OFF_MILLIS = 1_500L
+
+/** Some phones light the screen for the azaan's own notification, a second or two after it is posted. */
+private const val IGNORED_ON_MILLIS = 4_000L
 
 /**
  * Calls [onPressed] when the power key or a volume key is pressed while an azaan plays. Use it on the main thread.
  *
- * Android only says that the screen went off, not why. So the screen, if it is on, is kept from timing out
- * meanwhile, which leaves the power key as the reason. On a dark screen the power key first lights it.
+ * Android only says that the screen went on or off, not why. A screen that is on is kept from timing out meanwhile,
+ * which leaves the power key as the reason it goes off. A dark one that goes on counts as the power key too, though
+ * lifting the phone or another app's notification may have lit it.
  */
 class AzaanKeys(private val context: Context, private val onPressed: () -> Unit) {
     private val power = context.getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -36,14 +40,17 @@ class AzaanKeys(private val context: Context, private val onPressed: () -> Unit)
         override fun onReceive(context: Context, intent: Intent) {
             if (session == null) return
             when (intent.action) {
-                Intent.ACTION_SCREEN_ON -> screen.acquire(MAX_MILLIS)
+                Intent.ACTION_SCREEN_ON ->
+                    if (playedFor() > IGNORED_ON_MILLIS) onPressed() else screen.acquire(MAX_MILLIS)
                 Intent.ACTION_SCREEN_OFF -> {
                     if (screen.isHeld) screen.release()
-                    if (SystemClock.elapsedRealtime() - startedAt > IGNORED_MILLIS) onPressed()
+                    if (playedFor() > IGNORED_OFF_MILLIS) onPressed()
                 }
             }
         }
     }
+
+    private fun playedFor() = SystemClock.elapsedRealtime() - startedAt
 
     fun start() {
         stop()

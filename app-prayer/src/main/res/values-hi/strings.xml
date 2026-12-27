@@ -11,12 +11,6 @@
     <string name="azaan_stop">रोकें</string>
     <string name="azaan_channel">अज़ान</string>
     <string name="next_prayer">अगली</string>
-    <string name="sound_madinah">मदीना, मस्जिद-ए-नबवी</string>
-    <string name="sound_maldives">मालदीव (फ़ज्र)</string>
-    <string name="sound_patara">पतारा, तुर्किये (फ़ज्र)</string>
-    <string name="sound_mardin">मार्दिन, तुर्किये</string>
-    <string name="sound_cairo">क़ाहिरा, ख़ान अल-ख़लीली</string>
-    <string name="sound_hamtramck">हैमट्रैमिक, अमेरिका</string>
     <string name="azaan_credits">अज़ान के क्रेडिट</string>
     <string name="tab_calculated">गणना से</string>
     <string name="masjid_add">मस्जिद जोड़ें</string>
@@ -40,4 +34,6 @@
     <string name="reminder_at_azaan">अज़ान के समय</string>
     <string name="reminder_before">जमात से %1$s मिनट पहले</string>
     <string name="jamaat_reminder_title">%2$s मिनट में %1$s की जमात</string>
+    <string name="sound_najee_qazaz">Najee Qazaz, फ़िलिस्तीन</string>
+    <string name="sound_omar_al_kazabri">Omar Al-Kazabri, मोरक्को</string>
 </resources>

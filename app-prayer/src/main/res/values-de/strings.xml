@@ -11,12 +11,6 @@
     <string name="azaan_stop">Stoppen</string>
     <string name="azaan_channel">Adhan</string>
     <string name="next_prayer">Als Nächstes</string>
-    <string name="sound_madinah">Medina, Moschee des Propheten</string>
-    <string name="sound_maldives">Malediven (Fadschr)</string>
-    <string name="sound_patara">Patara, Türkei (Fadschr)</string>
-    <string name="sound_mardin">Mardin, Türkei</string>
-    <string name="sound_cairo">Kairo, Chan el-Chalili</string>
-    <string name="sound_hamtramck">Hamtramck, USA</string>
     <string name="azaan_credits">Quellen der Adhan-Aufnahmen</string>
     <string name="tab_calculated">Berechnet</string>
     <string name="masjid_add">Moschee hinzufügen</string>
@@ -40,4 +34,6 @@
     <string name="reminder_at_azaan">Zum Adhan</string>
     <string name="reminder_before">%1$s Min. vor dem Gemeinschaftsgebet</string>
     <string name="jamaat_reminder_title">%1$s: Gemeinschaftsgebet in %2$s Min.</string>
+    <string name="sound_najee_qazaz">Najee Qazaz, Palästina</string>
+    <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Marokko</string>
 </resources>

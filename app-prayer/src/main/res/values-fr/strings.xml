@@ -11,12 +11,6 @@
     <string name="azaan_stop">Arrêter</string>
     <string name="azaan_channel">Adhan</string>
     <string name="next_prayer">Prochaine</string>
-    <string name="sound_madinah">Médine, mosquée du Prophète</string>
-    <string name="sound_maldives">Maldives (Fajr)</string>
-    <string name="sound_patara">Patara, Turquie (Fajr)</string>
-    <string name="sound_mardin">Mardin, Turquie</string>
-    <string name="sound_cairo">Le Caire, Khan el-Khalili</string>
-    <string name="sound_hamtramck">Hamtramck, États-Unis</string>
     <string name="azaan_credits">Crédits des adhans</string>
     <string name="tab_calculated">Calculés</string>
     <string name="masjid_add">Ajouter une mosquée</string>
@@ -40,4 +34,6 @@
     <string name="reminder_at_azaan">À l\'adhan</string>
     <string name="reminder_before">%1$s min avant la jamaat</string>
     <string name="jamaat_reminder_title">%1$s : jamaat dans %2$s min</string>
+    <string name="sound_najee_qazaz">Najee Qazaz, Palestine</string>
+    <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Maroc</string>
 </resources>

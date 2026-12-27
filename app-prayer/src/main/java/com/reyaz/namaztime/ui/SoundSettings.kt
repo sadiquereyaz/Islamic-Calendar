@@ -194,7 +194,7 @@ private fun SoundDialog(
     )
 }
 
-/** Who recorded the azaans. Some may only be used with their credit shown. */
+/** Who recorded the azaans, as far as it is known. */
 @Composable
 fun AzaanCreditsRow() {
     val context = LocalContext.current
@@ -210,11 +210,12 @@ fun AzaanCreditsRow() {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable(role = Role.Button) { context.openLink(credit.url) }
+                            .clickable(enabled = credit.url != null, role = Role.Button) { credit.url?.let(context::openLink) }
                             .padding(vertical = 8.dp)
                     ) {
                         Text(credit.title, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
-                        Text("${credit.author} · ${credit.licence}", style = MaterialTheme.typography.bodyMedium)
+                        val known = listOfNotNull(credit.author, credit.licence)
+                        if (known.isNotEmpty()) Text(known.joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }

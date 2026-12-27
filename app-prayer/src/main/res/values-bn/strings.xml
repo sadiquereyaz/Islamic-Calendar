@@ -11,12 +11,6 @@
     <string name="azaan_stop">থামান</string>
     <string name="azaan_channel">আজান</string>
     <string name="next_prayer">পরবর্তী</string>
-    <string name="sound_madinah">মদিনা, মসজিদে নববি</string>
-    <string name="sound_maldives">মালদ্বীপ (ফজর)</string>
-    <string name="sound_patara">পাতারা, তুরস্ক (ফজর)</string>
-    <string name="sound_mardin">মারদিন, তুরস্ক</string>
-    <string name="sound_cairo">কায়রো, খান আল-খলিলি</string>
-    <string name="sound_hamtramck">হ্যামট্রামক, যুক্তরাষ্ট্র</string>
     <string name="azaan_credits">আজানের কৃতজ্ঞতা</string>
     <string name="tab_calculated">হিসাব করা</string>
     <string name="masjid_add">মসজিদ যোগ করুন</string>
@@ -40,4 +34,6 @@
     <string name="reminder_at_azaan">আজানের সময়</string>
     <string name="reminder_before">জামাতের %1$s মিনিট আগে</string>
     <string name="jamaat_reminder_title">%2$s মিনিটে %1$s জামাত</string>
+    <string name="sound_najee_qazaz">Najee Qazaz, ফিলিস্তিন</string>
+    <string name="sound_omar_al_kazabri">Omar Al-Kazabri, মরক্কো</string>
 </resources>

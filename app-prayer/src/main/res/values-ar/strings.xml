@@ -11,12 +11,6 @@
     <string name="azaan_stop">إيقاف</string>
     <string name="azaan_channel">الأذان</string>
     <string name="next_prayer">التالية</string>
-    <string name="sound_madinah">المدينة، المسجد النبوي</string>
-    <string name="sound_maldives">المالديف (الفجر)</string>
-    <string name="sound_patara">باتارا، تركيا (الفجر)</string>
-    <string name="sound_mardin">ماردين، تركيا</string>
-    <string name="sound_cairo">القاهرة، خان الخليلي</string>
-    <string name="sound_hamtramck">هامترامك، الولايات المتحدة</string>
     <string name="azaan_credits">مصادر تسجيلات الأذان</string>
     <string name="tab_calculated">محسوبة</string>
     <string name="masjid_add">إضافة مسجد</string>
@@ -40,4 +34,6 @@
     <string name="reminder_at_azaan">عند الأذان</string>
     <string name="reminder_before">قبل الجماعة بـ %1$s د</string>
     <string name="jamaat_reminder_title">جماعة %1$s بعد %2$s د</string>
+    <string name="sound_najee_qazaz">Najee Qazaz، فلسطين</string>
+    <string name="sound_omar_al_kazabri">Omar Al-Kazabri، المغرب</string>
 </resources>

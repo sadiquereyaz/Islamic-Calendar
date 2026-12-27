@@ -11,12 +11,6 @@
     <string name="azaan_stop">Stop</string>
     <string name="azaan_channel">Azaan</string>
     <string name="next_prayer">Volgende</string>
-    <string name="sound_madinah">Medina, die Profeet se Moskee</string>
-    <string name="sound_maldives">Maledive (Fajr)</string>
-    <string name="sound_patara">Patara, Turkye (Fajr)</string>
-    <string name="sound_mardin">Mardin, Turkye</string>
-    <string name="sound_cairo">Kaïro, Khan el-Khalili</string>
-    <string name="sound_hamtramck">Hamtramck, VSA</string>
     <string name="azaan_credits">Azaan-erkenning</string>
     <string name="tab_calculated">Bereken</string>
     <string name="masjid_add">Voeg masjid by</string>
@@ -40,4 +34,6 @@
     <string name="reminder_at_azaan">By die azaan</string>
     <string name="reminder_before">%1$s min voor die jamaat</string>
     <string name="jamaat_reminder_title">%1$s-jamaat oor %2$s min</string>
+    <string name="sound_najee_qazaz">Najee Qazaz, Palestina</string>
+    <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Marokko</string>
 </resources>

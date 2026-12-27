@@ -11,12 +11,6 @@
     <string name="azaan_stop">停止</string>
     <string name="azaan_channel">宣礼</string>
     <string name="next_prayer">下一次</string>
-    <string name="sound_madinah">麦地那，先知寺</string>
-    <string name="sound_maldives">马尔代夫（晨礼）</string>
-    <string name="sound_patara">土耳其帕塔拉（晨礼）</string>
-    <string name="sound_mardin">土耳其马尔丁</string>
-    <string name="sound_cairo">开罗汗·哈利利</string>
-    <string name="sound_hamtramck">美国哈姆特拉米克</string>
     <string name="azaan_credits">宣礼录音来源</string>
     <string name="tab_calculated">推算时间</string>
     <string name="masjid_add">添加清真寺</string>
@@ -40,4 +34,6 @@
     <string name="reminder_at_azaan">宣礼时</string>
     <string name="reminder_before">集体礼拜前 %1$s 分钟</string>
     <string name="jamaat_reminder_title">%1$s 集体礼拜将在 %2$s 分钟后开始</string>
+    <string name="sound_najee_qazaz">Najee Qazaz，巴勒斯坦</string>
+    <string name="sound_omar_al_kazabri">Omar Al-Kazabri，摩洛哥</string>
 </resources>

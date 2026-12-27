@@ -2,6 +2,7 @@ package com.reyaz.namaztime.azaan
 
 import com.reyaz.feature.prayertimes.PrayerSlot
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -11,6 +12,12 @@ class ReminderSoundsTest {
         val choices = SoundChoices(ReminderSound.BEAUTIFUL_ADHAN, mapOf(PrayerSlot.FAJR to ReminderSound.SILENT))
         assertEquals(ReminderSound.SILENT, choices.of(PrayerSlot.FAJR))
         assertEquals(ReminderSound.BEAUTIFUL_ADHAN, choices.of(PrayerSlot.ISHA))
+    }
+
+    @Test
+    fun aSoundThatWasTakenOutIsForgotten() {
+        assertNull(ReminderSound.fromName("MADINAH"))
+        for (sound in ReminderSound.entries) assertEquals(sound, ReminderSound.fromName(sound.name))
     }
 
     @Test

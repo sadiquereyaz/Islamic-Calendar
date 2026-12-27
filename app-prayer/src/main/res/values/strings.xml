@@ -8,6 +8,7 @@
     <string name="sound_each_prayer">Sound for each prayer</string>
     <string name="sound_all_same">Same for every prayer</string>
     <string name="sound_use_main">Same as the main sound</string>
+    <string name="sound_abdul_basit" translatable="false">Abdul-Basit</string>
     <string name="sound_beautiful_adhan">Beautiful azaan</string>
     <string name="sound_phone">Phone\'s notification sound</string>
     <string name="sound_silent">Vibrate only</string>
@@ -15,12 +16,6 @@
     <string name="azaan_stop">Stop</string>
     <string name="azaan_channel">Azaan</string>
     <string name="next_prayer">Next</string>
-    <string name="sound_madinah">Madinah, the Prophet\'s Mosque</string>
-    <string name="sound_maldives">Maldives (Fajr)</string>
-    <string name="sound_patara">Patara, Türkiye (Fajr)</string>
-    <string name="sound_mardin">Mardin, Türkiye</string>
-    <string name="sound_cairo">Cairo, Khan el-Khalili</string>
-    <string name="sound_hamtramck">Hamtramck, USA</string>
     <string name="azaan_credits">Azaan credits</string>
     <string name="tab_calculated">Calculated</string>
     <string name="masjid_add">Add masjid</string>
@@ -44,4 +39,6 @@
     <string name="reminder_at_azaan">At the azaan</string>
     <string name="reminder_before">%1$s min before the jamaat</string>
     <string name="jamaat_reminder_title">%1$s jamaat in %2$s min</string>
+    <string name="sound_najee_qazaz">Najee Qazaz, Palestine</string>
+    <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Morocco</string>
 </resources>

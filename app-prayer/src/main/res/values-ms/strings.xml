@@ -11,12 +11,6 @@
     <string name="azaan_stop">Henti</string>
     <string name="azaan_channel">Azan</string>
     <string name="next_prayer">Seterusnya</string>
-    <string name="sound_madinah">Madinah, Masjid Nabawi</string>
-    <string name="sound_maldives">Maldives (Subuh)</string>
-    <string name="sound_patara">Patara, Turki (Subuh)</string>
-    <string name="sound_mardin">Mardin, Turki</string>
-    <string name="sound_cairo">Kaherah, Khan el-Khalili</string>
-    <string name="sound_hamtramck">Hamtramck, AS</string>
     <string name="azaan_credits">Kredit azan</string>
     <string name="tab_calculated">Pengiraan</string>
     <string name="masjid_add">Tambah masjid</string>
@@ -40,4 +34,6 @@
     <string name="reminder_at_azaan">Ketika azan</string>
     <string name="reminder_before">%1$s min sebelum jemaah</string>
     <string name="jamaat_reminder_title">Jemaah %1$s dalam %2$s min</string>
+    <string name="sound_najee_qazaz">Najee Qazaz, Palestin</string>
+    <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Maghribi</string>
 </resources>

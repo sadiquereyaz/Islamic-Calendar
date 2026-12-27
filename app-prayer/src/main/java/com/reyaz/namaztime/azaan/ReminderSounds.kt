@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-/** Who recorded an azaan, and on which terms it may be used. The words are as given at [url]. */
-data class Credit(val title: String, val author: String, val licence: String, val url: String)
+/** What is known of a recording: who shared it, on which terms, and where. */
+data class Credit(val title: String, val author: String? = null, val licence: String? = null, val url: String? = null)
 
 /** What a reminder sounds like. The names are saved, so they must not change. */
 enum class ReminderSound(
@@ -34,42 +34,16 @@ enum class ReminderSound(
         R.string.sound_beautiful_adhan, R.raw.azaan_beautiful_adhan,
         Credit("Beautiful adhan", "Adam-synagda", "CC0 1.0", "https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg")
     ),
-    MADINAH(
-        R.string.sound_madinah, R.raw.azaan_madinah,
-        Credit("Call to prayer from the Prophet's Mosque", "ejaz215", "CC BY 3.0", "https://freesound.org/people/ejaz215/sounds/33937/")
-    ),
-    CAIRO(
-        R.string.sound_cairo, R.raw.azaan_cairo,
-        Credit("Call to prayer (Khan El Khalili rooftop)", "3bagbrew", "CC0 1.0", "https://freesound.org/people/3bagbrew/sounds/511003/")
-    ),
-    MARDIN(
-        R.string.sound_mardin, R.raw.azaan_mardin,
-        Credit("mardin_ezan_emrahddd", "emrahddd", "CC0 1.0", "https://freesound.org/people/emrahddd/sounds/168652/")
-    ),
-    HAMTRAMCK(
-        R.string.sound_hamtramck, R.raw.azaan_hamtramck,
-        Credit(
-            "Islamic Call to Prayer (Dhuhr Adhan Audiophile Field Recording from Hamtramck, MI)", "RJStefanski", "CC BY 3.0",
-            "https://freesound.org/people/RJStefanski/sounds/255231/"
-        )
-    ),
-    MALDIVES_FAJR(
-        R.string.sound_maldives, R.raw.azaan_maldives_fajr,
-        Credit(
-            "Morning call to prayer on Bodufolhudhoo, Maldives", "jrosin", "CC BY 4.0",
-            "https://freesound.org/people/jrosin/sounds/861625/"
-        )
-    ),
-    PATARA_FAJR(
-        R.string.sound_patara, R.raw.azaan_patara_fajr,
-        Credit("patara-ezan", "sazman", "CC BY 4.0", "https://freesound.org/people/sazman/sounds/28775/")
-    ),
+    ABDUL_BASIT(R.string.sound_abdul_basit, R.raw.azaan_abdul_basit, Credit("Abdul-Basit", "PrayTimes.org")),
+    NAJEE_QAZAZ(R.string.sound_najee_qazaz, R.raw.azaan_najee_qazaz, Credit("Najee Qazaz, Palestine")),
+    OMAR_AL_KAZABRI(R.string.sound_omar_al_kazabri, R.raw.azaan_omar_al_kazabri, Credit("Omar Al-Kazabri, Morocco")),
     PHONE(R.string.sound_phone),
     SILENT(R.string.sound_silent);
 
     val isAzaan: Boolean get() = recording != null
 
     companion object {
+        /** Null for a sound that has been taken out since it was chosen, so the default is used instead. */
         fun fromName(name: String?): ReminderSound? = entries.firstOrNull { it.name == name }
     }
 }

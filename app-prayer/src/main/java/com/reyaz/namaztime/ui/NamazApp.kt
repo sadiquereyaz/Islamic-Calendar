@@ -50,6 +50,7 @@ import com.reyaz.feature.prayertimes.day
 import com.reyaz.feature.prayertimes.rememberPrayerMoment
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.azaan.SoundViewModel
+import com.reyaz.namaztime.masjid.MasjidViewModel
 import org.koin.androidx.compose.koinViewModel
 import com.reyaz.core.ui.R as UiR
 import com.reyaz.feature.prayertimes.R as PrayerR
@@ -81,6 +82,9 @@ fun NamazApp() {
 
     val soundViewModel: SoundViewModel = koinViewModel()
     val sounds by soundViewModel.choices.collectAsStateWithLifecycle()
+
+    val masjidViewModel: MasjidViewModel = koinViewModel()
+    val masjids by masjidViewModel.state.collectAsStateWithLifecycle()
 
     // One sky behind every page. It is night until the place, and so the sun, is known.
     val place = location.location
@@ -117,7 +121,11 @@ fun NamazApp() {
                     permission = permission,
                     onRetryLocation = locationViewModel::refresh,
                     sounds = sounds,
-                    onReminderChange = prayerViewModel::setReminder
+                    onReminderChange = prayerViewModel::setReminder,
+                    masjids = masjids,
+                    onSelectMasjid = masjidViewModel::select,
+                    onSaveMasjid = masjidViewModel::save,
+                    onDeleteMasjid = masjidViewModel::delete
                 )
 
                 Page.QIBLA -> QiblaPage(location, permission, locationViewModel::refresh)
@@ -130,7 +138,9 @@ fun NamazApp() {
                     onMadhabChange = prayerViewModel::setMadhab,
                     sounds = sounds,
                     onMainSoundChange = soundViewModel::setMain,
-                    onOwnSoundChange = soundViewModel::setOwn
+                    onOwnSoundChange = soundViewModel::setOwn,
+                    masjids = masjids,
+                    onReminderTimeChange = masjidViewModel::setReminder
                 )
             }
         }

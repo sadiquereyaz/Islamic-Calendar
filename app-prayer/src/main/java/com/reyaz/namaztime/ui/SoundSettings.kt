@@ -72,31 +72,11 @@ fun SoundRows(choices: SoundChoices, onMainChange: (ReminderSound) -> Unit, onOw
         onSelect = { sound -> sound?.let(onMainChange) },
         onDismiss = { showMain = false }
     )
-    if (showPrayers) AlertDialog(
-        onDismissRequest = { showPrayers = false },
-        title = { Text(stringResource(R.string.sound_each_prayer)) },
-        text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                REMINDER_SLOTS.forEach { slot ->
-                    Column(
-                        verticalArrangement = Arrangement.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(role = Role.Button) { prayer = slot }
-                            .heightIn(min = 56.dp)
-                    ) {
-                        Text(slot.label(), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
-                        Text(
-                            stringResource(choices.own[slot]?.label ?: R.string.sound_use_main),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { showPrayers = false }) { Text(stringResource(android.R.string.ok)) }
-        }
+    if (showPrayers) PrayerListDialog(
+        title = stringResource(R.string.sound_each_prayer),
+        value = { slot -> stringResource(choices.own[slot]?.label ?: R.string.sound_use_main) },
+        onPick = { prayer = it },
+        onDismiss = { showPrayers = false }
     )
     prayer?.let { slot ->
         SoundDialog(
@@ -108,6 +88,37 @@ fun SoundRows(choices: SoundChoices, onMainChange: (ReminderSound) -> Unit, onOw
         )
     }
 }
+
+/** The five prayers with what is set for each. */
+@Composable
+internal fun PrayerListDialog(
+    title: String,
+    value: @Composable (PrayerSlot) -> String,
+    onPick: (PrayerSlot) -> Unit,
+    onDismiss: () -> Unit
+) = AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text(title) },
+    text = {
+        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            REMINDER_SLOTS.forEach { slot ->
+                Column(
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(role = Role.Button) { onPick(slot) }
+                        .heightIn(min = 56.dp)
+                ) {
+                    Text(slot.label(), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                    Text(value(slot), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    },
+    confirmButton = {
+        TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.ok)) }
+    }
+)
 
 /** The sounds to choose from, each with a button to hear it. Null stands for the main sound. */
 @Composable

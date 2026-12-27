@@ -70,9 +70,16 @@ import com.reyaz.feature.prayertimes.rememberTimeFormatter
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.azaan.ReminderSound
 import com.reyaz.namaztime.azaan.SoundChoices
+import com.reyaz.namaztime.masjid.Jamaat
+import com.reyaz.namaztime.masjid.JamaatTime
+import com.reyaz.namaztime.masjid.Masjid
+import com.reyaz.namaztime.masjid.MasjidState
+import com.reyaz.namaztime.masjid.NextJamaat
+import com.reyaz.namaztime.masjid.next
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.UUID
 import com.reyaz.feature.prayertimes.R as PrayerR
 
 /** What the list shows: the five prayers, with sunrise as the end of Fajr. */
@@ -85,14 +92,19 @@ fun PrayerPage(
     permission: LocationPermissionRequest,
     onRetryLocation: () -> Unit,
     sounds: SoundChoices,
-    onReminderChange: (PrayerSlot, Boolean) -> Unit
+    onReminderChange: (PrayerSlot, Boolean) -> Unit,
+    /** Null until they have been read. */
+    masjids: MasjidState?,
+    onSelectMasjid: (String?) -> Unit,
+    onSaveMasjid: (Masjid) -> Unit,
+    onDeleteMasjid: (String) -> Unit
 ) {
     val place = location.location
     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
         when {
-            settings == null -> Unit
+            settings == null || masjids == null -> Unit
             place == null -> LocationStateMessage(location, permission, onRetryLocation)
-            else -> Times(settings, place, sounds, onReminderChange)
+            else -> Times(settings, place, sounds, onReminderChange, masjids, onSelectMasjid, onSaveMasjid, onDeleteMasjid)
         }
     }
 }
@@ -102,7 +114,11 @@ private fun Times(
     settings: PrayerSettingsState,
     place: SavedLocation,
     sounds: SoundChoices,
-    onReminderChange: (PrayerSlot, Boolean) -> Unit
+    onReminderChange: (PrayerSlot, Boolean) -> Unit,
+    masjids: MasjidState,
+    onSelectMasjid: (String?) -> Unit,
+    onSaveMasjid: (Masjid) -> Unit,
+    onDeleteMasjid: (String) -> Unit
 ) {
     // Kept as a distance from today, so an app left open overnight moves on with the day.
     var daysAhead by rememberSaveable { mutableIntStateOf(0) }
@@ -112,31 +128,87 @@ private fun Times(
     val day = remember(date, settings, place) {
         PrayerTimesCalculator.day(date, place.latitude, place.longitude, settings)
     }
+    val masjid = masjids.selected
+    val today = PrayerDate.today()
+    val nextJamaat = remember(masjid, today, settings, place, moment.now) {
+        val days = (-1..1).map { PrayerTimesCalculator.day(today.plusDays(it), place.latitude, place.longitude, settings) }
+        masjid?.next(days, moment.now)
+    }
+    val mayHaveChanged = remember(masjid, today, settings, place, moment.now) {
+        val todaysTimes = PrayerTimesCalculator.day(today, place.latitude, place.longitude, settings)
+        masjid?.mayHaveChanged(moment.now, todaysTimes) == true
+    }
+    // The masjid being added or edited, and the one time being changed from the list.
+    var edited by remember { mutableStateOf<Masjid?>(null) }
+    var quickEdit by remember { mutableStateOf<Jamaat?>(null) }
     Column(
         verticalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(vertical = 12.dp)
+            .padding(bottom = 12.dp)
     ) {
-        Next(moment, formatTime)
+        MasjidTabs(
+            state = masjids,
+            onSelect = onSelectMasjid,
+            onEdit = { edited = it },
+            onAdd = { edited = Masjid(UUID.randomUUID().toString(), "", mapOf(Jamaat.MAGHRIB to JamaatTime.AfterAzaan(5)), 0L) }
+        )
+        if (mayHaveChanged) {
+            MasjidChangedHint(onUpdate = { edited = masjid }, onStillRight = { masjid?.let(onSaveMasjid) })
+        }
+        Next(moment, nextJamaat, formatTime)
         SunPath(
             day = day,
             now = moment.now.takeIf { daysAhead == 0 },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(132.dp)
+                .height(if (masjid == null) 132.dp else 104.dp)
                 .padding(vertical = 12.dp)
         )
         DateLine(date, isToday = daysAhead == 0, onMove = { daysAhead += it }, onToday = { daysAhead = 0 })
-        PrayerList(day, settings, sounds, moment.takeIf { daysAhead == 0 }, formatTime, onReminderChange)
+        PrayerList(
+            day = day,
+            settings = settings,
+            sounds = sounds,
+            moment = moment.takeIf { daysAhead == 0 },
+            formatTime = formatTime,
+            onReminderChange = onReminderChange,
+            masjid = masjid,
+            onEditJamaat = { quickEdit = it }
+        )
     }
+    edited?.let { draft ->
+        MasjidSheet(
+            masjid = draft,
+            isNew = masjids.masjids.none { it.id == draft.id },
+            day = day,
+            onSave = {
+                onSaveMasjid(it)
+                edited = null
+            },
+            onDelete = {
+                onDeleteMasjid(draft.id)
+                edited = null
+            },
+            onDismiss = { edited = null }
+        )
+    }
+    val jamaat = quickEdit
+    if (masjid != null && jamaat != null) JamaatTimeDialog(
+        jamaat = jamaat,
+        current = masjid.times[jamaat],
+        azaan = day.window(jamaat.slot).start,
+        onChange = { time -> onSaveMasjid(masjid.copy(times = if (time == null) masjid.times - jamaat else masjid.times + (jamaat to time))) },
+        onDismiss = { quickEdit = null }
+    )
 }
 
-/** The next prayer, as large as the screen allows. */
+/** The next prayer, as large as the screen allows: its azaan, or [jamaat] with the azaan beneath on a masjid's tab. */
 @Composable
-private fun Next(moment: PrayerMoment, formatTime: (Date) -> String) {
-    val next = moment.next ?: return
+private fun Next(moment: PrayerMoment, jamaat: NextJamaat?, formatTime: (Date) -> String) {
+    val name = jamaat?.jamaat?.label() ?: moment.next?.slot?.label() ?: return
+    val start = jamaat?.time ?: moment.next?.start ?: return
     Column(modifier = Modifier.padding(horizontal = 28.dp).padding(top = 12.dp)) {
         moment.current?.let { current ->
             Text(
@@ -151,9 +223,9 @@ private fun Next(moment: PrayerMoment, formatTime: (Date) -> String) {
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Text(text = next.slot.label(), style = MaterialTheme.typography.displaySmall)
+        Text(text = name, style = MaterialTheme.typography.displaySmall)
         // Shrinks "am" and "pm" beside the digits, so a long time fits on one line.
-        val time = formatTime(next.start)
+        val time = formatTime(start)
         val style = MaterialTheme.typography.displayLarge
         Text(
             text = leftToRight(time),
@@ -162,9 +234,14 @@ private fun Next(moment: PrayerMoment, formatTime: (Date) -> String) {
             softWrap = false
         )
         Text(
-            text = stringResource(PrayerR.string.prayer_starts_in, formatDuration(next.start.time - moment.now.time)),
+            text = stringResource(PrayerR.string.prayer_starts_in, formatDuration(start.time - moment.now.time)),
             style = MaterialTheme.typography.titleMedium,
             color = Sun
+        )
+        if (jamaat != null && jamaat.azaan != jamaat.time) Text(
+            text = stringResource(R.string.azaan_at, leftToRight(formatTime(jamaat.azaan))),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -258,7 +335,10 @@ private fun PrayerList(
     /** Null when another day is shown. */
     moment: PrayerMoment?,
     formatTime: (Date) -> String,
-    onReminderChange: (PrayerSlot, Boolean) -> Unit
+    onReminderChange: (PrayerSlot, Boolean) -> Unit,
+    /** Null on the tab of the calculated times. */
+    masjid: Masjid?,
+    onEditJamaat: (Jamaat) -> Unit
 ) {
     val context = LocalContext.current
     val denied = stringResource(PrayerR.string.notifications_denied)
@@ -270,9 +350,11 @@ private fun PrayerList(
     }
     Column(modifier = Modifier.padding(top = 8.dp)) {
         LISTED.forEach { slot ->
+            val jamaat = masjid?.takeIf { slot in REMINDER_SLOTS }?.jamaat(slot, day.solarNoon)
             PrayerRow(
-                name = slot.label(),
+                name = jamaat?.label() ?: slot.label(),
                 time = formatTime(day.window(slot).start),
+                jamaat = jamaat?.let { JamaatCell(masjid.timeOf(slot, day)?.let(formatTime)) { onEditJamaat(it) } },
                 isNow = moment?.current?.slot == slot,
                 hasReminder = (slot in settings.reminders).takeIf { slot in REMINDER_SLOTS },
                 sound = sounds.of(slot),
@@ -289,11 +371,16 @@ private fun PrayerList(
     }
 }
 
+/** A prayer's time at the masjid, null when it is not set yet. Tapping it changes it. */
+private class JamaatCell(val time: String?, val onClick: () -> Unit)
+
 /** A line of text. The sign at its end shows how the prayer is announced, and the whole line switches it on and off. */
 @Composable
 private fun PrayerRow(
     name: String,
     time: String,
+    /** On a masjid's tab, shown large with [time] small beneath it. */
+    jamaat: JamaatCell?,
     isNow: Boolean,
     /** Null for what is not a prayer. */
     hasReminder: Boolean?,
@@ -325,7 +412,26 @@ private fun PrayerRow(
             .padding(horizontal = 28.dp)
     ) {
         Text(text = name, style = style, fontWeight = weight, color = color, modifier = Modifier.weight(1f))
-        Text(text = leftToRight(time), style = style, fontWeight = weight, color = color)
+        if (jamaat == null) {
+            Text(text = leftToRight(time), style = style, fontWeight = weight, color = color)
+        } else {
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .clickable(role = Role.Button, onClickLabel = stringResource(R.string.jamaat_set), onClick = jamaat.onClick)
+                    .heightIn(min = 52.dp)
+                    .padding(start = 24.dp)
+            ) {
+                if (jamaat.time == null) Text(stringResource(R.string.jamaat_set), style = MaterialTheme.typography.labelLarge, color = Sun)
+                else Text(text = leftToRight(jamaat.time), style = MaterialTheme.typography.headlineSmall, fontWeight = weight, color = color)
+                Text(
+                    text = stringResource(R.string.azaan_at, leftToRight(time)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
         Box(contentAlignment = Alignment.CenterEnd, modifier = Modifier.width(38.dp)) {
             if (hasReminder != null) {
                 val soundName = stringResource(sound.label)

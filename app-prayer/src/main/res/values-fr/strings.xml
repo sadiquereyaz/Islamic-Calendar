@@ -18,4 +18,26 @@
     <string name="sound_cairo">Le Caire, Khan el-Khalili</string>
     <string name="sound_hamtramck">Hamtramck, États-Unis</string>
     <string name="azaan_credits">Crédits des adhans</string>
+    <string name="tab_calculated">Calculés</string>
+    <string name="masjid_add">Ajouter une mosquée</string>
+    <string name="masjid_mine">Ma mosquée</string>
+    <string name="masjid_name">Nom</string>
+    <string name="masjid_edit">Modifier %1$s</string>
+    <string name="masjid_delete">Supprimer la mosquée</string>
+    <string name="masjid_save">Enregistrer</string>
+    <string name="jumuah">Joumou\'a</string>
+    <string name="jamaat_title">Jamaat – %1$s</string>
+    <string name="jamaat_set">Définir l\'heure</string>
+    <string name="jamaat_remove">Retirer l\'heure</string>
+    <string name="jamaat_fixed">À heure fixe</string>
+    <string name="jamaat_after">Après l\'adhan</string>
+    <string name="jamaat_after_minutes">%1$s min après l\'adhan</string>
+    <string name="azaan_at">Adhan %1$s</string>
+    <string name="masjid_changed">Les horaires de votre mosquée ont-ils changé ?</string>
+    <string name="masjid_still_right">Toujours exacts</string>
+    <string name="masjid_update">Mettre à jour</string>
+    <string name="reminder_time">Heure du rappel</string>
+    <string name="reminder_at_azaan">À l\'adhan</string>
+    <string name="reminder_before">%1$s min avant la jamaat</string>
+    <string name="jamaat_reminder_title">%1$s : jamaat dans %2$s min</string>
 </resources>

@@ -18,4 +18,26 @@
     <string name="sound_cairo">Kaherah, Khan el-Khalili</string>
     <string name="sound_hamtramck">Hamtramck, AS</string>
     <string name="azaan_credits">Kredit azan</string>
+    <string name="tab_calculated">Pengiraan</string>
+    <string name="masjid_add">Tambah masjid</string>
+    <string name="masjid_mine">Masjid saya</string>
+    <string name="masjid_name">Nama</string>
+    <string name="masjid_edit">Edit %1$s</string>
+    <string name="masjid_delete">Padam masjid</string>
+    <string name="masjid_save">Simpan</string>
+    <string name="jumuah">Jumaat</string>
+    <string name="jamaat_title">Jemaah %1$s</string>
+    <string name="jamaat_set">Tetapkan masa</string>
+    <string name="jamaat_remove">Buang masa</string>
+    <string name="jamaat_fixed">Mengikut jam</string>
+    <string name="jamaat_after">Selepas azan</string>
+    <string name="jamaat_after_minutes">%1$s min selepas azan</string>
+    <string name="azaan_at">Azan %1$s</string>
+    <string name="masjid_changed">Adakah waktu masjid anda berubah?</string>
+    <string name="masjid_still_right">Masih betul</string>
+    <string name="masjid_update">Kemas kini</string>
+    <string name="reminder_time">Masa peringatan</string>
+    <string name="reminder_at_azaan">Ketika azan</string>
+    <string name="reminder_before">%1$s min sebelum jemaah</string>
+    <string name="jamaat_reminder_title">Jemaah %1$s dalam %2$s min</string>
 </resources>

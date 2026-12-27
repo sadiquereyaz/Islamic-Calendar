@@ -6,6 +6,9 @@ import com.reyaz.feature.qibla.QiblaFeature
 import com.reyaz.namaztime.azaan.PrayerRinger
 import com.reyaz.namaztime.azaan.SoundRepository
 import com.reyaz.namaztime.azaan.SoundViewModel
+import com.reyaz.namaztime.masjid.MasjidRepository
+import com.reyaz.namaztime.masjid.MasjidSchedule
+import com.reyaz.namaztime.masjid.MasjidViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -14,9 +17,11 @@ import org.koin.core.context.GlobalContext.startKoin
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
-private val soundModule = module {
+private val namazModule = module {
     single { SoundRepository(androidContext()) }
     viewModel { SoundViewModel(get()) }
+    single { MasjidRepository(androidContext()) }
+    viewModel { MasjidViewModel(get()) }
 }
 
 class NamazApplication : Application() {
@@ -25,9 +30,10 @@ class NamazApplication : Application() {
         val koin = startKoin {
             androidContext(this@NamazApplication)
             // Both features bring the location.
-            modules((PrayerTimesFeature.modules + QiblaFeature.modules).distinct() + soundModule)
+            modules((PrayerTimesFeature.modules + QiblaFeature.modules).distinct() + namazModule)
         }.koin
         PrayerTimesFeature.ringer = PrayerRinger(koin.get())
+        PrayerTimesFeature.schedule = MasjidSchedule(koin.get())
         PrayerTimesFeature.start(koin, CoroutineScope(SupervisorJob() + Dispatchers.Default))
     }
 }

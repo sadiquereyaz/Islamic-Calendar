@@ -18,4 +18,26 @@
     <string name="sound_cairo">Kairo, Chan el-Chalili</string>
     <string name="sound_hamtramck">Hamtramck, USA</string>
     <string name="azaan_credits">Quellen der Adhan-Aufnahmen</string>
+    <string name="tab_calculated">Berechnet</string>
+    <string name="masjid_add">Moschee hinzufügen</string>
+    <string name="masjid_mine">Meine Moschee</string>
+    <string name="masjid_name">Name</string>
+    <string name="masjid_edit">%1$s bearbeiten</string>
+    <string name="masjid_delete">Moschee löschen</string>
+    <string name="masjid_save">Speichern</string>
+    <string name="jumuah">Freitagsgebet</string>
+    <string name="jamaat_title">%1$s-Gemeinschaftsgebet</string>
+    <string name="jamaat_set">Zeit festlegen</string>
+    <string name="jamaat_remove">Zeit entfernen</string>
+    <string name="jamaat_fixed">Nach der Uhr</string>
+    <string name="jamaat_after">Nach dem Adhan</string>
+    <string name="jamaat_after_minutes">%1$s Min. nach dem Adhan</string>
+    <string name="azaan_at">Adhan %1$s</string>
+    <string name="masjid_changed">Haben sich die Zeiten deiner Moschee geändert?</string>
+    <string name="masjid_still_right">Stimmen noch</string>
+    <string name="masjid_update">Aktualisieren</string>
+    <string name="reminder_time">Zeit der Erinnerung</string>
+    <string name="reminder_at_azaan">Zum Adhan</string>
+    <string name="reminder_before">%1$s Min. vor dem Gemeinschaftsgebet</string>
+    <string name="jamaat_reminder_title">%1$s: Gemeinschaftsgebet in %2$s Min.</string>
 </resources>

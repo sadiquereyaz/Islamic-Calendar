@@ -18,4 +18,26 @@
     <string name="sound_cairo">القاهرة، خان الخليلي</string>
     <string name="sound_hamtramck">هامترامك، الولايات المتحدة</string>
     <string name="azaan_credits">مصادر تسجيلات الأذان</string>
+    <string name="tab_calculated">محسوبة</string>
+    <string name="masjid_add">إضافة مسجد</string>
+    <string name="masjid_mine">مسجدي</string>
+    <string name="masjid_name">الاسم</string>
+    <string name="masjid_edit">تعديل %1$s</string>
+    <string name="masjid_delete">حذف المسجد</string>
+    <string name="masjid_save">حفظ</string>
+    <string name="jumuah">الجمعة</string>
+    <string name="jamaat_title">جماعة %1$s</string>
+    <string name="jamaat_set">تحديد الوقت</string>
+    <string name="jamaat_remove">إزالة الوقت</string>
+    <string name="jamaat_fixed">حسب الساعة</string>
+    <string name="jamaat_after">بعد الأذان</string>
+    <string name="jamaat_after_minutes">بعد الأذان بـ %1$s د</string>
+    <string name="azaan_at">الأذان %1$s</string>
+    <string name="masjid_changed">هل تغيّرت أوقات مسجدك؟</string>
+    <string name="masjid_still_right">ما زالت صحيحة</string>
+    <string name="masjid_update">تحديث</string>
+    <string name="reminder_time">وقت التذكير</string>
+    <string name="reminder_at_azaan">عند الأذان</string>
+    <string name="reminder_before">قبل الجماعة بـ %1$s د</string>
+    <string name="jamaat_reminder_title">جماعة %1$s بعد %2$s د</string>
 </resources>

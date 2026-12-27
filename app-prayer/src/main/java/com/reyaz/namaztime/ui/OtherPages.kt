@@ -46,6 +46,8 @@ import com.reyaz.feature.settings.PlainRateRow
 import com.reyaz.feature.settings.PrivacyPolicyLink
 import com.reyaz.namaztime.azaan.ReminderSound
 import com.reyaz.namaztime.azaan.SoundChoices
+import com.reyaz.namaztime.masjid.JamaatReminder
+import com.reyaz.namaztime.masjid.MasjidState
 import com.reyaz.core.sensors.R as SensorsR
 import com.reyaz.core.ui.R as UiR
 import com.reyaz.feature.qibla.R as QiblaR
@@ -138,7 +140,9 @@ fun SettingsPage(
     onMadhabChange: (AsrMadhab) -> Unit,
     sounds: SoundChoices,
     onMainSoundChange: (ReminderSound) -> Unit,
-    onOwnSoundChange: (PrayerSlot, ReminderSound?) -> Unit
+    onOwnSoundChange: (PrayerSlot, ReminderSound?) -> Unit,
+    masjids: MasjidState?,
+    onReminderTimeChange: (PrayerSlot, JamaatReminder?) -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -161,6 +165,7 @@ fun SettingsPage(
             )
         }
         SoundRows(sounds, onMainSoundChange, onOwnSoundChange)
+        if (masjids != null) ReminderTimeRow(masjids, onReminderTimeChange)
         PlainLocationRow(location, permission, onUpdateLocation)
         PlainLanguageRow()
         PlainRateRow()

@@ -22,4 +22,26 @@
     <string name="sound_cairo">Cairo, Khan el-Khalili</string>
     <string name="sound_hamtramck">Hamtramck, USA</string>
     <string name="azaan_credits">Azaan credits</string>
+    <string name="tab_calculated">Calculated</string>
+    <string name="masjid_add">Add masjid</string>
+    <string name="masjid_mine">My masjid</string>
+    <string name="masjid_name">Name</string>
+    <string name="masjid_edit">Edit %1$s</string>
+    <string name="masjid_delete">Delete masjid</string>
+    <string name="masjid_save">Save</string>
+    <string name="jumuah">Jumu\'ah</string>
+    <string name="jamaat_title">%1$s jamaat</string>
+    <string name="jamaat_set">Set time</string>
+    <string name="jamaat_remove">Remove time</string>
+    <string name="jamaat_fixed">By the clock</string>
+    <string name="jamaat_after">After the azaan</string>
+    <string name="jamaat_after_minutes">%1$s min after the azaan</string>
+    <string name="azaan_at">Azaan %1$s</string>
+    <string name="masjid_changed">Have your masjid\'s times changed?</string>
+    <string name="masjid_still_right">Still right</string>
+    <string name="masjid_update">Update</string>
+    <string name="reminder_time">Reminder time</string>
+    <string name="reminder_at_azaan">At the azaan</string>
+    <string name="reminder_before">%1$s min before the jamaat</string>
+    <string name="jamaat_reminder_title">%1$s jamaat in %2$s min</string>
 </resources>

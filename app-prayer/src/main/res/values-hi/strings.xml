@@ -18,4 +18,26 @@
     <string name="sound_cairo">क़ाहिरा, ख़ान अल-ख़लीली</string>
     <string name="sound_hamtramck">हैमट्रैमिक, अमेरिका</string>
     <string name="azaan_credits">अज़ान के क्रेडिट</string>
+    <string name="tab_calculated">गणना से</string>
+    <string name="masjid_add">मस्जिद जोड़ें</string>
+    <string name="masjid_mine">मेरी मस्जिद</string>
+    <string name="masjid_name">नाम</string>
+    <string name="masjid_edit">%1$s बदलें</string>
+    <string name="masjid_delete">मस्जिद हटाएँ</string>
+    <string name="masjid_save">सहेजें</string>
+    <string name="jumuah">जुमा</string>
+    <string name="jamaat_title">%1$s की जमात</string>
+    <string name="jamaat_set">समय डालें</string>
+    <string name="jamaat_remove">समय हटाएँ</string>
+    <string name="jamaat_fixed">घड़ी के हिसाब से</string>
+    <string name="jamaat_after">अज़ान के बाद</string>
+    <string name="jamaat_after_minutes">अज़ान के %1$s मिनट बाद</string>
+    <string name="azaan_at">अज़ान %1$s</string>
+    <string name="masjid_changed">क्या आपकी मस्जिद का समय बदल गया है?</string>
+    <string name="masjid_still_right">अब भी सही</string>
+    <string name="masjid_update">अपडेट करें</string>
+    <string name="reminder_time">रिमाइंडर का समय</string>
+    <string name="reminder_at_azaan">अज़ान के समय</string>
+    <string name="reminder_before">जमात से %1$s मिनट पहले</string>
+    <string name="jamaat_reminder_title">%2$s मिनट में %1$s की जमात</string>
 </resources>

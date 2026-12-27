@@ -18,4 +18,26 @@
     <string name="sound_cairo">Kaïro, Khan el-Khalili</string>
     <string name="sound_hamtramck">Hamtramck, VSA</string>
     <string name="azaan_credits">Azaan-erkenning</string>
+    <string name="tab_calculated">Bereken</string>
+    <string name="masjid_add">Voeg masjid by</string>
+    <string name="masjid_mine">My masjid</string>
+    <string name="masjid_name">Naam</string>
+    <string name="masjid_edit">Wysig %1$s</string>
+    <string name="masjid_delete">Skrap masjid</string>
+    <string name="masjid_save">Stoor</string>
+    <string name="jumuah">Jumu\'ah</string>
+    <string name="jamaat_title">%1$s-jamaat</string>
+    <string name="jamaat_set">Stel tyd</string>
+    <string name="jamaat_remove">Verwyder tyd</string>
+    <string name="jamaat_fixed">Volgens die horlosie</string>
+    <string name="jamaat_after">Ná die azaan</string>
+    <string name="jamaat_after_minutes">%1$s min ná die azaan</string>
+    <string name="azaan_at">Azaan %1$s</string>
+    <string name="masjid_changed">Het jou masjid se tye verander?</string>
+    <string name="masjid_still_right">Steeds reg</string>
+    <string name="masjid_update">Werk by</string>
+    <string name="reminder_time">Herinneringstyd</string>
+    <string name="reminder_at_azaan">By die azaan</string>
+    <string name="reminder_before">%1$s min voor die jamaat</string>
+    <string name="jamaat_reminder_title">%1$s-jamaat oor %2$s min</string>
 </resources>

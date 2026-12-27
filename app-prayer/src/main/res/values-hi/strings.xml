@@ -10,7 +10,6 @@
     <string name="azaan_channel">अज़ान</string>
     <string name="next_prayer">अगली</string>
     <string name="azaan_credits">अज़ान के क्रेडिट</string>
-    <string name="tab_calculated">गणना से</string>
     <string name="masjid_add">मस्जिद जोड़ें</string>
     <string name="masjid_mine">मेरी मस्जिद</string>
     <string name="masjid_name">नाम</string>
@@ -38,4 +37,5 @@
     <string name="azaan_when_quiet">साइलेंट और वाइब्रेट मोड में भी अज़ान बजाएँ</string>
     <string name="azaan_alarm_volume">अलार्म का वॉल्यूम इस्तेमाल होता है</string>
     <string name="back">वापस</string>
+    <string name="tab_automatic">अपने आप</string>
 </resources>

@@ -10,7 +10,6 @@
     <string name="azaan_channel">Adhan</string>
     <string name="next_prayer">Als Nächstes</string>
     <string name="azaan_credits">Quellen der Adhan-Aufnahmen</string>
-    <string name="tab_calculated">Berechnet</string>
     <string name="masjid_add">Moschee hinzufügen</string>
     <string name="masjid_mine">Meine Moschee</string>
     <string name="masjid_name">Name</string>
@@ -38,4 +37,5 @@
     <string name="azaan_when_quiet">Adhan auch bei Lautlos und Vibration abspielen</string>
     <string name="azaan_alarm_volume">Nutzt die Weckerlautstärke</string>
     <string name="back">Zurück</string>
+    <string name="tab_automatic">Automatisch</string>
 </resources>

@@ -2,6 +2,11 @@ package com.reyaz.namaztime.ui
 
 import android.widget.Toast
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +36,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -82,6 +90,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.UUID
+import kotlin.math.abs
 import com.reyaz.feature.prayertimes.R as PrayerR
 
 @Composable
@@ -120,14 +129,16 @@ private fun Times(
     onDeleteMasjid: (String) -> Unit
 ) {
     // Kept as a distance from today, so an app left open overnight moves on with the day.
-    var daysAhead by rememberSaveable { mutableIntStateOf(0) }
+    var browsedDays by rememberSaveable { mutableIntStateOf(0) }
+    val masjid = masjids.selected
+    // A masjid's times are the same every day until it changes them, so its tab is always about today.
+    val daysAhead = if (masjid == null) browsedDays else 0
     val moment = rememberPrayerMoment(settings, place)
     val formatTime = rememberTimeFormatter()
     val date = PrayerDate.today().plusDays(daysAhead)
     val day = remember(date, settings, place) {
         PrayerTimesCalculator.day(date, place.latitude, place.longitude, settings)
     }
-    val masjid = masjids.selected
     val today = PrayerDate.today()
     val nextJamaat = remember(masjid, today, settings, place, moment.now) {
         val days = (-1..1).map { PrayerTimesCalculator.day(today.plusDays(it), place.latitude, place.longitude, settings) }
@@ -145,19 +156,8 @@ private fun Times(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(vertical = 12.dp)
+            .padding(bottom = 12.dp)
     ) {
-        Next(moment, nextJamaat, formatTime)
-        SunPath(
-            day = day,
-            now = moment.now.takeIf { daysAhead == 0 },
-            formatTime = formatTime,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(if (masjid == null) 140.dp else 120.dp)
-                .padding(vertical = 12.dp)
-        )
-        DateLine(date, isToday = daysAhead == 0, onMove = { daysAhead += it }, onToday = { daysAhead = 0 })
         MasjidTabs(
             state = masjids,
             onSelect = onSelectMasjid,
@@ -166,6 +166,19 @@ private fun Times(
         )
         if (mayHaveChanged) {
             MasjidChangedHint(onUpdate = { edited = masjid }, onStillRight = { masjid?.let(onSaveMasjid) })
+        }
+        Next(moment, nextJamaat)
+        SunPath(
+            day = day,
+            now = moment.now.takeIf { daysAhead == 0 },
+            formatTime = formatTime,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(140.dp)
+                .padding(vertical = 12.dp)
+        )
+        if (masjid == null) {
+            DateLine(date, isToday = daysAhead == 0, onMove = { browsedDays += it }, onToday = { browsedDays = 0 })
         }
         PrayerList(
             day = day,
@@ -204,60 +217,70 @@ private fun Times(
     )
 }
 
-/** The next prayer, as large as the screen allows: its azaan, or [jamaat] with the azaan beneath on a masjid's tab. */
+/** What is going on now, and how long until the next prayer, or until [jamaat] on a masjid's tab. */
 @Composable
-private fun Next(moment: PrayerMoment, jamaat: NextJamaat?, formatTime: (Date) -> String) {
+private fun Next(moment: PrayerMoment, jamaat: NextJamaat?) {
     val name = jamaat?.jamaat?.label() ?: moment.next?.slot?.label() ?: return
     val start = jamaat?.time ?: moment.next?.start ?: return
     Column(modifier = Modifier.padding(horizontal = 28.dp).padding(top = 12.dp)) {
         moment.current?.let { current ->
-            Text(
-                text = "${current.slot.label()} · ${stringResource(PrayerR.string.prayer_ends_in, formatDuration(current.end.time - moment.now.time))}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 16.dp)
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(bottom = 20.dp)
+            ) {
+                LiveDot()
+                Text(
+                    text = "${current.slot.label()} · ${stringResource(PrayerR.string.prayer_ends_in, formatDuration(current.end.time - moment.now.time))}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
         Text(
             text = stringResource(R.string.next_prayer),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Text(text = name, style = MaterialTheme.typography.displaySmall)
-        // Shrinks "am" and "pm" beside the digits, so a long time fits on one line.
-        val time = formatTime(start)
-        val style = MaterialTheme.typography.displayLarge
-        Text(
-            text = leftToRight(time),
-            style = if (time.length > 5) style.copy(fontSize = style.fontSize * 0.78f) else style,
-            maxLines = 1,
-            softWrap = false
-        )
+        Text(text = name, style = MaterialTheme.typography.displayMedium)
         Text(
             text = stringResource(PrayerR.string.prayer_starts_in, formatDuration(start.time - moment.now.time)),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleLarge,
             color = Sun
-        )
-        if (jamaat != null && jamaat.azaan != jamaat.time) Text(
-            text = stringResource(R.string.azaan_at, leftToRight(formatTime(jamaat.azaan))),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
 
+/** A dot that sends out a ring again and again: this prayer's time is on now. */
+@Composable
+private fun LiveDot() {
+    val pulse by rememberInfiniteTransition(label = "live").animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1_600, easing = LinearOutSlowInEasing)),
+        label = "pulse"
+    )
+    Canvas(Modifier.size(16.dp)) {
+        val dot = 3.5f.dp.toPx()
+        drawCircle(Sun.copy(alpha = 0.6f * (1f - pulse)), dot + (size.minDimension / 2f - dot) * pulse)
+        // Dimmest halfway, so it blinks once with each ring.
+        drawCircle(Sun.copy(alpha = 0.45f + 0.55f * abs(1f - 2f * pulse)), dot)
+    }
+}
+
 /**
- * The sun's way through the day: a dot for each prayer, the sun where it is [now], and the horizon, with sunrise
- * and sunset written where the sun crosses it.
+ * The sun's way through the day: a dot for each prayer, the sun where it is [now], and daylight above the horizon.
+ * Under the horizon, where the curve never comes by day, a small sun goes up and another down with their times.
  */
 @Composable
 private fun SunPath(day: PrayerDay, now: Date?, formatTime: (Date) -> String, modifier: Modifier = Modifier) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val measurer = rememberTextMeasurer()
-    val labelStyle = MaterialTheme.typography.bodySmall.copy(color = Color.White)
-    val sunrise = "${stringResource(PrayerR.string.prayer_sunrise)}\n${leftToRight(formatTime(day.sunrise))}"
-    val sunset = "${stringResource(PrayerR.string.sunset)}\n${leftToRight(formatTime(day.sunset))}"
-    Canvas(modifier.semantics { contentDescription = "$sunrise\n$sunset" }) {
+    val labelStyle = MaterialTheme.typography.labelMedium.copy(color = Color.White)
+    val sunrise = leftToRight(formatTime(day.sunrise))
+    val sunset = leftToRight(formatTime(day.sunset))
+    val description = "${stringResource(PrayerR.string.prayer_sunrise)} $sunrise, ${stringResource(PrayerR.string.sunset)} $sunset"
+    Canvas(modifier.semantics { contentDescription = description }) {
         val glow = 26.dp.toPx()
         fun at(fraction: Float): Offset {
             val along = if (isRtl) 1f - fraction else fraction
@@ -268,19 +291,25 @@ private fun SunPath(day: PrayerDay, now: Date?, formatTime: (Date) -> String, mo
         val horizon = at(dayFraction(day.sunrise, day.solarNoon)).y
         val path = Path()
         for (step in 0..96) at(step / 96f).let { if (step == 0) path.moveTo(it.x, it.y) else path.lineTo(it.x, it.y) }
+        // Daylight: what the curve encloses above the horizon.
+        clipRect(bottom = horizon) {
+            val daylight = Path().apply {
+                addPath(path)
+                lineTo(at(1f).x, horizon)
+                lineTo(at(0f).x, horizon)
+                close()
+            }
+            drawPath(daylight, Brush.verticalGradient(listOf(Sun.copy(alpha = 0.32f), Color.Transparent), startY = at(0.5f).y, endY = horizon))
+        }
         drawPath(path, Color.White.copy(alpha = 0.45f), style = Stroke(1.5f.dp.toPx()))
         drawLine(Color.White.copy(alpha = 0.25f), Offset(0f, horizon), Offset(size.width, horizon), 1.dp.toPx())
         for ((time, text) in listOf(day.sunrise to sunrise, day.sunset to sunset)) {
-            val crossing = at(dayFraction(time, day.solarNoon)).copy(y = horizon)
-            drawCircle(Color.White, 3.dp.toPx(), crossing)
-            // Outside the arc of the day, where the curve is below the horizon and leaves room above it.
-            val isLeft = crossing.x < center.x
-            val label = measurer.measure(text, labelStyle.copy(textAlign = if (isLeft) TextAlign.Right else TextAlign.Left))
-            val gap = 10.dp.toPx()
-            val x = if (isLeft) crossing.x - gap - label.size.width else crossing.x + gap
-            val edge = 8.dp.toPx()
-            val left = x.coerceIn(edge, maxOf(edge, size.width - label.size.width - edge))
-            drawText(label, topLeft = Offset(left, horizon - label.size.height - 4.dp.toPx()))
+            val x = at(dayFraction(time, day.solarNoon)).x
+            val label = measurer.measure(text, labelStyle)
+            // Both stand inside the day, clear of the curve.
+            val middle = if (x < center.x) x + 6.dp.toPx() + label.size.width / 2f else x - 6.dp.toPx() - label.size.width / 2f
+            drawSunAtHorizon(Offset(middle, horizon + 20.dp.toPx()), isRising = time == day.sunrise)
+            drawText(label, topLeft = Offset(middle - label.size.width / 2f, horizon + 24.dp.toPx()))
         }
         // Maghrib is the sunset.
         (REMINDER_SLOTS - PrayerSlot.MAGHRIB).forEach { slot ->
@@ -297,6 +326,28 @@ private fun SunPath(day: PrayerDay, now: Date?, formatTime: (Date) -> String, mo
             }
         }
     }
+}
+
+/** Half a sun standing on [base], with an arrow above it that says which way it goes. */
+private fun DrawScope.drawSunAtHorizon(base: Offset, isRising: Boolean) {
+    val radius = 4.5f.dp.toPx()
+    val line = 1.25f.dp.toPx()
+    drawArc(
+        color = Sun,
+        startAngle = 180f,
+        sweepAngle = 180f,
+        useCenter = true,
+        topLeft = Offset(base.x - radius, base.y - radius),
+        size = Size(radius * 2, radius * 2)
+    )
+    drawLine(Sun, Offset(base.x - radius * 1.9f, base.y), Offset(base.x + radius * 1.9f, base.y), line, StrokeCap.Round)
+    val top = base.y - radius - 8.dp.toPx()
+    val bottom = base.y - radius - 2.5f.dp.toPx()
+    val tip = Offset(base.x, if (isRising) top else bottom)
+    val wing = 2.5f.dp.toPx() * if (isRising) 1f else -1f
+    drawLine(Sun, Offset(base.x, top), Offset(base.x, bottom), line, StrokeCap.Round)
+    drawLine(Sun, tip, tip + Offset(-2.5f.dp.toPx(), wing), line, StrokeCap.Round)
+    drawLine(Sun, tip, tip + Offset(2.5f.dp.toPx(), wing), line, StrokeCap.Round)
 }
 
 /** The day between two arrows. Tapping it comes back to today. */

@@ -10,7 +10,6 @@
     <string name="azaan_channel">اذان</string>
     <string name="next_prayer">بعدی</string>
     <string name="azaan_credits">منابع اذان‌ها</string>
-    <string name="tab_calculated">محاسبه‌شده</string>
     <string name="masjid_add">افزودن مسجد</string>
     <string name="masjid_mine">مسجد من</string>
     <string name="masjid_name">نام</string>
@@ -38,4 +37,5 @@
     <string name="azaan_when_quiet">پخش اذان در حالت بی‌صدا و لرزش</string>
     <string name="azaan_alarm_volume">از بلندی صدای زنگ هشدار استفاده می‌کند</string>
     <string name="back">بازگشت</string>
+    <string name="tab_automatic">خودکار</string>
 </resources>

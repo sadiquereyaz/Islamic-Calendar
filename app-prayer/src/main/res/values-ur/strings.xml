@@ -10,7 +10,6 @@
     <string name="azaan_channel">اذان</string>
     <string name="next_prayer">اگلی</string>
     <string name="azaan_credits">اذان کے کریڈٹس</string>
-    <string name="tab_calculated">حسابی</string>
     <string name="masjid_add">مسجد شامل کریں</string>
     <string name="masjid_mine">میری مسجد</string>
     <string name="masjid_name">نام</string>
@@ -38,4 +37,5 @@
     <string name="azaan_when_quiet">سائلنٹ اور وائبریٹ موڈ میں بھی اذان چلائیں</string>
     <string name="azaan_alarm_volume">الارم کا والیوم استعمال ہوتا ہے</string>
     <string name="back">واپس</string>
+    <string name="tab_automatic">خودکار</string>
 </resources>

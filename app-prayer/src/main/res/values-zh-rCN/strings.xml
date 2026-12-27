@@ -10,7 +10,6 @@
     <string name="azaan_channel">宣礼</string>
     <string name="next_prayer">下一次</string>
     <string name="azaan_credits">宣礼录音来源</string>
-    <string name="tab_calculated">推算时间</string>
     <string name="masjid_add">添加清真寺</string>
     <string name="masjid_mine">我的清真寺</string>
     <string name="masjid_name">名称</string>
@@ -38,4 +37,5 @@
     <string name="azaan_when_quiet">静音和振动模式下也播放宣礼</string>
     <string name="azaan_alarm_volume">使用闹钟音量</string>
     <string name="back">返回</string>
+    <string name="tab_automatic">自动</string>
 </resources>

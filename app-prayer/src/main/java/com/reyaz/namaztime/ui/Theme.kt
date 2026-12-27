@@ -54,6 +54,7 @@ private fun sans(weight: FontWeight, size: Int, line: Int) =
 
 private val Type = Typography().copy(
     displayLarge = sans(FontWeight.Thin, 76, 84),
+    displayMedium = sans(FontWeight.Light, 50, 58),
     displaySmall = sans(FontWeight.Light, 34, 42),
     headlineSmall = sans(FontWeight.Light, 24, 32),
     titleMedium = sans(FontWeight.Normal, 18, 26)

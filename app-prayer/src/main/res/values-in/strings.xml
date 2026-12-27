@@ -10,7 +10,6 @@
     <string name="azaan_channel">Azan</string>
     <string name="next_prayer">Berikutnya</string>
     <string name="azaan_credits">Kredit azan</string>
-    <string name="tab_calculated">Perhitungan</string>
     <string name="masjid_add">Tambah masjid</string>
     <string name="masjid_mine">Masjid saya</string>
     <string name="masjid_name">Nama</string>
@@ -38,4 +37,5 @@
     <string name="azaan_when_quiet">Putar azan dalam mode senyap dan getar</string>
     <string name="azaan_alarm_volume">Memakai volume alarm</string>
     <string name="back">Kembali</string>
+    <string name="tab_automatic">Otomatis</string>
 </resources>

@@ -10,7 +10,6 @@
     <string name="azaan_channel">Azaan</string>
     <string name="next_prayer">Volgende</string>
     <string name="azaan_credits">Azaan-erkenning</string>
-    <string name="tab_calculated">Bereken</string>
     <string name="masjid_add">Voeg masjid by</string>
     <string name="masjid_mine">My masjid</string>
     <string name="masjid_name">Naam</string>
@@ -38,4 +37,5 @@
     <string name="azaan_when_quiet">Speel azaan in stil- en vibreermodus</string>
     <string name="azaan_alarm_volume">Gebruik die wekkervolume</string>
     <string name="back">Terug</string>
+    <string name="tab_automatic">Outomaties</string>
 </resources>

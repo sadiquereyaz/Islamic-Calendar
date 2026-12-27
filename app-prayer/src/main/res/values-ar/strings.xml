@@ -10,7 +10,6 @@
     <string name="azaan_channel">الأذان</string>
     <string name="next_prayer">التالية</string>
     <string name="azaan_credits">مصادر تسجيلات الأذان</string>
-    <string name="tab_calculated">محسوبة</string>
     <string name="masjid_add">إضافة مسجد</string>
     <string name="masjid_mine">مسجدي</string>
     <string name="masjid_name">الاسم</string>
@@ -38,4 +37,5 @@
     <string name="azaan_when_quiet">تشغيل الأذان في وضعي الصامت والاهتزاز</string>
     <string name="azaan_alarm_volume">يستخدم مستوى صوت المنبّه</string>
     <string name="back">رجوع</string>
+    <string name="tab_automatic">تلقائي</string>
 </resources>

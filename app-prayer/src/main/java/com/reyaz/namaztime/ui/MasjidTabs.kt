@@ -1,5 +1,6 @@
 package com.reyaz.namaztime.ui
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -36,7 +37,7 @@ import com.reyaz.namaztime.R
 import com.reyaz.namaztime.masjid.Masjid
 import com.reyaz.namaztime.masjid.MasjidState
 
-/** The calculated times, then the user's masjids, then a way to add one. The open masjid can be edited. */
+/** The times worked out for where the phone is, then the user's masjids, then a way to add one. The open masjid can be edited. */
 @Composable
 fun MasjidTabs(state: MasjidState, onSelect: (String?) -> Unit, onEdit: (Masjid) -> Unit, onAdd: () -> Unit) {
     Row(
@@ -47,7 +48,7 @@ fun MasjidTabs(state: MasjidState, onSelect: (String?) -> Unit, onEdit: (Masjid)
             .padding(horizontal = 24.dp)
             .selectableGroup()
     ) {
-        Pill(stringResource(R.string.tab_calculated), isSelected = state.selected == null) { onSelect(null) }
+        Pill(stringResource(R.string.tab_automatic), isSelected = state.selected == null, icon = R.drawable.ic_pin) { onSelect(null) }
         state.masjids.forEach { masjid ->
             val isSelected = masjid.id == state.selectedId
             Pill(masjid.name, isSelected) { onSelect(masjid.id) }
@@ -87,7 +88,7 @@ private fun SmallButton(icon: Int, label: String, onClick: () -> Unit) {
 
 /** A word in a thin outline, filled with a little light when it is open. */
 @Composable
-internal fun Pill(text: String, isSelected: Boolean, onClick: () -> Unit) {
+internal fun Pill(text: String, isSelected: Boolean, @DrawableRes icon: Int? = null, onClick: () -> Unit) {
     val fill by animateColorAsState(Color.White.copy(alpha = if (isSelected) 0.18f else 0f), label = "fill")
     val line by animateColorAsState(Color.White.copy(alpha = if (isSelected) 0f else 0.35f), label = "line")
     Box(
@@ -97,17 +98,18 @@ internal fun Pill(text: String, isSelected: Boolean, onClick: () -> Unit) {
             .heightIn(min = 48.dp)
             .padding(horizontal = 4.dp)
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
             modifier = Modifier
-                .widthIn(max = 180.dp)
+                .widthIn(max = 200.dp)
                 .background(fill, CircleShape)
                 .border(1.dp, line, CircleShape)
                 .padding(horizontal = 14.dp, vertical = 8.dp)
-        )
+        ) {
+            if (icon != null) Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(16.dp))
+            Text(text = text, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
     }
 }
 

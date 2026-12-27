@@ -6,20 +6,21 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import com.reyaz.namaztime.azaan.ReminderSound
+import com.reyaz.namaztime.azaan.SoundRepository
+import com.reyaz.namaztime.azaan.soundOf
 import com.reyaz.namaztime.masjid.EVERY_DAY
 import com.reyaz.namaztime.masjid.decodeDays
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 
 private val Context.fastingDataStore by preferencesDataStore(name = "fasting")
 
 /** Whether suhoor and iftar are in the list, and their reminders. */
-class FastingRepository(context: Context) {
+class FastingRepository(context: Context, sounds: SoundRepository) {
     private val dataStore = context.applicationContext.fastingDataStore
 
-    val state: Flow<FastingState> = dataStore.data.map { pref ->
+    val state: Flow<FastingState> = combine(dataStore.data, sounds.files) { pref, files ->
         val usual = FastingReminder()
         val usualState = FastingState()
         FastingState(
@@ -29,7 +30,7 @@ class FastingRepository(context: Context) {
                     isOn = pref[on(time)] ?: usual.isOn,
                     days = decodeDays(pref[days(time)]) ?: EVERY_DAY,
                     minutesBefore = pref[minutes(time)] ?: usual.minutesBefore,
-                    sound = ReminderSound.fromName(pref[sound(time)]) ?: usual.sound
+                    sound = soundOf(pref[sound(time)], files) ?: usual.sound
                 )
             }
         )

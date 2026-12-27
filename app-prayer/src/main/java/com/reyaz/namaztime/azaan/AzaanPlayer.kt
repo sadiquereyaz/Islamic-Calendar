@@ -5,12 +5,12 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
-import androidx.annotation.RawRes
 
 private const val STEP_MILLIS = 100L
 
@@ -55,11 +55,17 @@ class AzaanPlayer(
     }
 
     /** False when the sound could not start, for one because a call is going on. */
-    fun start(@RawRes recording: Int): Boolean {
+    fun start(sound: ReminderSound): Boolean {
         stop()
         if (!requestFocus()) return false
         val created = runCatching {
-            MediaPlayer.create(context, recording, attributes, audio.generateAudioSessionId())
+            val session = audio.generateAudioSessionId()
+            if (sound.own != null) {
+                val file = Uri.fromFile(OwnRecordings(context).fileOf(sound.own))
+                MediaPlayer.create(context, file, null, attributes, session)
+            } else {
+                sound.recording?.let { MediaPlayer.create(context, it, attributes, session) }
+            }
         }.getOrNull()
         if (created == null) {
             abandonFocus()

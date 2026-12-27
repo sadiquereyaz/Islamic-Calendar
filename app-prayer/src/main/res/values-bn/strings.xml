@@ -43,4 +43,7 @@
     <string name="answer_no">না</string>
     <string name="sound_custom">কাস্টম</string>
     <string name="fasting_show_detail">বন্ধ করলে এগুলোর রিমাইন্ডার মুছে যায়</string>
+    <string name="sound_pick">ডিভাইস থেকে বাছুন</string>
+    <string name="sound_pick_failed">এই ফাইলটি চালানো যাচ্ছে না। অন্য একটি বাছুন।</string>
+    <string name="sound_remove">%1$s সরান</string>
 </resources>

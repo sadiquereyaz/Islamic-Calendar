@@ -43,4 +43,7 @@
     <string name="answer_no">Non</string>
     <string name="sound_custom">Personnalisé</string>
     <string name="fasting_show_detail">La désactivation supprime leurs rappels</string>
+    <string name="sound_pick">Choisir sur l’appareil</string>
+    <string name="sound_pick_failed">Ce fichier ne peut pas être lu. Choisissez-en un autre.</string>
+    <string name="sound_remove">Supprimer %1$s</string>
 </resources>

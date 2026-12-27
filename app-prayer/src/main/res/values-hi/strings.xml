@@ -43,4 +43,7 @@
     <string name="answer_no">नहीं</string>
     <string name="sound_custom">कस्टम</string>
     <string name="fasting_show_detail">बंद करने पर इनके रिमाइंडर मिट जाते हैं</string>
+    <string name="sound_pick">डिवाइस से चुनें</string>
+    <string name="sound_pick_failed">यह फ़ाइल नहीं चल सकती। कोई दूसरी चुनें।</string>
+    <string name="sound_remove">%1$s हटाएँ</string>
 </resources>

@@ -43,4 +43,7 @@
     <string name="answer_no">Tidak</string>
     <string name="sound_custom">Tersuai</string>
     <string name="fasting_show_detail">Mematikannya memadamkan peringatannya</string>
+    <string name="sound_pick">Pilih daripada peranti</string>
+    <string name="sound_pick_failed">Fail ini tidak dapat dimainkan. Pilih yang lain.</string>
+    <string name="sound_remove">Buang %1$s</string>
 </resources>

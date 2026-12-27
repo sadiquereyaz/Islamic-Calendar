@@ -108,8 +108,8 @@ class AzaanService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val recording = ReminderSound.fromName(intent?.getStringExtra(EXTRA_SOUND))?.recording
-        if (intent == null || intent.action == ACTION_STOP || recording == null) {
+        val sound = ReminderSound.fromName(intent?.getStringExtra(EXTRA_SOUND))
+        if (intent == null || intent.action == ACTION_STOP || sound?.isAzaan != true) {
             finish(keepNotice = false)
             return START_NOT_STICKY
         }
@@ -139,7 +139,8 @@ class AzaanService : Service() {
         keys?.stop()
         // Posting the reminder again would light the screen that the power key has just turned off.
         keys = AzaanKeys(this, onPressed = { finish(keepNotice = false) })
-        if (azaan.start(recording)) keys?.start() else end()
+        // A file of the user's can have been damaged since it was added.
+        if (azaan.start(sound) || (sound.own != null && azaan.start(ReminderSound.AAQIB_AZEEZ))) keys?.start() else end()
         return START_NOT_STICKY
     }
 

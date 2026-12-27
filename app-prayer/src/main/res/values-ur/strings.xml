@@ -43,4 +43,7 @@
     <string name="answer_no">نہیں</string>
     <string name="sound_custom">حسبِ منشا</string>
     <string name="fasting_show_detail">بند کرنے پر ان کی یاد دہانیاں حذف ہو جاتی ہیں</string>
+    <string name="sound_pick">ڈیوائس سے منتخب کریں</string>
+    <string name="sound_pick_failed">یہ فائل نہیں چل سکتی۔ کوئی اور منتخب کریں۔</string>
+    <string name="sound_remove">%1$s ہٹائیں</string>
 </resources>

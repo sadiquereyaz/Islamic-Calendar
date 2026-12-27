@@ -29,7 +29,7 @@ private val namazModule = module {
     single { MasjidRepository(androidContext()) }
     viewModel { MasjidViewModel(get()) }
     single { PrayerRinger(get()) }
-    single { FastingRepository(androidContext()) }
+    single { FastingRepository(androidContext(), get()) }
     single { FastingReminderScheduler(androidContext(), get(), get(), get()) }
     viewModel { FastingViewModel(get()) }
 }

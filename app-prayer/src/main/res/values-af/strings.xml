@@ -43,4 +43,7 @@
     <string name="answer_no">Nee</string>
     <string name="sound_custom">Pasgemaak</string>
     <string name="fasting_show_detail">As dit afgeskakel word, word hul herinnerings uitgevee</string>
+    <string name="sound_pick">Kies van toestel</string>
+    <string name="sound_pick_failed">Hierdie lêer kan nie gespeel word nie. Kies \'n ander een.</string>
+    <string name="sound_remove">Verwyder %1$s</string>
 </resources>

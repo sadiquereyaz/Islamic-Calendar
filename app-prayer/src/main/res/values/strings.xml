@@ -48,4 +48,7 @@
     <string name="answer_no">No</string>
     <string name="sound_custom">Custom</string>
     <string name="fasting_show_detail">Turning this off deletes their reminders</string>
+    <string name="sound_pick">Pick from device</string>
+    <string name="sound_pick_failed">This file can\'t be played. Choose another one.</string>
+    <string name="sound_remove">Remove %1$s</string>
 </resources>

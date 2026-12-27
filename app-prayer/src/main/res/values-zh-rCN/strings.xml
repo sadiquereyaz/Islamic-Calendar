@@ -43,4 +43,7 @@
     <string name="answer_no">否</string>
     <string name="sound_custom">自定义</string>
     <string name="fasting_show_detail">关闭后会删除其提醒</string>
+    <string name="sound_pick">从设备中选择</string>
+    <string name="sound_pick_failed">无法播放此文件。请选择其他文件。</string>
+    <string name="sound_remove">移除%1$s</string>
 </resources>

@@ -27,6 +27,26 @@ class ReminderSoundsTest {
     }
 
     @Test
+    fun aFileOfTheUserIsReadBackWithItsTitle() {
+        val file = ReminderSound.ofOwn(OwnRecording("1f-2", "Makkah: live"))
+        assertEquals(file, ReminderSound.fromName(file.name))
+        assertTrue(file.isAzaan)
+        for (bad in listOf("OWN:", "OWN::x", "OWN:../prefs:x")) assertNull(ReminderSound.fromName(bad))
+        // One that was removed no longer counts.
+        assertEquals(file, soundOf(file.name, listOf(file)))
+        assertNull(soundOf(file.name, emptyList()))
+        assertEquals(ReminderSound.SILENT, soundOf("SILENT", emptyList()))
+    }
+
+    @Test
+    fun aFileIsCalledByItsNameWithoutTheEnding() {
+        assertEquals("Azaan 1.2", titleOf("Azaan 1.2.mp3"))
+        assertEquals("a b", titleOf("a\nb"))
+        assertEquals(".mp3", titleOf(".mp3"))
+        assertEquals("Audio", titleOf(null))
+    }
+
+    @Test
     fun silentModeHoldsTheAzaanBackUnlessItPlaysAsAnAlarm() {
         val all = NotificationManager.INTERRUPTION_FILTER_ALL
         val none = NotificationManager.INTERRUPTION_FILTER_NONE

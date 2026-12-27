@@ -43,4 +43,7 @@
     <string name="answer_no">Nein</string>
     <string name="sound_custom">Individuell</string>
     <string name="fasting_show_detail">Beim Ausschalten werden ihre Erinnerungen gelöscht</string>
+    <string name="sound_pick">Vom Gerät wählen</string>
+    <string name="sound_pick_failed">Diese Datei kann nicht abgespielt werden. Wähle eine andere.</string>
+    <string name="sound_remove">%1$s entfernen</string>
 </resources>

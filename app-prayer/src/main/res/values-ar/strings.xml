@@ -43,4 +43,7 @@
     <string name="answer_no">لا</string>
     <string name="sound_custom">مخصص</string>
     <string name="fasting_show_detail">إيقاف هذا يحذف تذكيراتهما</string>
+    <string name="sound_pick">اختيار من الجهاز</string>
+    <string name="sound_pick_failed">لا يمكن تشغيل هذا الملف. اختر ملفًا آخر.</string>
+    <string name="sound_remove">إزالة %1$s</string>
 </resources>

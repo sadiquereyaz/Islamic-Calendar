@@ -43,4 +43,7 @@
     <string name="answer_no">Hayır</string>
     <string name="sound_custom">Özel</string>
     <string name="fasting_show_detail">Kapatınca hatırlatıcıları silinir</string>
+    <string name="sound_pick">Cihazdan seç</string>
+    <string name="sound_pick_failed">Bu dosya çalınamıyor. Başka bir tane seçin.</string>
+    <string name="sound_remove">%1$s öğesini kaldır</string>
 </resources>

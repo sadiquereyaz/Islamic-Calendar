@@ -43,4 +43,7 @@
     <string name="answer_no">Tidak</string>
     <string name="sound_custom">Khusus</string>
     <string name="fasting_show_detail">Jika dimatikan, pengingatnya dihapus</string>
+    <string name="sound_pick">Pilih dari perangkat</string>
+    <string name="sound_pick_failed">File ini tidak dapat diputar. Pilih yang lain.</string>
+    <string name="sound_remove">Hapus %1$s</string>
 </resources>

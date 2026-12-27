@@ -539,7 +539,7 @@ private fun FastingTime.rowLabel(): String = if (this == FastingTime.SUHOOR) str
 /** Whether a reminder is on, and how it sounds. */
 @Composable
 internal fun ReminderBell(isOn: Boolean, sound: ReminderSound, label: String) {
-    val soundName = stringResource(sound.label)
+    val soundName = sound.label()
     Icon(
         painter = painterResource(
             when {

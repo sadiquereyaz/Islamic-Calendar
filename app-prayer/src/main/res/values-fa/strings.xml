@@ -43,4 +43,7 @@
     <string name="answer_no">خیر</string>
     <string name="sound_custom">سفارشی</string>
     <string name="fasting_show_detail">با خاموش کردن، یادآوری‌هایشان پاک می‌شود</string>
+    <string name="sound_pick">انتخاب از دستگاه</string>
+    <string name="sound_pick_failed">این فایل پخش نمی‌شود. فایل دیگری انتخاب کنید.</string>
+    <string name="sound_remove">حذف %1$s</string>
 </resources>

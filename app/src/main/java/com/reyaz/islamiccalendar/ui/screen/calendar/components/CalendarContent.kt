@@ -127,6 +127,10 @@ fun CalendarContent(
                 beyondViewportPageCount = 1,
                 verticalAlignment = Alignment.Top,
                 modifier = Modifier.layout { measurable, constraints ->
+                    // A window can briefly have no width. The pager would then build every
+                    // remaining month at once, because none of them fills any of the screen.
+                    if (constraints.maxWidth == 0) return@layout layout(0, 0) {}
+
                     // Between a 5 and a 6 week month the height changes along with the drag.
                     fun heightOf(month: Int): Float {
                         val rows = uiState.loaded(month)?.let { it.data.dateList.size / 7 } ?: DEFAULT_ROWS

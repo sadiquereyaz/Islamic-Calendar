@@ -12,7 +12,6 @@
     <string name="azaan_credits">Ezan kaynakları</string>
     <string name="masjid_add">Cami ekle</string>
     <string name="masjid_mine">Camim</string>
-    <string name="masjid_name">Ad</string>
     <string name="masjid_edit">%1$s düzenle</string>
     <string name="masjid_delete">Camiyi sil</string>
     <string name="masjid_save">Kaydet</string>
@@ -20,10 +19,6 @@
     <string name="jamaat_title">%1$s cemaati</string>
     <string name="jamaat_set">Saat belirle</string>
     <string name="jamaat_remove">Saati kaldır</string>
-    <string name="jamaat_fixed">Sabit saat</string>
-    <string name="jamaat_after">Ezandan sonra</string>
-    <string name="jamaat_after_minutes">Ezandan %1$s dk sonra</string>
-    <string name="azaan_at">Ezan %1$s</string>
     <string name="masjid_changed">Caminizin saatleri değişti mi?</string>
     <string name="masjid_still_right">Hâlâ doğru</string>
     <string name="masjid_update">Güncelle</string>
@@ -38,4 +33,6 @@
     <string name="azaan_alarm_volume">Alarm ses düzeyini kullanır</string>
     <string name="back">Geri</string>
     <string name="tab_automatic">Otomatik</string>
+    <string name="masjid_name">Cami adı</string>
+    <string name="masjid_name_example">ör. İş yeri</string>
 </resources>

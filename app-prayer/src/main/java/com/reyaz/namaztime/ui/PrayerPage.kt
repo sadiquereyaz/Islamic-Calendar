@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -73,6 +74,7 @@ import com.reyaz.feature.prayertimes.PrayerTimesCalculator
 import com.reyaz.feature.prayertimes.REMINDER_SLOTS
 import com.reyaz.feature.prayertimes.day
 import com.reyaz.feature.prayertimes.formatDuration
+import com.reyaz.feature.prayertimes.icon
 import com.reyaz.feature.prayertimes.label
 import com.reyaz.feature.prayertimes.rememberPrayerMoment
 import com.reyaz.feature.prayertimes.rememberTimeFormatter
@@ -80,11 +82,12 @@ import com.reyaz.namaztime.R
 import com.reyaz.namaztime.azaan.ReminderSound
 import com.reyaz.namaztime.azaan.SoundChoices
 import com.reyaz.namaztime.masjid.Jamaat
-import com.reyaz.namaztime.masjid.JamaatTime
 import com.reyaz.namaztime.masjid.Masjid
 import com.reyaz.namaztime.masjid.MasjidState
 import com.reyaz.namaztime.masjid.NextJamaat
 import com.reyaz.namaztime.masjid.next
+import com.reyaz.namaztime.masjid.roundedMinute
+import com.reyaz.namaztime.masjid.suggestedTimes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -161,7 +164,7 @@ private fun Times(
             state = masjids,
             onSelect = onSelectMasjid,
             onEdit = { edited = it },
-            onAdd = { edited = Masjid(UUID.randomUUID().toString(), "", mapOf(Jamaat.MAGHRIB to JamaatTime.AfterAzaan(5)), 0L) }
+            onAdd = { edited = Masjid(UUID.randomUUID().toString(), "", suggestedTimes(day), 0L) }
         )
         if (mayHaveChanged) {
             MasjidChangedHint(onUpdate = { edited = masjid }, onStillRight = { masjid?.let(onSaveMasjid) })
@@ -210,7 +213,7 @@ private fun Times(
     if (masjid != null && jamaat != null) JamaatTimeDialog(
         jamaat = jamaat,
         current = masjid.times[jamaat],
-        azaan = day.window(jamaat.slot).start,
+        suggested = roundedMinute(day.window(jamaat.slot).start),
         onChange = { time -> onSaveMasjid(masjid.copy(times = if (time == null) masjid.times - jamaat else masjid.times + (jamaat to time))) },
         onDismiss = { quickEdit = null }
     )
@@ -409,9 +412,10 @@ private fun PrayerList(
         REMINDER_SLOTS.forEach { slot ->
             val jamaat = masjid?.jamaat(slot, day.solarNoon)
             PrayerRow(
+                icon = slot.icon(),
                 name = jamaat?.label() ?: slot.label(),
-                time = formatTime(day.window(slot).start),
-                jamaat = jamaat?.let { JamaatCell(masjid.timeOf(slot, day)?.let(formatTime)) { onEditJamaat(it) } },
+                time = (if (masjid == null) day.window(slot).start else masjid.timeOf(slot, day))?.let(formatTime),
+                onEditTime = jamaat?.let { { onEditJamaat(it) } },
                 isNow = moment?.current?.slot == slot,
                 hasReminder = slot in settings.reminders,
                 sound = sounds.of(slot),
@@ -428,16 +432,15 @@ private fun PrayerList(
     }
 }
 
-/** A prayer's time at the masjid, null when it is not set yet. Tapping it changes it. */
-private class JamaatCell(val time: String?, val onClick: () -> Unit)
-
 /** A line of text. The sign at its end shows how the prayer is announced, and the whole line switches it on and off. */
 @Composable
 private fun PrayerRow(
+    icon: ImageVector,
     name: String,
-    time: String,
-    /** On a masjid's tab, shown large with [time] small beneath it. */
-    jamaat: JamaatCell?,
+    /** Null when the masjid has none. */
+    time: String?,
+    /** On a masjid's tab, tapping the time changes it. */
+    onEditTime: (() -> Unit)?,
     isNow: Boolean,
     hasReminder: Boolean,
     /** How the reminder sounds when it is on. */
@@ -456,26 +459,17 @@ private fun PrayerRow(
             .heightIn(min = 48.dp)
             .padding(horizontal = 28.dp)
     ) {
+        Icon(icon, contentDescription = null, tint = color.copy(alpha = if (isNow) 1f else 0.75f), modifier = Modifier.padding(end = 16.dp).size(22.dp))
         Text(text = name, style = style, fontWeight = weight, color = color, modifier = Modifier.weight(1f))
-        if (jamaat == null) {
-            Text(text = leftToRight(time), style = style, fontWeight = weight, color = color)
-        } else {
-            Column(
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.Center,
-                modifier = Modifier
-                    .clickable(role = Role.Button, onClickLabel = stringResource(R.string.jamaat_set), onClick = jamaat.onClick)
-                    .heightIn(min = 52.dp)
-                    .padding(start = 24.dp)
-            ) {
-                if (jamaat.time == null) Text(stringResource(R.string.jamaat_set), style = MaterialTheme.typography.labelLarge, color = Sun)
-                else Text(text = leftToRight(jamaat.time), style = MaterialTheme.typography.headlineSmall, fontWeight = weight, color = color)
-                Text(
-                    text = stringResource(R.string.azaan_at, leftToRight(time)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+        Box(
+            contentAlignment = Alignment.CenterEnd,
+            modifier = if (onEditTime == null) Modifier else Modifier
+                .clickable(role = Role.Button, onClickLabel = stringResource(R.string.jamaat_set), onClick = onEditTime)
+                .heightIn(min = 48.dp)
+                .padding(start = 24.dp)
+        ) {
+            if (time != null) Text(text = leftToRight(time), style = style, fontWeight = weight, color = color)
+            else Text(stringResource(R.string.jamaat_set), style = MaterialTheme.typography.labelLarge, color = Sun)
         }
         Box(contentAlignment = Alignment.CenterEnd, modifier = Modifier.width(38.dp)) {
             val soundName = stringResource(sound.label)

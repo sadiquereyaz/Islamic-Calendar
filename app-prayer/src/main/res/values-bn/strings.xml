@@ -12,7 +12,6 @@
     <string name="azaan_credits">আজানের কৃতজ্ঞতা</string>
     <string name="masjid_add">মসজিদ যোগ করুন</string>
     <string name="masjid_mine">আমার মসজিদ</string>
-    <string name="masjid_name">নাম</string>
     <string name="masjid_edit">%1$s সম্পাদনা</string>
     <string name="masjid_delete">মসজিদ মুছুন</string>
     <string name="masjid_save">সংরক্ষণ</string>
@@ -20,10 +19,6 @@
     <string name="jamaat_title">%1$s জামাত</string>
     <string name="jamaat_set">সময় দিন</string>
     <string name="jamaat_remove">সময় মুছুন</string>
-    <string name="jamaat_fixed">ঘড়ি অনুযায়ী</string>
-    <string name="jamaat_after">আজানের পরে</string>
-    <string name="jamaat_after_minutes">আজানের %1$s মিনিট পরে</string>
-    <string name="azaan_at">আজান %1$s</string>
     <string name="masjid_changed">আপনার মসজিদের সময় কি বদলেছে?</string>
     <string name="masjid_still_right">এখনও ঠিক</string>
     <string name="masjid_update">আপডেট</string>
@@ -38,4 +33,6 @@
     <string name="azaan_alarm_volume">অ্যালার্মের ভলিউম ব্যবহার করে</string>
     <string name="back">ফিরে যান</string>
     <string name="tab_automatic">স্বয়ংক্রিয়</string>
+    <string name="masjid_name">মসজিদের নাম</string>
+    <string name="masjid_name_example">যেমন: অফিস</string>
 </resources>

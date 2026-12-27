@@ -2,9 +2,11 @@ package com.reyaz.namaztime.ui
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -31,13 +32,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.masjid.Masjid
 import com.reyaz.namaztime.masjid.MasjidState
 
-/** The times worked out for where the phone is, then the user's masjids, then a way to add one. The open masjid can be edited. */
+/**
+ * The times worked out for where the phone is, then the user's masjids, then a way to add one. Holding a masjid,
+ * or tapping the open one again, edits it.
+ */
 @Composable
 fun MasjidTabs(state: MasjidState, onSelect: (String?) -> Unit, onEdit: (Masjid) -> Unit, onAdd: () -> Unit) {
     Row(
@@ -51,50 +57,47 @@ fun MasjidTabs(state: MasjidState, onSelect: (String?) -> Unit, onEdit: (Masjid)
         Pill(stringResource(R.string.tab_automatic), isSelected = state.selected == null, icon = R.drawable.ic_clock) { onSelect(null) }
         state.masjids.forEach { masjid ->
             val isSelected = masjid.id == state.selectedId
-            Pill(masjid.name, isSelected) { onSelect(masjid.id) }
-            if (isSelected) SmallButton(R.drawable.ic_edit, stringResource(R.string.masjid_edit, masjid.name)) { onEdit(masjid) }
+            Pill(
+                text = masjid.name,
+                isSelected = isSelected,
+                holdLabel = stringResource(R.string.masjid_edit, masjid.name),
+                onHold = { onEdit(masjid) }
+            ) { if (isSelected) onEdit(masjid) else onSelect(masjid.id) }
         }
-        if (state.masjids.isEmpty()) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .clickable(role = Role.Button, onClick = onAdd)
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 12.dp)
-            ) {
-                Icon(painterResource(R.drawable.ic_add), contentDescription = null, tint = Sun, modifier = Modifier.size(16.dp))
-                Text(stringResource(R.string.masjid_add), style = MaterialTheme.typography.labelLarge, color = Sun)
-            }
-        } else {
-            SmallButton(R.drawable.ic_add, stringResource(R.string.masjid_add), onAdd)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier
+                .clip(CircleShape)
+                .clickable(role = Role.Button, onClick = onAdd)
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 12.dp)
+        ) {
+            Icon(painterResource(R.drawable.ic_add), contentDescription = null, tint = Sun, modifier = Modifier.size(16.dp))
+            Text(stringResource(R.string.masjid_add), style = MaterialTheme.typography.labelLarge, color = Sun)
         }
-    }
-}
-
-@Composable
-private fun SmallButton(icon: Int, label: String, onClick: () -> Unit) {
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .clickable(role = Role.Button, onClick = onClick)
-    ) {
-        Icon(painterResource(icon), contentDescription = label, tint = Sun, modifier = Modifier.size(18.dp))
     }
 }
 
 /** A word in a thin outline, filled with a little light when it is open. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun Pill(text: String, isSelected: Boolean, @DrawableRes icon: Int? = null, onClick: () -> Unit) {
+internal fun Pill(
+    text: String,
+    isSelected: Boolean,
+    @DrawableRes icon: Int? = null,
+    /** What [onHold] does, for screen readers. */
+    holdLabel: String? = null,
+    onHold: (() -> Unit)? = null,
+    onClick: () -> Unit
+) {
     val fill by animateColorAsState(Color.White.copy(alpha = if (isSelected) 0.18f else 0f), label = "fill")
     val line by animateColorAsState(Color.White.copy(alpha = if (isSelected) 0f else 0.35f), label = "line")
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .selectable(selected = isSelected, role = Role.Tab, onClick = onClick)
+            .semantics { selected = isSelected }
+            .combinedClickable(role = Role.Tab, onLongClickLabel = holdLabel, onLongClick = onHold, onClick = onClick)
             .heightIn(min = 48.dp)
             .padding(horizontal = 4.dp)
     ) {

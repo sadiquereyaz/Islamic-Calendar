@@ -12,7 +12,6 @@
     <string name="azaan_credits">مصادر تسجيلات الأذان</string>
     <string name="masjid_add">إضافة مسجد</string>
     <string name="masjid_mine">مسجدي</string>
-    <string name="masjid_name">الاسم</string>
     <string name="masjid_edit">تعديل %1$s</string>
     <string name="masjid_delete">حذف المسجد</string>
     <string name="masjid_save">حفظ</string>
@@ -20,10 +19,6 @@
     <string name="jamaat_title">جماعة %1$s</string>
     <string name="jamaat_set">تحديد الوقت</string>
     <string name="jamaat_remove">إزالة الوقت</string>
-    <string name="jamaat_fixed">حسب الساعة</string>
-    <string name="jamaat_after">بعد الأذان</string>
-    <string name="jamaat_after_minutes">بعد الأذان بـ %1$s د</string>
-    <string name="azaan_at">الأذان %1$s</string>
     <string name="masjid_changed">هل تغيّرت أوقات مسجدك؟</string>
     <string name="masjid_still_right">ما زالت صحيحة</string>
     <string name="masjid_update">تحديث</string>
@@ -38,4 +33,6 @@
     <string name="azaan_alarm_volume">يستخدم مستوى صوت المنبّه</string>
     <string name="back">رجوع</string>
     <string name="tab_automatic">تلقائي</string>
+    <string name="masjid_name">اسم المسجد</string>
+    <string name="masjid_name_example">مثل: العمل</string>
 </resources>

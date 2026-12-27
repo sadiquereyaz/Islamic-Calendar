@@ -12,7 +12,6 @@
     <string name="azaan_credits">اذان کے کریڈٹس</string>
     <string name="masjid_add">مسجد شامل کریں</string>
     <string name="masjid_mine">میری مسجد</string>
-    <string name="masjid_name">نام</string>
     <string name="masjid_edit">%1$s میں ترمیم</string>
     <string name="masjid_delete">مسجد حذف کریں</string>
     <string name="masjid_save">محفوظ کریں</string>
@@ -20,10 +19,6 @@
     <string name="jamaat_title">%1$s کی جماعت</string>
     <string name="jamaat_set">وقت مقرر کریں</string>
     <string name="jamaat_remove">وقت ہٹائیں</string>
-    <string name="jamaat_fixed">گھڑی کے مطابق</string>
-    <string name="jamaat_after">اذان کے بعد</string>
-    <string name="jamaat_after_minutes">اذان کے %1$s منٹ بعد</string>
-    <string name="azaan_at">اذان %1$s</string>
     <string name="masjid_changed">کیا آپ کی مسجد کے اوقات بدل گئے ہیں؟</string>
     <string name="masjid_still_right">اب بھی درست</string>
     <string name="masjid_update">اپ ڈیٹ کریں</string>
@@ -38,4 +33,6 @@
     <string name="azaan_alarm_volume">الارم کا والیوم استعمال ہوتا ہے</string>
     <string name="back">واپس</string>
     <string name="tab_automatic">خودکار</string>
+    <string name="masjid_name">مسجد کا نام</string>
+    <string name="masjid_name_example">مثلاً دفتر</string>
 </resources>

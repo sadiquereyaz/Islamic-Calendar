@@ -10,37 +10,33 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimeInput
+import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.reyaz.feature.prayertimes.PrayerDay
@@ -48,21 +44,13 @@ import com.reyaz.feature.prayertimes.label
 import com.reyaz.feature.prayertimes.rememberTimeFormatter
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.masjid.Jamaat
-import com.reyaz.namaztime.masjid.JamaatTime
-import com.reyaz.namaztime.masjid.MAX_AFTER_AZAAN
 import com.reyaz.namaztime.masjid.Masjid
+import com.reyaz.namaztime.masjid.roundedMinute
 import java.util.Calendar
 import java.util.Date
 
 @Composable
 fun Jamaat.label(): String = if (this == Jamaat.JUMUAH) stringResource(R.string.jumuah) else slot.label()
-
-/** "1:15 pm", or "5 min after the azaan". */
-@Composable
-private fun JamaatTime.label(): String = when (this) {
-    is JamaatTime.Fixed -> rememberTimeFormatter()(clock(minuteOfDay))
-    is JamaatTime.AfterAzaan -> stringResource(R.string.jamaat_after_minutes, minutes.toString())
-}
 
 private fun clock(minuteOfDay: Int): Date = Calendar.getInstance().apply {
     set(Calendar.HOUR_OF_DAY, minuteOfDay / 60)
@@ -75,12 +63,13 @@ private fun clock(minuteOfDay: Int): Date = Calendar.getInstance().apply {
 fun MasjidSheet(
     masjid: Masjid,
     isNew: Boolean,
-    /** For the azaans the times start from. */
+    /** For suggesting a time where none is set. */
     day: PrayerDay,
     onSave: (Masjid) -> Unit,
     onDelete: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val formatTime = rememberTimeFormatter()
     var name by remember { mutableStateOf(masjid.name) }
     var times by remember { mutableStateOf(masjid.times) }
     var editing by remember { mutableStateOf<Jamaat?>(null) }
@@ -99,13 +88,15 @@ fun MasjidSheet(
                 .imePadding()
                 .navigationBarsPadding()
         ) {
+            val nameLabel = stringResource(R.string.masjid_name)
+            // Above the field rather than in it, so that the example can always be seen.
+            Text(nameLabel, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(bottom = 6.dp).clearAndSetSemantics { })
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.take(40) },
-                label = { Text(stringResource(R.string.masjid_name)) },
-                placeholder = { Text(fallbackName) },
+                placeholder = { Text(stringResource(R.string.masjid_name_example)) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).semantics { contentDescription = nameLabel }
             )
             Jamaat.entries.forEach { jamaat ->
                 val time = times[jamaat]
@@ -119,7 +110,7 @@ fun MasjidSheet(
                 ) {
                     Text(jamaat.label(), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     Text(
-                        text = time?.label() ?: stringResource(R.string.jamaat_set),
+                        text = time?.let { formatTime(clock(it)) } ?: stringResource(R.string.jamaat_set),
                         style = if (time == null) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleMedium,
                         color = if (time == null) Sun else MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.End
@@ -128,7 +119,7 @@ fun MasjidSheet(
             }
             Row(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
                 if (!isNew) TextButton(onClick = onDelete) {
-                    Text(stringResource(R.string.masjid_delete), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.masjid_delete), color = MaterialTheme.colorScheme.error)
                 }
                 Text("", modifier = Modifier.weight(1f))
                 TextButton(onClick = { onSave(masjid.copy(name = name.trim().ifEmpty { fallbackName }, times = times)) }) {
@@ -141,58 +132,35 @@ fun MasjidSheet(
         JamaatTimeDialog(
             jamaat = jamaat,
             current = times[jamaat],
-            azaan = day.window(jamaat.slot).start,
+            suggested = roundedMinute(day.window(jamaat.slot).start),
             onChange = { times = if (it == null) times - jamaat else times + (jamaat to it) },
             onDismiss = { editing = null }
         )
     }
 }
 
-/** One congregation's time: by the clock, or some minutes after the azaan. */
+/** Picks one congregation's time on a clock face. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun JamaatTimeDialog(
     jamaat: Jamaat,
-    current: JamaatTime?,
-    azaan: Date,
-    onChange: (JamaatTime?) -> Unit,
+    /** The minute of the day, or null when the masjid has none yet. */
+    current: Int?,
+    suggested: Int,
+    onChange: (Int?) -> Unit,
     onDismiss: () -> Unit
 ) {
-    // Maghrib moves with the sunset every day, so masjids keep it by the azaan.
-    var isAfterAzaan by rememberSaveable {
-        mutableStateOf(current is JamaatTime.AfterAzaan || (current == null && jamaat == Jamaat.MAGHRIB))
-    }
-    var minutes by rememberSaveable { mutableIntStateOf((current as? JamaatTime.AfterAzaan)?.minutes ?: 5) }
-    val start = remember { (current as? JamaatTime.Fixed)?.minuteOfDay ?: suggestedMinute(azaan) }
+    val start = current ?: suggested
     val clock = rememberTimePickerState(start / 60, start % 60, DateFormat.is24HourFormat(LocalContext.current))
-
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.jamaat_title, jamaat.label())) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                Column(modifier = Modifier.selectableGroup().padding(bottom = 16.dp)) {
-                    Choice(stringResource(R.string.jamaat_fixed), !isAfterAzaan) { isAfterAzaan = false }
-                    Choice(stringResource(R.string.jamaat_after), isAfterAzaan) { isAfterAzaan = true }
-                }
-                if (isAfterAzaan) Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    IconButton(onClick = { minutes = (minutes - 1).coerceAtLeast(0) }) {
-                        Icon(painterResource(R.drawable.ic_minus), contentDescription = "−1", tint = Sun, modifier = Modifier.size(20.dp))
-                    }
-                    Text(
-                        text = stringResource(R.string.jamaat_after_minutes, minutes.toString()),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.weight(1f)
-                    )
-                    IconButton(onClick = { minutes = (minutes + 1).coerceAtMost(MAX_AFTER_AZAAN) }) {
-                        Icon(painterResource(R.drawable.ic_add), contentDescription = "+1", tint = Sun, modifier = Modifier.size(20.dp))
-                    }
-                } else TimeInput(clock)
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+            ) {
+                TimePicker(clock)
                 if (current != null) TextButton(
                     onClick = {
                         onChange(null)
@@ -207,19 +175,12 @@ fun JamaatTimeDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    onChange(if (isAfterAzaan) JamaatTime.AfterAzaan(minutes) else JamaatTime.Fixed(clock.hour * 60 + clock.minute))
+                    onChange(clock.hour * 60 + clock.minute)
                     onDismiss()
                 }
             ) { Text(stringResource(android.R.string.ok)) }
         }
     )
-}
-
-/** A quarter of an hour after the azaan, on a round five minutes. */
-private fun suggestedMinute(azaan: Date): Int {
-    val time = Calendar.getInstance().apply { time = azaan }
-    val minute = time.get(Calendar.HOUR_OF_DAY) * 60 + time.get(Calendar.MINUTE) + 15
-    return (minute + 4) / 5 * 5 % (24 * 60)
 }
 
 @Composable

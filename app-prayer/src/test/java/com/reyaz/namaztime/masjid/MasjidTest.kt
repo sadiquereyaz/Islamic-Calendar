@@ -38,11 +38,11 @@ class MasjidTest {
         id = "home",
         name = "Home",
         times = mapOf(
-            Jamaat.FAJR to JamaatTime.Fixed(6 * 60 + 15),
-            Jamaat.DHUHR to JamaatTime.Fixed(13 * 60 + 15),
-            Jamaat.JUMUAH to JamaatTime.Fixed(13 * 60 + 45),
-            Jamaat.MAGHRIB to JamaatTime.AfterAzaan(5),
-            Jamaat.ISHA to JamaatTime.Fixed(20 * 60)
+            Jamaat.FAJR to 6 * 60 + 15,
+            Jamaat.DHUHR to 13 * 60 + 15,
+            Jamaat.JUMUAH to 13 * 60 + 45,
+            Jamaat.MAGHRIB to 17 * 60 + 40,
+            Jamaat.ISHA to 20 * 60
         ),
         updatedAt = at(20, 9, 0).time
     )
@@ -54,11 +54,18 @@ class MasjidTest {
     }
 
     @Test
-    fun timesAfterTheAzaanFollowTheSun() {
-        for (day in listOf(1, 27)) {
-            val azaan = december(day).window(PrayerSlot.MAGHRIB).start
-            assertEquals(azaan.time + 5 * 60_000L, masjid.timeOf(PrayerSlot.MAGHRIB, december(day))!!.time)
+    fun aNewMasjidStartsFromTheCalculatedTimes() {
+        val day = december(26)
+        val times = suggestedTimes(day)
+        assertEquals(Jamaat.entries.toSet(), times.keys)
+        for ((jamaat, minute) in times) {
+            assertEquals(0, minute % 5)
+            val late = masjid.copy(times = mapOf(jamaat to minute)).timeOf(jamaat.slot, day)?.time ?: continue
+            assertTrue(late - day.window(jamaat.slot).start.time in 0 until 5 * 60_000L)
         }
+        assertEquals(13 * 60 + 15, roundedMinute(at(26, 13, 11)))
+        assertEquals(13 * 60 + 15, roundedMinute(at(26, 13, 15)))
+        assertEquals(0, roundedMinute(at(26, 23, 58)))
     }
 
     @Test
@@ -71,7 +78,7 @@ class MasjidTest {
 
     @Test
     fun ishaAfterMidnightBelongsToTheEveningBefore() {
-        val late = masjid.copy(times = mapOf(Jamaat.ISHA to JamaatTime.Fixed(15)))
+        val late = masjid.copy(times = mapOf(Jamaat.ISHA to 15))
         assertEquals(at(27, 0, 15), late.timeOf(PrayerSlot.ISHA, december(26)))
         // Just after midnight it is still to come.
         assertEquals(at(27, 0, 15), late.next(listOf(december(26), december(27), december(28)), at(27, 0, 5))!!.time)
@@ -110,13 +117,15 @@ class MasjidTest {
     fun asksAgainAfterAMonthOrWhenTheAzaanHasOvertakenATime() {
         assertFalse(masjid.mayHaveChanged(at(27, 9, 0), december(27)))
         assertTrue(masjid.copy(updatedAt = at(27, 9, 0).time - 31L * 86_400_000).mayHaveChanged(at(27, 9, 0), december(27)))
-        val early = masjid.copy(times = mapOf(Jamaat.FAJR to JamaatTime.Fixed(4 * 60)))
-        assertTrue(early.mayHaveChanged(at(27, 9, 0), december(27)))
+        val early = masjid.copy(times = mapOf(Jamaat.FAJR to 4 * 60))
+        val now = at(27, 9, 0)
+        assertFalse(early.copy(updatedAt = now.time - 86_400_000L).mayHaveChanged(now, december(27)))
+        assertTrue(early.copy(updatedAt = now.time - 8 * 86_400_000L).mayHaveChanged(now, december(27)))
     }
 
     @Test
     fun savedTimesAreReadBack() {
-        for (time in masjid.times.values) assertEquals(time, JamaatTime.decode(time.encode()))
-        for (bad in listOf(null, "", "F", "F1440", "A-1", "X5")) assertNull(JamaatTime.decode(bad))
+        assertEquals(795, decodeMinute("F795"))
+        for (bad in listOf(null, "", "F", "F1440", "F-1", "A5", "X5")) assertNull(decodeMinute(bad))
     }
 }

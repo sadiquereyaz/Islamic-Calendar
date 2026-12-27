@@ -16,37 +16,28 @@ enum class Jamaat(val slot: PrayerSlot) {
     ISHA(PrayerSlot.ISHA)
 }
 
-/** When a congregation stands: by the clock, or some minutes after the azaan, which moves with the sun. */
-sealed interface JamaatTime {
-    data class Fixed(val minuteOfDay: Int) : JamaatTime
-    data class AfterAzaan(val minutes: Int) : JamaatTime
-
-    /** How it is saved, such as "F795" or "A5". */
-    fun encode(): String = when (this) {
-        is Fixed -> "F$minuteOfDay"
-        is AfterAzaan -> "A$minutes"
-    }
-
-    companion object {
-        fun decode(text: String?): JamaatTime? {
-            val number = text?.drop(1)?.toIntOrNull() ?: return null
-            return when {
-                text.startsWith("F") && number in 0 until 24 * 60 -> Fixed(number)
-                text.startsWith("A") && number in 0..MAX_AFTER_AZAAN -> AfterAzaan(number)
-                else -> null
-            }
-        }
-    }
+/** The minute of the day of [time], moved up to the next full five, so it never comes before [time]. */
+fun roundedMinute(time: Date): Int {
+    val calendar = Calendar.getInstance().apply { this.time = time }
+    val minute = calendar.get(Calendar.HOUR_OF_DAY) * 60 + calendar.get(Calendar.MINUTE)
+    return (minute + 4) / 5 * 5 % MINUTES_A_DAY
 }
 
-const val MAX_AFTER_AZAAN = 180
-private const val STALE_AFTER_MILLIS = 30L * 24 * 60 * 60 * 1000
+/** Times to start a new masjid from: the calculated ones of [day]. */
+fun suggestedTimes(day: PrayerDay): Map<Jamaat, Int> = Jamaat.entries.associateWith { roundedMinute(day.window(it.slot).start) }
+
+internal const val MINUTES_A_DAY = 24 * 60
+private const val DAY_MILLIS = 24L * 60 * 60 * 1000
+private const val STALE_AFTER_MILLIS = 30 * DAY_MILLIS
+
+/** How long the user's word that the times are right holds, even with one before its azaan. */
+private const val TRUSTED_FOR_MILLIS = 7 * DAY_MILLIS
 
 data class Masjid(
     val id: String,
     val name: String,
-    /** The ones the user has filled in. */
-    val times: Map<Jamaat, JamaatTime>,
+    /** The minute of the day each congregation stands, for those the masjid has. */
+    val times: Map<Jamaat, Int>,
     /** When the user last changed the times or said they are still right. */
     val updatedAt: Long
 ) {
@@ -58,15 +49,14 @@ data class Masjid(
     }
 
     /** When the congregation stands on [day], or null when the user has not said. */
-    fun timeOf(slot: PrayerSlot, day: PrayerDay): Date? = when (val time = times[jamaat(slot, day.solarNoon)]) {
-        null -> null
-        is JamaatTime.AfterAzaan -> Date(day.window(slot).start.time + time.minutes * 60_000L)
-        is JamaatTime.Fixed -> Calendar.getInstance().apply {
-            this.time = day.solarNoon
+    fun timeOf(slot: PrayerSlot, day: PrayerDay): Date? {
+        val minute = times[jamaat(slot, day.solarNoon)] ?: return null
+        return Calendar.getInstance().apply {
+            time = day.solarNoon
             // In high summer Isha can stand after midnight, which is the next day by the clock.
-            if (slot == PrayerSlot.ISHA && time.minuteOfDay < 12 * 60) add(Calendar.DAY_OF_MONTH, 1)
-            set(Calendar.HOUR_OF_DAY, time.minuteOfDay / 60)
-            set(Calendar.MINUTE, time.minuteOfDay % 60)
+            if (slot == PrayerSlot.ISHA && minute < MINUTES_A_DAY / 2) add(Calendar.DAY_OF_MONTH, 1)
+            set(Calendar.HOUR_OF_DAY, minute / 60)
+            set(Calendar.MINUTE, minute % 60)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
         }.time
@@ -74,7 +64,7 @@ data class Masjid(
 
     /** Whether the times are old, or one has come to stand before its azaan as the days have moved. */
     fun mayHaveChanged(now: Date, day: PrayerDay): Boolean = times.isNotEmpty() &&
-        (now.time - updatedAt > STALE_AFTER_MILLIS ||
+        (now.time - updatedAt > STALE_AFTER_MILLIS || now.time - updatedAt > TRUSTED_FOR_MILLIS &&
             REMINDER_SLOTS.any { slot -> timeOf(slot, day)?.before(day.window(slot).start) == true })
 }
 

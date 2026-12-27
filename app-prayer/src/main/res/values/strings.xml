@@ -17,7 +17,6 @@
     <string name="azaan_credits">Azaan credits</string>
     <string name="masjid_add">Add masjid</string>
     <string name="masjid_mine">My masjid</string>
-    <string name="masjid_name">Name</string>
     <string name="masjid_edit">Edit %1$s</string>
     <string name="masjid_delete">Delete masjid</string>
     <string name="masjid_save">Save</string>
@@ -25,10 +24,6 @@
     <string name="jamaat_title">%1$s jamaat</string>
     <string name="jamaat_set">Set time</string>
     <string name="jamaat_remove">Remove time</string>
-    <string name="jamaat_fixed">By the clock</string>
-    <string name="jamaat_after">After the azaan</string>
-    <string name="jamaat_after_minutes">%1$s min after the azaan</string>
-    <string name="azaan_at">Azaan %1$s</string>
     <string name="masjid_changed">Have your masjid\'s times changed?</string>
     <string name="masjid_still_right">Still right</string>
     <string name="masjid_update">Update</string>
@@ -43,4 +38,6 @@
     <string name="azaan_alarm_volume">Uses the alarm volume</string>
     <string name="back">Back</string>
     <string name="tab_automatic">Automatic</string>
+    <string name="masjid_name">Masjid name</string>
+    <string name="masjid_name_example">e.g. Office</string>
 </resources>

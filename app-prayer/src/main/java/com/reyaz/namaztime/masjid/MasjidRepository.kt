@@ -21,6 +21,10 @@ import java.util.Date
 
 private val Context.masjidDataStore by preferencesDataStore(name = "masjids")
 
+/** Reads "F795", the 795th minute of the day. */
+internal fun decodeMinute(text: String?): Int? =
+    text?.takeIf { it.startsWith("F") }?.drop(1)?.toIntOrNull()?.takeIf { it in 0 until MINUTES_A_DAY }
+
 /** The user's masjids, the open tab, and which prayers remind before a congregation. */
 class MasjidRepository(context: Context) {
     private val dataStore = context.applicationContext.masjidDataStore
@@ -31,7 +35,7 @@ class MasjidRepository(context: Context) {
                 id = id,
                 name = pref[name(id)].orEmpty(),
                 times = Jamaat.entries.mapNotNull { jamaat ->
-                    JamaatTime.decode(pref[time(id, jamaat)])?.let { jamaat to it }
+                    decodeMinute(pref[time(id, jamaat)])?.let { jamaat to it }
                 }.toMap(),
                 updatedAt = pref[updated(id)] ?: 0L
             )
@@ -63,7 +67,21 @@ class MasjidRepository(context: Context) {
             pref[updated(masjid.id)] = masjid.updatedAt
             Jamaat.entries.forEach { jamaat ->
                 val time = masjid.times[jamaat]
-                if (time == null) pref.remove(time(masjid.id, jamaat)) else pref[time(masjid.id, jamaat)] = time.encode()
+                if (time == null) pref.remove(time(masjid.id, jamaat)) else pref[time(masjid.id, jamaat)] = "F$time"
+            }
+        }
+    }
+
+    /**
+     * Times could once be set as minutes after the azaan. They become times by the clock, as of [day].
+     * To be taken out before the first release: only test versions saved such times.
+     */
+    suspend fun fixTimesAfterAzaan(day: PrayerDay) {
+        dataStore.edit { pref ->
+            for (id in pref.ids()) for (jamaat in Jamaat.entries) {
+                val minutes = pref[time(id, jamaat)]?.takeIf { it.startsWith("A") }?.drop(1)?.toIntOrNull() ?: continue
+                val stands = Date(day.window(jamaat.slot).start.time + minutes * 60_000L)
+                pref[time(id, jamaat)] = "F${roundedMinute(stands)}"
             }
         }
     }

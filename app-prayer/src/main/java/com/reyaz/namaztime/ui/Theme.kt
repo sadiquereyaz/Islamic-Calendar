@@ -35,6 +35,7 @@ private val Scheme = darkColorScheme(
     onSurfaceVariant = Soft,
     // Dialogs are lifted with this. The primary colour would turn them brown.
     surfaceTint = Color(0xFF8FA3D9),
+    error = Color(0xFFFF6B6B),
     // The chosen parts of the time picker.
     primaryContainer = Color(0xFF3A4A86),
     onPrimaryContainer = Color.White,

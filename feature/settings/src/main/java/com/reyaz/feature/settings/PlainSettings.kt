@@ -148,7 +148,11 @@ fun PlainFeedbackRow(appName: String) {
  * privacy policy, which Google Play wants to be reachable inside the app.
  */
 @Composable
-fun PrivacyPolicyLink(modifier: Modifier = Modifier, onAboutDeveloper: (() -> Unit)? = null) {
+fun PrivacyPolicyLink(
+    modifier: Modifier = Modifier,
+    url: String = Developer.PRIVACY_POLICY_URL,
+    onAboutDeveloper: (() -> Unit)? = null
+) {
     val context = LocalContext.current
     Row(
         horizontalArrangement = Arrangement.Center,
@@ -159,7 +163,7 @@ fun PrivacyPolicyLink(modifier: Modifier = Modifier, onAboutDeveloper: (() -> Un
             SmallLink(stringResource(R.string.about_the_developer), onAboutDeveloper)
             Text("•", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        SmallLink(stringResource(R.string.privacy_policy)) { context.openLink(Developer.PRIVACY_POLICY_URL) }
+        SmallLink(stringResource(R.string.privacy_policy)) { context.openLink(url) }
     }
 }
 

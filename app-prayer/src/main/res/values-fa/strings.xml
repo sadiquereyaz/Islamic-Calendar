@@ -34,7 +34,7 @@
     <string name="sound_najee_qazaz">Najee Qazaz، فلسطین</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri، مراکش</string>
     <string name="sound_all_prayers">همهٔ نمازها</string>
-    <string name="azaan_when_quiet">پخش اذان در حالت بی‌صدا و لرزش</string>
+    <string name="azaan_when_quiet">پخش اذان در حالت بی‌صدا</string>
     <string name="azaan_alarm_volume">از بلندی صدای زنگ هشدار استفاده می‌کند</string>
     <string name="back">بازگشت</string>
     <string name="tab_automatic">خودکار</string>

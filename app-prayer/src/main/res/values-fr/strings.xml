@@ -34,7 +34,7 @@
     <string name="sound_najee_qazaz">Najee Qazaz, Palestine</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Maroc</string>
     <string name="sound_all_prayers">Toutes les prières</string>
-    <string name="azaan_when_quiet">Jouer l\'adhan en mode silencieux et vibreur</string>
+    <string name="azaan_when_quiet">Jouer l\'adhan en mode silencieux</string>
     <string name="azaan_alarm_volume">Utilise le volume des alarmes</string>
     <string name="back">Retour</string>
     <string name="tab_automatic">Automatique</string>

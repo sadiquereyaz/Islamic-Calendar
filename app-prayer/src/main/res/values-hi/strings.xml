@@ -34,7 +34,7 @@
     <string name="sound_najee_qazaz">Najee Qazaz, फ़िलिस्तीन</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, मोरक्को</string>
     <string name="sound_all_prayers">सभी नमाज़ें</string>
-    <string name="azaan_when_quiet">साइलेंट और वाइब्रेट मोड में भी अज़ान बजाएँ</string>
+    <string name="azaan_when_quiet">साइलेंट मोड में अज़ान बजाएँ</string>
     <string name="azaan_alarm_volume">अलार्म का वॉल्यूम इस्तेमाल होता है</string>
     <string name="back">वापस</string>
     <string name="tab_automatic">अपने आप</string>

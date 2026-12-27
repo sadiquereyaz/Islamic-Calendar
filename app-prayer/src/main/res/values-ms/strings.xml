@@ -34,7 +34,7 @@
     <string name="sound_najee_qazaz">Najee Qazaz, Palestin</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Maghribi</string>
     <string name="sound_all_prayers">Semua solat</string>
-    <string name="azaan_when_quiet">Mainkan azan dalam mod senyap dan getar</string>
+    <string name="azaan_when_quiet">Mainkan azan dalam mod senyap</string>
     <string name="azaan_alarm_volume">Menggunakan kelantangan penggera</string>
     <string name="back">Kembali</string>
     <string name="tab_automatic">Automatik</string>

@@ -34,7 +34,7 @@
     <string name="sound_najee_qazaz">Najee Qazaz, Palestina</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Marokko</string>
     <string name="sound_all_prayers">Alle gebede</string>
-    <string name="azaan_when_quiet">Speel azaan in stil- en vibreermodus</string>
+    <string name="azaan_when_quiet">Speel azaan in stilmodus</string>
     <string name="azaan_alarm_volume">Gebruik die wekkervolume</string>
     <string name="back">Terug</string>
     <string name="tab_automatic">Outomaties</string>

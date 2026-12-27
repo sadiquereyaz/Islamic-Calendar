@@ -34,7 +34,7 @@
     <string name="sound_najee_qazaz">Najee Qazaz, Filistin</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Fas</string>
     <string name="sound_all_prayers">Tüm namazlar</string>
-    <string name="azaan_when_quiet">Ezanı sessiz ve titreşim modunda da çal</string>
+    <string name="azaan_when_quiet">Ezanı sessiz modda çal</string>
     <string name="azaan_alarm_volume">Alarm ses düzeyini kullanır</string>
     <string name="back">Geri</string>
     <string name="tab_automatic">Otomatik</string>

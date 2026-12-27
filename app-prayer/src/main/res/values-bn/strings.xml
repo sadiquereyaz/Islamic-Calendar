@@ -34,7 +34,7 @@
     <string name="sound_najee_qazaz">Najee Qazaz, ফিলিস্তিন</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, মরক্কো</string>
     <string name="sound_all_prayers">সব নামাজ</string>
-    <string name="azaan_when_quiet">সাইলেন্ট ও ভাইব্রেট মোডে আজান বাজান</string>
+    <string name="azaan_when_quiet">সাইলেন্ট মোডে আজান বাজান</string>
     <string name="azaan_alarm_volume">অ্যালার্মের ভলিউম ব্যবহার করে</string>
     <string name="back">ফিরে যান</string>
     <string name="tab_automatic">স্বয়ংক্রিয়</string>

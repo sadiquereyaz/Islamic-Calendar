@@ -34,7 +34,7 @@
     <string name="sound_najee_qazaz">Najee Qazaz, Palästina</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Marokko</string>
     <string name="sound_all_prayers">Alle Gebete</string>
-    <string name="azaan_when_quiet">Adhan auch bei Lautlos und Vibration abspielen</string>
+    <string name="azaan_when_quiet">Adhan im Lautlos-Modus abspielen</string>
     <string name="azaan_alarm_volume">Nutzt die Weckerlautstärke</string>
     <string name="back">Zurück</string>
     <string name="tab_automatic">Automatisch</string>

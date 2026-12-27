@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,7 +23,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.reyaz.core.location.LocationPermissionRequest
@@ -34,7 +37,8 @@ import com.reyaz.core.sensors.hasCompass
 import com.reyaz.core.ui.MoreApps
 import com.reyaz.feature.prayertimes.AsrMadhab
 import com.reyaz.feature.prayertimes.PrayerMethod
-import com.reyaz.feature.prayertimes.PrayerSettingsItems
+import com.reyaz.feature.prayertimes.PrayerSettingItem
+import com.reyaz.feature.prayertimes.PrayerSettingRows
 import com.reyaz.feature.prayertimes.PrayerSettingsState
 import com.reyaz.feature.prayertimes.PrayerSlot
 import com.reyaz.feature.qibla.PrayerMat
@@ -46,13 +50,16 @@ import com.reyaz.feature.qibla.rememberQiblaReading
 import com.reyaz.feature.settings.PlainLanguageRow
 import com.reyaz.feature.settings.PlainLocationRow
 import com.reyaz.feature.settings.PlainRateRow
+import com.reyaz.feature.settings.PlainSettingRow
 import com.reyaz.feature.settings.PrivacyPolicyLink
+import com.reyaz.namaztime.R
 import com.reyaz.namaztime.azaan.ReminderSound
 import com.reyaz.namaztime.azaan.SoundChoices
 import com.reyaz.namaztime.masjid.JamaatReminder
 import com.reyaz.namaztime.masjid.MasjidState
 import com.reyaz.core.sensors.R as SensorsR
 import com.reyaz.core.ui.R as UiR
+import com.reyaz.feature.prayertimes.R as PrayerR
 import com.reyaz.feature.qibla.R as QiblaR
 
 @Composable
@@ -152,7 +159,7 @@ fun SettingsPage(
     // Kept here, so the settings are where they were left when the sounds are closed.
     val scroll = rememberScrollState()
     if (showSounds) {
-        SoundsPage(sounds, onMainSoundChange, onOwnSoundChange, onBack = { showSounds = false })
+        SoundsPage(sounds, onMainSoundChange, onOwnSoundChange, onPlayWhenQuietChange, onBack = { showSounds = false })
         return
     }
     Column(
@@ -166,21 +173,39 @@ fun SettingsPage(
             style = MaterialTheme.typography.displaySmall,
             modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 16.dp)
         )
-        // These rows have 16 dp of their own, so 8 more lines them up with the rest.
-        if (settings != null) Column(modifier = Modifier.padding(horizontal = 8.dp)) {
-            PrayerSettingsItems(
-                settings = settings,
-                onMadhabChange = onMadhabChange,
-                onMethodChange = onMethodChange,
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-            )
+        SectionTitle(stringResource(PrayerR.string.settings_section_prayer))
+        if (settings != null) PrayerSettingRows(settings, onMadhabChange, onMethodChange) { item, title, summary, onClick ->
+            val icon = when (item) {
+                PrayerSettingItem.MADHAB -> R.drawable.ic_shadow
+                PrayerSettingItem.METHOD -> R.drawable.ic_sun_angle
+            }
+            PlainSettingRow(title = title, value = summary, icon = painterResource(icon), onClick = onClick)
         }
-        SoundRows(sounds, onOpenSounds = { showSounds = true }, onPlayWhenQuietChange = onPlayWhenQuietChange)
+        PlainLocationRow(location, permission, onUpdateLocation, icon = painterResource(R.drawable.ic_pin))
+        Separator()
+        SectionTitle(stringResource(R.string.azaan_channel))
+        SoundsRow(sounds, onClick = { showSounds = true })
         if (masjids != null) ReminderTimeRow(masjids, onReminderTimeChange)
-        PlainLocationRow(location, permission, onUpdateLocation)
-        PlainLanguageRow()
-        PlainRateRow()
-        MoreApps(modifier = Modifier.padding(horizontal = 24.dp).padding(top = 32.dp))
+        Separator()
+        SectionTitle(stringResource(UiR.string.settings_section_general))
+        PlainLanguageRow(icon = painterResource(R.drawable.ic_globe))
+        PlainRateRow(icon = painterResource(R.drawable.ic_star))
+        Separator()
+        MoreApps(modifier = Modifier.padding(horizontal = 24.dp).padding(top = 8.dp))
         PrivacyPolicyLink(modifier = Modifier.padding(top = 24.dp))
     }
 }
+
+@Composable
+private fun SectionTitle(text: String) = Text(
+    text = text,
+    style = MaterialTheme.typography.labelLarge,
+    color = Sun,
+    modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp).semantics { heading() }
+)
+
+@Composable
+internal fun Separator() = HorizontalDivider(
+    color = MaterialTheme.colorScheme.outlineVariant,
+    modifier = Modifier.padding(horizontal = 24.dp, vertical = 14.dp)
+)

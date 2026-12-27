@@ -34,7 +34,7 @@
     <string name="sound_najee_qazaz">Najee Qazaz，巴勒斯坦</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri，摩洛哥</string>
     <string name="sound_all_prayers">所有礼拜</string>
-    <string name="azaan_when_quiet">静音和振动模式下也播放宣礼</string>
+    <string name="azaan_when_quiet">静音模式下播放宣礼</string>
     <string name="azaan_alarm_volume">使用闹钟音量</string>
     <string name="back">返回</string>
     <string name="tab_automatic">自动</string>

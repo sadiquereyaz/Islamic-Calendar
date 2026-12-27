@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -46,6 +47,7 @@ fun ReminderTimeRow(state: MasjidState, onChange: (PrayerSlot, JamaatReminder?) 
     PlainSettingRow(
         title = stringResource(R.string.reminder_time),
         value = if (names.isEmpty()) stringResource(R.string.reminder_at_azaan) else names.joinToString(" · "),
+        icon = painterResource(R.drawable.ic_clock),
         onClick = { showPrayers = true }
     )
     if (showPrayers) PrayerListDialog(

@@ -49,35 +49,38 @@ import com.reyaz.namaztime.azaan.AzaanPlayer
 import com.reyaz.namaztime.azaan.ReminderSound
 import com.reyaz.namaztime.azaan.SoundChoices
 
-/** Opens the page of sounds, and lets the azaan play in silent mode. */
+/** Opens the page of sounds. */
 @Composable
-fun SoundRows(choices: SoundChoices, onOpenSounds: () -> Unit, onPlayWhenQuietChange: (Boolean) -> Unit) {
+fun SoundsRow(choices: SoundChoices, onClick: () -> Unit) {
     val main = stringResource(choices.main.label)
     val own = choices.own.map { (slot, sound) -> "${slot.label()}: ${stringResource(sound.label)}" }
     PlainSettingRow(
         title = stringResource(R.string.azaan_sound),
         value = (listOf(main) + own).joinToString(" · "),
-        onClick = onOpenSounds
+        icon = painterResource(R.drawable.ic_azaan),
+        onClick = onClick
     )
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .toggleable(choices.playWhenQuiet, role = Role.Switch, onValueChange = onPlayWhenQuietChange)
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 24.dp, vertical = 10.dp)
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(R.string.azaan_when_quiet), style = MaterialTheme.typography.bodyLarge)
-            Text(
-                text = stringResource(R.string.azaan_alarm_volume),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        Switch(checked = choices.playWhenQuiet, onCheckedChange = null)
+}
+
+@Composable
+private fun PlayWhenQuietRow(isOn: Boolean, onChange: (Boolean) -> Unit) = Row(
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(16.dp),
+    modifier = Modifier
+        .fillMaxWidth()
+        .toggleable(isOn, role = Role.Switch, onValueChange = onChange)
+        .heightIn(min = 56.dp)
+        .padding(horizontal = 24.dp, vertical = 10.dp)
+) {
+    Column(modifier = Modifier.weight(1f)) {
+        Text(stringResource(R.string.azaan_when_quiet), style = MaterialTheme.typography.bodyLarge)
+        Text(
+            text = stringResource(R.string.azaan_alarm_volume),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
+    Switch(checked = isOn, onCheckedChange = null)
 }
 
 /** The sounds, each with a button to hear it, for all prayers or for one. */
@@ -86,6 +89,7 @@ fun SoundsPage(
     choices: SoundChoices,
     onMainChange: (ReminderSound) -> Unit,
     onOwnChange: (PrayerSlot, ReminderSound?) -> Unit,
+    onPlayWhenQuietChange: (Boolean) -> Unit,
     onBack: () -> Unit
 ) {
     BackHandler(onBack = onBack)
@@ -143,7 +147,10 @@ fun SoundsPage(
                 )
             }
         }
-        AzaanCredits(modifier = Modifier.padding(top = 32.dp))
+        Separator()
+        PlayWhenQuietRow(choices.playWhenQuiet, onPlayWhenQuietChange)
+        Separator()
+        AzaanCredits()
     }
 }
 
@@ -180,9 +187,9 @@ private fun SoundRow(sound: ReminderSound?, isSelected: Boolean, isPlaying: Bool
 
 /** Who recorded the azaans, as far as it is known. */
 @Composable
-private fun AzaanCredits(modifier: Modifier = Modifier) {
+private fun AzaanCredits() {
     val context = LocalContext.current
-    Column(modifier = modifier) {
+    Column {
         Text(
             text = stringResource(R.string.azaan_credits),
             style = MaterialTheme.typography.labelLarge,

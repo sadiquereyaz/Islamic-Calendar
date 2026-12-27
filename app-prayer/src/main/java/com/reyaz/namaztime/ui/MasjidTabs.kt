@@ -48,7 +48,7 @@ fun MasjidTabs(state: MasjidState, onSelect: (String?) -> Unit, onEdit: (Masjid)
             .padding(horizontal = 24.dp)
             .selectableGroup()
     ) {
-        Pill(stringResource(R.string.tab_automatic), isSelected = state.selected == null, icon = R.drawable.ic_pin) { onSelect(null) }
+        Pill(stringResource(R.string.tab_automatic), isSelected = state.selected == null, icon = R.drawable.ic_clock) { onSelect(null) }
         state.masjids.forEach { masjid ->
             val isSelected = masjid.id == state.selectedId
             Pill(masjid.name, isSelected) { onSelect(masjid.id) }

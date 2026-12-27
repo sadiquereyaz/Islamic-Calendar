@@ -37,11 +37,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
@@ -174,7 +173,7 @@ private fun Times(
             formatTime = formatTime,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(140.dp)
+                .height(180.dp)
                 .padding(vertical = 12.dp)
         )
         if (masjid == null) {
@@ -270,22 +269,25 @@ private fun LiveDot() {
 
 /**
  * The sun's way through the day: a dot for each prayer, the sun where it is [now], and daylight above the horizon.
- * Under the horizon, where the curve never comes by day, a small sun goes up and another down with their times.
+ * From where the sun crosses the horizon, dashed lines lead down to sunrise and sunset, written clear of the curve.
  */
 @Composable
 private fun SunPath(day: PrayerDay, now: Date?, formatTime: (Date) -> String, modifier: Modifier = Modifier) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val measurer = rememberTextMeasurer()
-    val labelStyle = MaterialTheme.typography.labelMedium.copy(color = Color.White)
-    val sunrise = leftToRight(formatTime(day.sunrise))
-    val sunset = leftToRight(formatTime(day.sunset))
-    val description = "${stringResource(PrayerR.string.prayer_sunrise)} $sunrise, ${stringResource(PrayerR.string.sunset)} $sunset"
+    val labelStyle = MaterialTheme.typography.bodySmall.copy(color = Color.White, textAlign = TextAlign.Center)
+    val sunrise = "${stringResource(PrayerR.string.prayer_sunrise)}\n${leftToRight(formatTime(day.sunrise))}"
+    val sunset = "${stringResource(PrayerR.string.sunset)}\n${leftToRight(formatTime(day.sunset))}"
+    val description = "$sunrise\n$sunset"
     Canvas(modifier.semantics { contentDescription = description }) {
         val glow = 26.dp.toPx()
+        val labels = listOf(day.sunrise to sunrise, day.sunset to sunset).map { (time, text) -> time to measurer.measure(text, labelStyle) }
+        val labelTop = size.height - labels.maxOf { (_, label) -> label.size.height }
+        val curveBottom = labelTop - 10.dp.toPx()
         fun at(fraction: Float): Offset {
             val along = if (isRtl) 1f - fraction else fraction
             val height = (sunHeight(fraction) + 1f) / 2f
-            return Offset(size.width * along, size.height - 10.dp.toPx() - (size.height - 24.dp.toPx()) * height)
+            return Offset(size.width * along, curveBottom - (curveBottom - 14.dp.toPx()) * height)
         }
 
         val horizon = at(dayFraction(day.sunrise, day.solarNoon)).y
@@ -303,13 +305,19 @@ private fun SunPath(day: PrayerDay, now: Date?, formatTime: (Date) -> String, mo
         }
         drawPath(path, Color.White.copy(alpha = 0.45f), style = Stroke(1.5f.dp.toPx()))
         drawLine(Color.White.copy(alpha = 0.25f), Offset(0f, horizon), Offset(size.width, horizon), 1.dp.toPx())
-        for ((time, text) in listOf(day.sunrise to sunrise, day.sunset to sunset)) {
+        for ((time, label) in labels) {
             val x = at(dayFraction(time, day.solarNoon)).x
-            val label = measurer.measure(text, labelStyle)
-            // Both stand inside the day, clear of the curve.
-            val middle = if (x < center.x) x + 6.dp.toPx() + label.size.width / 2f else x - 6.dp.toPx() - label.size.width / 2f
-            drawSunAtHorizon(Offset(middle, horizon + 20.dp.toPx()), isRising = time == day.sunrise)
-            drawText(label, topLeft = Offset(middle - label.size.width / 2f, horizon + 24.dp.toPx()))
+            drawLine(
+                color = Sun.copy(alpha = 0.8f),
+                start = Offset(x, horizon),
+                end = Offset(x, labelTop - 2.dp.toPx()),
+                strokeWidth = 1.dp.toPx(),
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()))
+            )
+            drawCircle(Color.White, 3.dp.toPx(), Offset(x, horizon))
+            val edge = 8.dp.toPx()
+            val left = (x - label.size.width / 2f).coerceIn(edge, maxOf(edge, size.width - label.size.width - edge))
+            drawText(label, topLeft = Offset(left, labelTop))
         }
         // Maghrib is the sunset.
         (REMINDER_SLOTS - PrayerSlot.MAGHRIB).forEach { slot ->
@@ -326,28 +334,6 @@ private fun SunPath(day: PrayerDay, now: Date?, formatTime: (Date) -> String, mo
             }
         }
     }
-}
-
-/** Half a sun standing on [base], with an arrow above it that says which way it goes. */
-private fun DrawScope.drawSunAtHorizon(base: Offset, isRising: Boolean) {
-    val radius = 4.5f.dp.toPx()
-    val line = 1.25f.dp.toPx()
-    drawArc(
-        color = Sun,
-        startAngle = 180f,
-        sweepAngle = 180f,
-        useCenter = true,
-        topLeft = Offset(base.x - radius, base.y - radius),
-        size = Size(radius * 2, radius * 2)
-    )
-    drawLine(Sun, Offset(base.x - radius * 1.9f, base.y), Offset(base.x + radius * 1.9f, base.y), line, StrokeCap.Round)
-    val top = base.y - radius - 8.dp.toPx()
-    val bottom = base.y - radius - 2.5f.dp.toPx()
-    val tip = Offset(base.x, if (isRising) top else bottom)
-    val wing = 2.5f.dp.toPx() * if (isRising) 1f else -1f
-    drawLine(Sun, Offset(base.x, top), Offset(base.x, bottom), line, StrokeCap.Round)
-    drawLine(Sun, tip, tip + Offset(-2.5f.dp.toPx(), wing), line, StrokeCap.Round)
-    drawLine(Sun, tip, tip + Offset(2.5f.dp.toPx(), wing), line, StrokeCap.Round)
 }
 
 /** The day between two arrows. Tapping it comes back to today. */

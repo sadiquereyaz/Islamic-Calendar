@@ -13,10 +13,11 @@
     <string name="privacy_policy">Privaatheidsbeleid</string>
     <string name="no_app_for_link">Geen app gevind om die skakel oop te maak nie</string>
     <string name="no_email_app">Geen e-posapp gevind nie</string>
-    <string name="more_apps">Meer apps</string>
-    <string name="more_apps_note">Vir ’n meer advertensievrye ervaring kan jy ook hierdie apps installeer, of meer apps op die ontwikkelaar se rekening verken.</string>
+    <string name="more_apps">Meer advertensievrye apps</string>
     <string name="more_apps_developer">Al die ontwikkelaar se apps</string>
     <string name="app_hijri_calendar">Islamitiese Kalender</string>
     <string name="app_qibla_direction">Qibla-rigting</string>
     <string name="app_namaz_time">Gebedstyd</string>
+    <string name="about_the_developer">Oor die ontwikkelaar</string>
+    <string name="developer_photo_description">Foto van %1$s</string>
 </resources>

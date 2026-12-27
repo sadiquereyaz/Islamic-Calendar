@@ -2,6 +2,8 @@ package com.reyaz.core.ui
 
 /** The developer behind all the apps. */
 object Developer {
+    const val NAME = "Sadique Reyaz"
+    const val LINKEDIN_URL = "https://www.linkedin.com/in/sadiquereyaz/"
     const val EMAIL = "mdsadique47@gmail.com"
 
     /** Every app on the developer's Play Store account. */

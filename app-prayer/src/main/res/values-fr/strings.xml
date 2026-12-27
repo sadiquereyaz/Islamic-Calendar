@@ -8,7 +8,6 @@
     <string name="azaan_stop">Arrêter</string>
     <string name="azaan_channel">Adhan</string>
     <string name="next_prayer">Prochaine</string>
-    <string name="azaan_credits">Crédits des adhans</string>
     <string name="masjid_add">Ajouter une mosquée</string>
     <string name="masjid_mine">Ma mosquée</string>
     <string name="masjid_edit">Modifier %1$s</string>

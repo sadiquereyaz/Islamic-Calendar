@@ -13,10 +13,11 @@
     <string name="privacy_policy">隐私政策</string>
     <string name="no_app_for_link">没有可打开此链接的应用</string>
     <string name="no_email_app">没有可用的电子邮件应用</string>
-    <string name="more_apps">更多应用</string>
-    <string name="more_apps_note">想要更少广告的体验，您也可以安装这些应用，或在开发者账号中探索更多应用。</string>
+    <string name="more_apps">更多无广告应用</string>
     <string name="more_apps_developer">开发者的所有应用</string>
     <string name="app_hijri_calendar">伊斯兰历</string>
     <string name="app_qibla_direction">礼拜朝向</string>
     <string name="app_namaz_time">礼拜时间</string>
+    <string name="about_the_developer">关于开发者</string>
+    <string name="developer_photo_description">%1$s的照片</string>
 </resources>

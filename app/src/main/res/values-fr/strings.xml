@@ -33,9 +33,7 @@
     <string name="share_app_details">Calendrier islamique, horaires de prière et qibla dans une seule application. Sans publicité, sans inscription.\n\nTélécharger : %1$s</string>
 
     <string name="back">Retour</string>
-    <string name="about_the_developer">À propos du développeur</string>
     <string name="about_the_app">À propos de l\'application</string>
-    <string name="developer_photo_description">Photo de %1$s</string>
     <string name="email">E-mail</string>
     <string name="app_version">Version de l\'application %1$s</string>
 

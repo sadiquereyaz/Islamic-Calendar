@@ -4,8 +4,8 @@ import android.content.Context
 import com.reyaz.core.ui.Developer
 import com.reyaz.islamiccalendar.R
 
-const val DEVELOPER_NAME = "Sadique Reyaz"
-const val DEVELOPER_LINKEDIN = "https://www.linkedin.com/in/sadiquereyaz/"
+const val DEVELOPER_NAME = Developer.NAME
+const val DEVELOPER_LINKEDIN = Developer.LINKEDIN_URL
 const val DEVELOPER_EMAIL = Developer.EMAIL
 
 /** GitHub profile picture, by account number so it still works after a username change. */

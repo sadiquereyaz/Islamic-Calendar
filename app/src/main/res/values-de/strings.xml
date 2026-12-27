@@ -32,9 +32,7 @@
     <string name="share_app_details">Islamischer Kalender, Gebetszeiten und Qibla in einer App. Ohne Werbung, ohne Anmeldung.\n\nHerunterladen: %1$s</string>
 
     <string name="back">Zurück</string>
-    <string name="about_the_developer">Über den Entwickler</string>
     <string name="about_the_app">Über die App</string>
-    <string name="developer_photo_description">Foto von %1$s</string>
     <string name="email">E-Mail</string>
     <string name="app_version">App-Version %1$s</string>
 

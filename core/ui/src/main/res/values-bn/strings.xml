@@ -13,10 +13,11 @@
     <string name="privacy_policy">গোপনীয়তা নীতি</string>
     <string name="no_app_for_link">লিংক খোলার মতো কোনো অ্যাপ পাওয়া যায়নি</string>
     <string name="no_email_app">কোনো ইমেইল অ্যাপ পাওয়া যায়নি</string>
-    <string name="more_apps">আরও অ্যাপ</string>
-    <string name="more_apps_note">আরও বিজ্ঞাপনমুক্ত অভিজ্ঞতার জন্য এই অ্যাপগুলোও ইনস্টল করতে পারেন, অথবা ডেভেলপারের অ্যাকাউন্টে আরও অ্যাপ দেখতে পারেন।</string>
+    <string name="more_apps">আরও বিজ্ঞাপনমুক্ত অ্যাপ</string>
     <string name="more_apps_developer">ডেভেলপারের সব অ্যাপ</string>
     <string name="app_hijri_calendar">ইসলামিক ক্যালেন্ডার</string>
     <string name="app_qibla_direction">কিবলার দিক</string>
     <string name="app_namaz_time">নামাজের সময়</string>
+    <string name="about_the_developer">ডেভেলপার পরিচিতি</string>
+    <string name="developer_photo_description">%1$s-এর ছবি</string>
 </resources>

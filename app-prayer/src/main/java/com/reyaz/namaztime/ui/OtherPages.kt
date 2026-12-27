@@ -1,5 +1,6 @@
 package com.reyaz.namaztime.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +44,7 @@ import com.reyaz.core.location.LocationUiState
 import com.reyaz.core.sensors.R as SensorsR
 import com.reyaz.core.sensors.SensorReading
 import com.reyaz.core.sensors.hasCompass
+import com.reyaz.core.ui.DeveloperDetails
 import com.reyaz.core.ui.MoreApps
 import com.reyaz.core.ui.R as UiR
 import com.reyaz.feature.prayertimes.AsrMadhab
@@ -165,10 +167,15 @@ fun SettingsPage(
     onPlayWhenQuietChange: (Boolean) -> Unit
 ) {
     var showSounds by rememberSaveable { mutableStateOf(false) }
-    // Kept here, so the settings are where they were left when the sounds are closed.
+    var showDeveloper by rememberSaveable { mutableStateOf(false) }
+    // Kept here, so the settings are where they were left when another page is closed.
     val scroll = rememberScrollState()
     if (showSounds) {
         SoundsPage(sounds, onAllSoundsChange, onOwnSoundChange, onPlayWhenQuietChange, onBack = { showSounds = false })
+        return
+    }
+    if (showDeveloper) {
+        DeveloperPage(onBack = { showDeveloper = false })
         return
     }
     Column(
@@ -207,9 +214,26 @@ fun SettingsPage(
         PlainRateRow(icon = painterResource(R.drawable.ic_star))
         Separator()
         MoreApps(modifier = Modifier.padding(horizontal = 24.dp).padding(top = 8.dp))
-        PrivacyPolicyLink(modifier = Modifier.padding(top = 24.dp))
+        PrivacyPolicyLink(modifier = Modifier.padding(top = 24.dp), onAboutDeveloper = { showDeveloper = true })
     }
 }
+
+@Composable
+private fun DeveloperPage(onBack: () -> Unit) {
+    BackHandler(onBack = onBack)
+    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 16.dp)) {
+        PageTitle(stringResource(UiR.string.about_the_developer), onBack)
+        DeveloperDetails(appName = stringResource(UiR.string.app_namaz_time), modifier = Modifier.padding(top = 32.dp))
+    }
+}
+
+/** The title of a page opened from the settings, and the way back. */
+@Composable
+internal fun PageTitle(text: String, onBack: () -> Unit) =
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 8.dp, end = 24.dp)) {
+        Arrow(forward = false, label = stringResource(R.string.back), onClick = onBack)
+        Text(text, style = MaterialTheme.typography.displaySmall)
+    }
 
 @Composable
 private fun SectionTitle(text: String) = Text(

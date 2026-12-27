@@ -13,10 +13,11 @@
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="no_app_for_link">لا يوجد تطبيق لفتح الرابط</string>
     <string name="no_email_app">لا يوجد تطبيق للبريد الإلكتروني</string>
-    <string name="more_apps">تطبيقات أخرى</string>
-    <string name="more_apps_note">لتجربة أكثر خلوًا من الإعلانات يمكنك تثبيت هذه التطبيقات أيضًا، أو استكشاف المزيد من التطبيقات في حساب المطوّر.</string>
+    <string name="more_apps">المزيد من التطبيقات بلا إعلانات</string>
     <string name="more_apps_developer">كل تطبيقات المطوّر</string>
     <string name="app_hijri_calendar">التقويم الإسلامي</string>
     <string name="app_qibla_direction">اتجاه القبلة</string>
     <string name="app_namaz_time">وقت الصلاة</string>
+    <string name="about_the_developer">عن المطوّر</string>
+    <string name="developer_photo_description">صورة %1$s</string>
 </resources>

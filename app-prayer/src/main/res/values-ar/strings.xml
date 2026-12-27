@@ -8,7 +8,6 @@
     <string name="azaan_stop">إيقاف</string>
     <string name="azaan_channel">الأذان</string>
     <string name="next_prayer">التالية</string>
-    <string name="azaan_credits">مصادر تسجيلات الأذان</string>
     <string name="masjid_add">إضافة مسجد</string>
     <string name="masjid_mine">مسجدي</string>
     <string name="masjid_edit">تعديل %1$s</string>

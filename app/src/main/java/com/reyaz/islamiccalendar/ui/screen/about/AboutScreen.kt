@@ -87,7 +87,7 @@ fun AboutScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            item { SectionTitle(stringResource(R.string.about_the_developer)) }
+            item { SectionTitle(stringResource(com.reyaz.core.ui.R.string.about_the_developer)) }
             item { DeveloperCard() }
             item { SectionTitle(stringResource(R.string.about_the_app), modifier = Modifier.padding(top = 12.dp)) }
             item {
@@ -150,8 +150,8 @@ private fun DeveloperCard(photoLoader: DeveloperPhotoLoader = koinInject()) {
         ) {
             Image(
                 painter = photo?.let { BitmapPainter(it) }
-                    ?: painterResource(R.drawable.developer_photo),
-                contentDescription = stringResource(R.string.developer_photo_description, DEVELOPER_NAME),
+                    ?: painterResource(com.reyaz.core.ui.R.drawable.developer_photo),
+                contentDescription = stringResource(com.reyaz.core.ui.R.string.developer_photo_description, DEVELOPER_NAME),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(68.dp)

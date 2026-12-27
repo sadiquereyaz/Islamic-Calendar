@@ -32,9 +32,7 @@
     <string name="share_app_details">इस्लामी कैलेंडर, नमाज़ के समय और क़िबला एक ही ऐप में। न विज्ञापन, न साइन-अप।\n\nडाउनलोड करें: %1$s</string>
 
     <string name="back">वापस</string>
-    <string name="about_the_developer">डेवलपर का परिचय</string>
     <string name="about_the_app">ऐप का परिचय</string>
-    <string name="developer_photo_description">%1$s की तस्वीर</string>
     <string name="email">ईमेल</string>
     <string name="app_version">ऐप वर्ज़न %1$s</string>
 

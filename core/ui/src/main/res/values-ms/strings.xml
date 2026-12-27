@@ -13,10 +13,11 @@
     <string name="privacy_policy">Dasar privasi</string>
     <string name="no_app_for_link">Tiada aplikasi untuk membuka pautan</string>
     <string name="no_email_app">Tiada aplikasi e-mel</string>
-    <string name="more_apps">Lagi aplikasi</string>
-    <string name="more_apps_note">Untuk pengalaman yang lebih bebas iklan, anda juga boleh memasang aplikasi ini, atau terokai lebih banyak aplikasi di akaun pembangun.</string>
+    <string name="more_apps">Lagi aplikasi tanpa iklan</string>
     <string name="more_apps_developer">Semua aplikasi pembangun</string>
     <string name="app_hijri_calendar">Kalendar Islam</string>
     <string name="app_qibla_direction">Arah Kiblat</string>
     <string name="app_namaz_time">Waktu Solat</string>
+    <string name="about_the_developer">Perihal pembangun</string>
+    <string name="developer_photo_description">Foto %1$s</string>
 </resources>

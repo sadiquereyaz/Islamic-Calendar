@@ -13,10 +13,11 @@
     <string name="privacy_policy">رازداری کی پالیسی</string>
     <string name="no_app_for_link">لنک کھولنے کے لیے کوئی ایپ نہیں ملی</string>
     <string name="no_email_app">کوئی ای میل ایپ نہیں ملی</string>
-    <string name="more_apps">مزید ایپس</string>
-    <string name="more_apps_note">اشتہارات سے زیادہ پاک تجربے کے لیے آپ یہ ایپس بھی انسٹال کر سکتے ہیں، یا ڈیولپر اکاؤنٹ پر مزید ایپس دیکھ سکتے ہیں۔</string>
+    <string name="more_apps">مزید اشتہار سے پاک ایپس</string>
     <string name="more_apps_developer">ڈیولپر کی تمام ایپس</string>
     <string name="app_hijri_calendar">اسلامی کیلنڈر</string>
     <string name="app_qibla_direction">قبلہ کا رخ</string>
     <string name="app_namaz_time">نماز کا وقت</string>
+    <string name="about_the_developer">ڈویلپر کا تعارف</string>
+    <string name="developer_photo_description">%1$s کی تصویر</string>
 </resources>

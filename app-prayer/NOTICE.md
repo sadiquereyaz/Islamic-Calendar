@@ -1,7 +1,6 @@
 # Recordings in Namaz Time
 
-All were made mono, evened out in loudness and encoded as Opus. What is known of them is also shown in the app,
-under Settings.
+All were made mono, evened out in loudness and encoded as Opus. This is all that is known of them.
 
 | File in `res/raw` | Title | Shared by | Licence | Source |
 |---|---|---|---|---|

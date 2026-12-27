@@ -31,9 +31,7 @@
     <string name="share_app_details">伊斯兰历、礼拜时间和朝向，尽在一个应用。无广告，无需注册。\n\n下载：%1$s</string>
 
     <string name="back">返回</string>
-    <string name="about_the_developer">关于开发者</string>
     <string name="about_the_app">关于本应用</string>
-    <string name="developer_photo_description">%1$s的照片</string>
     <string name="email">电子邮件</string>
     <string name="app_version">应用版本 %1$s</string>
 

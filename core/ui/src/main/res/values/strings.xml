@@ -13,10 +13,11 @@
     <string name="privacy_policy">Privacy policy</string>
     <string name="no_app_for_link">No app found to open the link</string>
     <string name="no_email_app">No email app found</string>
-    <string name="more_apps">More apps</string>
-    <string name="more_apps_note">For a more ad-free experience you can install these apps too, or explore more apps on the developer account.</string>
+    <string name="more_apps">More ad free apps</string>
     <string name="more_apps_developer">All apps by the developer</string>
     <string name="app_hijri_calendar">Hijri Calendar</string>
     <string name="app_qibla_direction">Qibla Direction</string>
     <string name="app_namaz_time">Namaz Time</string>
+    <string name="about_the_developer">About the developer</string>
+    <string name="developer_photo_description">Photo of %1$s</string>
 </resources>

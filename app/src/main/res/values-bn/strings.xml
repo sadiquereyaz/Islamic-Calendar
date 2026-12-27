@@ -32,9 +32,7 @@
     <string name="share_app_details">ইসলামিক ক্যালেন্ডার, নামাজের সময় ও কিবলা এক অ্যাপে। কোনো বিজ্ঞাপন নেই, সাইন-আপ লাগে না।\n\nডাউনলোড: %1$s</string>
 
     <string name="back">ফিরে যান</string>
-    <string name="about_the_developer">ডেভেলপার পরিচিতি</string>
     <string name="about_the_app">অ্যাপ পরিচিতি</string>
-    <string name="developer_photo_description">%1$s-এর ছবি</string>
     <string name="email">ইমেইল</string>
     <string name="app_version">অ্যাপ সংস্করণ %1$s</string>
 

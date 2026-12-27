@@ -36,9 +36,7 @@
     <string name="share_app_details">التقويم الإسلامي ومواقيت الصلاة والقبلة في تطبيق واحد. بلا إعلانات ولا تسجيل.\n\nللتنزيل: %1$s</string>
 
     <string name="back">رجوع</string>
-    <string name="about_the_developer">عن المطوّر</string>
     <string name="about_the_app">عن التطبيق</string>
-    <string name="developer_photo_description">صورة %1$s</string>
     <string name="email">البريد الإلكتروني</string>
     <string name="app_version">إصدار التطبيق %1$s</string>
 

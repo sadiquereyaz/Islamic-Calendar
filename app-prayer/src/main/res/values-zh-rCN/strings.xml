@@ -8,7 +8,6 @@
     <string name="azaan_stop">停止</string>
     <string name="azaan_channel">宣礼</string>
     <string name="next_prayer">下一次</string>
-    <string name="azaan_credits">宣礼录音来源</string>
     <string name="masjid_add">添加清真寺</string>
     <string name="masjid_mine">我的清真寺</string>
     <string name="masjid_edit">编辑 %1$s</string>

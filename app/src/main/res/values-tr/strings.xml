@@ -32,9 +32,7 @@
     <string name="share_app_details">İslami Takvim, Namaz Vakitleri ve Kıble tek uygulamada. Reklam yok, kayıt yok.\n\nİndir: %1$s</string>
 
     <string name="back">Geri</string>
-    <string name="about_the_developer">Geliştirici hakkında</string>
     <string name="about_the_app">Uygulama hakkında</string>
-    <string name="developer_photo_description">%1$s fotoğrafı</string>
     <string name="email">E-posta</string>
     <string name="app_version">Uygulama sürümü %1$s</string>
 

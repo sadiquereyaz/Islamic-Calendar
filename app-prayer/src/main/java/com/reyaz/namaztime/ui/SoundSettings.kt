@@ -43,7 +43,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.reyaz.core.ui.openLink
 import com.reyaz.feature.prayertimes.PrayerSlot
 import com.reyaz.feature.prayertimes.REMINDER_SLOTS
 import com.reyaz.feature.prayertimes.label
@@ -80,10 +79,7 @@ fun SoundsPage(
     var prayer by rememberSaveable { mutableStateOf<PrayerSlot?>(null) }
 
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 8.dp, end = 24.dp)) {
-            Arrow(forward = false, label = stringResource(R.string.back), onClick = onBack)
-            Text(stringResource(R.string.azaan_sound), style = MaterialTheme.typography.displaySmall)
-        }
+        PageTitle(stringResource(R.string.azaan_sound), onBack)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -99,8 +95,6 @@ fun SoundsPage(
         if (slot == null) SoundList(choices.common, onAllChange) else SoundList(choices.of(slot)) { onOwnChange(slot, it) }
         Separator()
         SwitchRow(stringResource(R.string.azaan_when_quiet), stringResource(R.string.azaan_alarm_volume), choices.playWhenQuiet, onPlayWhenQuietChange)
-        Separator()
-        AzaanCredits()
     }
 }
 
@@ -177,7 +171,7 @@ private fun SoundRow(
         modifier = Modifier
             .fillMaxWidth()
             .selectable(selected = isSelected, role = Role.RadioButton, onClick = onSelect)
-            .heightIn(min = 60.dp)
+            .heightIn(min = 48.dp)
             .padding(start = 12.dp, end = 24.dp)
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(48.dp)) {
@@ -223,41 +217,11 @@ private fun PickRow(onClick: () -> Unit) = Row(
     modifier = Modifier
         .fillMaxWidth()
         .clickable(role = Role.Button, onClick = onClick)
-        .heightIn(min = 60.dp)
+        .heightIn(min = 48.dp)
         .padding(start = 12.dp, end = 24.dp)
 ) {
     Box(contentAlignment = Alignment.Center, modifier = Modifier.size(48.dp)) {
         Icon(painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(24.dp))
     }
     Text(stringResource(R.string.sound_pick), style = MaterialTheme.typography.titleMedium)
-}
-
-/** Who recorded the azaans, as far as it is known. */
-@Composable
-private fun AzaanCredits() {
-    val context = LocalContext.current
-    Column {
-        Text(
-            text = stringResource(R.string.azaan_credits),
-            style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
-        )
-        ReminderSound.entries.forEach { sound ->
-            val credit = sound.credit ?: return@forEach
-            Column(
-                verticalArrangement = Arrangement.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(enabled = credit.url != null, role = Role.Button) { credit.url?.let(context::openLink) }
-                    .heightIn(min = if (credit.url != null) 48.dp else 0.dp)
-                    .padding(horizontal = 24.dp, vertical = 4.dp)
-            ) {
-                Text(
-                    text = listOfNotNull(credit.title, credit.author, credit.licence).joinToString(" · "),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    }
 }

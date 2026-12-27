@@ -18,9 +18,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-/** What is known of a recording: who shared it, on which terms, and where. */
-data class Credit(val title: String, val author: String? = null, val licence: String? = null, val url: String? = null)
-
 /** A recording from the user's phone, kept by the app under [id]. */
 data class OwnRecording(val id: String, val title: String)
 
@@ -32,32 +29,17 @@ data class ReminderSound(
     @get:StringRes val label: Int?,
     /** The recording, for the azaans that come with the app. */
     @get:RawRes val recording: Int? = null,
-    val credit: Credit? = null,
     val own: OwnRecording? = null
 ) {
     val isAzaan: Boolean get() = recording != null || own != null
 
     companion object {
-        val AAQIB_AZEEZ = ReminderSound(
-            "AAQIB_AZEEZ", R.string.sound_aaqib_azeez, R.raw.azaan_aaqib_azeez,
-            Credit(
-                "The Adhan - Muslim Call to Prayer", "Atcovi", "CC0 1.0",
-                "https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3"
-            )
-        )
-        val BEAUTIFUL_ADHAN = ReminderSound(
-            "BEAUTIFUL_ADHAN", R.string.sound_beautiful_adhan, R.raw.azaan_beautiful_adhan,
-            Credit("Beautiful adhan", "Adam-synagda", "CC0 1.0", "https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg")
-        )
-        val ABDUL_BASIT = ReminderSound(
-            "ABDUL_BASIT", R.string.sound_abdul_basit, R.raw.azaan_abdul_basit, Credit("Abdul-Basit", "PrayTimes.org")
-        )
-        val NAJEE_QAZAZ = ReminderSound(
-            "NAJEE_QAZAZ", R.string.sound_najee_qazaz, R.raw.azaan_najee_qazaz, Credit("Najee Qazaz, Palestine")
-        )
-        val OMAR_AL_KAZABRI = ReminderSound(
-            "OMAR_AL_KAZABRI", R.string.sound_omar_al_kazabri, R.raw.azaan_omar_al_kazabri, Credit("Omar Al-Kazabri, Morocco")
-        )
+        // Where the recordings are from is written in NOTICE.md.
+        val AAQIB_AZEEZ = ReminderSound("AAQIB_AZEEZ", R.string.sound_aaqib_azeez, R.raw.azaan_aaqib_azeez)
+        val BEAUTIFUL_ADHAN = ReminderSound("BEAUTIFUL_ADHAN", R.string.sound_beautiful_adhan, R.raw.azaan_beautiful_adhan)
+        val ABDUL_BASIT = ReminderSound("ABDUL_BASIT", R.string.sound_abdul_basit, R.raw.azaan_abdul_basit)
+        val NAJEE_QAZAZ = ReminderSound("NAJEE_QAZAZ", R.string.sound_najee_qazaz, R.raw.azaan_najee_qazaz)
+        val OMAR_AL_KAZABRI = ReminderSound("OMAR_AL_KAZABRI", R.string.sound_omar_al_kazabri, R.raw.azaan_omar_al_kazabri)
         val PHONE = ReminderSound("PHONE", R.string.sound_phone)
         val SILENT = ReminderSound("SILENT", R.string.sound_silent)
 

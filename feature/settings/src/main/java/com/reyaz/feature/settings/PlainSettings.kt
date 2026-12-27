@@ -1,6 +1,7 @@
 package com.reyaz.feature.settings
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,6 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.reyaz.core.location.LocationPermissionRequest
 import com.reyaz.core.location.LocationUiState
+import com.reyaz.core.location.R as LocationR
 import com.reyaz.core.location.formatCoordinates
 import com.reyaz.core.ui.AppLanguage
 import com.reyaz.core.ui.Developer
@@ -37,7 +39,6 @@ import com.reyaz.core.ui.R
 import com.reyaz.core.ui.emailDeveloper
 import com.reyaz.core.ui.openLink
 import com.reyaz.core.ui.rateApp
-import com.reyaz.core.location.R as LocationR
 
 /** A settings row of plain text, for apps without cards. It takes its look from the theme. */
 @Composable
@@ -141,21 +142,26 @@ fun PlainFeedbackRow(appName: String) {
     PlainSettingRow(stringResource(R.string.feedback)) { context.emailDeveloper(Developer.EMAIL, appName) }
 }
 
-/** A small link for the end of a screen. Google Play wants the policy to be reachable inside the app. */
+/**
+ * Small links for the end of a screen: the developer, where [onAboutDeveloper] opens a page about them, and the
+ * privacy policy, which Google Play wants to be reachable inside the app.
+ */
 @Composable
-fun PrivacyPolicyLink(modifier: Modifier = Modifier) {
+fun PrivacyPolicyLink(modifier: Modifier = Modifier, onAboutDeveloper: (() -> Unit)? = null) {
     val context = LocalContext.current
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(role = Role.Button) { context.openLink(Developer.PRIVACY_POLICY_URL) }
-            .heightIn(min = 48.dp)
-    ) {
-        Text(
-            text = stringResource(R.string.privacy_policy),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+    Row(horizontalArrangement = Arrangement.Center, modifier = modifier.fillMaxWidth()) {
+        if (onAboutDeveloper != null) SmallLink(stringResource(R.string.about_the_developer), onAboutDeveloper)
+        SmallLink(stringResource(R.string.privacy_policy)) { context.openLink(Developer.PRIVACY_POLICY_URL) }
     }
+}
+
+@Composable
+private fun SmallLink(text: String, onClick: () -> Unit) = Box(
+    contentAlignment = Alignment.Center,
+    modifier = Modifier
+        .clickable(role = Role.Button, onClick = onClick)
+        .heightIn(min = 48.dp)
+        .padding(horizontal = 14.dp)
+) {
+    Text(text = text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }

@@ -32,9 +32,7 @@
     <string name="share_app_details">اسلامی کیلنڈر، نماز کے اوقات اور قبلہ ایک ہی ایپ میں۔ نہ اشتہارات، نہ سائن اپ۔\n\nڈاؤن لوڈ کریں: %1$s</string>
 
     <string name="back">واپس</string>
-    <string name="about_the_developer">ڈویلپر کا تعارف</string>
     <string name="about_the_app">ایپ کا تعارف</string>
-    <string name="developer_photo_description">%1$s کی تصویر</string>
     <string name="email">ای میل</string>
     <string name="app_version">ایپ ورژن %1$s</string>
 

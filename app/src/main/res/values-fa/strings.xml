@@ -32,9 +32,7 @@
     <string name="share_app_details">تقویم اسلامی، اوقات نماز و قبله در یک برنامه. بدون تبلیغات، بدون ثبت‌نام.\n\nدانلود: %1$s</string>
 
     <string name="back">بازگشت</string>
-    <string name="about_the_developer">دربارهٔ سازنده</string>
     <string name="about_the_app">دربارهٔ برنامه</string>
-    <string name="developer_photo_description">عکس %1$s</string>
     <string name="email">ایمیل</string>
     <string name="app_version">نسخهٔ برنامه %1$s</string>
 

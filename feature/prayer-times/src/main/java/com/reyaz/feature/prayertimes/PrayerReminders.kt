@@ -80,6 +80,15 @@ class PrayerReminderScheduler(
     }
 }
 
+/** A prayer that has just begun, with the words of its reminder. */
+class PrayerReminder(val slot: PrayerSlot, val notificationId: Int, val title: String, val text: String)
+
+/** Lets an app ring reminders in its own way, set as [PrayerTimesFeature.ringer]. */
+fun interface ReminderRinger {
+    /** Returns false to have the reminder shown the usual way. */
+    suspend fun ring(context: Context, reminder: PrayerReminder): Boolean
+}
+
 /** Shows the reminder, then sets the alarm for the same prayer tomorrow. */
 class PrayerReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -87,21 +96,37 @@ class PrayerReminderReceiver : BroadcastReceiver() {
         val time = intent.getLongExtra(EXTRA_TIME, System.currentTimeMillis())
         if (slot != null) {
             val name = context.getString(slot.labelRes())
-            ReminderNotifications.show(
-                context = context,
-                channelId = CHANNEL_ID,
-                channelName = context.getString(R.string.reminder_channel_prayers),
+            val reminder = PrayerReminder(
+                slot = slot,
                 notificationId = requestCode(slot),
                 title = context.getString(R.string.reminder_prayer_title, name),
                 text = context.getString(
                     R.string.reminder_prayer_text,
                     name,
                     DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(time))
-                ),
-                smallIcon = R.drawable.ic_prayer_notification
+                )
             )
+            val ringer = PrayerTimesFeature.ringer
+            if (ringer == null) {
+                show(context, reminder)
+            } else {
+                rescheduleInBackground(context) { if (!ringer.ring(context, reminder)) show(context, reminder) }
+                return
+            }
         }
         rescheduleInBackground(context)
+    }
+
+    private fun show(context: Context, reminder: PrayerReminder) {
+        ReminderNotifications.show(
+            context = context,
+            channelId = CHANNEL_ID,
+            channelName = context.getString(R.string.reminder_channel_prayers),
+            notificationId = reminder.notificationId,
+            title = reminder.title,
+            text = reminder.text,
+            smallIcon = R.drawable.ic_prayer_notification
+        )
     }
 }
 
@@ -110,11 +135,12 @@ class PrayerRemindersRestoreReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) = rescheduleInBackground(context)
 }
 
-private fun BroadcastReceiver.rescheduleInBackground(context: Context) {
+private fun BroadcastReceiver.rescheduleInBackground(context: Context, first: suspend () -> Unit = {}) {
     val pending = goAsync()
     val app = context.applicationContext
     CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
         try {
+            first()
             val location = LocationRepository(app)
             PrayerReminderScheduler(app, PrayerRepository(app, location), location).reschedule()
         } finally {

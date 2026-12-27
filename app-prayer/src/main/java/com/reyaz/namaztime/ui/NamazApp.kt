@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -47,21 +49,23 @@ import com.reyaz.feature.prayertimes.PrayerViewModel
 import com.reyaz.feature.prayertimes.day
 import com.reyaz.feature.prayertimes.rememberPrayerMoment
 import com.reyaz.namaztime.R
+import com.reyaz.namaztime.azaan.SoundViewModel
 import org.koin.androidx.compose.koinViewModel
+import com.reyaz.core.ui.R as UiR
 import com.reyaz.feature.prayertimes.R as PrayerR
 import com.reyaz.feature.qibla.R as QiblaR
 
 private enum class Page(@get:StringRes val label: Int) {
     PRAYER(PrayerR.string.settings_section_prayer),
     QIBLA(QiblaR.string.qibla),
-    MORE(R.string.more)
+    SETTINGS(UiR.string.settings)
 }
 
 @Composable
 private fun Page.icon(): Painter = when (this) {
     Page.PRAYER -> rememberVectorPainter(PrayerIcons.Mosque)
     Page.QIBLA -> painterResource(R.drawable.ic_compass)
-    Page.MORE -> painterResource(R.drawable.ic_more)
+    Page.SETTINGS -> rememberVectorPainter(Icons.Outlined.Settings)
 }
 
 @Composable
@@ -74,6 +78,9 @@ fun NamazApp() {
     val permission = rememberLocationPermission(locationViewModel)
     val prayerViewModel: PrayerViewModel = koinViewModel()
     val settings by prayerViewModel.settings.collectAsStateWithLifecycle()
+
+    val soundViewModel: SoundViewModel = koinViewModel()
+    val sounds by soundViewModel.choices.collectAsStateWithLifecycle()
 
     // One sky behind every page. It is night until the place, and so the sun, is known.
     val place = location.location
@@ -109,17 +116,21 @@ fun NamazApp() {
                     location = location,
                     permission = permission,
                     onRetryLocation = locationViewModel::refresh,
+                    sounds = sounds,
                     onReminderChange = prayerViewModel::setReminder
                 )
 
                 Page.QIBLA -> QiblaPage(location, permission, locationViewModel::refresh)
-                Page.MORE -> MorePage(
+                Page.SETTINGS -> SettingsPage(
                     settings = settings,
                     location = location,
                     permission = permission,
                     onUpdateLocation = locationViewModel::refresh,
                     onMethodChange = prayerViewModel::setMethod,
-                    onMadhabChange = prayerViewModel::setMadhab
+                    onMadhabChange = prayerViewModel::setMadhab,
+                    sounds = sounds,
+                    onMainSoundChange = soundViewModel::setMain,
+                    onOwnSoundChange = soundViewModel::setOwn
                 )
             }
         }

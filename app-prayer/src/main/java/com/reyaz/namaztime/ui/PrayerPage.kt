@@ -14,9 +14,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +39,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -58,16 +61,19 @@ import com.reyaz.feature.prayertimes.PrayerMoment
 import com.reyaz.feature.prayertimes.PrayerSettingsState
 import com.reyaz.feature.prayertimes.PrayerSlot
 import com.reyaz.feature.prayertimes.PrayerTimesCalculator
-import com.reyaz.feature.prayertimes.R
 import com.reyaz.feature.prayertimes.REMINDER_SLOTS
 import com.reyaz.feature.prayertimes.day
 import com.reyaz.feature.prayertimes.formatDuration
 import com.reyaz.feature.prayertimes.label
 import com.reyaz.feature.prayertimes.rememberPrayerMoment
 import com.reyaz.feature.prayertimes.rememberTimeFormatter
+import com.reyaz.namaztime.R
+import com.reyaz.namaztime.azaan.ReminderSound
+import com.reyaz.namaztime.azaan.SoundChoices
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.reyaz.feature.prayertimes.R as PrayerR
 
 /** What the list shows: the five prayers, with sunrise as the end of Fajr. */
 private val LISTED = REMINDER_SLOTS.take(1) + PrayerSlot.SUNRISE + REMINDER_SLOTS.drop(1)
@@ -78,6 +84,7 @@ fun PrayerPage(
     location: LocationUiState,
     permission: LocationPermissionRequest,
     onRetryLocation: () -> Unit,
+    sounds: SoundChoices,
     onReminderChange: (PrayerSlot, Boolean) -> Unit
 ) {
     val place = location.location
@@ -85,13 +92,18 @@ fun PrayerPage(
         when {
             settings == null -> Unit
             place == null -> LocationStateMessage(location, permission, onRetryLocation)
-            else -> Times(settings, place, onReminderChange)
+            else -> Times(settings, place, sounds, onReminderChange)
         }
     }
 }
 
 @Composable
-private fun Times(settings: PrayerSettingsState, place: SavedLocation, onReminderChange: (PrayerSlot, Boolean) -> Unit) {
+private fun Times(
+    settings: PrayerSettingsState,
+    place: SavedLocation,
+    sounds: SoundChoices,
+    onReminderChange: (PrayerSlot, Boolean) -> Unit
+) {
     // Kept as a distance from today, so an app left open overnight moves on with the day.
     var daysAhead by rememberSaveable { mutableIntStateOf(0) }
     val moment = rememberPrayerMoment(settings, place)
@@ -117,7 +129,7 @@ private fun Times(settings: PrayerSettingsState, place: SavedLocation, onReminde
                 .padding(vertical = 12.dp)
         )
         DateLine(date, isToday = daysAhead == 0, onMove = { daysAhead += it }, onToday = { daysAhead = 0 })
-        PrayerList(day, settings, moment.takeIf { daysAhead == 0 }, formatTime, onReminderChange)
+        PrayerList(day, settings, sounds, moment.takeIf { daysAhead == 0 }, formatTime, onReminderChange)
     }
 }
 
@@ -128,7 +140,7 @@ private fun Next(moment: PrayerMoment, formatTime: (Date) -> String) {
     Column(modifier = Modifier.padding(horizontal = 28.dp).padding(top = 12.dp)) {
         moment.current?.let { current ->
             Text(
-                text = "${current.slot.label()} · ${stringResource(R.string.prayer_ends_in, formatDuration(current.end.time - moment.now.time))}",
+                text = "${current.slot.label()} · ${stringResource(PrayerR.string.prayer_ends_in, formatDuration(current.end.time - moment.now.time))}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 16.dp)
@@ -145,7 +157,7 @@ private fun Next(moment: PrayerMoment, formatTime: (Date) -> String) {
             softWrap = false
         )
         Text(
-            text = stringResource(R.string.prayer_starts_in, formatDuration(next.start.time - moment.now.time)),
+            text = stringResource(PrayerR.string.prayer_starts_in, formatDuration(next.start.time - moment.now.time)),
             style = MaterialTheme.typography.titleMedium,
             color = Sun
         )
@@ -193,24 +205,24 @@ private fun DateLine(date: PrayerDate, isToday: Boolean, onMove: (Int) -> Unit, 
         SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEdMMMM"), locale).format(date.toDate())
     }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-        Arrow(forward = false, label = stringResource(R.string.previous_day)) { onMove(-1) }
+        Arrow(forward = false, label = stringResource(PrayerR.string.previous_day)) { onMove(-1) }
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
             modifier = Modifier
                 .weight(1f)
-                .clickable(enabled = !isToday, onClickLabel = stringResource(R.string.back_to_today), onClick = onToday)
+                .clickable(enabled = !isToday, onClickLabel = stringResource(PrayerR.string.back_to_today), onClick = onToday)
                 .heightIn(min = 48.dp)
         ) {
             Text(text = label, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             if (!isToday) Text(
-                text = stringResource(R.string.back_to_today),
+                text = stringResource(PrayerR.string.back_to_today),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Sun,
                 textAlign = TextAlign.Center
             )
         }
-        Arrow(forward = true, label = stringResource(R.string.next_day)) { onMove(1) }
+        Arrow(forward = true, label = stringResource(PrayerR.string.next_day)) { onMove(1) }
     }
 }
 
@@ -237,13 +249,14 @@ private fun Arrow(forward: Boolean, label: String, onClick: () -> Unit) {
 private fun PrayerList(
     day: PrayerDay,
     settings: PrayerSettingsState,
+    sounds: SoundChoices,
     /** Null when another day is shown. */
     moment: PrayerMoment?,
     formatTime: (Date) -> String,
     onReminderChange: (PrayerSlot, Boolean) -> Unit
 ) {
     val context = LocalContext.current
-    val denied = stringResource(R.string.notifications_denied)
+    val denied = stringResource(PrayerR.string.notifications_denied)
     var pending by remember { mutableStateOf<PrayerSlot?>(null) }
     val askNotifications = rememberNotificationPermission { granted ->
         val slot = pending ?: return@rememberNotificationPermission
@@ -257,6 +270,7 @@ private fun PrayerList(
                 time = formatTime(day.window(slot).start),
                 isNow = moment?.current?.slot == slot,
                 hasReminder = (slot in settings.reminders).takeIf { slot in REMINDER_SLOTS },
+                sound = sounds.of(slot),
                 onReminderChange = { on ->
                     if (on) {
                         pending = slot
@@ -270,7 +284,7 @@ private fun PrayerList(
     }
 }
 
-/** A line of text. The dot at its end is filled when the prayer has a reminder, and the whole line switches it. */
+/** A line of text. The sign at its end shows how the prayer is announced, and the whole line switches it on and off. */
 @Composable
 private fun PrayerRow(
     name: String,
@@ -278,6 +292,8 @@ private fun PrayerRow(
     isNow: Boolean,
     /** Null for what is not a prayer. */
     hasReminder: Boolean?,
+    /** How the reminder sounds when it is on. */
+    sound: ReminderSound,
     onReminderChange: (Boolean) -> Unit
 ) {
     val color by animateColorAsState(
@@ -290,7 +306,7 @@ private fun PrayerRow(
     )
     val style = if (hasReminder == null) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleMedium
     val weight = if (isNow) FontWeight.Medium else null
-    val reminder = stringResource(R.string.prayer_reminder, name)
+    val reminder = stringResource(PrayerR.string.prayer_reminder, name)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -305,14 +321,22 @@ private fun PrayerRow(
     ) {
         Text(text = name, style = style, fontWeight = weight, color = color, modifier = Modifier.weight(1f))
         Text(text = leftToRight(time), style = style, fontWeight = weight, color = color)
-        Box(
-            contentAlignment = Alignment.CenterEnd,
-            modifier = Modifier
-                .size(width = 32.dp, height = 24.dp)
-                .then(if (hasReminder != null) Modifier.semantics { contentDescription = reminder } else Modifier)
-        ) {
-            if (hasReminder != null) Canvas(Modifier.size(10.dp)) {
-                if (hasReminder) drawCircle(Sun) else drawCircle(Color.White.copy(alpha = 0.7f), style = Stroke(1.2f.dp.toPx()))
+        Box(contentAlignment = Alignment.CenterEnd, modifier = Modifier.width(38.dp)) {
+            if (hasReminder != null) {
+                val soundName = stringResource(sound.label)
+                Icon(
+                    painter = painterResource(
+                        when {
+                            !hasReminder -> R.drawable.ic_bell_off
+                            sound.isAzaan -> R.drawable.ic_azaan
+                            sound == ReminderSound.SILENT -> R.drawable.ic_bell_vibrate
+                            else -> R.drawable.ic_bell
+                        }
+                    ),
+                    contentDescription = if (hasReminder) "$reminder, $soundName" else reminder,
+                    tint = if (hasReminder) Sun else Color.White.copy(alpha = 0.55f),
+                    modifier = Modifier.size(22.dp)
+                )
             }
         }
     }

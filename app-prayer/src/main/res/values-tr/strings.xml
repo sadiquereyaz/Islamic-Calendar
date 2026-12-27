@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="more">Daha fazla</string>
+    <string name="azaan_sound">Ezan sesi</string>
+    <string name="sound_each_prayer">Her namaz için ses</string>
+    <string name="sound_all_same">Her namaz için aynı</string>
+    <string name="sound_use_main">Ana sesle aynı</string>
+    <string name="sound_beautiful_adhan">Güzel ezan</string>
+    <string name="sound_phone">Telefonun bildirim sesi</string>
+    <string name="sound_silent">Yalnızca titreşim</string>
+    <string name="sound_play">%1$s oynat</string>
+    <string name="azaan_stop">Durdur</string>
+    <string name="azaan_channel">Ezan</string>
 </resources>

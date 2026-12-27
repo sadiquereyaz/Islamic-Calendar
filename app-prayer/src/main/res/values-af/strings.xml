@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="more">Meer</string>
+    <string name="azaan_sound">Azaan-klank</string>
+    <string name="sound_each_prayer">Klank vir elke gebed</string>
+    <string name="sound_all_same">Dieselfde vir elke gebed</string>
+    <string name="sound_use_main">Dieselfde as die hoofklank</string>
+    <string name="sound_beautiful_adhan">Pragtige azaan</string>
+    <string name="sound_phone">Foon se kennisgewingklank</string>
+    <string name="sound_silent">Vibreer net</string>
+    <string name="sound_play">Speel %1$s</string>
+    <string name="azaan_stop">Stop</string>
+    <string name="azaan_channel">Azaan</string>
 </resources>

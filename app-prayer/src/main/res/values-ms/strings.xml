@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="more">Lagi</string>
+    <string name="azaan_sound">Bunyi azan</string>
+    <string name="sound_each_prayer">Bunyi untuk setiap solat</string>
+    <string name="sound_all_same">Sama untuk setiap solat</string>
+    <string name="sound_use_main">Sama seperti bunyi utama</string>
+    <string name="sound_beautiful_adhan">Azan merdu</string>
+    <string name="sound_phone">Bunyi pemberitahuan telefon</string>
+    <string name="sound_silent">Getar sahaja</string>
+    <string name="sound_play">Mainkan %1$s</string>
+    <string name="azaan_stop">Henti</string>
+    <string name="azaan_channel">Azan</string>
 </resources>

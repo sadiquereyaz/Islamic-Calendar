@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="more">المزيد</string>
+    <string name="azaan_sound">صوت الأذان</string>
+    <string name="sound_each_prayer">صوت لكل صلاة</string>
+    <string name="sound_all_same">نفسه لكل الصلوات</string>
+    <string name="sound_use_main">مثل الصوت الأساسي</string>
+    <string name="sound_beautiful_adhan">أذان جميل</string>
+    <string name="sound_phone">صوت إشعارات الهاتف</string>
+    <string name="sound_silent">اهتزاز فقط</string>
+    <string name="sound_play">تشغيل %1$s</string>
+    <string name="azaan_stop">إيقاف</string>
+    <string name="azaan_channel">الأذان</string>
 </resources>

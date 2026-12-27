@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="more">और</string>
+    <string name="azaan_sound">अज़ान की आवाज़</string>
+    <string name="sound_each_prayer">हर नमाज़ की आवाज़</string>
+    <string name="sound_all_same">हर नमाज़ के लिए एक ही</string>
+    <string name="sound_use_main">मुख्य आवाज़ जैसी ही</string>
+    <string name="sound_beautiful_adhan">ख़ूबसूरत अज़ान</string>
+    <string name="sound_phone">फ़ोन की नोटिफ़िकेशन आवाज़</string>
+    <string name="sound_silent">सिर्फ़ वाइब्रेशन</string>
+    <string name="sound_play">%1$s चलाएँ</string>
+    <string name="azaan_stop">रोकें</string>
+    <string name="azaan_channel">अज़ान</string>
 </resources>

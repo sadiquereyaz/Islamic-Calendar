@@ -26,4 +26,5 @@ dependencies {
     implementation(project(":core:reminders"))
     implementation(project(":core:sensors"))
     implementation(project(":core:ui"))
+    implementation(libs.androidx.datastore.preferences)
 }

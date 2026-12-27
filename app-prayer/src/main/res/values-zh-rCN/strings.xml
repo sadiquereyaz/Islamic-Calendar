@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="more">更多</string>
+    <string name="azaan_sound">宣礼声</string>
+    <string name="sound_each_prayer">每次礼拜的声音</string>
+    <string name="sound_all_same">每次礼拜相同</string>
+    <string name="sound_use_main">与主声音相同</string>
+    <string name="sound_beautiful_adhan">优美的宣礼</string>
+    <string name="sound_phone">手机通知音</string>
+    <string name="sound_silent">仅振动</string>
+    <string name="sound_play">播放 %1$s</string>
+    <string name="azaan_stop">停止</string>
+    <string name="azaan_channel">宣礼</string>
 </resources>

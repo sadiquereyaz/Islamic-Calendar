@@ -2,5 +2,16 @@
 <resources>
     <!-- Translated in core:ui, which also shows it in the other apps. -->
     <string name="app_name">@string/app_namaz_time</string>
-    <string name="more">More</string>
+    <!-- A name -->
+    <string name="sound_aaqib_azeez" translatable="false">Aaqib Azeez</string>
+    <string name="azaan_sound">Azaan sound</string>
+    <string name="sound_each_prayer">Sound for each prayer</string>
+    <string name="sound_all_same">Same for every prayer</string>
+    <string name="sound_use_main">Same as the main sound</string>
+    <string name="sound_beautiful_adhan">Beautiful azaan</string>
+    <string name="sound_phone">Phone\'s notification sound</string>
+    <string name="sound_silent">Vibrate only</string>
+    <string name="sound_play">Play %1$s</string>
+    <string name="azaan_stop">Stop</string>
+    <string name="azaan_channel">Azaan</string>
 </resources>

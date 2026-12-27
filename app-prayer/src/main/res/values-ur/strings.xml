@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="more">مزید</string>
+    <string name="azaan_sound">اذان کی آواز</string>
+    <string name="sound_each_prayer">ہر نماز کی آواز</string>
+    <string name="sound_all_same">ہر نماز کے لیے ایک ہی</string>
+    <string name="sound_use_main">مرکزی آواز جیسی ہی</string>
+    <string name="sound_beautiful_adhan">خوبصورت اذان</string>
+    <string name="sound_phone">فون کی نوٹیفکیشن آواز</string>
+    <string name="sound_silent">صرف وائبریشن</string>
+    <string name="sound_play">%1$s چلائیں</string>
+    <string name="azaan_stop">روکیں</string>
+    <string name="azaan_channel">اذان</string>
 </resources>

@@ -33,6 +33,8 @@ private val Scheme = darkColorScheme(
     onSurface = Color.White,
     surfaceVariant = Raised,
     onSurfaceVariant = Soft,
+    // Dialogs are lifted with this. The primary colour would turn them brown.
+    surfaceTint = Color(0xFF8FA3D9),
     surfaceContainerLowest = Raised,
     surfaceContainerLow = Raised,
     surfaceContainer = Raised,

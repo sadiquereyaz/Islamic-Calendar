@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="more">আরও</string>
+    <string name="azaan_sound">আজানের শব্দ</string>
+    <string name="sound_each_prayer">প্রতিটি নামাজের শব্দ</string>
+    <string name="sound_all_same">সব নামাজের জন্য একই</string>
+    <string name="sound_use_main">মূল শব্দের মতোই</string>
+    <string name="sound_beautiful_adhan">সুন্দর আজান</string>
+    <string name="sound_phone">ফোনের নোটিফিকেশনের শব্দ</string>
+    <string name="sound_silent">শুধু কম্পন</string>
+    <string name="sound_play">%1$s চালান</string>
+    <string name="azaan_stop">থামান</string>
+    <string name="azaan_channel">আজান</string>
 </resources>

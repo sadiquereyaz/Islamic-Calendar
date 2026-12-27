@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="more">Mehr</string>
+    <string name="azaan_sound">Adhan-Ton</string>
+    <string name="sound_each_prayer">Ton für jedes Gebet</string>
+    <string name="sound_all_same">Für jedes Gebet gleich</string>
+    <string name="sound_use_main">Wie der Hauptton</string>
+    <string name="sound_beautiful_adhan">Schöner Adhan</string>
+    <string name="sound_phone">Benachrichtigungston des Handys</string>
+    <string name="sound_silent">Nur vibrieren</string>
+    <string name="sound_play">%1$s abspielen</string>
+    <string name="azaan_stop">Stoppen</string>
+    <string name="azaan_channel">Adhan</string>
 </resources>

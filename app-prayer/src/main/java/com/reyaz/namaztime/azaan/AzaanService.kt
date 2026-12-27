@@ -1,0 +1,181 @@
+package com.reyaz.namaztime.azaan
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.media.AudioAttributes
+import android.media.AudioManager
+import android.os.Build
+import android.os.IBinder
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
+import com.reyaz.core.reminders.ReminderNotifications
+import com.reyaz.feature.prayertimes.PrayerReminder
+import com.reyaz.feature.prayertimes.ReminderRinger
+import com.reyaz.namaztime.MainActivity
+import com.reyaz.namaztime.R
+import kotlinx.coroutines.flow.first
+import com.reyaz.feature.prayertimes.R as PrayerR
+
+private const val FADE_MILLIS = 12_000L
+
+/** Rings each prayer with the sound chosen for it. */
+class PrayerRinger(private val sounds: SoundRepository) : ReminderRinger {
+    override suspend fun ring(context: Context, reminder: PrayerReminder): Boolean {
+        val sound = sounds.choices.first().of(reminder.slot)
+        // The usual reminder has the phone's own sound.
+        if (sound == ReminderSound.PHONE || !ReminderNotifications.canPost(context)) return false
+        if (sound == ReminderSound.SILENT || isQuiet(context)) {
+            ReminderNotice.show(context, reminder.notificationId, reminder.title, reminder.text)
+            return true
+        }
+        // Android 12 and newer only allow this after an exact alarm. Without one, the usual reminder rings.
+        return runCatching {
+            ContextCompat.startForegroundService(context, AzaanService.intent(context, reminder, sound))
+        }.isSuccess
+    }
+
+    /** The phone is on silent or vibrate, or Do Not Disturb is on. */
+    private fun isQuiet(context: Context): Boolean {
+        val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        val filter = context.getSystemService(NotificationManager::class.java)?.currentInterruptionFilter
+        return audio.ringerMode != AudioManager.RINGER_MODE_NORMAL ||
+            (filter != null && filter != NotificationManager.INTERRUPTION_FILTER_ALL &&
+                filter != NotificationManager.INTERRUPTION_FILTER_UNKNOWN)
+    }
+}
+
+/** The reminder's notification without a sound of its own. It only vibrates. */
+private object ReminderNotice {
+    // A channel's sound cannot be changed once it exists, so this is not the usual reminders' channel.
+    private const val CHANNEL_ID = "prayer_reminders_vibrate"
+
+    fun show(context: Context, id: Int, title: String, text: String) {
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        manager.notify(id, build(context, id, title, text, isPlaying = false))
+    }
+
+    fun build(context: Context, id: Int, title: String, text: String, isPlaying: Boolean): Notification {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(CHANNEL_ID, context.getString(R.string.azaan_channel), NotificationManager.IMPORTANCE_HIGH)
+            channel.setSound(null, null)
+            channel.enableVibration(true)
+            context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
+        }
+        val open = PendingIntent.getActivity(
+            context,
+            id,
+            Intent(context, MainActivity::class.java)
+                .setAction(MainActivity.ACTION_STOP_AZAAN)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(PrayerR.drawable.ic_prayer_notification)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setDefaults(NotificationCompat.DEFAULT_VIBRATE)
+            // It is posted again when the azaan ends, which must not vibrate a second time.
+            .setOnlyAlertOnce(true)
+            .setAutoCancel(true)
+            .setContentIntent(open)
+        if (isPlaying) {
+            val stop = AzaanService.stopIntent(context)
+            builder
+                .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+                .setDeleteIntent(stop)
+                .addAction(0, context.getString(R.string.azaan_stop), stop)
+        }
+        return builder.build()
+    }
+}
+
+/** Plays the azaan while its notification shows. It lives no longer than the recording. */
+class AzaanService : Service() {
+    private var player: AzaanPlayer? = null
+    private var notificationId = 0
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val recording = ReminderSound.fromName(intent?.getStringExtra(EXTRA_SOUND))?.recording
+        if (intent == null || intent.action == ACTION_STOP || recording == null) {
+            finish(keepNotice = false)
+            return START_NOT_STICKY
+        }
+        // Two prayers never begin together, but a changed clock could ring a second one.
+        player?.stop()
+        if (notificationId != 0) ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+
+        val id = intent.getIntExtra(EXTRA_ID, 1)
+        val title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
+        val text = intent.getStringExtra(EXTRA_TEXT).orEmpty()
+        notificationId = id
+        ServiceCompat.startForeground(
+            this,
+            id,
+            ReminderNotice.build(this, id, title, text, isPlaying = true),
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK else 0
+        )
+        val azaan = AzaanPlayer(this, AudioAttributes.USAGE_NOTIFICATION, FADE_MILLIS) {
+            // The reminder stays to be read, without its Stop button.
+            finish(keepNotice = true)
+            ReminderNotice.show(this, id, title, text)
+        }
+        player = azaan
+        if (!azaan.start(recording)) {
+            finish(keepNotice = true)
+            ReminderNotice.show(this, id, title, text)
+        }
+        return START_NOT_STICKY
+    }
+
+    private fun finish(keepNotice: Boolean) {
+        player?.stop()
+        player = null
+        ServiceCompat.stopForeground(
+            this,
+            if (keepNotice) ServiceCompat.STOP_FOREGROUND_DETACH else ServiceCompat.STOP_FOREGROUND_REMOVE
+        )
+        stopSelf()
+    }
+
+    override fun onDestroy() {
+        player?.stop()
+        super.onDestroy()
+    }
+
+    companion object {
+        private const val ACTION_STOP = "com.reyaz.namaztime.STOP_AZAAN"
+        private const val EXTRA_SOUND = "sound"
+        private const val EXTRA_ID = "id"
+        private const val EXTRA_TITLE = "title"
+        private const val EXTRA_TEXT = "text"
+
+        fun intent(context: Context, reminder: PrayerReminder, sound: ReminderSound): Intent =
+            Intent(context, AzaanService::class.java)
+                .putExtra(EXTRA_SOUND, sound.name)
+                .putExtra(EXTRA_ID, reminder.notificationId)
+                .putExtra(EXTRA_TITLE, reminder.title)
+                .putExtra(EXTRA_TEXT, reminder.text)
+
+        fun stopIntent(context: Context): PendingIntent = PendingIntent.getService(
+            context,
+            0,
+            Intent(context, AzaanService::class.java).setAction(ACTION_STOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+
+        fun stop(context: Context) {
+            context.stopService(Intent(context, AzaanService::class.java))
+        }
+    }
+}

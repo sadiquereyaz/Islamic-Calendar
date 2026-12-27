@@ -33,6 +33,7 @@ import com.reyaz.feature.prayertimes.AsrMadhab
 import com.reyaz.feature.prayertimes.PrayerMethod
 import com.reyaz.feature.prayertimes.PrayerSettingsItems
 import com.reyaz.feature.prayertimes.PrayerSettingsState
+import com.reyaz.feature.prayertimes.PrayerSlot
 import com.reyaz.feature.qibla.PrayerMat
 import com.reyaz.feature.qibla.QiblaReading
 import com.reyaz.feature.qibla.bearingLabel
@@ -43,8 +44,10 @@ import com.reyaz.feature.settings.PlainLanguageRow
 import com.reyaz.feature.settings.PlainLocationRow
 import com.reyaz.feature.settings.PlainRateRow
 import com.reyaz.feature.settings.PrivacyPolicyLink
-import com.reyaz.namaztime.R
+import com.reyaz.namaztime.azaan.ReminderSound
+import com.reyaz.namaztime.azaan.SoundChoices
 import com.reyaz.core.sensors.R as SensorsR
+import com.reyaz.core.ui.R as UiR
 import com.reyaz.feature.qibla.R as QiblaR
 
 @Composable
@@ -126,13 +129,16 @@ private fun Finder(reading: QiblaReading) {
 }
 
 @Composable
-fun MorePage(
+fun SettingsPage(
     settings: PrayerSettingsState?,
     location: LocationUiState,
     permission: LocationPermissionRequest,
     onUpdateLocation: () -> Unit,
     onMethodChange: (PrayerMethod) -> Unit,
-    onMadhabChange: (AsrMadhab) -> Unit
+    onMadhabChange: (AsrMadhab) -> Unit,
+    sounds: SoundChoices,
+    onMainSoundChange: (ReminderSound) -> Unit,
+    onOwnSoundChange: (PrayerSlot, ReminderSound?) -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -141,7 +147,7 @@ fun MorePage(
             .padding(vertical = 24.dp)
     ) {
         Text(
-            text = stringResource(R.string.more),
+            text = stringResource(UiR.string.settings),
             style = MaterialTheme.typography.displaySmall,
             modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 16.dp)
         )
@@ -154,6 +160,7 @@ fun MorePage(
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent)
             )
         }
+        SoundRows(sounds, onMainSoundChange, onOwnSoundChange)
         PlainLocationRow(location, permission, onUpdateLocation)
         PlainLanguageRow()
         PlainRateRow()

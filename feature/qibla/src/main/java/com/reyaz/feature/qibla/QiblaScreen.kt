@@ -2,6 +2,11 @@ package com.reyaz.feature.qibla
 
 import android.hardware.GeomagneticField
 import android.location.Location
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -168,6 +173,15 @@ private fun CompassContent(mode: CompassMode, latitude: Double?, longitude: Doub
         if (isAligned) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
     }
 
+    // Above the compass, so it is seen without scrolling. It slides, so the compass does not jump.
+    AnimatedVisibility(
+        visible = current.isUnreliable,
+        enter = expandVertically() + fadeIn(),
+        exit = shrinkVertically() + fadeOut()
+    ) {
+        Notice(text = stringResource(R.string.compass_calibrate), needsCalibration = true)
+    }
+
     BoxWithConstraints(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -238,10 +252,7 @@ private fun CompassContent(mode: CompassMode, latitude: Double?, longitude: Doub
         }
     }
 
-    Notice(
-        text = stringResource(if (current.isUnreliable) R.string.compass_calibrate else R.string.compass_tip),
-        needsCalibration = current.isUnreliable
-    )
+    if (!current.isUnreliable) Notice(text = stringResource(R.string.compass_tip))
 }
 
 @Composable

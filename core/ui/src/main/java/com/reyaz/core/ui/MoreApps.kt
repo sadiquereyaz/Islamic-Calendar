@@ -35,13 +35,16 @@ enum class PromotedApp(
     val packageName: String,
     @get:StringRes val label: Int,
     @get:DrawableRes val icon: Int,
-    @get:ColorRes val iconBackground: Int
+    @get:ColorRes val iconBackground: Int,
+    /** Drawn over the colour, for an icon with more than that behind it. */
+    @get:DrawableRes val iconBackdrop: Int? = null
 ) {
     HIJRI_CALENDAR(
         "com.reyaz.islamiccalendar", R.string.app_hijri_calendar, R.drawable.ic_app_hijri_calendar, R.color.icon_hijri_calendar
     ),
     NAMAZ_TIME(
-        "com.reyaz.namaztime", R.string.app_namaz_time, R.drawable.ic_app_namaz_time, R.color.icon_namaz_time
+        "com.reyaz.namaztime", R.string.app_namaz_time, R.drawable.ic_app_namaz_time, R.color.icon_namaz_time,
+        R.drawable.ic_app_namaz_time_background
     ),
     QIBLA_DIRECTION(
         "com.reyaz.qibla", R.string.app_qibla_direction, R.drawable.ic_app_qibla_direction, R.color.icon_qibla_direction
@@ -53,13 +56,7 @@ enum class PromotedApp(
 fun MoreApps(modifier: Modifier = Modifier, apps: List<PromotedApp> = PromotedApp.entries) {
     val context = LocalContext.current
     Column(modifier = modifier) {
-        Text(text = stringResource(R.string.more_apps), style = MaterialTheme.typography.titleMedium)
-        Text(
-            text = stringResource(R.string.more_apps_note),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 6.dp, bottom = 10.dp)
-        )
+        Text(text = stringResource(R.string.more_apps), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 6.dp))
         apps.filter { it.packageName != context.storePackageName }.forEach { app ->
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -99,6 +96,7 @@ private fun AppIcon(app: PromotedApp, size: Dp) {
             .clip(RoundedCornerShape(size * 0.26f))
             .background(colorResource(app.iconBackground))
     ) {
+        app.iconBackdrop?.let { Image(painterResource(it), contentDescription = null, modifier = Modifier.requiredSize(size * 1.5f)) }
         Image(painterResource(app.icon), contentDescription = null, modifier = Modifier.requiredSize(size * 1.5f))
     }
 }

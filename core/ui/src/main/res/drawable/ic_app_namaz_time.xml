@@ -1,24 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder icon: adaptive foreground, artwork inside the 66dp safe zone. -->
+<!-- A masjid under the crescent. Its silhouette is also the themed icon, so the door is cut out. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.4"
-        android:strokeLineCap="round"
-        android:pathData="M26,68C36,68 40,38 54,38C68,38 72,68 82,68" />
+        android:fillColor="#FFF4DC"
+        android:fillType="evenOdd"
+        android:pathData="M54,42C57,48 70,51 70,62.5C70,65 69.4,66.6 68.6,68H39.4C38.6,66.6 38,65 38,62.5C38,51 51,48 54,42Z" />
     <path
-        android:strokeColor="#8FA3D9"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:pathData="M28,60H80" />
+        android:fillColor="#FFF4DC"
+        android:fillType="evenOdd"
+        android:pathData="M36,70H72V108H36ZM47.5,108V82.5C47.5,77.5 52.5,76.5 54,73.5C55.5,76.5 60.5,77.5 60.5,82.5V108Z" />
     <path
-        android:fillColor="#FFC27A"
-        android:pathData="M46,38A8,8 0 1,0 62,38A8,8 0 1,0 46,38Z" />
+        android:fillColor="#FFF4DC"
+        android:fillType="evenOdd"
+        android:pathData="M28.6,39L31.2,46V52H32.7V54.6H31.2V108H26V54.6H24.5V52H26V46Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M33,63.4A2.8,2.8 0 1,0 38.6,63.4A2.8,2.8 0 1,0 33,63.4ZM69.4,63.4A2.8,2.8 0 1,0 75,63.4A2.8,2.8 0 1,0 69.4,63.4Z" />
+        android:fillColor="#FFF4DC"
+        android:fillType="evenOdd"
+        android:pathData="M79.4,39L82.0,46V52H83.5V54.6H82.0V108H76.8V54.6H75.3V52H76.8V46Z" />
+    <path
+        android:fillColor="#FFD08A"
+        android:fillType="evenOdd"
+        android:pathData="M56.24,25.58A6.4,6.4 0 1 0 60.02,33.84A5.12,5.12 0 1 1 56.24,25.58Z" />
 </vector>

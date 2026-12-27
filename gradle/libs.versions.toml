@@ -29,6 +29,7 @@ coreSplashscreen = "1.0.1"
 workRuntimeKtx = "2.10.0"
 kotlinxSerializationJson = "1.7.3"
 lottie = "6.7.1"
+desugarJdkLibs = "2.1.5"
 
 [libraries]
 # splash
@@ -81,6 +82,7 @@ androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref =
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 androidx-annotation-jvm = { group = "androidx.annotation", name = "annotation-jvm", version.ref = "annotationJvm" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottie" }
 
 

@@ -50,6 +50,8 @@ android {
         }
     }
     compileOptions {
+        // kotlinx-datetime needs java.time, which Android 7 (API 24 and 25) does not have.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
@@ -72,6 +74,7 @@ dependencies {
     implementation(project(":feature:events"))
 
 
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.core.ktx)
     // Per-app language, stored for the user on Android 12 and older
     implementation(libs.androidx.appcompat)

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compass">البوصلة</string>
+    <string name="compass_calibrate">البوصلة تحتاج إلى معايرة. حرّك هاتفك على شكل رقم 8 عدة مرات.</string>
+    <string name="compass_starting">جارٍ تشغيل البوصلة…</string>
+    <string name="no_compass">لا يحتوي هذا الهاتف على مستشعر بوصلة.</string>
+    <string name="magnetic_north_note">يُعرض الشمال المغناطيسي. اسمح بالموقع لعرض الشمال الحقيقي.</string>
+    <string-array name="compass_points">
+        <item>شمال</item>
+        <item>شمال شرق</item>
+        <item>شرق</item>
+        <item>جنوب شرق</item>
+        <item>جنوب</item>
+        <item>جنوب غرب</item>
+        <item>غرب</item>
+        <item>شمال غرب</item>
+    </string-array>
+</resources>

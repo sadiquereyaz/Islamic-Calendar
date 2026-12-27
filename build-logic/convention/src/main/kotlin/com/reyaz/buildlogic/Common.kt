@@ -37,7 +37,7 @@ internal fun Project.configureAndroid(android: CommonExtension<*, *, *, *, *, *>
     }
 }
 
-/** Compose with Material 3, view models and Koin: what every screen needs. */
+/** Compose with Material 3 and view models. */
 internal fun Project.configureCompose(android: CommonExtension<*, *, *, *, *, *>) {
     pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
     android.buildFeatures.compose = true
@@ -51,7 +51,11 @@ internal fun Project.configureCompose(android: CommonExtension<*, *, *, *, *, *>
         add("implementation", lib("androidx-lifecycle-runtime-compose"))
         add("implementation", lib("kotlinx-coroutines-android"))
         add("debugImplementation", lib("androidx-ui-tooling"))
+    }
+}
 
+internal fun Project.configureKoin() {
+    dependencies {
         add("implementation", platform(lib("koin-bom")))
         add("implementation", lib("koin-android"))
         add("implementation", lib("koin-androidx-compose"))

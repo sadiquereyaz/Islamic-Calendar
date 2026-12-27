@@ -29,6 +29,7 @@ coreSplashscreen = "1.0.1"
 workRuntimeKtx = "2.10.0"
 kotlinxSerializationJson = "1.7.3"
 lottie = "6.7.1"
+camerax = "1.4.2"
 desugarJdkLibs = "2.1.5"
 
 [libraries]
@@ -85,6 +86,12 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottie" }
 
+# Camera preview for the AR views
+androidx-camera-core = { module = "androidx.camera:camera-core", version.ref = "camerax" }
+androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
+androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
+
 # Gradle plugins, as libraries for build-logic
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
@@ -94,6 +101,7 @@ compose-compiler-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compil
 # This project's own plugins, in build-logic
 reyaz-android-application = { id = "reyaz.android.application" }
 reyaz-android-feature = { id = "reyaz.android.feature" }
+reyaz-android-library-compose = { id = "reyaz.android.library.compose" }
 reyaz-android-library = { id = "reyaz.android.library" }
 
 # Android application plugin for building APK/AAB files

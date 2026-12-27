@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compass">指南针</string>
+    <string name="compass_calibrate">指南针需要校准。请将手机按 8 字形移动几次。</string>
+    <string name="compass_starting">正在启动指南针…</string>
+    <string name="no_compass">此手机没有指南针传感器。</string>
+    <string name="magnetic_north_note">显示的是磁北。允许获取位置以显示真北。</string>
+    <string-array name="compass_points">
+        <item>北</item>
+        <item>东北</item>
+        <item>东</item>
+        <item>东南</item>
+        <item>南</item>
+        <item>西南</item>
+        <item>西</item>
+        <item>西北</item>
+    </string-array>
+</resources>

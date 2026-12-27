@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compass">Boussole</string>
+    <string name="compass_calibrate">La boussole doit être étalonnée. Faites quelques 8 avec votre téléphone.</string>
+    <string name="compass_starting">Démarrage de la boussole…</string>
+    <string name="no_compass">Ce téléphone n\'a pas de capteur de boussole.</string>
+    <string name="magnetic_north_note">Nord magnétique affiché. Autorisez la localisation pour le nord géographique.</string>
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NE</item>
+        <item>E</item>
+        <item>SE</item>
+        <item>S</item>
+        <item>SO</item>
+        <item>O</item>
+        <item>NO</item>
+    </string-array>
+</resources>

@@ -63,6 +63,8 @@ import com.reyaz.core.location.LocationPermissionRequest
 import com.reyaz.core.location.LocationStateMessage
 import com.reyaz.core.location.LocationUiState
 import com.reyaz.core.location.leftToRight
+import com.reyaz.core.sensors.hasCompass
+import com.reyaz.core.sensors.rememberCompassReading
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.abs
@@ -110,14 +112,14 @@ fun QiblaScreen(
                         onClick = { mode = option },
                         shape = SegmentedButtonDefaults.itemShape(index, modes.size),
                         label = {
-                            Text(text = stringResource(if (option == CompassMode.QIBLA) R.string.qibla else R.string.compass))
+                            Text(text = stringResource(if (option == CompassMode.QIBLA) R.string.qibla else com.reyaz.core.sensors.R.string.compass))
                         }
                     )
                 }
             }
 
             when {
-                !hasCompass -> Notice(text = stringResource(R.string.no_compass))
+                !hasCompass -> Notice(text = stringResource(com.reyaz.core.sensors.R.string.no_compass))
                 mode == CompassMode.QIBLA && savedLocation == null -> Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                     modifier = Modifier
@@ -158,7 +160,7 @@ private fun CompassContent(mode: CompassMode, latitude: Double?, longitude: Doub
 
     val current = reading
     if (current == null) {
-        Notice(text = stringResource(R.string.compass_starting))
+        Notice(text = stringResource(com.reyaz.core.sensors.R.string.compass_starting))
         return
     }
     val heading = current.heading + declination
@@ -179,7 +181,7 @@ private fun CompassContent(mode: CompassMode, latitude: Double?, longitude: Doub
         enter = expandVertically() + fadeIn(),
         exit = shrinkVertically() + fadeOut()
     ) {
-        Notice(text = stringResource(R.string.compass_calibrate), needsCalibration = true)
+        Notice(text = stringResource(com.reyaz.core.sensors.R.string.compass_calibrate), needsCalibration = true)
     }
 
     BoxWithConstraints(
@@ -234,7 +236,7 @@ private fun CompassContent(mode: CompassMode, latitude: Double?, longitude: Doub
                 )
             }
         } else {
-            val points = stringArrayResource(R.array.compass_points)
+            val points = stringArrayResource(com.reyaz.core.sensors.R.array.compass_points)
             val point = points[((bearing + 22.5f) / 45f).toInt() % 8]
             Text(
                 text = "${leftToRight("${bearing.roundToInt() % 360}°")} $point",
@@ -243,7 +245,7 @@ private fun CompassContent(mode: CompassMode, latitude: Double?, longitude: Doub
             )
             if (latitude == null) {
                 Text(
-                    text = stringResource(R.string.magnetic_north_note),
+                    text = stringResource(com.reyaz.core.sensors.R.string.magnetic_north_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -287,7 +289,7 @@ private fun Notice(text: String, needsCalibration: Boolean = false) {
 private fun CompassDial(heading: Float, qibla: Float?, isAligned: Boolean, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val textMeasurer = rememberTextMeasurer()
-    val cardinals = stringArrayResource(R.array.compass_points)
+    val cardinals = stringArrayResource(com.reyaz.core.sensors.R.array.compass_points)
     val labelStyle = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold, color = colors.onSurface)
     val northStyle = labelStyle.copy(color = colors.error)
     val numberStyle = TextStyle(fontSize = 11.sp, color = colors.onSurfaceVariant)

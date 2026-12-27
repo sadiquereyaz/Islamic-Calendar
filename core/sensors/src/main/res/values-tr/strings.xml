@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compass">Pusula</string>
+    <string name="compass_calibrate">Pusulanın kalibre edilmesi gerekiyor. Telefonunuzu birkaç kez 8 şeklinde hareket ettirin.</string>
+    <string name="compass_starting">Pusula başlatılıyor…</string>
+    <string name="no_compass">Bu telefonda pusula sensörü yok.</string>
+    <string name="magnetic_north_note">Manyetik kuzey gösteriliyor. Gerçek kuzey için konuma izin verin.</string>
+    <string-array name="compass_points">
+        <item>K</item>
+        <item>KD</item>
+        <item>D</item>
+        <item>GD</item>
+        <item>G</item>
+        <item>GB</item>
+        <item>B</item>
+        <item>KB</item>
+    </string-array>
+</resources>

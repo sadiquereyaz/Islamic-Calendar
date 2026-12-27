@@ -14,6 +14,7 @@ class AndroidApplicationPlugin : Plugin<Project> {
         extensions.configure<ApplicationExtension> {
             configureAndroid(this)
             configureCompose(this)
+            configureKoin()
             defaultConfig.targetSdk = TARGET_SDK
             buildFeatures.buildConfig = true
             // kotlinx-datetime needs java.time, which Android 7 (API 24 and 25) does not have.

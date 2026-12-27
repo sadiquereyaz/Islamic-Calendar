@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compass">Kompas</string>
+    <string name="compass_calibrate">Kompas perlu dikalibrasi. Gerakkan ponsel membentuk angka 8 beberapa kali.</string>
+    <string name="compass_starting">Memulai kompas…</string>
+    <string name="no_compass">Ponsel ini tidak memiliki sensor kompas.</string>
+    <string name="magnetic_north_note">Menampilkan utara magnetik. Izinkan lokasi untuk utara sejati.</string>
+    <string-array name="compass_points">
+        <item>U</item>
+        <item>TL</item>
+        <item>T</item>
+        <item>TG</item>
+        <item>S</item>
+        <item>BD</item>
+        <item>B</item>
+        <item>BL</item>
+    </string-array>
+</resources>

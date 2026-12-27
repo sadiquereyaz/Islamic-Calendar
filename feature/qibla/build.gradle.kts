@@ -8,5 +8,6 @@ android {
 
 dependencies {
     api(project(":core:location"))
+    api(project(":core:sensors"))
     implementation(libs.lottie.compose)
 }

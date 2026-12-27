@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compass">Kompass</string>
+    <string name="compass_calibrate">Der Kompass muss kalibriert werden. Bewegen Sie das Telefon einige Male in Form einer 8.</string>
+    <string name="compass_starting">Kompass wird gestartet…</string>
+    <string name="no_compass">Dieses Telefon hat keinen Kompasssensor.</string>
+    <string name="magnetic_north_note">Magnetischer Norden wird angezeigt. Erlauben Sie den Standort für den geografischen Norden.</string>
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NO</item>
+        <item>O</item>
+        <item>SO</item>
+        <item>S</item>
+        <item>SW</item>
+        <item>W</item>
+        <item>NW</item>
+    </string-array>
+</resources>

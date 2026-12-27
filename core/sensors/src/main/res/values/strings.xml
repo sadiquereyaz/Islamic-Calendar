@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compass">Compass</string>
+    <string name="compass_calibrate">The compass needs calibrating. Move your phone in a figure 8 a few times.</string>
+    <string name="compass_starting">Starting the compass…</string>
+    <string name="no_compass">This phone has no compass sensor.</string>
+    <string name="magnetic_north_note">Showing magnetic north. Allow location for true north.</string>
+    <!-- Clockwise from north -->
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NE</item>
+        <item>E</item>
+        <item>SE</item>
+        <item>S</item>
+        <item>SW</item>
+        <item>W</item>
+        <item>NW</item>
+    </string-array>
+</resources>

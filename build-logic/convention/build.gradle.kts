@@ -17,6 +17,10 @@ gradlePlugin {
             id = "reyaz.android.library"
             implementationClass = "com.reyaz.buildlogic.AndroidLibraryPlugin"
         }
+        register("androidLibraryCompose") {
+            id = "reyaz.android.library.compose"
+            implementationClass = "com.reyaz.buildlogic.AndroidLibraryComposePlugin"
+        }
         register("androidFeature") {
             id = "reyaz.android.feature"
             implementationClass = "com.reyaz.buildlogic.AndroidFeaturePlugin"

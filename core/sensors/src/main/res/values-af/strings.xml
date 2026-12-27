@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compass">Kompas</string>
+    <string name="compass_calibrate">Die kompas moet gekalibreer word. Beweeg jou foon \'n paar keer in \'n 8-vorm.</string>
+    <string name="compass_starting">Kompas begin…</string>
+    <string name="no_compass">Hierdie foon het nie \'n kompassensor nie.</string>
+    <string name="magnetic_north_note">Wys magnetiese noord. Laat ligging toe vir ware noord.</string>
+    <string-array name="compass_points">
+        <item>N</item>
+        <item>NO</item>
+        <item>O</item>
+        <item>SO</item>
+        <item>S</item>
+        <item>SW</item>
+        <item>W</item>
+        <item>NW</item>
+    </string-array>
+</resources>

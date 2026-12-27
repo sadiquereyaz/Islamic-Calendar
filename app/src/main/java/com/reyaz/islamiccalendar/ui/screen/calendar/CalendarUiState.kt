@@ -27,6 +27,9 @@ sealed class CalendarUiState {
     data class Error(val message: String) : CalendarUiState()
 }
 
+/** Ramadan is the ninth Hijri month. */
+private const val RAMADAN = 9
+
 sealed class MonthPage {
     data class Loaded(
         val data: CompleteCalendar,
@@ -54,6 +57,10 @@ sealed class MonthPage {
             get() = selectedDay?.let { day ->
                 day.gregorianMonth?.let { GregorianDay(day.gregorianYear, it, day.gregorianDate) }
             }
+
+        /** Whether the selected day is in Ramadan, following the Hijri adjustment. */
+        val isRamadanSelected: Boolean
+            get() = selectedDay?.hijriMonth == RAMADAN
 
         val selectedHolidayList: List<String>
             get() = selectedDay?.holidays.orEmpty()

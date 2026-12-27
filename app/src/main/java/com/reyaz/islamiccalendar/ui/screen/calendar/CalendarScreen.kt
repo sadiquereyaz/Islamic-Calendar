@@ -72,7 +72,7 @@ fun CalendarScreen(
     /** Whether the user added an event on the day. */
     hasEvent: (CalDate) -> Boolean = { false },
     /** Shown below the month for the selected day. */
-    selectedDayContent: @Composable (GregorianDay?) -> Unit = {},
+    selectedDayContent: @Composable (day: GregorianDay?, isRamadan: Boolean) -> Unit = { _, _ -> },
     /** Gets the selected day, to act on it. */
     floatingActionButton: @Composable (GregorianDay?) -> Unit = {}
 ) {
@@ -197,7 +197,8 @@ fun CalendarScreen(
                         if (SHOW_HOLIDAYS && !holidays.isNullOrEmpty()) {
                             HolidayContent(modifier = snapshot.holidaysModifier, holidayList = holidays)
                         }
-                        selectedDayContent(uiState.loaded(pagerState.currentPage)?.selectedGregorianDay)
+                        val page = uiState.loaded(pagerState.currentPage)
+                        selectedDayContent(page?.selectedGregorianDay, page?.isRamadanSelected == true)
                         // Room for the add button above the bar.
                         Spacer(modifier = Modifier.height(FloatingNavBarSpace + 72.dp))
                     }

@@ -499,6 +499,36 @@ private fun NextPrayerRow(next: PrayerWindow, now: Date, formatTime: (Date) -> S
     }
 }
 
+/** Suhoor and iftar of [date], or a request for the location when it is not known yet. */
+@Composable
+fun FastingTimes(
+    date: PrayerDate,
+    settings: PrayerSettingsState?,
+    location: LocationUiState,
+    permission: LocationPermissionRequest,
+    onRetryLocation: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    if (settings == null) return
+    val place = location.location
+    Box(modifier = modifier) {
+        if (place == null) {
+            Surface(shape = CARD_SHAPE, color = MaterialTheme.colorScheme.surfaceContainer) {
+                LocationStateMessage(location, permission, onRetryLocation)
+            }
+        } else {
+            val day = remember(date, settings, place) {
+                PrayerTimesCalculator.day(date, place.latitude, place.longitude, settings)
+            }
+            val formatTime = rememberTimeFormatter()
+            FastingCard(
+                suhoor = formatTime(day.window(PrayerSlot.FAJR).start),
+                iftar = formatTime(day.window(PrayerSlot.MAGHRIB).start)
+            )
+        }
+    }
+}
+
 @Composable
 private fun FastingCard(suhoor: String, iftar: String) {
     Surface(shape = CARD_SHAPE, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {

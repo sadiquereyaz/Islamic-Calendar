@@ -50,6 +50,20 @@ class CalendarUiStateTest {
     }
 
     @Test
+    fun `Ramadan is decided by the selected day, not by the month on screen`() {
+        val rajab = month(todayIndex = 4)
+        // Days 1 to 5 become Ramadan; the two padding days stay in Sha'ban.
+        val ramadan = rajab.copy(
+            hijriMonth = 9,
+            dateList = rajab.dateList.map { it.copy(hijriMonth = if (it.isIncluded) 9 else 8) }
+        )
+
+        assertEquals(true, MonthPage.Loaded(ramadan).isRamadanSelected)
+        assertEquals(false, MonthPage.Loaded(ramadan, selectedIndex = 0).isRamadanSelected)
+        assertEquals(false, MonthPage.Loaded(rajab).isRamadanSelected)
+    }
+
+    @Test
     fun `the current month selects today`() {
         assertEquals(4, MonthPage.Loaded(month(todayIndex = 4)).selectedIndex)
     }

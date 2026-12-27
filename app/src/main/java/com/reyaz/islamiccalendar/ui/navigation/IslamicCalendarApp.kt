@@ -21,6 +21,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.unit.dp
+import com.reyaz.islamiccalendar.data.local.PrefDataStore.PrefDataStore
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Settings
@@ -51,6 +55,8 @@ import com.reyaz.feature.events.EventDate
 import com.reyaz.feature.events.EventEditorSheet
 import com.reyaz.feature.events.EventsSection
 import com.reyaz.feature.events.EventsViewModel
+import com.reyaz.feature.prayertimes.FastingTimes
+import com.reyaz.feature.prayertimes.PrayerDate
 import com.reyaz.feature.prayertimes.PrayerIcons
 import com.reyaz.feature.prayertimes.PrayerScreen
 import com.reyaz.islamiccalendar.domain.model.gregorianMonth
@@ -66,6 +72,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import com.reyaz.islamiccalendar.ui.screen.settings.SettingsScreen
 import com.reyaz.islamiccalendar.ui.screen.settings.SettingsViewModel
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 import kotlin.reflect.KClass
 
 private enum class Tab(val route: Route, val routeClass: KClass<out Route>, @StringRes val label: Int) {
@@ -74,6 +81,9 @@ private enum class Tab(val route: Route, val routeClass: KClass<out Route>, @Str
     QIBLA(Route.Qibla, Route.Qibla::class, com.reyaz.feature.qibla.R.string.qibla),
     SETTINGS(Route.Settings, Route.Settings::class, R.string.settings)
 }
+
+/** The app opens on whichever of these was used last. */
+private val REMEMBERED_TABS = listOf(Tab.CALENDAR, Tab.PRAYER)
 
 @Composable
 private fun Tab.icon(): Painter = when (this) {
@@ -85,14 +95,27 @@ private fun Tab.icon(): Painter = when (this) {
 
 @Composable
 fun IslamicCalendarApp(
-    navController: NavHostController = rememberNavController()
+    navController: NavHostController = rememberNavController(),
+    preferences: PrefDataStore = koinInject()
 ) {
+    // Read once per launch and kept through recreation, so the graph never changes under the user.
+    var startTab by rememberSaveable { mutableStateOf<Tab?>(null) }
+    LaunchedEffect(Unit) {
+        if (startTab == null) {
+            val saved = preferences.lastTab()
+            startTab = REMEMBERED_TABS.firstOrNull { it.name == saved } ?: Tab.CALENDAR
+        }
+    }
+
     val backStackEntry by navController.currentBackStackEntryAsState()
     val destination = backStackEntry?.destination
     val currentTab = Tab.entries.firstOrNull { tab -> destination?.hierarchy?.any { it.hasRoute(tab.routeClass) } == true }
 
     var lastTab by remember { mutableIntStateOf(0) }
     SideEffect { if (currentTab != null) lastTab = currentTab.ordinal }
+    LaunchedEffect(currentTab) {
+        if (currentTab in REMEMBERED_TABS) currentTab?.let { preferences.setLastTab(it.name) }
+    }
 
     fun openTab(tab: Tab) {
         navController.navigate(tab.route) {
@@ -109,9 +132,11 @@ fun IslamicCalendarApp(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
+        // Only the background shows for the moment it takes to read the saved tab.
+        val start = startTab ?: return@Box
         NavHost(
             navController = navController,
-            startDestination = Route.Calendar,
+            startDestination = start.route,
             modifier = Modifier.fillMaxSize(),
             // No animation: a tab change swaps screens instantly.
             enterTransition = { EnterTransition.None },
@@ -126,6 +151,10 @@ fun IslamicCalendarApp(
                 val showSwipeHint by viewmodel.showSwipeHint.collectAsStateWithLifecycle()
                 val eventsViewModel: EventsViewModel = koinViewModel()
                 val eventDates by eventsViewModel.datesWithEvents.collectAsStateWithLifecycle()
+                val prayerViewModel: PrayerViewModel = koinViewModel()
+                val prayerSettings by prayerViewModel.settings.collectAsStateWithLifecycle()
+                val locationViewModel: LocationViewModel = koinViewModel()
+                val location by locationViewModel.uiState.collectAsStateWithLifecycle()
                 // Null when closed; a new event has no id yet.
                 var editing by remember { mutableStateOf<Pair<EventDate, Event?>?>(null) }
                 CalendarScreen(
@@ -153,7 +182,28 @@ fun IslamicCalendarApp(
                     hasEvent = { day ->
                         day.gregorianMonth?.let { EventDate(day.gregorianYear, it, day.gregorianDate) in eventDates } == true
                     },
-                    selectedDayContent = { day ->
+                    selectedDayContent = { day, isRamadan ->
+                        // Keeps its last day while the card closes.
+                        var fastingDay by remember { mutableStateOf<PrayerDate?>(null) }
+                        LaunchedEffect(day, isRamadan) {
+                            if (isRamadan && day != null) fastingDay = PrayerDate(day.year, day.month, day.day)
+                        }
+                        AnimatedVisibility(
+                            visible = isRamadan && fastingDay != null,
+                            enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
+                            exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut()
+                        ) {
+                            fastingDay?.let { date ->
+                                FastingTimes(
+                                    date = date,
+                                    settings = prayerSettings,
+                                    location = location,
+                                    permission = rememberLocationPermission(locationViewModel),
+                                    onRetryLocation = locationViewModel::refresh,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                                )
+                            }
+                        }
                         val date = day?.let { EventDate(it.year, it.month, it.day) }
                         // The card keeps its last list while the next day's events load, and
                         // through its exit, so it only opens or closes when that really changes.

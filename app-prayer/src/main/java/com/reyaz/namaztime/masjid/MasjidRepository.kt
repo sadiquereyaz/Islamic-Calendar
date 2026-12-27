@@ -87,27 +87,6 @@ class MasjidRepository(context: Context) {
         dataStore.edit { pref -> pref.saveReminders(pref.toState().withReminder(slot, tab, reminder)) }
     }
 
-    /**
-     * Each prayer once had a single reminder, kept for the prayers in [on]. It goes to the tab it was set for.
-     * To be taken out before the first release: only test versions saved such reminders.
-     */
-    suspend fun moveOldReminders(on: Set<PrayerSlot>) {
-        dataStore.edit { pref ->
-            var state = pref.toState()
-            for (slot in REMINDER_SLOTS) {
-                val old = stringPreferencesKey("reminder_${slot.name}")
-                val oldDays = stringPreferencesKey("days_${slot.name}")
-                val saved = pref[old]?.split(' ')
-                val tab = saved?.firstOrNull()?.takeIf { id -> state.masjids.any { it.id == id } }
-                val minutes = if (tab == null) 0 else saved?.getOrNull(1)?.toIntOrNull() ?: 0
-                if (slot in on) state = state.withReminder(slot, tab, TabReminder(decodeDays(pref[oldDays]) ?: EVERY_DAY, minutes))
-                pref.remove(old)
-                pref.remove(oldDays)
-            }
-            pref.saveReminders(state)
-        }
-    }
-
     private companion object {
         val IDS = stringPreferencesKey("ids")
         val SELECTED = stringPreferencesKey("selected")

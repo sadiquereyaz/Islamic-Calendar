@@ -13,4 +13,10 @@
     <string name="privacy_policy">Gizlilik politikası</string>
     <string name="no_app_for_link">Bağlantıyı açacak uygulama bulunamadı</string>
     <string name="no_email_app">E-posta uygulaması bulunamadı</string>
+    <string name="more_apps">Diğer uygulamalar</string>
+    <string name="more_apps_note">Daha reklamsız bir deneyim için bu uygulamaları da yükleyebilir veya geliştirici hesabındaki diğer uygulamalara göz atabilirsiniz.</string>
+    <string name="more_apps_developer">Geliştiricinin tüm uygulamaları</string>
+    <string name="app_hijri_calendar">İslami Takvim</string>
+    <string name="app_qibla_direction">Kıble Yönü</string>
+    <string name="app_namaz_time">Namaz Vakti</string>
 </resources>

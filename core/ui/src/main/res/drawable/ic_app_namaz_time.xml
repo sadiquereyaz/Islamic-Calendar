@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder icon: adaptive foreground, artwork inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M26,68C36,68 40,38 54,38C68,38 72,68 82,68" />
+    <path
+        android:strokeColor="#8FA3D9"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M28,60H80" />
+    <path
+        android:fillColor="#FFC27A"
+        android:pathData="M46,38A8,8 0 1,0 62,38A8,8 0 1,0 46,38Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,63.4A2.8,2.8 0 1,0 38.6,63.4A2.8,2.8 0 1,0 33,63.4ZM69.4,63.4A2.8,2.8 0 1,0 75,63.4A2.8,2.8 0 1,0 69.4,63.4Z" />
+</vector>

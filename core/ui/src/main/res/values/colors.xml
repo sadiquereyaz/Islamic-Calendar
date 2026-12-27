@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Behind each app's icon -->
+    <color name="icon_hijri_calendar">#FFDEA2</color>
+    <color name="icon_qibla_direction">#0B1714</color>
+    <color name="icon_namaz_time">#1B2350</color>
+</resources>

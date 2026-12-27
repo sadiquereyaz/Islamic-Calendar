@@ -13,4 +13,10 @@
     <string name="privacy_policy">سیاست حفظ حریم خصوصی</string>
     <string name="no_app_for_link">برنامه‌ای برای باز کردن پیوند پیدا نشد</string>
     <string name="no_email_app">برنامهٔ ایمیلی پیدا نشد</string>
+    <string name="more_apps">برنامه‌های بیشتر</string>
+    <string name="more_apps_note">برای تجربه‌ای با تبلیغات کمتر می‌توانید این برنامه‌ها را هم نصب کنید، یا برنامه‌های بیشتری را در حساب توسعه‌دهنده ببینید.</string>
+    <string name="more_apps_developer">همهٔ برنامه‌های توسعه‌دهنده</string>
+    <string name="app_hijri_calendar">تقویم اسلامی</string>
+    <string name="app_qibla_direction">جهت قبله</string>
+    <string name="app_namaz_time">وقت نماز</string>
 </resources>

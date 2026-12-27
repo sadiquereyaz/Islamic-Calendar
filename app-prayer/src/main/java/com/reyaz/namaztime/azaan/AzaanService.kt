@@ -99,6 +99,7 @@ private object ReminderNotice {
 /** Plays the azaan while its notification shows. It lives no longer than the recording. */
 class AzaanService : Service() {
     private var player: AzaanPlayer? = null
+    private var keys: AzaanKeys? = null
     private var notificationId = 0
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -125,22 +126,24 @@ class AzaanService : Service() {
         )
         val usage =
             if (intent.getBooleanExtra(EXTRA_AS_ALARM, false)) AudioAttributes.USAGE_ALARM else AudioAttributes.USAGE_NOTIFICATION
-        val azaan = AzaanPlayer(this, usage, FADE_MILLIS) {
-            // The reminder stays to be read, without its Stop button.
+        // The reminder stays to be read, without its Stop button.
+        val end = {
             finish(keepNotice = true)
             ReminderNotice.show(this, id, title, text)
         }
+        val azaan = AzaanPlayer(this, usage, FADE_MILLIS, onEnd = end)
         player = azaan
-        if (!azaan.start(recording)) {
-            finish(keepNotice = true)
-            ReminderNotice.show(this, id, title, text)
-        }
+        keys?.stop()
+        keys = AzaanKeys(this, onPressed = end)
+        if (azaan.start(recording)) keys?.start() else end()
         return START_NOT_STICKY
     }
 
     private fun finish(keepNotice: Boolean) {
         player?.stop()
         player = null
+        keys?.stop()
+        keys = null
         ServiceCompat.stopForeground(
             this,
             if (keepNotice) ServiceCompat.STOP_FOREGROUND_DETACH else ServiceCompat.STOP_FOREGROUND_REMOVE
@@ -150,6 +153,7 @@ class AzaanService : Service() {
 
     override fun onDestroy() {
         player?.stop()
+        keys?.stop()
         super.onDestroy()
     }
 

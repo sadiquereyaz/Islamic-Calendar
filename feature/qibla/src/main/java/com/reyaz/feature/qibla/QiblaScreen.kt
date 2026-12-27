@@ -14,12 +14,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -243,17 +240,17 @@ private fun CompassContent(mode: CompassMode, latitude: Double?, longitude: Doub
 
     Notice(
         text = stringResource(if (current.isUnreliable) R.string.compass_calibrate else R.string.compass_tip),
-        isWarning = current.isUnreliable
+        needsCalibration = current.isUnreliable
     )
 }
 
 @Composable
-private fun Notice(text: String, isWarning: Boolean = false) {
+private fun Notice(text: String, needsCalibration: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = if (isWarning) colors.errorContainer else colors.surfaceContainer,
-            contentColor = if (isWarning) colors.onErrorContainer else colors.onSurfaceVariant
+            containerColor = if (needsCalibration) colors.errorContainer else colors.surfaceContainer,
+            contentColor = if (needsCalibration) colors.onErrorContainer else colors.onSurfaceVariant
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -261,10 +258,11 @@ private fun Notice(text: String, isWarning: Boolean = false) {
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.padding(16.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            // The animation has its own empty edge.
+            modifier = if (needsCalibration) Modifier.padding(start = 8.dp, top = 4.dp, end = 16.dp, bottom = 4.dp) else Modifier.padding(16.dp)
         ) {
-            if (isWarning) Icon(Icons.Filled.Warning, contentDescription = null)
+            if (needsCalibration) CalibrationAnimation(modifier = Modifier.size(104.dp))
             Text(text = text, style = MaterialTheme.typography.bodyMedium)
         }
     }

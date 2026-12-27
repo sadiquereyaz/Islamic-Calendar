@@ -38,6 +38,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.lottie.compose)
     debugImplementation(libs.androidx.ui.tooling)
 
     // Optional wiring for apps that use Koin; the classes also work without it.

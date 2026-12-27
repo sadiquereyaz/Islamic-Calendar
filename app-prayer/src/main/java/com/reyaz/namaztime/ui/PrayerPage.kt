@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -188,7 +189,8 @@ private fun Times(
                 .height(if (fasting.isShown) 132.dp else 176.dp)
                 .padding(vertical = 8.dp)
         )
-        if (masjid == null) {
+        // A masjid's tab has no other days, but keeps the room, so that nothing moves when tabs change.
+        Box(if (masjid == null) Modifier else Modifier.leftBlank()) {
             DateLine(date, isToday = daysAhead == 0, onMove = { browsedDays += it }, onToday = { browsedDays = 0 })
         }
         PrayerList(
@@ -249,6 +251,12 @@ private fun Times(
             FastingReminderOptions(end, fasting.of(end), onChange = { onFastingChange(end, it) })
         }
     }
+}
+
+/** Takes its room without being there: it cannot be seen, touched or read out. */
+private fun Modifier.leftBlank() = layout { measurable, constraints ->
+    val size = measurable.measure(constraints)
+    layout(size.width, size.height) { }
 }
 
 /** What is going on now, and how long until the next prayer, or until [jamaat] on a masjid's tab. */

@@ -20,9 +20,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.reyaz.islamiccalendar.R
-import com.reyaz.islamiccalendar.utils.openLink
-import com.reyaz.islamiccalendar.utils.rateApp
-import com.reyaz.islamiccalendar.utils.shareApp
+import com.reyaz.core.ui.openLink
+import com.reyaz.core.ui.rateApp
+import com.reyaz.core.ui.shareApp
+import com.reyaz.islamiccalendar.utils.appDetails
 
 private const val FEEDBACK_FORM_URL = "https://forms.gle/44xgWYQG4TnDi5ko7"
 
@@ -34,7 +35,7 @@ fun MoreOptionsMenu(onShareMonth: (() -> Unit)?) {
 
     Box {
         IconButton(onClick = { expanded = true }) {
-            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.more_options))
+            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(com.reyaz.core.ui.R.string.more_options))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
@@ -47,15 +48,15 @@ fun MoreOptionsMenu(onShareMonth: (() -> Unit)?) {
                 }
             )
             DropdownMenuItem(
-                text = { Text(text = stringResource(R.string.share_app)) },
+                text = { Text(text = stringResource(com.reyaz.core.ui.R.string.share_app)) },
                 leadingIcon = { Icon(Icons.Filled.Share, contentDescription = null) },
                 onClick = {
                     expanded = false
-                    context.shareApp()
+                    context.shareApp(context.appDetails())
                 }
             )
             DropdownMenuItem(
-                text = { Text(text = stringResource(R.string.rate_app)) },
+                text = { Text(text = stringResource(com.reyaz.core.ui.R.string.rate_app)) },
                 leadingIcon = { Icon(Icons.Filled.Star, contentDescription = null) },
                 onClick = {
                     expanded = false
@@ -63,7 +64,7 @@ fun MoreOptionsMenu(onShareMonth: (() -> Unit)?) {
                 }
             )
             DropdownMenuItem(
-                text = { Text(text = stringResource(R.string.feedback)) },
+                text = { Text(text = stringResource(com.reyaz.core.ui.R.string.feedback)) },
                 leadingIcon = { Icon(Icons.Filled.Email, contentDescription = null) },
                 onClick = {
                     expanded = false

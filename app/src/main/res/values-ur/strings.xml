@@ -26,20 +26,10 @@
         <item quantity="other">%1$s دن</item>
     </plurals>
 
-    <string name="more_options">مزید اختیارات</string>
     <string name="share_month">مہینہ شیئر کریں</string>
-    <string name="share_app">ایپ شیئر کریں</string>
-    <string name="rate_app">ایپ کی ریٹنگ دیں</string>
-    <string name="language">زبان</string>
-    <string name="about">تعارف</string>
-
-    <string name="language_system_default">سسٹم کی زبان</string>
-    <string name="cancel">منسوخ کریں</string>
 
     <string name="share_image_failed">تصویر نہیں بن سکی</string>
     <string name="share_app_details">اسلامی کیلنڈر، نماز کے اوقات اور قبلہ ایک ہی ایپ میں۔ نہ اشتہارات، نہ سائن اپ۔\n\nڈاؤن لوڈ کریں: %1$s</string>
-    <string name="no_app_for_link">لنک کھولنے کے لیے کوئی ایپ نہیں ملی</string>
-    <string name="no_email_app">کوئی ای میل ایپ نہیں ملی</string>
 
     <string name="back">واپس</string>
     <string name="about_the_developer">ڈویلپر کا تعارف</string>
@@ -118,17 +108,11 @@
 
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">کیلنڈر</string>
-    <string name="settings">ترتیبات</string>
-    <string name="settings_section_prayer">نماز کے اوقات</string>
     <string name="settings_section_hijri">ہجری تاریخ</string>
-    <string name="settings_section_general">عمومی</string>
     <string name="hijri_adjustment_title">ہجری تاریخ میں تبدیلی</string>
     <string name="hijri_adjustment_explanation">حساب سے نکالی گئی تاریخیں آپ کے علاقے میں اعلان کردہ رویتِ ہلال سے ایک دن آگے پیچھے ہو سکتی ہیں۔ انہیں ملانے کے لیے ہجری تاریخیں آگے پیچھے کریں۔</string>
-    <string name="nav_prayer">نماز</string>
     <string name="done">ہو گیا</string>
     <string name="adjust_earlier">ایک دن پہلے</string>
     <string name="adjust_later">ایک دن بعد</string>
     <string name="adjust">تبدیلی</string>
-    <string name="feedback">رائے</string>
-    <string name="privacy_policy">رازداری کی پالیسی</string>
 </resources>

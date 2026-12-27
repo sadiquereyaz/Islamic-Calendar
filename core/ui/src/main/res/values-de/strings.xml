@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="share_app">App teilen</string>
+    <string name="rate_app">App bewerten</string>
+    <string name="feedback">Feedback</string>
+    <string name="language">Sprache</string>
+    <string name="language_system_default">Systemsprache</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="settings_section_general">Allgemein</string>
+    <string name="about">Über</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="no_app_for_link">Keine App zum Öffnen des Links gefunden</string>
+    <string name="no_email_app">Keine E-Mail-App gefunden</string>
+</resources>

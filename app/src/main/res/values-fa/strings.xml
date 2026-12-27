@@ -26,20 +26,10 @@
         <item quantity="other">%1$s روز</item>
     </plurals>
 
-    <string name="more_options">گزینه‌های بیشتر</string>
     <string name="share_month">اشتراک‌گذاری ماه</string>
-    <string name="share_app">اشتراک‌گذاری برنامه</string>
-    <string name="rate_app">امتیاز به برنامه</string>
-    <string name="language">زبان</string>
-    <string name="about">درباره</string>
-
-    <string name="language_system_default">زبان دستگاه</string>
-    <string name="cancel">لغو</string>
 
     <string name="share_image_failed">ساخت تصویر ممکن نشد</string>
     <string name="share_app_details">تقویم اسلامی، اوقات نماز و قبله در یک برنامه. بدون تبلیغات، بدون ثبت‌نام.\n\nدانلود: %1$s</string>
-    <string name="no_app_for_link">برنامه‌ای برای باز کردن پیوند پیدا نشد</string>
-    <string name="no_email_app">برنامهٔ ایمیلی پیدا نشد</string>
 
     <string name="back">بازگشت</string>
     <string name="about_the_developer">دربارهٔ سازنده</string>
@@ -118,17 +108,11 @@
 
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">تقویم</string>
-    <string name="settings">تنظیمات</string>
-    <string name="settings_section_prayer">اوقات نماز</string>
     <string name="settings_section_hijri">تاریخ هجری</string>
-    <string name="settings_section_general">عمومی</string>
     <string name="hijri_adjustment_title">تنظیم تاریخ هجری</string>
     <string name="hijri_adjustment_explanation">تاریخ‌های محاسبه‌شده ممکن است یک روز با رؤیت هلالِ اعلام‌شده در محل شما فرق داشته باشند. تاریخ‌های هجری را جابه‌جا کنید تا مطابق شوند.</string>
-    <string name="nav_prayer">نماز</string>
     <string name="done">تمام</string>
     <string name="adjust_earlier">یک روز زودتر</string>
     <string name="adjust_later">یک روز دیرتر</string>
     <string name="adjust">تنظیم</string>
-    <string name="feedback">بازخورد</string>
-    <string name="privacy_policy">سیاست حفظ حریم خصوصی</string>
 </resources>

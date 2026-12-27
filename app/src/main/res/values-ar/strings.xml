@@ -30,20 +30,10 @@
         <item quantity="other">%1$s يوم</item>
     </plurals>
 
-    <string name="more_options">خيارات إضافية</string>
     <string name="share_month">مشاركة الشهر</string>
-    <string name="share_app">مشاركة التطبيق</string>
-    <string name="rate_app">تقييم التطبيق</string>
-    <string name="language">اللغة</string>
-    <string name="about">حول</string>
-
-    <string name="language_system_default">لغة النظام</string>
-    <string name="cancel">إلغاء</string>
 
     <string name="share_image_failed">تعذّر إنشاء الصورة</string>
     <string name="share_app_details">التقويم الإسلامي ومواقيت الصلاة والقبلة في تطبيق واحد. بلا إعلانات ولا تسجيل.\n\nللتنزيل: %1$s</string>
-    <string name="no_app_for_link">لا يوجد تطبيق لفتح الرابط</string>
-    <string name="no_email_app">لا يوجد تطبيق للبريد الإلكتروني</string>
 
     <string name="back">رجوع</string>
     <string name="about_the_developer">عن المطوّر</string>
@@ -122,17 +112,11 @@
 
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">التقويم</string>
-    <string name="settings">الإعدادات</string>
-    <string name="settings_section_prayer">مواقيت الصلاة</string>
     <string name="settings_section_hijri">التاريخ الهجري</string>
-    <string name="settings_section_general">عام</string>
     <string name="hijri_adjustment_title">تعديل التاريخ الهجري</string>
     <string name="hijri_adjustment_explanation">قد تختلف التواريخ المحسوبة بيوم عن رؤية الهلال المعلنة في بلدك. حرّك التواريخ الهجرية لتطابقها.</string>
-    <string name="nav_prayer">الصلاة</string>
     <string name="done">تم</string>
     <string name="adjust_earlier">يوم أبكر</string>
     <string name="adjust_later">يوم أخر</string>
     <string name="adjust">تعديل</string>
-    <string name="feedback">ملاحظات</string>
-    <string name="privacy_policy">سياسة الخصوصية</string>
 </resources>

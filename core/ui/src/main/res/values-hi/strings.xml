@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_options">और विकल्प</string>
+    <string name="share_app">ऐप शेयर करें</string>
+    <string name="rate_app">ऐप को रेटिंग दें</string>
+    <string name="feedback">फ़ीडबैक</string>
+    <string name="language">भाषा</string>
+    <string name="language_system_default">सिस्टम की भाषा</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="settings_section_general">सामान्य</string>
+    <string name="about">परिचय</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="no_app_for_link">लिंक खोलने के लिए कोई ऐप नहीं मिला</string>
+    <string name="no_email_app">कोई ईमेल ऐप नहीं मिला</string>
+</resources>

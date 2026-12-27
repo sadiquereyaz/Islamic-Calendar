@@ -1,4 +1,4 @@
-package com.reyaz.islamiccalendar.ui.language
+package com.reyaz.core.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.reyaz.islamiccalendar.R
 
 /** Lets the user pick the app's language. Picking one applies it at once. */
 @Composable

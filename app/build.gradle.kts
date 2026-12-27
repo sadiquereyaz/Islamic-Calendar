@@ -27,6 +27,8 @@ dependencies {
     implementation(project(":feature:qibla"))
     implementation(project(":feature:events"))
     implementation(project(":core:reminders"))
+    implementation(project(":core:designsystem"))
+    implementation(project(":core:ui"))
 
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.ui.graphics)

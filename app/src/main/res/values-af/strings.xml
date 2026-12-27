@@ -26,20 +26,10 @@
         <item quantity="other">%1$s dae</item>
     </plurals>
 
-    <string name="more_options">Meer opsies</string>
     <string name="share_month">Deel maand</string>
-    <string name="share_app">Deel app</string>
-    <string name="rate_app">Gradeer hierdie app</string>
-    <string name="language">Taal</string>
-    <string name="about">Meer oor</string>
-
-    <string name="language_system_default">Stelseltaal</string>
-    <string name="cancel">Kanselleer</string>
 
     <string name="share_image_failed">Kon nie die prent skep nie</string>
     <string name="share_app_details">Islamitiese Kalender, Gebedstye en Qibla in een app. Geen advertensies, geen registrasie nie.\n\nLaai af: %1$s</string>
-    <string name="no_app_for_link">Geen app gevind om die skakel oop te maak nie</string>
-    <string name="no_email_app">Geen e-posapp gevind nie</string>
 
     <string name="back">Terug</string>
     <string name="about_the_developer">Oor die ontwikkelaar</string>
@@ -118,17 +108,11 @@
 
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">Kalender</string>
-    <string name="settings">Instellings</string>
-    <string name="settings_section_prayer">Gebedstye</string>
     <string name="settings_section_hijri">Hijri-datum</string>
-    <string name="settings_section_general">Algemeen</string>
     <string name="hijri_adjustment_title">Hijri-datum aanpassing</string>
     <string name="hijri_adjustment_explanation">Berekende datums kan \'n dag verskil van die maansig wat waar jy woon aangekondig word. Skuif die Hijri-datums sodat dit ooreenstem.</string>
-    <string name="nav_prayer">Gebed</string>
     <string name="done">Klaar</string>
     <string name="adjust_earlier">Een dag vroeër</string>
     <string name="adjust_later">Een dag later</string>
     <string name="adjust">Verstel</string>
-    <string name="feedback">Terugvoer</string>
-    <string name="privacy_policy">Privaatheidsbeleid</string>
 </resources>

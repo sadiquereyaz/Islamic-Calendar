@@ -26,20 +26,10 @@
         <item quantity="other">%1$s gün</item>
     </plurals>
 
-    <string name="more_options">Diğer seçenekler</string>
     <string name="share_month">Ayı paylaş</string>
-    <string name="share_app">Uygulamayı paylaş</string>
-    <string name="rate_app">Uygulamayı değerlendir</string>
-    <string name="language">Dil</string>
-    <string name="about">Hakkında</string>
-
-    <string name="language_system_default">Sistem dili</string>
-    <string name="cancel">İptal</string>
 
     <string name="share_image_failed">Görsel oluşturulamadı</string>
     <string name="share_app_details">İslami Takvim, Namaz Vakitleri ve Kıble tek uygulamada. Reklam yok, kayıt yok.\n\nİndir: %1$s</string>
-    <string name="no_app_for_link">Bağlantıyı açacak uygulama bulunamadı</string>
-    <string name="no_email_app">E-posta uygulaması bulunamadı</string>
 
     <string name="back">Geri</string>
     <string name="about_the_developer">Geliştirici hakkında</string>
@@ -118,17 +108,11 @@
 
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">Takvim</string>
-    <string name="settings">Ayarlar</string>
-    <string name="settings_section_prayer">Namaz vakitleri</string>
     <string name="settings_section_hijri">Hicri tarih</string>
-    <string name="settings_section_general">Genel</string>
     <string name="hijri_adjustment_title">Hicri tarih düzeltmesi</string>
     <string name="hijri_adjustment_explanation">Hesaplanan tarihler, bulunduğunuz yerde ilan edilen hilal gözleminden bir gün farklı olabilir. Eşleşmesi için Hicri tarihleri kaydırın.</string>
-    <string name="nav_prayer">Namaz</string>
     <string name="done">Tamam</string>
     <string name="adjust_earlier">Bir gün önce</string>
     <string name="adjust_later">Bir gün sonra</string>
     <string name="adjust">Ayarla</string>
-    <string name="feedback">Geri bildirim</string>
-    <string name="privacy_policy">Gizlilik politikası</string>
 </resources>

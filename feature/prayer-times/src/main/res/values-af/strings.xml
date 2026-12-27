@@ -48,4 +48,6 @@
     <string name="reminder_prayer_title">Tyd vir %1$s</string>
     <string name="reminder_prayer_text">%1$s het om %2$s begin</string>
     <string name="choose_date">Kies datum</string>
+    <string name="nav_prayer">Gebed</string>
+    <string name="settings_section_prayer">Gebedstye</string>
 </resources>

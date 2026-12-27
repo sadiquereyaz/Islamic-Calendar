@@ -48,4 +48,6 @@
     <string name="reminder_prayer_title">Zeit für %1$s</string>
     <string name="reminder_prayer_text">%1$s hat um %2$s begonnen</string>
     <string name="choose_date">Datum wählen</string>
+    <string name="nav_prayer">Gebet</string>
+    <string name="settings_section_prayer">Gebetszeiten</string>
 </resources>

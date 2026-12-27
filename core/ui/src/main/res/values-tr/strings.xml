@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_options">Diğer seçenekler</string>
+    <string name="share_app">Uygulamayı paylaş</string>
+    <string name="rate_app">Uygulamayı değerlendir</string>
+    <string name="feedback">Geri bildirim</string>
+    <string name="language">Dil</string>
+    <string name="language_system_default">Sistem dili</string>
+    <string name="cancel">İptal</string>
+    <string name="settings">Ayarlar</string>
+    <string name="settings_section_general">Genel</string>
+    <string name="about">Hakkında</string>
+    <string name="privacy_policy">Gizlilik politikası</string>
+    <string name="no_app_for_link">Bağlantıyı açacak uygulama bulunamadı</string>
+    <string name="no_email_app">E-posta uygulaması bulunamadı</string>
+</resources>

@@ -24,6 +24,8 @@ rootProject.name = "Islamic Calendar"
 include(":app")
 
 // Reusable building blocks, so the Qibla and prayer times can go into other apps.
+include(":core:designsystem")
+include(":core:ui")
 include(":core:location")
 include(":core:reminders")
 include(":feature:prayer-times")

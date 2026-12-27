@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_options">خيارات إضافية</string>
+    <string name="share_app">مشاركة التطبيق</string>
+    <string name="rate_app">تقييم التطبيق</string>
+    <string name="feedback">ملاحظات</string>
+    <string name="language">اللغة</string>
+    <string name="language_system_default">لغة النظام</string>
+    <string name="cancel">إلغاء</string>
+    <string name="settings">الإعدادات</string>
+    <string name="settings_section_general">عام</string>
+    <string name="about">حول</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="no_app_for_link">لا يوجد تطبيق لفتح الرابط</string>
+    <string name="no_email_app">لا يوجد تطبيق للبريد الإلكتروني</string>
+</resources>

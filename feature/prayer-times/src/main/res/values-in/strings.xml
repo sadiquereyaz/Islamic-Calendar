@@ -48,4 +48,6 @@
     <string name="reminder_prayer_title">Waktunya %1$s</string>
     <string name="reminder_prayer_text">%1$s dimulai pukul %2$s</string>
     <string name="choose_date">Pilih tanggal</string>
+    <string name="nav_prayer">Salat</string>
+    <string name="settings_section_prayer">Waktu salat</string>
 </resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_options">گزینه‌های بیشتر</string>
+    <string name="share_app">اشتراک‌گذاری برنامه</string>
+    <string name="rate_app">امتیاز به برنامه</string>
+    <string name="feedback">بازخورد</string>
+    <string name="language">زبان</string>
+    <string name="language_system_default">زبان دستگاه</string>
+    <string name="cancel">لغو</string>
+    <string name="settings">تنظیمات</string>
+    <string name="settings_section_general">عمومی</string>
+    <string name="about">درباره</string>
+    <string name="privacy_policy">سیاست حفظ حریم خصوصی</string>
+    <string name="no_app_for_link">برنامه‌ای برای باز کردن پیوند پیدا نشد</string>
+    <string name="no_email_app">برنامهٔ ایمیلی پیدا نشد</string>
+</resources>

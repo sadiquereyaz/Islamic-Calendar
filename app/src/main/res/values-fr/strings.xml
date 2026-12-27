@@ -27,20 +27,10 @@
         <item quantity="other">%1$s jours</item>
     </plurals>
 
-    <string name="more_options">Plus d\'options</string>
     <string name="share_month">Partager le mois</string>
-    <string name="share_app">Partager l\'application</string>
-    <string name="rate_app">Noter l\'application</string>
-    <string name="language">Langue</string>
-    <string name="about">À propos</string>
-
-    <string name="language_system_default">Langue du système</string>
-    <string name="cancel">Annuler</string>
 
     <string name="share_image_failed">Impossible de créer l\'image</string>
     <string name="share_app_details">Calendrier islamique, horaires de prière et qibla dans une seule application. Sans publicité, sans inscription.\n\nTélécharger : %1$s</string>
-    <string name="no_app_for_link">Aucune application pour ouvrir le lien</string>
-    <string name="no_email_app">Aucune application de messagerie</string>
 
     <string name="back">Retour</string>
     <string name="about_the_developer">À propos du développeur</string>
@@ -119,17 +109,11 @@
 
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">Calendrier</string>
-    <string name="settings">Paramètres</string>
-    <string name="settings_section_prayer">Horaires de prière</string>
     <string name="settings_section_hijri">Date hégirienne</string>
-    <string name="settings_section_general">Général</string>
     <string name="hijri_adjustment_title">Ajustement de la date hégirienne</string>
     <string name="hijri_adjustment_explanation">Les dates calculées peuvent avoir un jour d\'écart avec l\'observation du croissant annoncée chez vous. Décalez les dates hégiriennes pour qu\'elles correspondent.</string>
-    <string name="nav_prayer">Prière</string>
     <string name="done">OK</string>
     <string name="adjust_earlier">Un jour plus tôt</string>
     <string name="adjust_later">Un jour plus tard</string>
     <string name="adjust">Ajuster</string>
-    <string name="feedback">Avis</string>
-    <string name="privacy_policy">Politique de confidentialité</string>
 </resources>

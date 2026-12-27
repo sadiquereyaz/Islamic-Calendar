@@ -32,22 +32,11 @@
     </plurals>
 
     <!-- Three dot menu -->
-    <string name="more_options">More options</string>
     <string name="share_month">Share month</string>
-    <string name="share_app">Share app</string>
-    <string name="rate_app">Rate this app</string>
-    <string name="language">Language</string>
-    <string name="about">About</string>
-
-    <!-- Language picker -->
-    <string name="language_system_default">System default</string>
-    <string name="cancel">Cancel</string>
 
     <!-- Sharing and links -->
     <string name="share_image_failed">Couldn\'t create the image</string>
     <string name="share_app_details">Islamic Calendar, Prayer Times and Qibla in one app. No ads, no sign-up.\n\nDownload: %1$s</string>
-    <string name="no_app_for_link">No app found to open the link</string>
-    <string name="no_email_app">No email app found</string>
 
     <!-- About screen -->
     <string name="back">Back</string>
@@ -129,19 +118,13 @@
 
     <!-- Bottom navigation -->
     <string name="nav_calendar">Calendar</string>
-    <string name="settings">Settings</string>
 
     <!-- Settings -->
-    <string name="settings_section_prayer">Prayer times</string>
     <string name="settings_section_hijri">Hijri date</string>
-    <string name="settings_section_general">General</string>
     <string name="hijri_adjustment_title">Hijri date adjustment</string>
     <string name="hijri_adjustment_explanation">Calculated dates can be a day away from the moon sighting announced where you live. Shift the Hijri dates to match it.</string>
-    <string name="nav_prayer">Prayer</string>
     <string name="done">Done</string>
     <string name="adjust_earlier">One day earlier</string>
     <string name="adjust_later">One day later</string>
     <string name="adjust">Adjust</string>
-    <string name="feedback">Feedback</string>
-    <string name="privacy_policy">Privacy policy</string>
 </resources>

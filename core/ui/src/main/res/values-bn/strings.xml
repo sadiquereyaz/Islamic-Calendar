@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_options">আরও বিকল্প</string>
+    <string name="share_app">অ্যাপ শেয়ার করুন</string>
+    <string name="rate_app">অ্যাপটিকে রেটিং দিন</string>
+    <string name="feedback">মতামত</string>
+    <string name="language">ভাষা</string>
+    <string name="language_system_default">সিস্টেমের ভাষা</string>
+    <string name="cancel">বাতিল</string>
+    <string name="settings">সেটিংস</string>
+    <string name="settings_section_general">সাধারণ</string>
+    <string name="about">পরিচিতি</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="no_app_for_link">লিংক খোলার মতো কোনো অ্যাপ পাওয়া যায়নি</string>
+    <string name="no_email_app">কোনো ইমেইল অ্যাপ পাওয়া যায়নি</string>
+</resources>

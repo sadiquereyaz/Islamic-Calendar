@@ -56,4 +56,6 @@
     <!-- %1$s is a prayer, %2$s its start time -->
     <string name="reminder_prayer_text">%1$s has begun at %2$s</string>
     <string name="choose_date">Choose date</string>
+    <string name="nav_prayer">Prayer</string>
+    <string name="settings_section_prayer">Prayer times</string>
 </resources>

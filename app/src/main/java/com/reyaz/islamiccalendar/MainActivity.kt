@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import com.reyaz.islamiccalendar.ui.navigation.IslamicCalendarApp
-import com.reyaz.islamiccalendar.ui.theme.IslamicCalendarTheme
+import com.reyaz.core.designsystem.AppTheme
 
 // AppCompatActivity applies the in-app language chosen with AppCompatDelegate.
 class MainActivity : AppCompatActivity() {
@@ -33,7 +33,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         setContent {
-            IslamicCalendarTheme (){
+            AppTheme {
 
                 IslamicCalendarApp()
             }

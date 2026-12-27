@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_options">Plus d\'options</string>
+    <string name="share_app">Partager l\'application</string>
+    <string name="rate_app">Noter l\'application</string>
+    <string name="feedback">Avis</string>
+    <string name="language">Langue</string>
+    <string name="language_system_default">Langue du système</string>
+    <string name="cancel">Annuler</string>
+    <string name="settings">Paramètres</string>
+    <string name="settings_section_general">Général</string>
+    <string name="about">À propos</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="no_app_for_link">Aucune application pour ouvrir le lien</string>
+    <string name="no_email_app">Aucune application de messagerie</string>
+</resources>

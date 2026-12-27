@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="share_app">Bagikan aplikasi</string>
+    <string name="rate_app">Beri nilai aplikasi</string>
+    <string name="feedback">Masukan</string>
+    <string name="language">Bahasa</string>
+    <string name="language_system_default">Bahasa sistem</string>
+    <string name="cancel">Batal</string>
+    <string name="settings">Setelan</string>
+    <string name="settings_section_general">Umum</string>
+    <string name="about">Tentang</string>
+    <string name="privacy_policy">Kebijakan privasi</string>
+    <string name="no_app_for_link">Tidak ada aplikasi untuk membuka tautan</string>
+    <string name="no_email_app">Tidak ada aplikasi email</string>
+</resources>

@@ -57,9 +57,9 @@ import com.reyaz.islamiccalendar.ui.text.hijriMonthNames
 import com.reyaz.islamiccalendar.utils.DEVELOPER_EMAIL
 import com.reyaz.islamiccalendar.utils.DEVELOPER_LINKEDIN
 import com.reyaz.islamiccalendar.utils.DEVELOPER_NAME
-import com.reyaz.islamiccalendar.utils.emailDeveloper
+import com.reyaz.core.ui.emailDeveloper
 import com.reyaz.islamiccalendar.utils.PRIVACY_POLICY_URL
-import com.reyaz.islamiccalendar.utils.openLink
+import com.reyaz.core.ui.openLink
 import org.koin.compose.koinInject
 
 /** About screen: the developer first, then what the Islamic (Hijri) calendar is. */
@@ -70,7 +70,7 @@ fun AboutScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = stringResource(R.string.about), fontWeight = FontWeight.Bold) },
+                title = { Text(text = stringResource(com.reyaz.core.ui.R.string.about), fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
@@ -101,7 +101,7 @@ fun AboutScreen(onBack: () -> Unit) {
             item { MonthsCard() }
             item {
                 ContactLink(
-                    text = stringResource(R.string.privacy_policy),
+                    text = stringResource(com.reyaz.core.ui.R.string.privacy_policy),
                     modifier = Modifier.padding(top = 16.dp)
                 ) { context.openLink(PRIVACY_POLICY_URL) }
             }
@@ -167,7 +167,7 @@ private fun DeveloperCard(photoLoader: DeveloperPhotoLoader = koinInject()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     ContactLink(stringResource(R.string.linkedin).lowercase()) { context.openLink(DEVELOPER_LINKEDIN) }
                     Spacer(Modifier.width(4.dp))
-                    ContactLink(DEVELOPER_EMAIL, modifier = Modifier.weight(1f, fill = false)) { context.emailDeveloper() }
+                    ContactLink(DEVELOPER_EMAIL, modifier = Modifier.weight(1f, fill = false)) { context.emailDeveloper(DEVELOPER_EMAIL, context.getString(R.string.app_name)) }
                 }
             }
         }

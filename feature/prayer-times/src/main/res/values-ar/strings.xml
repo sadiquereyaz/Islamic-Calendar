@@ -48,4 +48,6 @@
     <string name="reminder_prayer_title">حان وقت %1$s</string>
     <string name="reminder_prayer_text">بدأ وقت %1$s عند %2$s</string>
     <string name="choose_date">اختر التاريخ</string>
+    <string name="nav_prayer">الصلاة</string>
+    <string name="settings_section_prayer">مواقيت الصلاة</string>
 </resources>

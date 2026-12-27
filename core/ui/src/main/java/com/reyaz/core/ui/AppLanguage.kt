@@ -1,4 +1,4 @@
-package com.reyaz.islamiccalendar.ui.language
+package com.reyaz.core.ui
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
@@ -6,7 +6,7 @@ import androidx.core.os.LocaleListCompat
 /**
  * A language the app is translated into. [tag] is a BCP 47 tag and [nativeName] is how speakers
  * write the language, so it can be found whatever language the app is in now.
- * Keep in step with res/xml/locales_config.xml.
+ * Keep in step with res/xml/locales_config.xml in each app.
  */
 enum class AppLanguage(val tag: String, val nativeName: String) {
     English("en", "English"),

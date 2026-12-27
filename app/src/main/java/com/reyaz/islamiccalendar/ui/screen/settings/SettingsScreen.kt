@@ -42,9 +42,9 @@ import com.reyaz.feature.prayertimes.PrayerSettingsItems
 import com.reyaz.feature.prayertimes.PrayerSettingsState
 import com.reyaz.islamiccalendar.R
 import com.reyaz.islamiccalendar.ui.components.HijriAdjustmentStepper
-import com.reyaz.islamiccalendar.ui.language.AppLanguage
-import com.reyaz.islamiccalendar.ui.language.LanguageDialog
-import com.reyaz.islamiccalendar.ui.navigation.FloatingNavBarSpace
+import com.reyaz.core.ui.AppLanguage
+import com.reyaz.core.ui.LanguageDialog
+import com.reyaz.core.designsystem.FloatingNavBarSpace
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -66,7 +66,7 @@ fun SettingsScreen(
 
     Scaffold(
         modifier = modifier,
-        topBar = { TopAppBar(title = { Text(text = stringResource(R.string.settings), fontWeight = FontWeight.Bold) }) }
+        topBar = { TopAppBar(title = { Text(text = stringResource(com.reyaz.core.ui.R.string.settings), fontWeight = FontWeight.Bold) }) }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -75,7 +75,7 @@ fun SettingsScreen(
                 .padding(innerPadding)
                 .padding(bottom = FloatingNavBarSpace)
         ) {
-            SectionHeader(stringResource(R.string.settings_section_prayer))
+            SectionHeader(stringResource(com.reyaz.feature.prayertimes.R.string.settings_section_prayer))
             SettingsCard {
                 if (prayerSettings != null) {
                     PrayerSettingsItems(
@@ -104,13 +104,13 @@ fun SettingsScreen(
                 )
             }
 
-            SectionHeader(stringResource(R.string.settings_section_general))
+            SectionHeader(stringResource(com.reyaz.core.ui.R.string.settings_section_general))
             SettingsCard {
                 ListItem(
-                    headlineContent = { Text(text = stringResource(R.string.language)) },
+                    headlineContent = { Text(text = stringResource(com.reyaz.core.ui.R.string.language)) },
                     supportingContent = {
                         Text(
-                            text = AppLanguage.current()?.nativeName ?: stringResource(R.string.language_system_default),
+                            text = AppLanguage.current()?.nativeName ?: stringResource(com.reyaz.core.ui.R.string.language_system_default),
                             color = MaterialTheme.colorScheme.primary
                         )
                     },
@@ -120,7 +120,7 @@ fun SettingsScreen(
                 HorizontalDivider()
                 ListItem(
                     leadingContent = { Icon(Icons.Filled.Info, contentDescription = null) },
-                    headlineContent = { Text(text = stringResource(R.string.about)) },
+                    headlineContent = { Text(text = stringResource(com.reyaz.core.ui.R.string.about)) },
                     trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
                     colors = itemColors,
                     modifier = Modifier.clickable(onClick = onAboutClick)

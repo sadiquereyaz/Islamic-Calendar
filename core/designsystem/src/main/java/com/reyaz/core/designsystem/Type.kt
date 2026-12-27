@@ -1,4 +1,4 @@
-package com.reyaz.islamiccalendar.ui.theme
+package com.reyaz.core.designsystem
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

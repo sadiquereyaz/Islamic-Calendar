@@ -25,20 +25,10 @@
         <item quantity="other">%1$s 天</item>
     </plurals>
 
-    <string name="more_options">更多选项</string>
     <string name="share_month">分享本月</string>
-    <string name="share_app">分享应用</string>
-    <string name="rate_app">为应用评分</string>
-    <string name="language">语言</string>
-    <string name="about">关于</string>
-
-    <string name="language_system_default">跟随系统</string>
-    <string name="cancel">取消</string>
 
     <string name="share_image_failed">无法生成图片</string>
     <string name="share_app_details">伊斯兰历、礼拜时间和朝向，尽在一个应用。无广告，无需注册。\n\n下载：%1$s</string>
-    <string name="no_app_for_link">没有可打开此链接的应用</string>
-    <string name="no_email_app">没有可用的电子邮件应用</string>
 
     <string name="back">返回</string>
     <string name="about_the_developer">关于开发者</string>
@@ -117,17 +107,11 @@
 
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">日历</string>
-    <string name="settings">设置</string>
-    <string name="settings_section_prayer">礼拜时间</string>
     <string name="settings_section_hijri">伊斯兰历日期</string>
-    <string name="settings_section_general">常规</string>
     <string name="hijri_adjustment_title">伊斯兰历日期调整</string>
     <string name="hijri_adjustment_explanation">计算出的日期可能与您当地宣布的见月结果相差一天。可平移伊斯兰历日期使之一致。</string>
-    <string name="nav_prayer">礼拜</string>
     <string name="done">完成</string>
     <string name="adjust_earlier">提前一天</string>
     <string name="adjust_later">推后一天</string>
     <string name="adjust">调整</string>
-    <string name="feedback">反馈</string>
-    <string name="privacy_policy">隐私政策</string>
 </resources>

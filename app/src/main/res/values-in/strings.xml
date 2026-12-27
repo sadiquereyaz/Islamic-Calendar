@@ -25,20 +25,10 @@
         <item quantity="other">%1$s hari</item>
     </plurals>
 
-    <string name="more_options">Opsi lainnya</string>
     <string name="share_month">Bagikan bulan</string>
-    <string name="share_app">Bagikan aplikasi</string>
-    <string name="rate_app">Beri nilai aplikasi</string>
-    <string name="language">Bahasa</string>
-    <string name="about">Tentang</string>
-
-    <string name="language_system_default">Bahasa sistem</string>
-    <string name="cancel">Batal</string>
 
     <string name="share_image_failed">Gambar tidak dapat dibuat</string>
     <string name="share_app_details">Kalender Islam, Waktu Salat, dan Kiblat dalam satu aplikasi. Tanpa iklan, tanpa daftar.\n\nUnduh: %1$s</string>
-    <string name="no_app_for_link">Tidak ada aplikasi untuk membuka tautan</string>
-    <string name="no_email_app">Tidak ada aplikasi email</string>
 
     <string name="back">Kembali</string>
     <string name="about_the_developer">Tentang pengembang</string>
@@ -117,17 +107,11 @@
 
     <!-- Bottom navigation, prayer times, settings and Qibla -->
     <string name="nav_calendar">Kalender</string>
-    <string name="settings">Setelan</string>
-    <string name="settings_section_prayer">Waktu salat</string>
     <string name="settings_section_hijri">Tanggal Hijriah</string>
-    <string name="settings_section_general">Umum</string>
     <string name="hijri_adjustment_title">Penyesuaian tanggal Hijriah</string>
     <string name="hijri_adjustment_explanation">Tanggal hasil perhitungan bisa berbeda sehari dari rukyatul hilal yang diumumkan di tempat Anda. Geser tanggal Hijriah agar sesuai.</string>
-    <string name="nav_prayer">Salat</string>
     <string name="done">Selesai</string>
     <string name="adjust_earlier">Satu hari lebih awal</string>
     <string name="adjust_later">Satu hari lebih lambat</string>
     <string name="adjust">Sesuaikan</string>
-    <string name="feedback">Masukan</string>
-    <string name="privacy_policy">Kebijakan privasi</string>
 </resources>

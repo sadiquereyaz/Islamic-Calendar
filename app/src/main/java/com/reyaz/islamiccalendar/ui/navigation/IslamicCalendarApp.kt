@@ -45,6 +45,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.reyaz.islamiccalendar.R
+import com.reyaz.core.designsystem.FloatingNavBar
+import com.reyaz.core.designsystem.FloatingNavBarSpace
+import com.reyaz.core.designsystem.FloatingNavItem
 import com.reyaz.islamiccalendar.ui.screen.about.AboutScreen
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarScreen
 import com.reyaz.islamiccalendar.ui.screen.calendar.CalendarViewModel
@@ -77,9 +80,9 @@ import kotlin.reflect.KClass
 
 private enum class Tab(val route: Route, val routeClass: KClass<out Route>, @StringRes val label: Int) {
     CALENDAR(Route.Calendar, Route.Calendar::class, R.string.nav_calendar),
-    PRAYER(Route.Prayer, Route.Prayer::class, R.string.nav_prayer),
+    PRAYER(Route.Prayer, Route.Prayer::class, com.reyaz.feature.prayertimes.R.string.nav_prayer),
     QIBLA(Route.Qibla, Route.Qibla::class, com.reyaz.feature.qibla.R.string.qibla),
-    SETTINGS(Route.Settings, Route.Settings::class, R.string.settings)
+    SETTINGS(Route.Settings, Route.Settings::class, com.reyaz.core.ui.R.string.settings)
 }
 
 /** The app opens on whichever of these was used last. */

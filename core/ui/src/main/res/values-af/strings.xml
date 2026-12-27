@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_options">Meer opsies</string>
+    <string name="share_app">Deel app</string>
+    <string name="rate_app">Gradeer hierdie app</string>
+    <string name="feedback">Terugvoer</string>
+    <string name="language">Taal</string>
+    <string name="language_system_default">Stelseltaal</string>
+    <string name="cancel">Kanselleer</string>
+    <string name="settings">Instellings</string>
+    <string name="settings_section_general">Algemeen</string>
+    <string name="about">Meer oor</string>
+    <string name="privacy_policy">Privaatheidsbeleid</string>
+    <string name="no_app_for_link">Geen app gevind om die skakel oop te maak nie</string>
+    <string name="no_email_app">Geen e-posapp gevind nie</string>
+</resources>

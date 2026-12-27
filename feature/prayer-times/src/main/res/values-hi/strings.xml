@@ -48,4 +48,6 @@
     <string name="reminder_prayer_title">%1$s का वक़्त हो गया</string>
     <string name="reminder_prayer_text">%1$s %2$s पर शुरू हो गई</string>
     <string name="choose_date">तारीख़ चुनें</string>
+    <string name="nav_prayer">नमाज़</string>
+    <string name="settings_section_prayer">नमाज़ के समय</string>
 </resources>

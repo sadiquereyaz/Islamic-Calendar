@@ -48,4 +48,6 @@
     <string name="reminder_prayer_title">%1$s vakti</string>
     <string name="reminder_prayer_text">%1$s %2$s itibarıyla başladı</string>
     <string name="choose_date">Tarih seç</string>
+    <string name="nav_prayer">Namaz</string>
+    <string name="settings_section_prayer">Namaz vakitleri</string>
 </resources>

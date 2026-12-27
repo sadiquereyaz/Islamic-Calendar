@@ -1,4 +1,4 @@
-package com.reyaz.islamiccalendar.ui.navigation
+package com.reyaz.core.designsystem
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke

@@ -87,7 +87,7 @@ private fun SmallButton(icon: Int, label: String, onClick: () -> Unit) {
 
 /** A word in a thin outline, filled with a little light when it is open. */
 @Composable
-private fun Pill(text: String, isSelected: Boolean, onClick: () -> Unit) {
+internal fun Pill(text: String, isSelected: Boolean, onClick: () -> Unit) {
     val fill by animateColorAsState(Color.White.copy(alpha = if (isSelected) 0.18f else 0f), label = "fill")
     val line by animateColorAsState(Color.White.copy(alpha = if (isSelected) 0f else 0.35f), label = "line")
     Box(

@@ -16,6 +16,10 @@ class SoundViewModel(private val repository: SoundRepository) : ViewModel() {
         viewModelScope.launch { repository.setMain(sound) }
     }
 
+    fun setPlayWhenQuiet(play: Boolean) {
+        viewModelScope.launch { repository.setPlayWhenQuiet(play) }
+    }
+
     fun setOwn(slot: PrayerSlot, sound: ReminderSound?) {
         viewModelScope.launch { repository.setOwn(slot, sound) }
     }

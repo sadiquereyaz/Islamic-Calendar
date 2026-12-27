@@ -309,7 +309,7 @@ private fun DateLine(date: PrayerDate, isToday: Boolean, onMove: (Int) -> Unit, 
 }
 
 @Composable
-private fun Arrow(forward: Boolean, label: String, onClick: () -> Unit) {
+internal fun Arrow(forward: Boolean, label: String, onClick: () -> Unit) {
     val pointsRight = forward == (LocalLayoutDirection.current == LayoutDirection.Ltr)
     Box(
         contentAlignment = Alignment.Center,

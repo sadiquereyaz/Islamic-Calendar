@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">اذان کی آواز</string>
-    <string name="sound_each_prayer">ہر نماز کی آواز</string>
-    <string name="sound_all_same">ہر نماز کے لیے ایک ہی</string>
     <string name="sound_use_main">مرکزی آواز جیسی ہی</string>
     <string name="sound_beautiful_adhan">خوبصورت اذان</string>
     <string name="sound_phone">فون کی نوٹیفکیشن آواز</string>
@@ -36,4 +34,8 @@
     <string name="jamaat_reminder_title">%2$s منٹ میں %1$s کی جماعت</string>
     <string name="sound_najee_qazaz">Najee Qazaz، فلسطین</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri، مراکش</string>
+    <string name="sound_all_prayers">تمام نمازیں</string>
+    <string name="azaan_when_quiet">سائلنٹ اور وائبریٹ موڈ میں بھی اذان چلائیں</string>
+    <string name="azaan_alarm_volume">الارم کا والیوم استعمال ہوتا ہے</string>
+    <string name="back">واپس</string>
 </resources>

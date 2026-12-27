@@ -1,8 +1,11 @@
 package com.reyaz.namaztime.azaan
 
+import android.app.NotificationManager
 import android.content.Context
+import android.media.AudioManager
 import androidx.annotation.RawRes
 import androidx.annotation.StringRes
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -51,9 +54,22 @@ enum class ReminderSound(
 /** One sound for all prayers, and the prayers that have their own. */
 data class SoundChoices(
     val main: ReminderSound = ReminderSound.AAQIB_AZEEZ,
-    val own: Map<PrayerSlot, ReminderSound> = emptyMap()
+    val own: Map<PrayerSlot, ReminderSound> = emptyMap(),
+    /** Plays the azaan as an alarm, which silent and vibrate mode do not hold back. */
+    val playWhenQuiet: Boolean = false
 ) {
     fun of(slot: PrayerSlot): ReminderSound = own[slot] ?: main
+}
+
+/**
+ * Whether the phone's own settings hold an azaan back. Do Not Disturb always counts, except that Android itself
+ * decides about alarms: it mutes them when the user's Do Not Disturb does not let them through.
+ */
+internal fun isHeldBack(ringerMode: Int, interruptionFilter: Int, playWhenQuiet: Boolean): Boolean {
+    if (playWhenQuiet) return interruptionFilter == NotificationManager.INTERRUPTION_FILTER_NONE
+    return ringerMode != AudioManager.RINGER_MODE_NORMAL ||
+        (interruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL &&
+            interruptionFilter != NotificationManager.INTERRUPTION_FILTER_UNKNOWN)
 }
 
 private val Context.soundDataStore by preferencesDataStore(name = "reminder_sounds")
@@ -64,7 +80,8 @@ class SoundRepository(context: Context) {
     val choices: Flow<SoundChoices> = dataStore.data.map { pref ->
         SoundChoices(
             main = ReminderSound.fromName(pref[MAIN]) ?: ReminderSound.AAQIB_AZEEZ,
-            own = REMINDER_SLOTS.mapNotNull { slot -> ReminderSound.fromName(pref[key(slot)])?.let { slot to it } }.toMap()
+            own = REMINDER_SLOTS.mapNotNull { slot -> ReminderSound.fromName(pref[key(slot)])?.let { slot to it } }.toMap(),
+            playWhenQuiet = pref[WHEN_QUIET] ?: false
         )
     }.distinctUntilChanged()
 
@@ -77,7 +94,12 @@ class SoundRepository(context: Context) {
         dataStore.edit { if (sound == null) it.remove(key(slot)) else it[key(slot)] = sound.name }
     }
 
+    suspend fun setPlayWhenQuiet(play: Boolean) {
+        dataStore.edit { it[WHEN_QUIET] = play }
+    }
+
     private companion object {
+        val WHEN_QUIET = booleanPreferencesKey("play_when_quiet")
         val MAIN = stringPreferencesKey("main")
         fun key(slot: PrayerSlot) = stringPreferencesKey("own_${slot.name}")
     }

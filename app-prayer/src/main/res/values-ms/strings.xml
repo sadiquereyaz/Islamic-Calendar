@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">Bunyi azan</string>
-    <string name="sound_each_prayer">Bunyi untuk setiap solat</string>
-    <string name="sound_all_same">Sama untuk setiap solat</string>
     <string name="sound_use_main">Sama seperti bunyi utama</string>
     <string name="sound_beautiful_adhan">Azan merdu</string>
     <string name="sound_phone">Bunyi pemberitahuan telefon</string>
@@ -36,4 +34,8 @@
     <string name="jamaat_reminder_title">Jemaah %1$s dalam %2$s min</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Palestin</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Maghribi</string>
+    <string name="sound_all_prayers">Semua solat</string>
+    <string name="azaan_when_quiet">Mainkan azan dalam mod senyap dan getar</string>
+    <string name="azaan_alarm_volume">Menggunakan kelantangan penggera</string>
+    <string name="back">Kembali</string>
 </resources>

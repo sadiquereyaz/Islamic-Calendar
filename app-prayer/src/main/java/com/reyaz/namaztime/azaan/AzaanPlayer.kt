@@ -28,7 +28,7 @@ internal fun fadeVolume(elapsed: Long, fade: Long): Float {
 class AzaanPlayer(
     private val context: Context,
     /** One of [AudioAttributes]' usages. It decides which of the phone's volumes applies. */
-    usage: Int,
+    private val usage: Int,
     private val fadeMillis: Long,
     private val onEnd: () -> Unit
 ) {
@@ -100,7 +100,8 @@ class AzaanPlayer(
             focusRequest = request
             audio.requestAudioFocus(request)
         } else {
-            audio.requestAudioFocus(focusListener, AudioManager.STREAM_NOTIFICATION, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+            val stream = if (usage == AudioAttributes.USAGE_ALARM) AudioManager.STREAM_ALARM else AudioManager.STREAM_NOTIFICATION
+            audio.requestAudioFocus(focusListener, stream, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
         }
         return result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
     }

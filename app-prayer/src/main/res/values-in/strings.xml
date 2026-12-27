@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">Suara azan</string>
-    <string name="sound_each_prayer">Suara untuk setiap salat</string>
-    <string name="sound_all_same">Sama untuk setiap salat</string>
     <string name="sound_use_main">Sama dengan suara utama</string>
     <string name="sound_beautiful_adhan">Azan merdu</string>
     <string name="sound_phone">Suara notifikasi ponsel</string>
@@ -36,4 +34,8 @@
     <string name="jamaat_reminder_title">Jamaah %1$s dalam %2$s mnt</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Palestina</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Maroko</string>
+    <string name="sound_all_prayers">Semua salat</string>
+    <string name="azaan_when_quiet">Putar azan dalam mode senyap dan getar</string>
+    <string name="azaan_alarm_volume">Memakai volume alarm</string>
+    <string name="back">Kembali</string>
 </resources>

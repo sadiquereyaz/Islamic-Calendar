@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">Son de l’adhan</string>
-    <string name="sound_each_prayer">Son de chaque prière</string>
-    <string name="sound_all_same">Le même pour chaque prière</string>
     <string name="sound_use_main">Comme le son principal</string>
     <string name="sound_beautiful_adhan">Bel adhan</string>
     <string name="sound_phone">Son de notification du téléphone</string>
@@ -36,4 +34,8 @@
     <string name="jamaat_reminder_title">%1$s : jamaat dans %2$s min</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Palestine</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Maroc</string>
+    <string name="sound_all_prayers">Toutes les prières</string>
+    <string name="azaan_when_quiet">Jouer l\'adhan en mode silencieux et vibreur</string>
+    <string name="azaan_alarm_volume">Utilise le volume des alarmes</string>
+    <string name="back">Retour</string>
 </resources>

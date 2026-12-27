@@ -1,5 +1,8 @@
 package com.reyaz.namaztime.ui
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
+import com.reyaz.feature.prayertimes.REMINDER_SLOTS
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -104,3 +107,34 @@ fun ReminderTimeRow(state: MasjidState, onChange: (PrayerSlot, JamaatReminder?) 
         )
     }
 }
+
+/** The five prayers with what is set for each. */
+@Composable
+private fun PrayerListDialog(
+    title: String,
+    value: @Composable (PrayerSlot) -> String,
+    onPick: (PrayerSlot) -> Unit,
+    onDismiss: () -> Unit
+) = AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text(title) },
+    text = {
+        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            REMINDER_SLOTS.forEach { slot ->
+                Column(
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(role = Role.Button) { onPick(slot) }
+                        .heightIn(min = 56.dp)
+                ) {
+                    Text(slot.label(), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                    Text(value(slot), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    },
+    confirmButton = {
+        TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.ok)) }
+    }
+)

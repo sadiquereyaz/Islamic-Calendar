@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">صوت الأذان</string>
-    <string name="sound_each_prayer">صوت لكل صلاة</string>
-    <string name="sound_all_same">نفسه لكل الصلوات</string>
     <string name="sound_use_main">مثل الصوت الأساسي</string>
     <string name="sound_beautiful_adhan">أذان جميل</string>
     <string name="sound_phone">صوت إشعارات الهاتف</string>
@@ -36,4 +34,8 @@
     <string name="jamaat_reminder_title">جماعة %1$s بعد %2$s د</string>
     <string name="sound_najee_qazaz">Najee Qazaz، فلسطين</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri، المغرب</string>
+    <string name="sound_all_prayers">كل الصلوات</string>
+    <string name="azaan_when_quiet">تشغيل الأذان في وضعي الصامت والاهتزاز</string>
+    <string name="azaan_alarm_volume">يستخدم مستوى صوت المنبّه</string>
+    <string name="back">رجوع</string>
 </resources>

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">Ezan sesi</string>
-    <string name="sound_each_prayer">Her namaz için ses</string>
-    <string name="sound_all_same">Her namaz için aynı</string>
     <string name="sound_use_main">Ana sesle aynı</string>
     <string name="sound_beautiful_adhan">Güzel ezan</string>
     <string name="sound_phone">Telefonun bildirim sesi</string>
@@ -36,4 +34,8 @@
     <string name="jamaat_reminder_title">%1$s cemaati %2$s dk sonra</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Filistin</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Fas</string>
+    <string name="sound_all_prayers">Tüm namazlar</string>
+    <string name="azaan_when_quiet">Ezanı sessiz ve titreşim modunda da çal</string>
+    <string name="azaan_alarm_volume">Alarm ses düzeyini kullanır</string>
+    <string name="back">Geri</string>
 </resources>

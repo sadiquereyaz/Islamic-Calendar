@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">अज़ान की आवाज़</string>
-    <string name="sound_each_prayer">हर नमाज़ की आवाज़</string>
-    <string name="sound_all_same">हर नमाज़ के लिए एक ही</string>
     <string name="sound_use_main">मुख्य आवाज़ जैसी ही</string>
     <string name="sound_beautiful_adhan">ख़ूबसूरत अज़ान</string>
     <string name="sound_phone">फ़ोन की नोटिफ़िकेशन आवाज़</string>
@@ -36,4 +34,8 @@
     <string name="jamaat_reminder_title">%2$s मिनट में %1$s की जमात</string>
     <string name="sound_najee_qazaz">Najee Qazaz, फ़िलिस्तीन</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, मोरक्को</string>
+    <string name="sound_all_prayers">सभी नमाज़ें</string>
+    <string name="azaan_when_quiet">साइलेंट और वाइब्रेट मोड में भी अज़ान बजाएँ</string>
+    <string name="azaan_alarm_volume">अलार्म का वॉल्यूम इस्तेमाल होता है</string>
+    <string name="back">वापस</string>
 </resources>

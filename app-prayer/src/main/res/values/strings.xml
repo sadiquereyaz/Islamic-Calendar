@@ -5,8 +5,6 @@
     <!-- A name -->
     <string name="sound_aaqib_azeez" translatable="false">Aaqib Azeez</string>
     <string name="azaan_sound">Azaan sound</string>
-    <string name="sound_each_prayer">Sound for each prayer</string>
-    <string name="sound_all_same">Same for every prayer</string>
     <string name="sound_use_main">Same as the main sound</string>
     <string name="sound_abdul_basit" translatable="false">Abdul-Basit</string>
     <string name="sound_beautiful_adhan">Beautiful azaan</string>
@@ -41,4 +39,8 @@
     <string name="jamaat_reminder_title">%1$s jamaat in %2$s min</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Palestine</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Morocco</string>
+    <string name="sound_all_prayers">All prayers</string>
+    <string name="azaan_when_quiet">Play azaan in silent and vibrate mode</string>
+    <string name="azaan_alarm_volume">Uses the alarm volume</string>
+    <string name="back">Back</string>
 </resources>

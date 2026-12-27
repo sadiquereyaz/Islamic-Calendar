@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">宣礼声</string>
-    <string name="sound_each_prayer">每次礼拜的声音</string>
-    <string name="sound_all_same">每次礼拜相同</string>
     <string name="sound_use_main">与主声音相同</string>
     <string name="sound_beautiful_adhan">优美的宣礼</string>
     <string name="sound_phone">手机通知音</string>
@@ -36,4 +34,8 @@
     <string name="jamaat_reminder_title">%1$s 集体礼拜将在 %2$s 分钟后开始</string>
     <string name="sound_najee_qazaz">Najee Qazaz，巴勒斯坦</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri，摩洛哥</string>
+    <string name="sound_all_prayers">所有礼拜</string>
+    <string name="azaan_when_quiet">静音和振动模式下也播放宣礼</string>
+    <string name="azaan_alarm_volume">使用闹钟音量</string>
+    <string name="back">返回</string>
 </resources>

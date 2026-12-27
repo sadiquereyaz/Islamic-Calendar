@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">Adhan-Ton</string>
-    <string name="sound_each_prayer">Ton für jedes Gebet</string>
-    <string name="sound_all_same">Für jedes Gebet gleich</string>
     <string name="sound_use_main">Wie der Hauptton</string>
     <string name="sound_beautiful_adhan">Schöner Adhan</string>
     <string name="sound_phone">Benachrichtigungston des Handys</string>
@@ -36,4 +34,8 @@
     <string name="jamaat_reminder_title">%1$s: Gemeinschaftsgebet in %2$s Min.</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Palästina</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, Marokko</string>
+    <string name="sound_all_prayers">Alle Gebete</string>
+    <string name="azaan_when_quiet">Adhan auch bei Lautlos und Vibration abspielen</string>
+    <string name="azaan_alarm_volume">Nutzt die Weckerlautstärke</string>
+    <string name="back">Zurück</string>
 </resources>

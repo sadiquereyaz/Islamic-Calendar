@@ -14,6 +14,9 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -141,13 +144,21 @@ fun SettingsPage(
     sounds: SoundChoices,
     onMainSoundChange: (ReminderSound) -> Unit,
     onOwnSoundChange: (PrayerSlot, ReminderSound?) -> Unit,
+    onPlayWhenQuietChange: (Boolean) -> Unit,
     masjids: MasjidState?,
     onReminderTimeChange: (PrayerSlot, JamaatReminder?) -> Unit
 ) {
+    var showSounds by rememberSaveable { mutableStateOf(false) }
+    // Kept here, so the settings are where they were left when the sounds are closed.
+    val scroll = rememberScrollState()
+    if (showSounds) {
+        SoundsPage(sounds, onMainSoundChange, onOwnSoundChange, onBack = { showSounds = false })
+        return
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scroll)
             .padding(vertical = 24.dp)
     ) {
         Text(
@@ -164,12 +175,11 @@ fun SettingsPage(
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent)
             )
         }
-        SoundRows(sounds, onMainSoundChange, onOwnSoundChange)
+        SoundRows(sounds, onOpenSounds = { showSounds = true }, onPlayWhenQuietChange = onPlayWhenQuietChange)
         if (masjids != null) ReminderTimeRow(masjids, onReminderTimeChange)
         PlainLocationRow(location, permission, onUpdateLocation)
         PlainLanguageRow()
         PlainRateRow()
-        AzaanCreditsRow()
         MoreApps(modifier = Modifier.padding(horizontal = 24.dp).padding(top = 32.dp))
         PrivacyPolicyLink(modifier = Modifier.padding(top = 24.dp))
     }

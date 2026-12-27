@@ -139,6 +139,7 @@ fun NamazApp() {
                     sounds = sounds,
                     onMainSoundChange = soundViewModel::setMain,
                     onOwnSoundChange = soundViewModel::setOwn,
+                    onPlayWhenQuietChange = soundViewModel::setPlayWhenQuiet,
                     masjids = masjids,
                     onReminderTimeChange = masjidViewModel::setReminder
                 )

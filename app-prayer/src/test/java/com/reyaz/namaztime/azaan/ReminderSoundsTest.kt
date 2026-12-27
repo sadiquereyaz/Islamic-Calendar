@@ -1,7 +1,10 @@
 package com.reyaz.namaztime.azaan
 
+import android.app.NotificationManager
+import android.media.AudioManager
 import com.reyaz.feature.prayertimes.PrayerSlot
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -18,6 +21,22 @@ class ReminderSoundsTest {
     fun aSoundThatWasTakenOutIsForgotten() {
         assertNull(ReminderSound.fromName("MADINAH"))
         for (sound in ReminderSound.entries) assertEquals(sound, ReminderSound.fromName(sound.name))
+    }
+
+    @Test
+    fun silentModeHoldsTheAzaanBackUnlessItPlaysAsAnAlarm() {
+        val all = NotificationManager.INTERRUPTION_FILTER_ALL
+        val none = NotificationManager.INTERRUPTION_FILTER_NONE
+        val priority = NotificationManager.INTERRUPTION_FILTER_PRIORITY
+        assertFalse(SoundChoices().playWhenQuiet)
+        assertFalse(isHeldBack(AudioManager.RINGER_MODE_NORMAL, all, playWhenQuiet = false))
+        for (mode in listOf(AudioManager.RINGER_MODE_SILENT, AudioManager.RINGER_MODE_VIBRATE)) {
+            assertTrue(isHeldBack(mode, all, playWhenQuiet = false))
+            assertFalse(isHeldBack(mode, all, playWhenQuiet = true))
+            assertTrue(isHeldBack(mode, none, playWhenQuiet = true))
+        }
+        assertTrue(isHeldBack(AudioManager.RINGER_MODE_NORMAL, priority, playWhenQuiet = false))
+        assertFalse(isHeldBack(AudioManager.RINGER_MODE_NORMAL, priority, playWhenQuiet = true))
     }
 
     @Test

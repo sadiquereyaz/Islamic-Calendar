@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">আজানের শব্দ</string>
-    <string name="sound_each_prayer">প্রতিটি নামাজের শব্দ</string>
-    <string name="sound_all_same">সব নামাজের জন্য একই</string>
     <string name="sound_use_main">মূল শব্দের মতোই</string>
     <string name="sound_beautiful_adhan">সুন্দর আজান</string>
     <string name="sound_phone">ফোনের নোটিফিকেশনের শব্দ</string>
@@ -36,4 +34,8 @@
     <string name="jamaat_reminder_title">%2$s মিনিটে %1$s জামাত</string>
     <string name="sound_najee_qazaz">Najee Qazaz, ফিলিস্তিন</string>
     <string name="sound_omar_al_kazabri">Omar Al-Kazabri, মরক্কো</string>
+    <string name="sound_all_prayers">সব নামাজ</string>
+    <string name="azaan_when_quiet">সাইলেন্ট ও ভাইব্রেট মোডে আজান বাজান</string>
+    <string name="azaan_alarm_volume">অ্যালার্মের ভলিউম ব্যবহার করে</string>
+    <string name="back">ফিরে যান</string>
 </resources>

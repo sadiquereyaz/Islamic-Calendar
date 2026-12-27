@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For Android 7, which has no adaptive icons. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/icon_qibla_direction" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_app_qibla_direction" />
+</layer-list>

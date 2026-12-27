@@ -134,7 +134,8 @@ class AzaanService : Service() {
         val azaan = AzaanPlayer(this, usage, FADE_MILLIS, onEnd = end)
         player = azaan
         keys?.stop()
-        keys = AzaanKeys(this, onPressed = end)
+        // Posting the reminder again would light the screen that the power key has just turned off.
+        keys = AzaanKeys(this, onPressed = { finish(keepNotice = false) })
         if (azaan.start(recording)) keys?.start() else end()
         return START_NOT_STICKY
     }

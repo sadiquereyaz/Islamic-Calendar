@@ -1,5 +1,6 @@
 package com.reyaz.qibla.ui
 
+import android.graphics.Matrix
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -25,14 +26,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -45,11 +49,15 @@ import com.reyaz.core.camera.rememberCameraPermission
 import com.reyaz.feature.qibla.QiblaReading
 import com.reyaz.feature.qibla.R
 import com.reyaz.feature.qibla.drawKaaba
+import com.reyaz.feature.qibla.drawPrayerMat
 import com.reyaz.feature.qibla.instruction
+import kotlin.math.atan
+import kotlin.math.cos
+import kotlin.math.sin
 import com.reyaz.core.camera.R as CameraR
 import com.reyaz.core.sensors.R as SensorsR
 
-/** The Kaaba's direction drawn over the live camera. The camera is only asked for here. */
+/** The Kaaba's direction and a prayer mat on the floor, drawn over the live camera. The camera is only asked for here. */
 @Composable
 fun CameraPage(reading: QiblaReading) {
     val permission = rememberCameraPermission()
@@ -143,24 +151,9 @@ private fun DrawScope.drawDirections(reading: QiblaReading, lens: CameraLens) {
             strokeWidth = 1.dp.toPx(),
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 8.dp.toPx()))
         )
+        drawMatOnFloor(reading, lens)
         val mark = lens.project(reading.turn, -phone.pitch, size)
         if (mark != null) {
-            // A path along the ground up to the Kaaba on the horizon.
-            val path = Path().apply {
-                moveTo(center.x - 46.dp.toPx(), size.height * 1.3f)
-                lineTo(mark.x - 3.dp.toPx(), mark.y)
-                lineTo(mark.x + 3.dp.toPx(), mark.y)
-                lineTo(center.x + 46.dp.toPx(), size.height * 1.3f)
-                close()
-            }
-            if (mark.y < size.height) drawPath(
-                path,
-                Brush.verticalGradient(
-                    listOf(Gold.copy(alpha = if (reading.isAligned) 0.7f else 0.4f), Gold.copy(alpha = 0.05f)),
-                    startY = mark.y,
-                    endY = size.height
-                )
-            )
             if (reading.isAligned) drawCircle(Gold, kaaba * 0.95f, mark, style = Stroke(2.dp.toPx()))
             drawKaaba(mark, kaaba, QiblaPalette)
         }
@@ -176,5 +169,54 @@ private fun DrawScope.drawDirections(reading: QiblaReading, lens: CameraLens) {
         drawCircle(Night.copy(alpha = 0.6f), 34.dp.toPx(), Offset((tip + back) / 2f, center.y))
         drawLine(Gold, Offset(back, center.y - half), Offset(tip, center.y), stroke, StrokeCap.Round)
         drawLine(Gold, Offset(back, center.y + half), Offset(tip, center.y), stroke, StrokeCap.Round)
+    }
+}
+
+/** How far off the mat lies, and half its width and length. Metres, but only their proportions show. */
+private const val MAT_DISTANCE = 2.2f
+private const val MAT_HALF_WIDTH = 0.34f
+private const val MAT_HALF_LENGTH = 0.6f
+
+/** Where the middle of the mat shows, as a part of the view's height below its middle. */
+private const val MAT_BELOW_MIDDLE = 0.24f
+
+/**
+ * A prayer mat lying flat on the floor in front of the user, its niche towards the Qibla. It stays
+ * ahead of the user and turns under them, so it can be seen whichever way they face.
+ */
+private fun DrawScope.drawMatOnFloor(reading: QiblaReading, lens: CameraLens) {
+    val pitch = reading.orientation.pitch
+    // Down from level to the mat. Looking up leaves it on the floor, so it slides out of view.
+    val down = Math.toRadians((Math.toDegrees(atan(MAT_BELOW_MIDDLE / lens.focalToLongSide).toDouble()) - pitch).coerceAtLeast(12.0))
+    val ahead = MAT_DISTANCE * cos(down).toFloat()
+    val below = MAT_DISTANCE * sin(down).toFloat()
+    val turn = Math.toRadians(reading.turn.toDouble())
+    val sinTurn = sin(turn).toFloat()
+    val cosTurn = cos(turn).toFloat()
+
+    val flat = Rect(Offset.Zero, Size(260.dp.toPx() * MAT_HALF_WIDTH / MAT_HALF_LENGTH, 260.dp.toPx()))
+    val corners = listOf(-1f to 1f, 1f to 1f, 1f to -1f, -1f to -1f).map { (x, z) ->
+        val across = x * MAT_HALF_WIDTH
+        val along = z * MAT_HALF_LENGTH
+        lens.projectFloor(
+            right = across * cosTurn + along * sinTurn,
+            ahead = ahead - across * sinTurn + along * cosTurn,
+            below = below,
+            pitch = pitch,
+            size = size
+        ) ?: return
+    }
+    val perspective = Matrix()
+    val fits = perspective.setPolyToPoly(
+        floatArrayOf(flat.left, flat.top, flat.right, flat.top, flat.right, flat.bottom, flat.left, flat.bottom), 0,
+        corners.flatMap { listOf(it.x, it.y) }.toFloatArray(), 0,
+        4
+    )
+    if (!fits) return
+    drawIntoCanvas { canvas ->
+        canvas.save()
+        canvas.nativeCanvas.concat(perspective)
+        drawPrayerMat(flat, QiblaPalette.mat, if (reading.isAligned) Gold else Gold.copy(alpha = 0.75f))
+        canvas.restore()
     }
 }

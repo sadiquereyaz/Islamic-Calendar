@@ -22,6 +22,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.awaitCancellation
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlin.math.tan
 
 /** The lens before the real camera has been read: a common main camera, 26 mm in 35 mm terms. */
@@ -40,6 +42,24 @@ data class CameraLens(val focalToLongSide: Float) {
         return Offset(
             x = size.width / 2f + focal * tan(Math.toRadians(turn.toDouble())).toFloat(),
             y = size.height / 2f - focal * tan(Math.toRadians(rise.toDouble())).toFloat()
+        )
+    }
+
+    /**
+     * Where a point on the floor shows on a portrait view of [size], with the camera raised [pitch]
+     * degrees above level. The point is [right] and [ahead] of the camera and [below] it, all in the
+     * same unit. Null when it is behind the camera.
+     */
+    fun projectFloor(right: Float, ahead: Float, below: Float, pitch: Float, size: Size): Offset? {
+        val angle = Math.toRadians(pitch.toDouble())
+        val sin = sin(angle).toFloat()
+        val cos = cos(angle).toFloat()
+        val depth = ahead * cos - below * sin
+        if (depth < 0.05f) return null
+        val focal = focalToLongSide * size.height
+        return Offset(
+            x = size.width / 2f + focal * right / depth,
+            y = size.height / 2f + focal * (ahead * sin + below * cos) / depth
         )
     }
 }

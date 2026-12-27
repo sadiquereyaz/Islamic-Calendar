@@ -139,12 +139,13 @@ fun PrayerMat(reading: QiblaReading, colors: QiblaColors, modifier: Modifier = M
         )
         rotate(reading.turn) {
             drawKaaba(Offset(center.x, center.y - size.minDimension / 2f + kaaba), kaaba, colors)
-            drawMat(Rect(Offset(center.x - width / 2f, center.y - length / 2f + kaaba * 0.6f), Size(width, length)), colors.mat, line)
+            drawPrayerMat(Rect(Offset(center.x - width / 2f, center.y - length / 2f + kaaba * 0.6f), Size(width, length)), colors.mat, line)
         }
     }
 }
 
-private fun DrawScope.drawMat(mat: Rect, cloth: Color, line: Color) {
+/** The prayer mat itself, filling [mat] with its niche at the top. The fringes reach a little beyond. */
+fun DrawScope.drawPrayerMat(mat: Rect, cloth: Color, line: Color) {
     val thin = Stroke(1.2f.dp.toPx())
     // Fringe at both ends
     val fringe = 7.dp.toPx()

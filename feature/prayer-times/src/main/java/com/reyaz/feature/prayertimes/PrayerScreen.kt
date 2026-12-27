@@ -121,8 +121,10 @@ fun PrayerScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                // Before the scroll, so the content is cut off below the status bar instead of
+                // sliding under it.
                 .statusBarsPadding()
+                .verticalScroll(rememberScrollState())
                 // The floating bar sits above the system navigation bar, so leave room for both.
                 .navigationBarsPadding()
                 .padding(top = 8.dp)

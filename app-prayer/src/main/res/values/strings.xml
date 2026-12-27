@@ -50,4 +50,6 @@
     <string name="sound_pick">Pick from device</string>
     <string name="sound_pick_failed">This file can\'t be played. Choose another one.</string>
     <string name="sound_remove">Remove %1$s</string>
+    <string name="share_this_app">Share this app</string>
+    <string name="share_text">Namaz Time: prayer times, azaan reminders and Qibla in one app. No ads.\n\nDownload: %1$s</string>
 </resources>

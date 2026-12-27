@@ -45,4 +45,6 @@
     <string name="sound_pick">ডিভাইস থেকে বাছুন</string>
     <string name="sound_pick_failed">এই ফাইলটি চালানো যাচ্ছে না। অন্য একটি বাছুন।</string>
     <string name="sound_remove">%1$s সরান</string>
+    <string name="share_this_app">এই অ্যাপ শেয়ার করুন</string>
+    <string name="share_text">Namaz Time: নামাজের সময়, আজানের রিমাইন্ডার ও কিবলা এক অ্যাপে। কোনো বিজ্ঞাপন নেই।\n\nডাউনলোড: %1$s</string>
 </resources>

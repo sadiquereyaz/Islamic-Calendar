@@ -47,6 +47,7 @@ import com.reyaz.core.sensors.hasCompass
 import com.reyaz.core.ui.DeveloperDetails
 import com.reyaz.core.ui.MoreApps
 import com.reyaz.core.ui.R as UiR
+import com.reyaz.core.ui.shareApp
 import com.reyaz.feature.prayertimes.AsrMadhab
 import com.reyaz.feature.prayertimes.PrayerIcons
 import com.reyaz.feature.prayertimes.PrayerMethod
@@ -151,6 +152,8 @@ private fun Finder(reading: QiblaReading) {
     }
 }
 
+private const val PLAY_STORE_PAGE = "https://play.google.com/store/apps/details?id=com.reyaz.namaztime"
+
 @Composable
 fun SettingsPage(
     settings: PrayerSettingsState?,
@@ -212,6 +215,10 @@ fun SettingsPage(
         SectionTitle(stringResource(UiR.string.settings_section_general))
         PlainLanguageRow(icon = painterResource(R.drawable.ic_globe))
         PlainRateRow(icon = painterResource(R.drawable.ic_star))
+        val context = LocalContext.current
+        PlainSettingRow(stringResource(R.string.share_this_app), icon = painterResource(R.drawable.ic_share)) {
+            context.shareApp(context.getString(R.string.share_text, PLAY_STORE_PAGE))
+        }
         Separator()
         MoreApps(modifier = Modifier.padding(horizontal = 24.dp).padding(top = 8.dp))
         PrivacyPolicyLink(modifier = Modifier.padding(top = 24.dp), onAboutDeveloper = { showDeveloper = true })

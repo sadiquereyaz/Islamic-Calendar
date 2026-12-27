@@ -45,4 +45,6 @@
     <string name="sound_pick">डिवाइस से चुनें</string>
     <string name="sound_pick_failed">यह फ़ाइल नहीं चल सकती। कोई दूसरी चुनें।</string>
     <string name="sound_remove">%1$s हटाएँ</string>
+    <string name="share_this_app">यह ऐप शेयर करें</string>
+    <string name="share_text">Namaz Time: नमाज़ के वक़्त, अज़ान के रिमाइंडर और क़िबला एक ही ऐप में। कोई विज्ञापन नहीं।\n\nडाउनलोड: %1$s</string>
 </resources>

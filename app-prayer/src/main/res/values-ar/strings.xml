@@ -45,4 +45,6 @@
     <string name="sound_pick">اختيار من الجهاز</string>
     <string name="sound_pick_failed">لا يمكن تشغيل هذا الملف. اختر ملفًا آخر.</string>
     <string name="sound_remove">إزالة %1$s</string>
+    <string name="share_this_app">مشاركة هذا التطبيق</string>
+    <string name="share_text">Namaz Time: مواقيت الصلاة وتذكيرات الأذان والقبلة في تطبيق واحد. بلا إعلانات.\n\nالتنزيل: %1$s</string>
 </resources>

@@ -45,4 +45,6 @@
     <string name="sound_pick">Cihazdan seç</string>
     <string name="sound_pick_failed">Bu dosya çalınamıyor. Başka bir tane seçin.</string>
     <string name="sound_remove">%1$s öğesini kaldır</string>
+    <string name="share_this_app">Bu uygulamayı paylaş</string>
+    <string name="share_text">Namaz Time: namaz vakitleri, ezan hatırlatıcıları ve kıble tek uygulamada. Reklamsız.\n\nİndir: %1$s</string>
 </resources>

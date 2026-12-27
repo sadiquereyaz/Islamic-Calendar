@@ -45,4 +45,6 @@
     <string name="sound_pick">从设备中选择</string>
     <string name="sound_pick_failed">无法播放此文件。请选择其他文件。</string>
     <string name="sound_remove">移除%1$s</string>
+    <string name="share_this_app">分享此应用</string>
+    <string name="share_text">Namaz Time：礼拜时间、宣礼提醒和朝向，尽在一个应用。无广告。\n\n下载：%1$s</string>
 </resources>

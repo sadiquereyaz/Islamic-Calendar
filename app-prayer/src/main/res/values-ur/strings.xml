@@ -45,4 +45,6 @@
     <string name="sound_pick">ڈیوائس سے منتخب کریں</string>
     <string name="sound_pick_failed">یہ فائل نہیں چل سکتی۔ کوئی اور منتخب کریں۔</string>
     <string name="sound_remove">%1$s ہٹائیں</string>
+    <string name="share_this_app">یہ ایپ شیئر کریں</string>
+    <string name="share_text">Namaz Time: نماز کے اوقات، اذان کی یاد دہانیاں اور قبلہ ایک ہی ایپ میں۔ کوئی اشتہار نہیں۔\n\nڈاؤن لوڈ: %1$s</string>
 </resources>

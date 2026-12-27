@@ -45,4 +45,6 @@
     <string name="sound_pick">Pilih daripada peranti</string>
     <string name="sound_pick_failed">Fail ini tidak dapat dimainkan. Pilih yang lain.</string>
     <string name="sound_remove">Buang %1$s</string>
+    <string name="share_this_app">Kongsi aplikasi ini</string>
+    <string name="share_text">Namaz Time: waktu solat, peringatan azan dan kiblat dalam satu aplikasi. Tanpa iklan.\n\nMuat turun: %1$s</string>
 </resources>

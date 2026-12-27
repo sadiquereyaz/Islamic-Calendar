@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.reyaz.core.location.LocationPermissionRequest
 import com.reyaz.core.location.LocationUiState
@@ -149,8 +150,15 @@ fun PlainFeedbackRow(appName: String) {
 @Composable
 fun PrivacyPolicyLink(modifier: Modifier = Modifier, onAboutDeveloper: (() -> Unit)? = null) {
     val context = LocalContext.current
-    Row(horizontalArrangement = Arrangement.Center, modifier = modifier.fillMaxWidth()) {
-        if (onAboutDeveloper != null) SmallLink(stringResource(R.string.about_the_developer), onAboutDeveloper)
+    Row(
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.fillMaxWidth()
+    ) {
+        if (onAboutDeveloper != null) {
+            SmallLink(stringResource(R.string.about_the_developer), onAboutDeveloper)
+            Text("•", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         SmallLink(stringResource(R.string.privacy_policy)) { context.openLink(Developer.PRIVACY_POLICY_URL) }
     }
 }
@@ -163,5 +171,10 @@ private fun SmallLink(text: String, onClick: () -> Unit) = Box(
         .heightIn(min = 48.dp)
         .padding(horizontal = 14.dp)
 ) {
-    Text(text = text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodySmall,
+        textDecoration = TextDecoration.Underline,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
 }

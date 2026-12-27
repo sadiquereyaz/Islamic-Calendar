@@ -62,7 +62,6 @@ import com.reyaz.feature.prayertimes.R
 import com.reyaz.feature.prayertimes.REMINDER_SLOTS
 import com.reyaz.feature.prayertimes.day
 import com.reyaz.feature.prayertimes.formatDuration
-import com.reyaz.feature.prayertimes.hijriDateLabel
 import com.reyaz.feature.prayertimes.label
 import com.reyaz.feature.prayertimes.rememberPrayerMoment
 import com.reyaz.feature.prayertimes.rememberTimeFormatter
@@ -186,12 +185,11 @@ private fun SunPath(day: PrayerDay, now: Date?, modifier: Modifier = Modifier) {
     }
 }
 
-/** The day in both calendars between two arrows. Tapping it comes back to today. */
+/** The day between two arrows. Tapping it comes back to today. */
 @Composable
 private fun DateLine(date: PrayerDate, isToday: Boolean, onMove: (Int) -> Unit, onToday: () -> Unit) {
     val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
-    val hijri = remember(date, locale) { hijriDateLabel(date, 0, locale) }
-    val gregorian = remember(date, locale) {
+    val label = remember(date, locale) {
         SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEdMMMM"), locale).format(date.toDate())
     }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
@@ -204,11 +202,11 @@ private fun DateLine(date: PrayerDate, isToday: Boolean, onMove: (Int) -> Unit, 
                 .clickable(enabled = !isToday, onClickLabel = stringResource(R.string.back_to_today), onClick = onToday)
                 .heightIn(min = 48.dp)
         ) {
-            Text(text = hijri, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-            Text(
-                text = if (isToday) gregorian else "$gregorian · ${stringResource(R.string.back_to_today)}",
+            Text(text = label, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            if (!isToday) Text(
+                text = stringResource(R.string.back_to_today),
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (isToday) MaterialTheme.colorScheme.onSurfaceVariant else Sun,
+                color = Sun,
                 textAlign = TextAlign.Center
             )
         }

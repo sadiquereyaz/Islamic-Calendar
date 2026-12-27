@@ -37,9 +37,11 @@ import com.reyaz.feature.qibla.bearingLabel
 import com.reyaz.feature.qibla.distanceLabel
 import com.reyaz.feature.qibla.instruction
 import com.reyaz.feature.qibla.rememberQiblaReading
-import com.reyaz.feature.settings.PlainAppRows
+import com.reyaz.feature.settings.PlainFeedbackRow
 import com.reyaz.feature.settings.PlainLanguageRow
 import com.reyaz.feature.settings.PlainLocationRow
+import com.reyaz.feature.settings.PlainRateRow
+import com.reyaz.feature.settings.PrivacyPolicyLink
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import com.reyaz.core.sensors.R as SensorsR
@@ -166,7 +168,9 @@ fun SettingsPage(location: LocationUiState, permission: LocationPermissionReques
         )
         PlainLocationRow(location, permission, onUpdateLocation)
         PlainLanguageRow()
-        PlainAppRows(appName = stringResource(com.reyaz.qibla.R.string.app_name))
+        PlainRateRow()
+        PlainFeedbackRow(appName = stringResource(com.reyaz.qibla.R.string.app_name))
         MoreApps(modifier = Modifier.padding(horizontal = 24.dp).padding(top = 32.dp))
+        PrivacyPolicyLink(modifier = Modifier.padding(top = 24.dp))
     }
 }

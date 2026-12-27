@@ -20,8 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,21 +48,20 @@ import com.reyaz.feature.prayertimes.day
 import com.reyaz.feature.prayertimes.rememberPrayerMoment
 import com.reyaz.namaztime.R
 import org.koin.androidx.compose.koinViewModel
-import com.reyaz.core.ui.R as UiR
 import com.reyaz.feature.prayertimes.R as PrayerR
 import com.reyaz.feature.qibla.R as QiblaR
 
 private enum class Page(@get:StringRes val label: Int) {
     PRAYER(PrayerR.string.settings_section_prayer),
     QIBLA(QiblaR.string.qibla),
-    SETTINGS(UiR.string.settings)
+    MORE(R.string.more)
 }
 
 @Composable
 private fun Page.icon(): Painter = when (this) {
     Page.PRAYER -> rememberVectorPainter(PrayerIcons.Mosque)
     Page.QIBLA -> painterResource(R.drawable.ic_compass)
-    Page.SETTINGS -> rememberVectorPainter(Icons.Outlined.Settings)
+    Page.MORE -> painterResource(R.drawable.ic_more)
 }
 
 @Composable
@@ -116,7 +113,7 @@ fun NamazApp() {
                 )
 
                 Page.QIBLA -> QiblaPage(location, permission, locationViewModel::refresh)
-                Page.SETTINGS -> SettingsPage(
+                Page.MORE -> MorePage(
                     settings = settings,
                     location = location,
                     permission = permission,

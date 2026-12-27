@@ -26,7 +26,6 @@ import androidx.compose.ui.unit.dp
 import com.reyaz.core.location.LocationPermissionRequest
 import com.reyaz.core.location.LocationStateMessage
 import com.reyaz.core.location.LocationUiState
-import com.reyaz.core.location.leftToRight
 import com.reyaz.core.sensors.SensorReading
 import com.reyaz.core.sensors.hasCompass
 import com.reyaz.core.ui.MoreApps
@@ -34,20 +33,18 @@ import com.reyaz.feature.prayertimes.AsrMadhab
 import com.reyaz.feature.prayertimes.PrayerMethod
 import com.reyaz.feature.prayertimes.PrayerSettingsItems
 import com.reyaz.feature.prayertimes.PrayerSettingsState
+import com.reyaz.feature.qibla.PrayerMat
 import com.reyaz.feature.qibla.QiblaReading
-import com.reyaz.feature.qibla.QiblaRing
 import com.reyaz.feature.qibla.bearingLabel
 import com.reyaz.feature.qibla.distanceLabel
 import com.reyaz.feature.qibla.instruction
 import com.reyaz.feature.qibla.rememberQiblaReading
-import com.reyaz.feature.settings.PlainAppRows
 import com.reyaz.feature.settings.PlainLanguageRow
 import com.reyaz.feature.settings.PlainLocationRow
+import com.reyaz.feature.settings.PlainRateRow
+import com.reyaz.feature.settings.PrivacyPolicyLink
 import com.reyaz.namaztime.R
-import kotlin.math.abs
-import kotlin.math.roundToInt
 import com.reyaz.core.sensors.R as SensorsR
-import com.reyaz.core.ui.R as UiR
 import com.reyaz.feature.qibla.R as QiblaR
 
 @Composable
@@ -81,50 +78,55 @@ private fun Message(text: String) {
     )
 }
 
+/** Which way to turn, and a prayer mat that turns towards the Kaaba. */
 @Composable
 private fun Finder(reading: QiblaReading) {
+    val calibrate = reading.orientation.needsCalibration
     Column(
-        verticalArrangement = Arrangement.SpaceEvenly,
-        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 28.dp, vertical = 16.dp)
+            .padding(horizontal = 28.dp, vertical = 24.dp)
     ) {
-        QiblaRing(
-            reading = reading,
-            colors = SkyQiblaColors,
-            labelStyle = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.widthIn(max = 380.dp).fillMaxWidth()
-        ) {
+        Column {
             Text(
-                text = leftToRight("${abs(reading.turn).roundToInt()}°"),
-                style = MaterialTheme.typography.displayLarge,
-                color = if (reading.isAligned) Sun else Color.White
+                text = "${reading.place.bearingLabel()} · ${reading.place.distanceLabel()}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 16.dp)
             )
-        }
-        Column(modifier = Modifier.fillMaxWidth().padding(top = 24.dp)) {
             Text(
                 text = reading.instruction(),
                 style = MaterialTheme.typography.displaySmall,
                 color = if (reading.isAligned) Sun else Color.White,
+                // Room for two lines, so the mat does not move when the words change.
                 modifier = Modifier.heightIn(min = 84.dp)
             )
-            Text(text = reading.place.bearingLabel(), style = MaterialTheme.typography.bodyLarge)
-            Text(text = reading.place.distanceLabel(), style = MaterialTheme.typography.bodyLarge)
-            val calibrate = reading.orientation.needsCalibration
-            Text(
-                text = stringResource(if (calibrate) SensorsR.string.compass_calibrate else QiblaR.string.compass_tip),
-                style = MaterialTheme.typography.bodyMedium,
-                color = if (calibrate) Sun else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp).heightIn(min = 44.dp)
-            )
         }
+        PrayerMat(
+            reading = reading,
+            colors = SkyQiblaColors,
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .widthIn(max = 420.dp)
+                .fillMaxWidth()
+        )
+        Text(
+            text = stringResource(if (calibrate) SensorsR.string.compass_calibrate else QiblaR.string.mat_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (calibrate) Sun else MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 24.dp)
+                .heightIn(min = 44.dp)
+        )
     }
 }
 
 @Composable
-fun SettingsPage(
+fun MorePage(
     settings: PrayerSettingsState?,
     location: LocationUiState,
     permission: LocationPermissionRequest,
@@ -139,7 +141,7 @@ fun SettingsPage(
             .padding(vertical = 24.dp)
     ) {
         Text(
-            text = stringResource(UiR.string.settings),
+            text = stringResource(R.string.more),
             style = MaterialTheme.typography.displaySmall,
             modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 16.dp)
         )
@@ -154,7 +156,8 @@ fun SettingsPage(
         }
         PlainLocationRow(location, permission, onUpdateLocation)
         PlainLanguageRow()
-        PlainAppRows(appName = stringResource(R.string.app_name))
+        PlainRateRow()
         MoreApps(modifier = Modifier.padding(horizontal = 24.dp).padding(top = 32.dp))
+        PrivacyPolicyLink(modifier = Modifier.padding(top = 24.dp))
     }
 }

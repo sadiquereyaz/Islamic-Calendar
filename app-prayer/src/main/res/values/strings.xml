@@ -2,4 +2,5 @@
 <resources>
     <!-- Translated in core:ui, which also shows it in the other apps. -->
     <string name="app_name">@string/app_namaz_time</string>
+    <string name="more">More</string>
 </resources>

@@ -10,4 +10,12 @@
     <string name="sound_play">Mainkan %1$s</string>
     <string name="azaan_stop">Henti</string>
     <string name="azaan_channel">Azan</string>
+    <string name="next_prayer">Seterusnya</string>
+    <string name="sound_madinah">Madinah, Masjid Nabawi</string>
+    <string name="sound_maldives">Maldives (Subuh)</string>
+    <string name="sound_patara">Patara, Turki (Subuh)</string>
+    <string name="sound_mardin">Mardin, Turki</string>
+    <string name="sound_cairo">Kaherah, Khan el-Khalili</string>
+    <string name="sound_hamtramck">Hamtramck, AS</string>
+    <string name="azaan_credits">Kredit azan</string>
 </resources>

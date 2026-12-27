@@ -10,4 +10,12 @@
     <string name="sound_play">Écouter %1$s</string>
     <string name="azaan_stop">Arrêter</string>
     <string name="azaan_channel">Adhan</string>
+    <string name="next_prayer">Prochaine</string>
+    <string name="sound_madinah">Médine, mosquée du Prophète</string>
+    <string name="sound_maldives">Maldives (Fajr)</string>
+    <string name="sound_patara">Patara, Turquie (Fajr)</string>
+    <string name="sound_mardin">Mardin, Turquie</string>
+    <string name="sound_cairo">Le Caire, Khan el-Khalili</string>
+    <string name="sound_hamtramck">Hamtramck, États-Unis</string>
+    <string name="azaan_credits">Crédits des adhans</string>
 </resources>

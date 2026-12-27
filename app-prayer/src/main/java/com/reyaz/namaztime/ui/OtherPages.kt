@@ -164,6 +164,7 @@ fun SettingsPage(
         PlainLocationRow(location, permission, onUpdateLocation)
         PlainLanguageRow()
         PlainRateRow()
+        AzaanCreditsRow()
         MoreApps(modifier = Modifier.padding(horizontal = 24.dp).padding(top = 32.dp))
         PrivacyPolicyLink(modifier = Modifier.padding(top = 24.dp))
     }

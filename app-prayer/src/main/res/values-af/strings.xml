@@ -10,4 +10,12 @@
     <string name="sound_play">Speel %1$s</string>
     <string name="azaan_stop">Stop</string>
     <string name="azaan_channel">Azaan</string>
+    <string name="next_prayer">Volgende</string>
+    <string name="sound_madinah">Medina, die Profeet se Moskee</string>
+    <string name="sound_maldives">Maledive (Fajr)</string>
+    <string name="sound_patara">Patara, Turkye (Fajr)</string>
+    <string name="sound_mardin">Mardin, Turkye</string>
+    <string name="sound_cairo">Kaïro, Khan el-Khalili</string>
+    <string name="sound_hamtramck">Hamtramck, VSA</string>
+    <string name="azaan_credits">Azaan-erkenning</string>
 </resources>

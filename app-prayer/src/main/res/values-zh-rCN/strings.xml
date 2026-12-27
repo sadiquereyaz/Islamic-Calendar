@@ -10,4 +10,12 @@
     <string name="sound_play">播放 %1$s</string>
     <string name="azaan_stop">停止</string>
     <string name="azaan_channel">宣礼</string>
+    <string name="next_prayer">下一次</string>
+    <string name="sound_madinah">麦地那，先知寺</string>
+    <string name="sound_maldives">马尔代夫（晨礼）</string>
+    <string name="sound_patara">土耳其帕塔拉（晨礼）</string>
+    <string name="sound_mardin">土耳其马尔丁</string>
+    <string name="sound_cairo">开罗汗·哈利利</string>
+    <string name="sound_hamtramck">美国哈姆特拉米克</string>
+    <string name="azaan_credits">宣礼录音来源</string>
 </resources>

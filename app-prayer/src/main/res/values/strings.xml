@@ -14,4 +14,12 @@
     <string name="sound_play">Play %1$s</string>
     <string name="azaan_stop">Stop</string>
     <string name="azaan_channel">Azaan</string>
+    <string name="next_prayer">Next</string>
+    <string name="sound_madinah">Madinah, the Prophet\'s Mosque</string>
+    <string name="sound_maldives">Maldives (Fajr)</string>
+    <string name="sound_patara">Patara, Türkiye (Fajr)</string>
+    <string name="sound_mardin">Mardin, Türkiye</string>
+    <string name="sound_cairo">Cairo, Khan el-Khalili</string>
+    <string name="sound_hamtramck">Hamtramck, USA</string>
+    <string name="azaan_credits">Azaan credits</string>
 </resources>

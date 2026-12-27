@@ -146,6 +146,11 @@ private fun Next(moment: PrayerMoment, formatTime: (Date) -> String) {
                 modifier = Modifier.padding(bottom = 16.dp)
             )
         }
+        Text(
+            text = stringResource(R.string.next_prayer),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
         Text(text = next.slot.label(), style = MaterialTheme.typography.displaySmall)
         // Shrinks "am" and "pm" beside the digits, so a long time fits on one line.
         val time = formatTime(next.start)

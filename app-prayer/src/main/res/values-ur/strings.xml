@@ -10,4 +10,12 @@
     <string name="sound_play">%1$s چلائیں</string>
     <string name="azaan_stop">روکیں</string>
     <string name="azaan_channel">اذان</string>
+    <string name="next_prayer">اگلی</string>
+    <string name="sound_madinah">مدینہ، مسجد نبوی</string>
+    <string name="sound_maldives">مالدیپ (فجر)</string>
+    <string name="sound_patara">پاتارا، ترکی (فجر)</string>
+    <string name="sound_mardin">ماردین، ترکی</string>
+    <string name="sound_cairo">قاہرہ، خان الخلیلی</string>
+    <string name="sound_hamtramck">ہیمٹرامک، امریکہ</string>
+    <string name="azaan_credits">اذان کے کریڈٹس</string>
 </resources>

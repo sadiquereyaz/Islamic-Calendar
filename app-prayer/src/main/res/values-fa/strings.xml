@@ -10,4 +10,12 @@
     <string name="sound_play">پخش %1$s</string>
     <string name="azaan_stop">توقف</string>
     <string name="azaan_channel">اذان</string>
+    <string name="next_prayer">بعدی</string>
+    <string name="sound_madinah">مدینه، مسجد النبی</string>
+    <string name="sound_maldives">مالدیو (فجر)</string>
+    <string name="sound_patara">پاتارا، ترکیه (فجر)</string>
+    <string name="sound_mardin">ماردین، ترکیه</string>
+    <string name="sound_cairo">قاهره، خان خلیلی</string>
+    <string name="sound_hamtramck">همترمک، آمریکا</string>
+    <string name="azaan_credits">منابع اذان‌ها</string>
 </resources>

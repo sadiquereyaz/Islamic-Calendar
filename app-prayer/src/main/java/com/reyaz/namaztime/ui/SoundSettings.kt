@@ -36,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import com.reyaz.core.ui.openLink
 import com.reyaz.feature.prayertimes.PrayerSlot
 import com.reyaz.feature.prayertimes.REMINDER_SLOTS
 import com.reyaz.feature.prayertimes.label
@@ -178,6 +179,37 @@ private fun SoundDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.ok)) }
+        }
+    )
+}
+
+/** Who recorded the azaans. Some may only be used with their credit shown. */
+@Composable
+fun AzaanCreditsRow() {
+    val context = LocalContext.current
+    var show by rememberSaveable { mutableStateOf(false) }
+    PlainSettingRow(title = stringResource(R.string.azaan_credits), onClick = { show = true })
+    if (show) AlertDialog(
+        onDismissRequest = { show = false },
+        title = { Text(stringResource(R.string.azaan_credits)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                ReminderSound.entries.forEach { sound ->
+                    val credit = sound.credit ?: return@forEach
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(role = Role.Button) { context.openLink(credit.url) }
+                            .padding(vertical = 8.dp)
+                    ) {
+                        Text(credit.title, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                        Text("${credit.author} · ${credit.licence}", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { show = false }) { Text(stringResource(android.R.string.ok)) }
         }
     )
 }

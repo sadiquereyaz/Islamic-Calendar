@@ -10,4 +10,12 @@
     <string name="sound_play">تشغيل %1$s</string>
     <string name="azaan_stop">إيقاف</string>
     <string name="azaan_channel">الأذان</string>
+    <string name="next_prayer">التالية</string>
+    <string name="sound_madinah">المدينة، المسجد النبوي</string>
+    <string name="sound_maldives">المالديف (الفجر)</string>
+    <string name="sound_patara">باتارا، تركيا (الفجر)</string>
+    <string name="sound_mardin">ماردين، تركيا</string>
+    <string name="sound_cairo">القاهرة، خان الخليلي</string>
+    <string name="sound_hamtramck">هامترامك، الولايات المتحدة</string>
+    <string name="azaan_credits">مصادر تسجيلات الأذان</string>
 </resources>

@@ -10,4 +10,12 @@
     <string name="sound_play">%1$s oynat</string>
     <string name="azaan_stop">Durdur</string>
     <string name="azaan_channel">Ezan</string>
+    <string name="next_prayer">Sıradaki</string>
+    <string name="sound_madinah">Medine, Mescid-i Nebevi</string>
+    <string name="sound_maldives">Maldivler (sabah)</string>
+    <string name="sound_patara">Patara, Türkiye (sabah)</string>
+    <string name="sound_mardin">Mardin, Türkiye</string>
+    <string name="sound_cairo">Kahire, Han el-Halili</string>
+    <string name="sound_hamtramck">Hamtramck, ABD</string>
+    <string name="azaan_credits">Ezan kaynakları</string>
 </resources>

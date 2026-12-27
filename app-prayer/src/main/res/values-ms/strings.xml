@@ -34,10 +34,10 @@
     <string name="no_salah_right_now">Jangan solat sekarang</string>
     <string name="asr_if_missed">Solat Asar sekarang jika belum · Matahari terbenam dalam %1$s</string>
     <string name="reminder_days">Hari</string>
-    <string name="suhoor_ends">Sahur tamat</string>
     <string name="suhoor_before">%1$s min sebelum sahur tamat</string>
     <string name="suhoor_reminder_title">Sahur tamat dalam %1$s min</string>
     <string name="fasting_times">Sahur dan berbuka</string>
-    <string name="fasting_every_day">Tunjukkan sahur dan berbuka setiap hari</string>
-    <string name="fasting_every_day_detail">Untuk puasa di luar Ramadan. Sentiasa ditunjukkan pada bulan Ramadan.</string>
+    <string name="fasting_show">Tunjukkan sahur dan berbuka</string>
+    <string name="fasting_show_detail">Jika dimatikan, peringatannya juga berhenti</string>
+    <string name="suhoor_end">Tamat sahur</string>
 </resources>

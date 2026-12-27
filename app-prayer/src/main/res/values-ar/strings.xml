@@ -34,10 +34,10 @@
     <string name="no_salah_right_now">لا صلاة الآن</string>
     <string name="asr_if_missed">صلِّ العصر الآن إن لم تصلِّه · الغروب بعد %1$s</string>
     <string name="reminder_days">الأيام</string>
-    <string name="suhoor_ends">ينتهي السحور</string>
     <string name="suhoor_before">قبل انتهاء السحور بـ %1$s دقيقة</string>
     <string name="suhoor_reminder_title">ينتهي السحور بعد %1$s دقيقة</string>
     <string name="fasting_times">السحور والإفطار</string>
-    <string name="fasting_every_day">عرض السحور والإفطار كل يوم</string>
-    <string name="fasting_every_day_detail">للصيام في غير رمضان. وتظهر دائمًا في رمضان.</string>
+    <string name="fasting_show">عرض السحور والإفطار</string>
+    <string name="fasting_show_detail">عند الإيقاف تتوقف تذكيراتهما أيضًا</string>
+    <string name="suhoor_end">نهاية السحور</string>
 </resources>

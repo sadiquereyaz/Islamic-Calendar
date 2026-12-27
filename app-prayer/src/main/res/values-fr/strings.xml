@@ -34,10 +34,10 @@
     <string name="no_salah_right_now">Pas de salat maintenant</string>
     <string name="asr_if_missed">Priez Asr maintenant si ce n\'est pas fait · Coucher du soleil dans %1$s</string>
     <string name="reminder_days">Jours</string>
-    <string name="suhoor_ends">Fin du suhoor</string>
     <string name="suhoor_before">%1$s min avant la fin du suhoor</string>
     <string name="suhoor_reminder_title">Fin du suhoor dans %1$s min</string>
     <string name="fasting_times">Suhoor et iftar</string>
-    <string name="fasting_every_day">Afficher suhoor et iftar chaque jour</string>
-    <string name="fasting_every_day_detail">Pour les jeûnes hors ramadan. Toujours affichés pendant le ramadan.</string>
+    <string name="fasting_show">Afficher suhoor et iftar</string>
+    <string name="fasting_show_detail">Si désactivé, leurs rappels s\'arrêtent aussi</string>
+    <string name="suhoor_end">Fin du suhoor</string>
 </resources>

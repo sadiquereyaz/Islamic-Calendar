@@ -157,8 +157,8 @@ fun SettingsPage(
     onUpdateLocation: () -> Unit,
     onMethodChange: (PrayerMethod) -> Unit,
     onMadhabChange: (AsrMadhab) -> Unit,
-    showFastingEveryDay: Boolean,
-    onShowFastingEveryDayChange: (Boolean) -> Unit,
+    showFasting: Boolean,
+    onShowFastingChange: (Boolean) -> Unit,
     sounds: SoundChoices,
     onMainSoundChange: (ReminderSound) -> Unit,
     onOwnSoundChange: (PrayerSlot, ReminderSound?) -> Unit,
@@ -193,10 +193,10 @@ fun SettingsPage(
             PlainSettingRow(title = title, value = summary, icon = painterResource(icon), onClick = onClick)
         }
         SwitchRow(
-            title = stringResource(R.string.fasting_every_day),
-            summary = stringResource(R.string.fasting_every_day_detail),
-            isOn = showFastingEveryDay,
-            onChange = onShowFastingEveryDayChange,
+            title = stringResource(R.string.fasting_show),
+            summary = stringResource(R.string.fasting_show_detail),
+            isOn = showFasting,
+            onChange = onShowFastingChange,
             icon = rememberVectorPainter(PrayerIcons.Bowl)
         )
         PlainLocationRow(location, permission, onUpdateLocation, icon = painterResource(R.drawable.ic_pin))

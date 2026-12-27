@@ -39,10 +39,10 @@
     <string name="no_salah_right_now">No salah now</string>
     <string name="asr_if_missed">Pray Asr now if not yet prayed · Sunset in %1$s</string>
     <string name="reminder_days">Days</string>
-    <string name="suhoor_ends">Suhoor ends</string>
     <string name="suhoor_before">%1$s min before suhoor ends</string>
     <string name="suhoor_reminder_title">Suhoor ends in %1$s min</string>
     <string name="fasting_times">Suhoor and iftar</string>
-    <string name="fasting_every_day">Show suhoor and iftar every day</string>
-    <string name="fasting_every_day_detail">For fasts outside Ramadan. In Ramadan they always show.</string>
+    <string name="fasting_show">Show suhoor and iftar</string>
+    <string name="fasting_show_detail">When off, their reminders stop too</string>
+    <string name="suhoor_end">Suhoor end</string>
 </resources>

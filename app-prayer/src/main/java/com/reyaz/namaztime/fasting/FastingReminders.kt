@@ -40,10 +40,7 @@ private const val CHANNEL_ID = "fasting_reminders"
 /** Request codes and notification ids 7200 and 7201, away from the prayers' 7100s. */
 private fun requestCode(time: FastingTime) = 7200 + time.ordinal
 
-/** Far enough to find the next Ramadan from any day. A Hijri year is at most 355 days. */
-private const val DAYS_TO_SEARCH = 385
-
-/** Keeps one alarm set for the next suhoor and one for the next iftar, on the days their times show. */
+/** Keeps one alarm set for the next suhoor and one for the next iftar. */
 class FastingReminderScheduler(
     private val context: Context,
     private val fasting: FastingRepository,
@@ -62,7 +59,7 @@ class FastingReminderScheduler(
     private fun schedule(state: FastingState, settings: PrayerSettingsState, place: SavedLocation?) {
         val now = System.currentTimeMillis()
         for (time in FastingTime.entries) {
-            val next = if (place == null || !state.of(time).isOn) null else nextReminder(state, time, PrayerDate.today(), now, ::isRamadan) {
+            val next = if (place == null || !state.of(time).isOn) null else nextReminder(state, time, PrayerDate.today(), now) {
                 PrayerTimesCalculator.day(it, place.latitude, place.longitude, settings)
             }
             if (next == null) {
@@ -86,12 +83,9 @@ internal fun nextReminder(
     time: FastingTime,
     today: PrayerDate,
     now: Long,
-    isRamadan: (PrayerDate) -> Boolean,
     dayOf: (PrayerDate) -> PrayerDay
-): Date? = (-1..DAYS_TO_SEARCH).asSequence()
-    .map { today.plusDays(it) }
-    .filter { state.everyDay || isRamadan(it) }
-    .mapNotNull { state.reminderTime(time, dayOf(it)) }
+): Date? = (-1..7).asSequence()
+    .mapNotNull { state.reminderTime(time, dayOf(today.plusDays(it))) }
     .firstOrNull { it.time > now }
 
 /** Rings the reminder, then sets the next one. */

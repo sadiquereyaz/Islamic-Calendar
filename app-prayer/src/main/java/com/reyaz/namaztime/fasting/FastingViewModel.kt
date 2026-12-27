@@ -11,8 +11,8 @@ class FastingViewModel(private val repository: FastingRepository) : ViewModel() 
     val state: StateFlow<FastingState> = repository.state
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FastingState())
 
-    fun setEveryDay(show: Boolean) {
-        viewModelScope.launch { repository.setEveryDay(show) }
+    fun setShown(show: Boolean) {
+        viewModelScope.launch { repository.setShown(show) }
     }
 
     fun setReminder(time: FastingTime, reminder: FastingReminder) {

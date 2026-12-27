@@ -15,14 +15,15 @@ import kotlinx.coroutines.flow.map
 
 private val Context.fastingDataStore by preferencesDataStore(name = "fasting")
 
-/** Whether suhoor and iftar show every day, and their reminders. */
+/** Whether suhoor and iftar are in the list, and their reminders. */
 class FastingRepository(context: Context) {
     private val dataStore = context.applicationContext.fastingDataStore
 
     val state: Flow<FastingState> = dataStore.data.map { pref ->
         val usual = FastingReminder()
+        val usualState = FastingState()
         FastingState(
-            everyDay = pref[SHOW_EVERY_DAY] ?: false,
+            isShown = pref[SHOWN] ?: usualState.isShown,
             reminders = FastingTime.entries.associateWith { time ->
                 FastingReminder(
                     isOn = pref[on(time)] ?: usual.isOn,
@@ -34,8 +35,8 @@ class FastingRepository(context: Context) {
         )
     }.distinctUntilChanged()
 
-    suspend fun setEveryDay(show: Boolean) {
-        dataStore.edit { it[SHOW_EVERY_DAY] = show }
+    suspend fun setShown(show: Boolean) {
+        dataStore.edit { it[SHOWN] = show }
     }
 
     suspend fun setReminder(time: FastingTime, reminder: FastingReminder) {
@@ -48,7 +49,7 @@ class FastingRepository(context: Context) {
     }
 
     private companion object {
-        val SHOW_EVERY_DAY = booleanPreferencesKey("every_day")
+        val SHOWN = booleanPreferencesKey("shown")
         fun on(time: FastingTime) = booleanPreferencesKey("on_${time.name}")
         fun days(time: FastingTime) = stringPreferencesKey("days_${time.name}")
         fun minutes(time: FastingTime) = intPreferencesKey("minutes_${time.name}")

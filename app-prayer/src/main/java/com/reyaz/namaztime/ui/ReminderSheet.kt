@@ -25,7 +25,12 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -55,9 +60,31 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
+/**
+ * The reminders of one row, each with [options]. A row for a prayer and an end of the fast has two, which are
+ * separate: one can wake for suhoor half an hour before the azaan of Fajr.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ReminderSheet(names: List<String>, onDismiss: () -> Unit, options: @Composable (index: Int) -> Unit) = ModalBottomSheet(
+    onDismissRequest = onDismiss,
+    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+    contentColor = MaterialTheme.colorScheme.onSurface
+) {
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    Column(modifier = Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 16.dp)) {
+        if (names.size > 1) Row(modifier = Modifier.padding(horizontal = 20.dp).selectableGroup()) {
+            names.forEachIndexed { i, name -> Pill(name, isSelected = i == index) { index = i } }
+        }
+        // Keyed, so that a sound being played stops when the other reminder is opened.
+        key(index) { options(index) }
+    }
+}
+
 /** Everything about one prayer's reminder. It is the same on every tab: a prayer has one reminder, not one for each masjid. */
 @Composable
-fun ReminderSheet(
+fun PrayerReminderOptions(
     slot: PrayerSlot,
     isOn: Boolean,
     onChange: (Boolean) -> Unit,
@@ -67,9 +94,8 @@ fun ReminderSheet(
     onTimeChange: (JamaatReminder?) -> Unit,
     onDaysChange: (Set<Int>) -> Unit,
     sounds: SoundChoices,
-    onSoundChange: (ReminderSound?) -> Unit,
-    onDismiss: () -> Unit
-) = ReminderFrame(slot.label(), isOn, onChange, onDismiss) {
+    onSoundChange: (ReminderSound?) -> Unit
+) = ReminderFrame(slot.label(), isOn, onChange) {
     val reminder = state.reminders[slot]
     if (masjid != null || reminder != null) ReminderTime(reminder, state, masjid, onTimeChange)
     Title(stringResource(R.string.reminder_days))
@@ -78,10 +104,10 @@ fun ReminderSheet(
     SoundList(OWN_SOUNDS, sounds.own[slot], onSoundChange)
 }
 
-/** The reminder of a fast's end or beginning. */
+/** The reminder of a fast's beginning or end. */
 @Composable
-fun FastingSheet(time: FastingTime, reminder: FastingReminder, onChange: (FastingReminder) -> Unit, onDismiss: () -> Unit) =
-    ReminderFrame(time.label(), reminder.isOn, { onChange(reminder.copy(isOn = it)) }, onDismiss) {
+fun FastingReminderOptions(time: FastingTime, reminder: FastingReminder, onChange: (FastingReminder) -> Unit) =
+    ReminderFrame(time.label(), reminder.isOn, { onChange(reminder.copy(isOn = it)) }) {
         if (time == FastingTime.SUHOOR) {
             Title(stringResource(R.string.reminder_time))
             Text(
@@ -112,44 +138,30 @@ private val SUHOOR_MINUTES = listOf(15, 20, 30, 45, 60)
 @Composable
 internal fun FastingTime.label(): String = stringResource(if (this == FastingTime.SUHOOR) PrayerR.string.suhoor else PrayerR.string.iftar)
 
-/** A sheet with the switch of a reminder, and [content] below it while the reminder is on. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** The switch of a reminder, and [content] below it while the reminder is on. */
 @Composable
-private fun ReminderFrame(
-    name: String,
-    isOn: Boolean,
-    onChange: (Boolean) -> Unit,
-    onDismiss: () -> Unit,
-    content: @Composable () -> Unit
-) = ModalBottomSheet(
-    onDismissRequest = onDismiss,
-    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-    contentColor = MaterialTheme.colorScheme.onSurface
-) {
+private fun ReminderFrame(name: String, isOn: Boolean, onChange: (Boolean) -> Unit, content: @Composable () -> Unit) = Column {
     val context = LocalContext.current
     val denied = stringResource(PrayerR.string.notifications_denied)
     val askNotifications = rememberNotificationPermission { granted ->
         if (granted) onChange(true) else Toast.makeText(context, denied, Toast.LENGTH_LONG).show()
     }
-    Column(modifier = Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 16.dp)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .toggleable(isOn, role = Role.Switch) { on -> if (on) askNotifications() else onChange(false) }
-                .heightIn(min = 56.dp)
-                .padding(horizontal = 24.dp)
-        ) {
-            Text(
-                text = stringResource(PrayerR.string.prayer_reminder, name),
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.weight(1f)
-            )
-            Switch(checked = isOn, onCheckedChange = null)
-        }
-        AnimatedVisibility(visible = isOn) { Column { content() } }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .toggleable(isOn, role = Role.Switch) { on -> if (on) askNotifications() else onChange(false) }
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 24.dp)
+    ) {
+        Text(
+            text = stringResource(PrayerR.string.prayer_reminder, name),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.weight(1f)
+        )
+        Switch(checked = isOn, onCheckedChange = null)
     }
+    AnimatedVisibility(visible = isOn) { Column { content() } }
 }
 
 @Composable

@@ -34,10 +34,10 @@
     <string name="no_salah_right_now">अभी नमाज़ नहीं</string>
     <string name="asr_if_missed">अस्र नहीं पढ़ी तो अभी पढ़ लें · सूर्यास्त %1$s में</string>
     <string name="reminder_days">दिन</string>
-    <string name="suhoor_ends">सहरी ख़त्म</string>
     <string name="suhoor_before">सहरी ख़त्म होने से %1$s मिनट पहले</string>
     <string name="suhoor_reminder_title">सहरी ख़त्म होने में %1$s मिनट</string>
     <string name="fasting_times">सहरी और इफ़्तार</string>
-    <string name="fasting_every_day">सहरी और इफ़्तार रोज़ दिखाएँ</string>
-    <string name="fasting_every_day_detail">रमज़ान के अलावा रोज़ों के लिए। रमज़ान में हमेशा दिखते हैं।</string>
+    <string name="fasting_show">सहरी और इफ़्तार दिखाएँ</string>
+    <string name="fasting_show_detail">बंद होने पर इनके रिमाइंडर भी बंद रहते हैं</string>
+    <string name="suhoor_end">सहरी ख़त्म</string>
 </resources>

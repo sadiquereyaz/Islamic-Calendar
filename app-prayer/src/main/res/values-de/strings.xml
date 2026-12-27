@@ -34,10 +34,10 @@
     <string name="no_salah_right_now">Jetzt kein Gebet</string>
     <string name="asr_if_missed">Asr jetzt beten, falls noch nicht gebetet · Sonnenuntergang in %1$s</string>
     <string name="reminder_days">Tage</string>
-    <string name="suhoor_ends">Suhoor endet</string>
     <string name="suhoor_before">%1$s Min. vor Ende des Suhoor</string>
     <string name="suhoor_reminder_title">Suhoor endet in %1$s Min.</string>
     <string name="fasting_times">Suhoor und Iftar</string>
-    <string name="fasting_every_day">Suhoor und Iftar täglich anzeigen</string>
-    <string name="fasting_every_day_detail">Für das Fasten außerhalb des Ramadan. Im Ramadan immer sichtbar.</string>
+    <string name="fasting_show">Suhoor und Iftar anzeigen</string>
+    <string name="fasting_show_detail">Ist dies aus, entfallen auch ihre Erinnerungen</string>
+    <string name="suhoor_end">Ende des Suhoor</string>
 </resources>

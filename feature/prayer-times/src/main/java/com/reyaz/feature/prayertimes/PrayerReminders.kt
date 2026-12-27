@@ -10,8 +10,10 @@ import com.reyaz.core.reminders.ReminderNotifications
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Calendar
@@ -36,7 +38,8 @@ class PrayerReminderScheduler(
     /** Sets the alarms again whenever the place, the settings or the chosen reminders change. */
     fun keepScheduled(scope: CoroutineScope) {
         scope.launch {
-            combine(prayers.settings, location.savedLocation) { settings, place -> settings to place }
+            val changes = PrayerTimesFeature.schedule?.changes ?: flowOf(null)
+            combine(prayers.settings, location.savedLocation, changes) { settings, place, _ -> settings to place }
                 .collect { (settings, place) -> schedule(settings, place?.latitude, place?.longitude) }
         }
     }
@@ -46,16 +49,25 @@ class PrayerReminderScheduler(
         schedule(prayers.settings.first(), place?.latitude, place?.longitude)
     }
 
-    private fun schedule(settings: PrayerSettingsState, latitude: Double?, longitude: Double?) {
+    private suspend fun schedule(settings: PrayerSettingsState, latitude: Double?, longitude: Double?) {
         val now = System.currentTimeMillis()
         REMINDER_SLOTS.forEach { slot ->
             if (slot !in settings.reminders || latitude == null || longitude == null) {
                 ReminderAlarms.cancel(context, requestCode(slot), PrayerReminderReceiver::class.java)
                 return@forEach
             }
-            val next = (0..1).asSequence()
-                .map { offset -> startOf(slot, offset, settings, latitude, longitude) }
-                .firstOrNull { it.time > now } ?: return@forEach
+            // An app's own times may fall after midnight, so yesterday's can still be ahead.
+            val own = PrayerTimesFeature.schedule
+            var next: Date? = null
+            for (offset in (if (own == null) 0 else -1)..1) {
+                val day = dayAt(offset, settings, latitude, longitude)
+                val time = own?.timeOf(slot, day) ?: day.window(slot).start
+                if (time.time > now) {
+                    next = time
+                    break
+                }
+            }
+            if (next == null) return@forEach
             ReminderAlarms.schedule(
                 context,
                 requestCode(slot),
@@ -66,7 +78,7 @@ class PrayerReminderScheduler(
         }
     }
 
-    private fun startOf(slot: PrayerSlot, daysAhead: Int, settings: PrayerSettingsState, latitude: Double, longitude: Double): Date {
+    private fun dayAt(daysAhead: Int, settings: PrayerSettingsState, latitude: Double, longitude: Double): PrayerDay {
         val day = Calendar.getInstance().apply { add(Calendar.DAY_OF_MONTH, daysAhead) }
         return PrayerTimesCalculator.day(
             year = day.get(Calendar.YEAR),
@@ -76,7 +88,7 @@ class PrayerReminderScheduler(
             longitude = longitude,
             method = settings.resolvedMethod,
             madhab = settings.resolvedMadhab
-        ).window(slot).start
+        )
     }
 }
 
@@ -87,6 +99,18 @@ class PrayerReminder(val slot: PrayerSlot, val notificationId: Int, val title: S
 fun interface ReminderRinger {
     /** Returns false to have the reminder shown the usual way. */
     suspend fun ring(context: Context, reminder: PrayerReminder): Boolean
+}
+
+/** Lets an app remind at other times than the start of a prayer, set as [PrayerTimesFeature.schedule]. */
+interface ReminderSchedule {
+    /** Emits at once, and again whenever the times may be different. */
+    val changes: Flow<Any?>
+
+    /** When to remind of the prayer on [day]. */
+    suspend fun timeOf(slot: PrayerSlot, day: PrayerDay): Date
+
+    /** The title and text for a reminder set for [time], or null for the usual ones. */
+    suspend fun words(context: Context, slot: PrayerSlot, time: Date): Pair<String, String>?
 }
 
 /** Shows the reminder, then sets the alarm for the same prayer tomorrow. */
@@ -107,10 +131,16 @@ class PrayerReminderReceiver : BroadcastReceiver() {
                 )
             )
             val ringer = PrayerTimesFeature.ringer
-            if (ringer == null) {
+            val own = PrayerTimesFeature.schedule
+            if (ringer == null && own == null) {
                 show(context, reminder)
             } else {
-                rescheduleInBackground(context) { if (!ringer.ring(context, reminder)) show(context, reminder) }
+                rescheduleInBackground(context) {
+                    val words = own?.words(context, slot, Date(time))
+                    val worded = if (words == null) reminder
+                    else PrayerReminder(slot, reminder.notificationId, title = words.first, text = words.second)
+                    if (ringer?.ring(context, worded) != true) show(context, worded)
+                }
                 return
             }
         }

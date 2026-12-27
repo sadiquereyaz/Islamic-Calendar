@@ -44,7 +44,6 @@ import com.reyaz.core.location.LocationUiState
 import com.reyaz.core.sensors.R as SensorsR
 import com.reyaz.core.sensors.SensorReading
 import com.reyaz.core.sensors.hasCompass
-import com.reyaz.core.ui.Developer
 import com.reyaz.core.ui.DeveloperDetails
 import com.reyaz.core.ui.MoreApps
 import com.reyaz.core.ui.R as UiR
@@ -153,7 +152,7 @@ private fun Finder(reading: QiblaReading) {
     }
 }
 
-private const val PRIVACY_POLICY_PAGE = Developer.PRIVACY_POLICY_URL
+private const val PRIVACY_POLICY_PAGE = "https://sites.google.com/view/namaz-time-qibla-alarm-privacy"
 private const val PLAY_STORE_PAGE = "https://play.google.com/store/apps/details?id=com.reyaz.namaztime"
 
 @Composable

@@ -57,7 +57,7 @@ fun SoundsRow(choices: SoundChoices, onClick: () -> Unit) {
     PlainSettingRow(
         title = stringResource(R.string.azaan_sound),
         value = (listOf(main) + own).joinToString(" · "),
-        icon = painterResource(R.drawable.ic_azaan),
+        icon = painterResource(R.drawable.ic_speaker),
         onClick = onClick
     )
 }

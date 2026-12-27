@@ -703,7 +703,8 @@ private fun SunTime(label: String, icon: ImageVector, time: String, modifier: Mo
     }
 }
 
-private fun PrayerSlot.icon(): ImageVector = when (this) {
+/** The sign of a prayer: where the sun or moon stands then. */
+fun PrayerSlot.icon(): ImageVector = when (this) {
     PrayerSlot.FAJR -> PrayerIcons.Dawn
     PrayerSlot.ISHA -> PrayerIcons.Moon
     PrayerSlot.SUNRISE, PrayerSlot.MAGHRIB -> PrayerIcons.Horizon

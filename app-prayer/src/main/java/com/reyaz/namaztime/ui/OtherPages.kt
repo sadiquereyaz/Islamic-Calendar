@@ -1,0 +1,160 @@
+package com.reyaz.namaztime.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.reyaz.core.location.LocationPermissionRequest
+import com.reyaz.core.location.LocationStateMessage
+import com.reyaz.core.location.LocationUiState
+import com.reyaz.core.location.leftToRight
+import com.reyaz.core.sensors.SensorReading
+import com.reyaz.core.sensors.hasCompass
+import com.reyaz.core.ui.MoreApps
+import com.reyaz.feature.prayertimes.AsrMadhab
+import com.reyaz.feature.prayertimes.PrayerMethod
+import com.reyaz.feature.prayertimes.PrayerSettingsItems
+import com.reyaz.feature.prayertimes.PrayerSettingsState
+import com.reyaz.feature.qibla.QiblaReading
+import com.reyaz.feature.qibla.QiblaRing
+import com.reyaz.feature.qibla.bearingLabel
+import com.reyaz.feature.qibla.distanceLabel
+import com.reyaz.feature.qibla.instruction
+import com.reyaz.feature.qibla.rememberQiblaReading
+import com.reyaz.feature.settings.PlainAppRows
+import com.reyaz.feature.settings.PlainLanguageRow
+import com.reyaz.feature.settings.PlainLocationRow
+import com.reyaz.namaztime.R
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import com.reyaz.core.sensors.R as SensorsR
+import com.reyaz.core.ui.R as UiR
+import com.reyaz.feature.qibla.R as QiblaR
+
+@Composable
+fun QiblaPage(location: LocationUiState, permission: LocationPermissionRequest, onRetryLocation: () -> Unit) {
+    val context = LocalContext.current
+    val hasCompass = remember(context) { context.hasCompass() }
+    val place = location.location
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+        when {
+            !hasCompass -> Message(stringResource(SensorsR.string.no_compass))
+            place == null -> LocationStateMessage(location, permission, onRetryLocation)
+            else -> {
+                val reading by rememberQiblaReading(place.latitude, place.longitude)
+                when (val shown = reading) {
+                    null -> Message(stringResource(SensorsR.string.compass_starting))
+                    SensorReading.Unavailable -> Message(stringResource(SensorsR.string.no_compass))
+                    is SensorReading.Value -> Finder(shown.value)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Message(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.headlineSmall,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.padding(32.dp)
+    )
+}
+
+@Composable
+private fun Finder(reading: QiblaReading) {
+    Column(
+        verticalArrangement = Arrangement.SpaceEvenly,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 28.dp, vertical = 16.dp)
+    ) {
+        QiblaRing(
+            reading = reading,
+            colors = SkyQiblaColors,
+            labelStyle = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.widthIn(max = 380.dp).fillMaxWidth()
+        ) {
+            Text(
+                text = leftToRight("${abs(reading.turn).roundToInt()}°"),
+                style = MaterialTheme.typography.displayLarge,
+                color = if (reading.isAligned) Sun else Color.White
+            )
+        }
+        Column(modifier = Modifier.fillMaxWidth().padding(top = 24.dp)) {
+            Text(
+                text = reading.instruction(),
+                style = MaterialTheme.typography.displaySmall,
+                color = if (reading.isAligned) Sun else Color.White,
+                modifier = Modifier.heightIn(min = 84.dp)
+            )
+            Text(text = reading.place.bearingLabel(), style = MaterialTheme.typography.bodyLarge)
+            Text(text = reading.place.distanceLabel(), style = MaterialTheme.typography.bodyLarge)
+            val calibrate = reading.orientation.needsCalibration
+            Text(
+                text = stringResource(if (calibrate) SensorsR.string.compass_calibrate else QiblaR.string.compass_tip),
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (calibrate) Sun else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp).heightIn(min = 44.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun SettingsPage(
+    settings: PrayerSettingsState?,
+    location: LocationUiState,
+    permission: LocationPermissionRequest,
+    onUpdateLocation: () -> Unit,
+    onMethodChange: (PrayerMethod) -> Unit,
+    onMadhabChange: (AsrMadhab) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(vertical = 24.dp)
+    ) {
+        Text(
+            text = stringResource(UiR.string.settings),
+            style = MaterialTheme.typography.displaySmall,
+            modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 16.dp)
+        )
+        // These rows have 16 dp of their own, so 8 more lines them up with the rest.
+        if (settings != null) Column(modifier = Modifier.padding(horizontal = 8.dp)) {
+            PrayerSettingsItems(
+                settings = settings,
+                onMadhabChange = onMadhabChange,
+                onMethodChange = onMethodChange,
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+            )
+        }
+        PlainLocationRow(location, permission, onUpdateLocation)
+        PlainLanguageRow()
+        PlainAppRows(appName = stringResource(R.string.app_name))
+        MoreApps(modifier = Modifier.padding(horizontal = 24.dp).padding(top = 32.dp))
+    }
+}

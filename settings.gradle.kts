@@ -23,6 +23,7 @@ dependencyResolutionManagement {
 rootProject.name = "Islamic Calendar"
 include(":app")
 include(":app-qibla")
+include(":app-prayer")
 
 // Reusable building blocks, so the Qibla and prayer times can go into other apps.
 include(":core:designsystem")

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Translated in core:ui, which also shows it in the other apps. -->
+    <string name="app_name">@string/app_namaz_time</string>
+</resources>

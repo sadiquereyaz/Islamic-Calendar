@@ -37,23 +37,26 @@ fun PrayerSettingsItems(
     onMadhabChange: (AsrMadhab) -> Unit,
     onMethodChange: (PrayerMethod) -> Unit,
     colors: ListItemColors = ListItemDefaults.colors()
+) = PrayerSettingRows(settings, onMadhabChange, onMethodChange) { item, title, summary, onClick ->
+    if (item == PrayerSettingItem.METHOD) HorizontalDivider()
+    SettingRow(title = title, summary = summary, colors = colors, onClick = onClick)
+}
+
+enum class PrayerSettingItem { MADHAB, METHOD }
+
+/** The same settings, with every [row] drawn by the app. */
+@Composable
+fun PrayerSettingRows(
+    settings: PrayerSettingsState,
+    onMadhabChange: (AsrMadhab) -> Unit,
+    onMethodChange: (PrayerMethod) -> Unit,
+    row: @Composable (item: PrayerSettingItem, title: String, summary: String, onClick: () -> Unit) -> Unit
 ) {
     var showMadhab by rememberSaveable { mutableStateOf(false) }
     var showMethod by rememberSaveable { mutableStateOf(false) }
 
-    SettingRow(
-        title = stringResource(R.string.asr_madhab),
-        summary = settings.madhab.label(settings.resolvedMadhab),
-        colors = colors,
-        onClick = { showMadhab = true }
-    )
-    HorizontalDivider()
-    SettingRow(
-        title = stringResource(R.string.calculation_method),
-        summary = settings.method.label(settings.resolvedMethod),
-        colors = colors,
-        onClick = { showMethod = true }
-    )
+    row(PrayerSettingItem.MADHAB, stringResource(R.string.asr_madhab), settings.madhab.label(settings.resolvedMadhab)) { showMadhab = true }
+    row(PrayerSettingItem.METHOD, stringResource(R.string.calculation_method), settings.method.label(settings.resolvedMethod)) { showMethod = true }
 
     if (showMadhab) ChoiceDialog(
         title = stringResource(R.string.asr_madhab),

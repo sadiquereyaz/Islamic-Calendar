@@ -22,6 +22,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -38,12 +39,13 @@ import com.reyaz.core.ui.openLink
 import com.reyaz.core.ui.rateApp
 import com.reyaz.core.location.R as LocationR
 
-/** A settings row of plain text, for apps without cards or icons. It takes its look from the theme. */
+/** A settings row of plain text, for apps without cards. It takes its look from the theme. */
 @Composable
 fun PlainSettingRow(
     title: String,
     modifier: Modifier = Modifier,
     value: String? = null,
+    icon: Painter? = null,
     trailing: @Composable () -> Unit = {},
     onClick: () -> Unit
 ) {
@@ -55,6 +57,12 @@ fun PlainSettingRow(
             .heightIn(min = 56.dp)
             .padding(horizontal = 24.dp, vertical = 10.dp)
     ) {
+        if (icon != null) Icon(
+            painter = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(end = 20.dp).size(24.dp)
+        )
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, style = MaterialTheme.typography.bodyLarge)
             if (value != null) Text(
@@ -69,7 +77,7 @@ fun PlainSettingRow(
 
 /** The saved place. The row and its button allow, turn on or update the location, whichever is needed. */
 @Composable
-fun PlainLocationRow(state: LocationUiState, permission: LocationPermissionRequest, onUpdate: () -> Unit) {
+fun PlainLocationRow(state: LocationUiState, permission: LocationPermissionRequest, onUpdate: () -> Unit, icon: Painter? = null) {
     val status = state.status
     val place = state.location
     val update = {
@@ -87,6 +95,7 @@ fun PlainLocationRow(state: LocationUiState, permission: LocationPermissionReque
             place != null -> stringResource(LocationR.string.location_approximate, formatCoordinates(place.latitude, place.longitude))
             else -> stringResource(LocationR.string.location_not_found)
         },
+        icon = icon,
         trailing = {
             // The same size either way, so nothing moves while it updates.
             Box(contentAlignment = Alignment.Center, modifier = Modifier.size(48.dp)) {
@@ -108,20 +117,21 @@ fun PlainLocationRow(state: LocationUiState, permission: LocationPermissionReque
 }
 
 @Composable
-fun PlainLanguageRow() {
+fun PlainLanguageRow(icon: Painter? = null) {
     var showLanguages by rememberSaveable { mutableStateOf(false) }
     PlainSettingRow(
         title = stringResource(R.string.language),
         value = AppLanguage.current()?.nativeName ?: stringResource(R.string.language_system_default),
+        icon = icon,
         onClick = { showLanguages = true }
     )
     if (showLanguages) LanguageDialog(onDismiss = { showLanguages = false })
 }
 
 @Composable
-fun PlainRateRow() {
+fun PlainRateRow(icon: Painter? = null) {
     val context = LocalContext.current
-    PlainSettingRow(stringResource(R.string.rate_app)) { context.rateApp() }
+    PlainSettingRow(stringResource(R.string.rate_app), icon = icon) { context.rateApp() }
 }
 
 /** Opens an email to the developer about [appName]. */

@@ -35,7 +35,7 @@ import com.reyaz.namaztime.R
 import com.reyaz.namaztime.masjid.JamaatReminder
 import com.reyaz.namaztime.masjid.MasjidState
 
-private val MINUTES = listOf(5, 10, 15, 20, 30, 45)
+internal val MINUTES = listOf(5, 10, 15, 20, 30, 45)
 
 /** Whether each prayer reminds at its azaan or before a masjid's congregation. Only shown with a masjid. */
 @Composable

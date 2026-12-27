@@ -10,7 +10,6 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -20,11 +19,18 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,13 +45,22 @@ import androidx.compose.ui.unit.dp
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.masjid.Masjid
 import com.reyaz.namaztime.masjid.MasjidState
+import kotlinx.coroutines.launch
 
 /**
  * The times worked out for where the phone is, then the user's masjids, then a way to add one. Holding a masjid,
  * or tapping the open one again, edits it.
  */
 @Composable
-fun MasjidTabs(state: MasjidState, onSelect: (String?) -> Unit, onEdit: (Masjid) -> Unit, onAdd: () -> Unit) {
+fun MasjidTabs(
+    state: MasjidState,
+    /** The masjids whose times may have changed. */
+    inQuestion: Set<String>,
+    onSelect: (String?) -> Unit,
+    onEdit: (Masjid) -> Unit,
+    onStillRight: (Masjid) -> Unit,
+    onAdd: () -> Unit
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -63,6 +78,7 @@ fun MasjidTabs(state: MasjidState, onSelect: (String?) -> Unit, onEdit: (Masjid)
                 holdLabel = stringResource(R.string.masjid_edit, masjid.name),
                 onHold = { onEdit(masjid) }
             ) { if (isSelected) onEdit(masjid) else onSelect(masjid.id) }
+            if (masjid.id in inQuestion) TimesQuestion(onUpdate = { onEdit(masjid) }, onStillRight = { onStillRight(masjid) })
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -116,22 +132,49 @@ internal fun Pill(
     }
 }
 
-/** Asks about times that are a month old, or that the azaan has overtaken. */
+/** A small sign that asks, when tapped, about times that are a month old or that the azaan has overtaken. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MasjidChangedHint(onUpdate: () -> Unit, onStillRight: () -> Unit) {
-    Column(modifier = Modifier.padding(horizontal = 28.dp)) {
-        Text(stringResource(R.string.masjid_changed), style = MaterialTheme.typography.bodyMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-            for ((label, action) in listOf(R.string.masjid_update to onUpdate, R.string.masjid_still_right to onStillRight)) {
-                Box(
-                    contentAlignment = Alignment.CenterStart,
-                    modifier = Modifier
-                        .clickable(role = Role.Button, onClick = action)
-                        .heightIn(min = 48.dp)
-                ) {
-                    Text(stringResource(label), style = MaterialTheme.typography.labelLarge, color = Sun)
+private fun TimesQuestion(onUpdate: () -> Unit, onStillRight: () -> Unit) {
+    val tooltip = rememberTooltipState(isPersistent = true)
+    val scope = rememberCoroutineScope()
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberRichTooltipPositionProvider(),
+        state = tooltip,
+        tooltip = {
+            RichTooltip(
+                colors = TooltipDefaults.richTooltipColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    contentColor = MaterialTheme.colorScheme.onSurface
+                ),
+                action = {
+                    Row {
+                        for ((label, action) in listOf(R.string.masjid_still_right to onStillRight, R.string.masjid_update to onUpdate)) {
+                            TextButton(
+                                onClick = {
+                                    tooltip.dismiss()
+                                    action()
+                                }
+                            ) { Text(stringResource(label)) }
+                        }
+                    }
                 }
-            }
+            ) { Text(stringResource(R.string.masjid_changed), style = MaterialTheme.typography.bodyMedium) }
+        }
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(width = 40.dp, height = 48.dp)
+                .clip(CircleShape)
+                .clickable(role = Role.Button) { scope.launch { tooltip.show() } }
+        ) {
+            Icon(
+                painterResource(R.drawable.ic_question),
+                contentDescription = stringResource(R.string.masjid_changed),
+                tint = Sun,
+                modifier = Modifier.size(20.dp)
+            )
         }
     }
 }

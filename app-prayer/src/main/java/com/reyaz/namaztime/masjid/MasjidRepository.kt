@@ -25,6 +25,10 @@ private val Context.masjidDataStore by preferencesDataStore(name = "masjids")
 internal fun decodeMinute(text: String?): Int? =
     text?.takeIf { it.startsWith("F") }?.drop(1)?.toIntOrNull()?.takeIf { it in 0 until MINUTES_A_DAY }
 
+/** Reads "26", Monday and Friday. Null when no day is left, which stands for all of them. */
+internal fun decodeDays(text: String?): Set<Int>? =
+    text?.mapNotNull { it.digitToIntOrNull() }?.filter { it in EVERY_DAY }?.toSet()?.ifEmpty { null }
+
 /** The user's masjids, the open tab, and which prayers remind before a congregation. */
 class MasjidRepository(context: Context) {
     private val dataStore = context.applicationContext.masjidDataStore
@@ -47,7 +51,8 @@ class MasjidRepository(context: Context) {
                 val saved = pref[reminder(slot)]?.split(' ') ?: return@mapNotNull null
                 val minutes = saved.getOrNull(1)?.toIntOrNull() ?: return@mapNotNull null
                 slot to JamaatReminder(saved[0], minutes)
-            }.toMap()
+            }.toMap(),
+            days = REMINDER_SLOTS.mapNotNull { slot -> decodeDays(pref[days(slot)])?.let { slot to it } }.toMap()
         )
     }.distinctUntilChanged()
 
@@ -106,22 +111,31 @@ class MasjidRepository(context: Context) {
         }
     }
 
+    /** Reminds of the prayer on these days of the week only. */
+    suspend fun setReminderDays(slot: PrayerSlot, days: Set<Int>) {
+        dataStore.edit { it[days(slot)] = days.sorted().joinToString("") }
+    }
+
     private companion object {
         val IDS = stringPreferencesKey("ids")
         val SELECTED = stringPreferencesKey("selected")
         fun name(id: String) = stringPreferencesKey("name_$id")
         fun updated(id: String) = longPreferencesKey("updated_$id")
         fun time(id: String, jamaat: Jamaat) = stringPreferencesKey("time_${id}_${jamaat.name}")
+        fun days(slot: PrayerSlot) = stringPreferencesKey("days_${slot.name}")
         fun reminder(slot: PrayerSlot) = stringPreferencesKey("reminder_${slot.name}")
         fun Preferences.ids(): List<String> = this[IDS].orEmpty().split(' ').filter { it.isNotEmpty() }
     }
 }
 
-/** Moves the reminders the user wants before a congregation. */
+/** Moves the reminders the user wants before a congregation, and leaves out the days without one. */
 class MasjidSchedule(private val repository: MasjidRepository) : ReminderSchedule {
     override val changes: Flow<Any?> = repository.state
 
-    override suspend fun timeOf(slot: PrayerSlot, day: PrayerDay): Date = repository.state.first().reminderTime(slot, day)
+    override suspend fun timeOf(slot: PrayerSlot, day: PrayerDay): Date? {
+        val state = repository.state.first()
+        return if (state.remindsOn(slot, day)) state.reminderTime(slot, day) else null
+    }
 
     override suspend fun words(context: Context, slot: PrayerSlot, time: Date): Pair<String, String>? {
         val state = repository.state.first()

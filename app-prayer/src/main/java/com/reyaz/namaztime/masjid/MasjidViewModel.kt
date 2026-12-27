@@ -26,6 +26,10 @@ class MasjidViewModel(private val repository: MasjidRepository) : ViewModel() {
         viewModelScope.launch { repository.delete(id) }
     }
 
+    fun setReminderDays(slot: PrayerSlot, days: Set<Int>) {
+        viewModelScope.launch { repository.setReminderDays(slot, days) }
+    }
+
     fun setReminder(slot: PrayerSlot, reminder: JamaatReminder?) {
         viewModelScope.launch { repository.setReminder(slot, reminder) }
     }

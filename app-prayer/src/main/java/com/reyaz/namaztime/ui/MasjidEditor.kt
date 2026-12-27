@@ -37,7 +37,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.reyaz.feature.prayertimes.PrayerDay
 import com.reyaz.feature.prayertimes.label
@@ -45,7 +44,7 @@ import com.reyaz.feature.prayertimes.rememberTimeFormatter
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.masjid.Jamaat
 import com.reyaz.namaztime.masjid.Masjid
-import com.reyaz.namaztime.masjid.roundedMinute
+import com.reyaz.namaztime.masjid.suggestedTimes
 import java.util.Calendar
 import java.util.Date
 
@@ -63,7 +62,7 @@ private fun clock(minuteOfDay: Int): Date = Calendar.getInstance().apply {
 fun MasjidSheet(
     masjid: Masjid,
     isNew: Boolean,
-    /** For suggesting a time where none is set. */
+    /** Fills in the times the masjid does not have. */
     day: PrayerDay,
     onSave: (Masjid) -> Unit,
     onDelete: () -> Unit,
@@ -71,7 +70,7 @@ fun MasjidSheet(
 ) {
     val formatTime = rememberTimeFormatter()
     var name by remember { mutableStateOf(masjid.name) }
-    var times by remember { mutableStateOf(masjid.times) }
+    var times by remember { mutableStateOf(suggestedTimes(day) + masjid.times) }
     var editing by remember { mutableStateOf<Jamaat?>(null) }
     val fallbackName = stringResource(R.string.masjid_mine)
 
@@ -99,7 +98,7 @@ fun MasjidSheet(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).semantics { contentDescription = nameLabel }
             )
             Jamaat.entries.forEach { jamaat ->
-                val time = times[jamaat]
+                val time = times.getValue(jamaat)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -109,12 +108,8 @@ fun MasjidSheet(
                         .heightIn(min = 52.dp)
                 ) {
                     Text(jamaat.label(), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                    Text(
-                        text = time?.let { formatTime(clock(it)) } ?: stringResource(R.string.jamaat_set),
-                        style = if (time == null) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleMedium,
-                        color = if (time == null) Sun else MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.End
-                    )
+                    // In the sun's colour, as everything else that can be tapped.
+                    Text(formatTime(clock(time)), style = MaterialTheme.typography.titleMedium, color = Sun)
                 }
             }
             Row(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
@@ -131,9 +126,8 @@ fun MasjidSheet(
     editing?.let { jamaat ->
         JamaatTimeDialog(
             jamaat = jamaat,
-            current = times[jamaat],
-            suggested = roundedMinute(day.window(jamaat.slot).start),
-            onChange = { times = if (it == null) times - jamaat else times + (jamaat to it) },
+            start = times.getValue(jamaat),
+            onChange = { times = times + (jamaat to it) },
             onDismiss = { editing = null }
         )
     }
@@ -144,13 +138,11 @@ fun MasjidSheet(
 @Composable
 fun JamaatTimeDialog(
     jamaat: Jamaat,
-    /** The minute of the day, or null when the masjid has none yet. */
-    current: Int?,
-    suggested: Int,
-    onChange: (Int?) -> Unit,
+    /** The minute of the day to start from. */
+    start: Int,
+    onChange: (Int) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val start = current ?: suggested
     val clock = rememberTimePickerState(start / 60, start % 60, DateFormat.is24HourFormat(LocalContext.current))
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -161,12 +153,6 @@ fun JamaatTimeDialog(
                 modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
             ) {
                 TimePicker(clock)
-                if (current != null) TextButton(
-                    onClick = {
-                        onChange(null)
-                        onDismiss()
-                    }
-                ) { Text(stringResource(R.string.jamaat_remove), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         },
         dismissButton = {

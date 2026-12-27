@@ -1,6 +1,5 @@
 package com.reyaz.namaztime.ui
 
-import android.widget.Toast
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateFloat
@@ -21,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,24 +34,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -64,7 +63,6 @@ import com.reyaz.core.location.LocationStateMessage
 import com.reyaz.core.location.LocationUiState
 import com.reyaz.core.location.SavedLocation
 import com.reyaz.core.location.leftToRight
-import com.reyaz.core.reminders.rememberNotificationPermission
 import com.reyaz.feature.prayertimes.PrayerDate
 import com.reyaz.feature.prayertimes.PrayerDay
 import com.reyaz.feature.prayertimes.PrayerMoment
@@ -72,6 +70,7 @@ import com.reyaz.feature.prayertimes.PrayerSettingsState
 import com.reyaz.feature.prayertimes.PrayerSlot
 import com.reyaz.feature.prayertimes.PrayerTimesCalculator
 import com.reyaz.feature.prayertimes.PrayerWindow
+import com.reyaz.feature.prayertimes.R as PrayerR
 import com.reyaz.feature.prayertimes.REMINDER_SLOTS
 import com.reyaz.feature.prayertimes.day
 import com.reyaz.feature.prayertimes.formatDuration
@@ -83,6 +82,7 @@ import com.reyaz.namaztime.R
 import com.reyaz.namaztime.azaan.ReminderSound
 import com.reyaz.namaztime.azaan.SoundChoices
 import com.reyaz.namaztime.masjid.Jamaat
+import com.reyaz.namaztime.masjid.JamaatReminder
 import com.reyaz.namaztime.masjid.Masjid
 import com.reyaz.namaztime.masjid.MasjidState
 import com.reyaz.namaztime.masjid.NextJamaat
@@ -94,7 +94,6 @@ import java.util.Date
 import java.util.Locale
 import java.util.UUID
 import kotlin.math.abs
-import com.reyaz.feature.prayertimes.R as PrayerR
 
 @Composable
 fun PrayerPage(
@@ -104,6 +103,9 @@ fun PrayerPage(
     onRetryLocation: () -> Unit,
     sounds: SoundChoices,
     onReminderChange: (PrayerSlot, Boolean) -> Unit,
+    onSoundChange: (PrayerSlot, ReminderSound?) -> Unit,
+    onReminderTimeChange: (PrayerSlot, JamaatReminder?) -> Unit,
+    onReminderDaysChange: (PrayerSlot, Set<Int>) -> Unit,
     /** Null until they have been read. */
     masjids: MasjidState?,
     onSelectMasjid: (String?) -> Unit,
@@ -115,7 +117,10 @@ fun PrayerPage(
         when {
             settings == null || masjids == null -> Unit
             place == null -> LocationStateMessage(location, permission, onRetryLocation)
-            else -> Times(settings, place, sounds, onReminderChange, masjids, onSelectMasjid, onSaveMasjid, onDeleteMasjid)
+            else -> Times(
+                settings, place, sounds, onReminderChange, onSoundChange, onReminderTimeChange, onReminderDaysChange,
+                masjids, onSelectMasjid, onSaveMasjid, onDeleteMasjid
+            )
         }
     }
 }
@@ -126,6 +131,9 @@ private fun Times(
     place: SavedLocation,
     sounds: SoundChoices,
     onReminderChange: (PrayerSlot, Boolean) -> Unit,
+    onSoundChange: (PrayerSlot, ReminderSound?) -> Unit,
+    onReminderTimeChange: (PrayerSlot, JamaatReminder?) -> Unit,
+    onReminderDaysChange: (PrayerSlot, Set<Int>) -> Unit,
     masjids: MasjidState,
     onSelectMasjid: (String?) -> Unit,
     onSaveMasjid: (Masjid) -> Unit,
@@ -147,13 +155,14 @@ private fun Times(
         val days = (-1..1).map { PrayerTimesCalculator.day(today.plusDays(it), place.latitude, place.longitude, settings) }
         masjid?.next(days, moment.now)
     }
-    val mayHaveChanged = remember(masjid, today, settings, place, moment.now) {
+    val inQuestion = remember(masjids.masjids, today, settings, place, moment.now) {
         val todaysTimes = PrayerTimesCalculator.day(today, place.latitude, place.longitude, settings)
-        masjid?.mayHaveChanged(moment.now, todaysTimes) == true
+        masjids.masjids.filter { it.mayHaveChanged(moment.now, todaysTimes) }.map { it.id }.toSet()
     }
     // The masjid being added or edited, and the one time being changed from the list.
     var edited by remember { mutableStateOf<Masjid?>(null) }
     var quickEdit by remember { mutableStateOf<Jamaat?>(null) }
+    var reminderOf by rememberSaveable { mutableStateOf<PrayerSlot?>(null) }
     Column(
         verticalArrangement = Arrangement.SpaceBetween,
         modifier = Modifier
@@ -163,13 +172,12 @@ private fun Times(
     ) {
         MasjidTabs(
             state = masjids,
+            inQuestion = inQuestion,
             onSelect = onSelectMasjid,
             onEdit = { edited = it },
+            onStillRight = onSaveMasjid,
             onAdd = { edited = Masjid(UUID.randomUUID().toString(), "", suggestedTimes(day), 0L) }
         )
-        if (mayHaveChanged) {
-            MasjidChangedHint(onUpdate = { edited = masjid }, onStillRight = { masjid?.let(onSaveMasjid) })
-        }
         Next(moment, nextJamaat)
         SunPath(
             day = day,
@@ -185,11 +193,11 @@ private fun Times(
         }
         PrayerList(
             day = day,
-            settings = settings,
             sounds = sounds,
             moment = moment.takeIf { daysAhead == 0 },
             formatTime = formatTime,
-            onReminderChange = onReminderChange,
+            hasReminder = { it in settings.reminders && masjids.remindsOn(it, day) },
+            onReminder = { reminderOf = it },
             masjid = masjid,
             onEditJamaat = { quickEdit = it }
         )
@@ -213,11 +221,24 @@ private fun Times(
     val jamaat = quickEdit
     if (masjid != null && jamaat != null) JamaatTimeDialog(
         jamaat = jamaat,
-        current = masjid.times[jamaat],
-        suggested = roundedMinute(day.window(jamaat.slot).start),
-        onChange = { time -> onSaveMasjid(masjid.copy(times = if (time == null) masjid.times - jamaat else masjid.times + (jamaat to time))) },
+        start = masjid.times[jamaat] ?: roundedMinute(day.window(jamaat.slot).start),
+        onChange = { time -> onSaveMasjid(masjid.copy(times = masjid.times + (jamaat to time))) },
         onDismiss = { quickEdit = null }
     )
+    reminderOf?.let { slot ->
+        ReminderSheet(
+            slot = slot,
+            isOn = slot in settings.reminders,
+            onChange = { onReminderChange(slot, it) },
+            state = masjids,
+            masjid = masjid,
+            onTimeChange = { onReminderTimeChange(slot, it) },
+            onDaysChange = { onReminderDaysChange(slot, it) },
+            sounds = sounds,
+            onSoundChange = { onSoundChange(slot, it) },
+            onDismiss = { reminderOf = null }
+        )
+    }
 }
 
 /** What is going on now, and how long until the next prayer, or until [jamaat] on a masjid's tab. */
@@ -410,24 +431,17 @@ internal fun Arrow(forward: Boolean, label: String, onClick: () -> Unit) {
 @Composable
 private fun PrayerList(
     day: PrayerDay,
-    settings: PrayerSettingsState,
     sounds: SoundChoices,
     /** Null when another day is shown. */
     moment: PrayerMoment?,
     formatTime: (Date) -> String,
-    onReminderChange: (PrayerSlot, Boolean) -> Unit,
+    /** Whether the prayer reminds on [day]. */
+    hasReminder: (PrayerSlot) -> Boolean,
+    onReminder: (PrayerSlot) -> Unit,
     /** Null on the tab of the calculated times. */
     masjid: Masjid?,
     onEditJamaat: (Jamaat) -> Unit
 ) {
-    val context = LocalContext.current
-    val denied = stringResource(PrayerR.string.notifications_denied)
-    var pending by remember { mutableStateOf<PrayerSlot?>(null) }
-    val askNotifications = rememberNotificationPermission { granted ->
-        val slot = pending ?: return@rememberNotificationPermission
-        pending = null
-        if (granted) onReminderChange(slot, true) else Toast.makeText(context, denied, Toast.LENGTH_LONG).show()
-    }
     Column(modifier = Modifier.padding(top = 8.dp)) {
         REMINDER_SLOTS.forEach { slot ->
             val jamaat = masjid?.jamaat(slot, day.solarNoon)
@@ -437,16 +451,9 @@ private fun PrayerList(
                 time = (if (masjid == null) day.window(slot).start else masjid.timeOf(slot, day))?.let(formatTime),
                 onEditTime = jamaat?.let { { onEditJamaat(it) } },
                 isNow = moment?.current?.slot == slot,
-                hasReminder = slot in settings.reminders,
+                hasReminder = hasReminder(slot),
                 sound = sounds.of(slot),
-                onReminderChange = { on ->
-                    if (on) {
-                        pending = slot
-                        askNotifications()
-                    } else {
-                        onReminderChange(slot, false)
-                    }
-                }
+                onReminder = { onReminder(slot) }
             )
         }
     }
@@ -465,7 +472,7 @@ private fun PrayerRow(
     hasReminder: Boolean,
     /** How the reminder sounds when it is on. */
     sound: ReminderSound,
-    onReminderChange: (Boolean) -> Unit
+    onReminder: () -> Unit
 ) {
     val color by animateColorAsState(if (isNow) Sun else Color.White, label = "row")
     val style = MaterialTheme.typography.titleMedium
@@ -475,7 +482,8 @@ private fun PrayerRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .toggleable(value = hasReminder, role = Role.Switch, onValueChange = onReminderChange)
+            .semantics { toggleableState = ToggleableState(hasReminder) }
+            .clickable(role = Role.Button, onClickLabel = reminder, onClick = onReminder)
             .heightIn(min = 48.dp)
             .padding(horizontal = 28.dp)
     ) {

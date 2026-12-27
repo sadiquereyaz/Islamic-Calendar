@@ -124,6 +124,17 @@ class MasjidTest {
     }
 
     @Test
+    fun remindsOnEveryDayUnlessSomeWereChosen() {
+        // 27 December 2026 is a Sunday.
+        val state = MasjidState(days = mapOf(PrayerSlot.FAJR to setOf(Calendar.MONDAY, Calendar.FRIDAY)))
+        assertFalse(state.remindsOn(PrayerSlot.FAJR, december(27)))
+        assertTrue(state.remindsOn(PrayerSlot.FAJR, december(28)))
+        assertTrue(state.remindsOn(PrayerSlot.ISHA, december(27)))
+        assertEquals(setOf(Calendar.MONDAY, Calendar.FRIDAY), decodeDays("26"))
+        for (none in listOf(null, "", "89x")) assertNull(decodeDays(none))
+    }
+
+    @Test
     fun savedTimesAreReadBack() {
         assertEquals(795, decodeMinute("F795"))
         for (bad in listOf(null, "", "F", "F1440", "F-1", "A5", "X5")) assertNull(decodeMinute(bad))

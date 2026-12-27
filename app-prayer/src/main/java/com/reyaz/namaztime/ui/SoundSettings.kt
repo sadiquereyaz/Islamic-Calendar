@@ -95,19 +95,6 @@ fun SoundsPage(
     BackHandler(onBack = onBack)
     // Null is all prayers.
     var prayer by rememberSaveable { mutableStateOf<PrayerSlot?>(null) }
-    val context = LocalContext.current
-    var playing by remember { mutableStateOf<ReminderSound?>(null) }
-    val player = remember { AzaanPlayer(context, AudioAttributes.USAGE_MEDIA, fadeMillis = 3_000) { playing = null } }
-    val phoneSound = remember<Ringtone?> {
-        RingtoneManager.getRingtone(context, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))
-    }
-    fun stop() {
-        player.stop()
-        phoneSound?.stop()
-        playing = null
-    }
-    // Nothing goes on playing behind another page or app.
-    LifecycleResumeEffect(player) { onPauseOrDispose { stop() } }
 
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 8.dp, end = 24.dp)) {
@@ -126,31 +113,52 @@ fun SoundsPage(
             REMINDER_SLOTS.forEach { slot -> Pill(slot.label(), isSelected = prayer == slot) { prayer = slot } }
         }
         val slot = prayer
-        val selected = if (slot == null) choices.main else choices.own[slot]
-        Column(modifier = Modifier.selectableGroup()) {
-            // Null stands for the sound of all prayers.
-            val options = if (slot == null) ReminderSound.entries else listOf(null) + ReminderSound.entries
-            options.forEach { sound ->
-                SoundRow(
-                    sound = sound,
-                    isSelected = sound == selected,
-                    isPlaying = sound != null && sound == playing,
-                    onSelect = { if (slot != null) onOwnChange(slot, sound) else sound?.let(onMainChange) },
-                    onPlay = {
-                        val wasPlaying = playing == sound
-                        stop()
-                        val recording = sound?.recording
-                        if (wasPlaying) Unit
-                        else if (recording == null) phoneSound?.play()
-                        else if (player.start(recording)) playing = sound
-                    }
-                )
-            }
-        }
+        if (slot == null) SoundList(ReminderSound.entries, choices.main) { sound -> sound?.let(onMainChange) }
+        else SoundList(OWN_SOUNDS, choices.own[slot]) { onOwnChange(slot, it) }
         Separator()
         PlayWhenQuietRow(choices.playWhenQuiet, onPlayWhenQuietChange)
         Separator()
         AzaanCredits()
+    }
+}
+
+/** What one prayer can have. Null stands for the sound of all prayers. */
+internal val OWN_SOUNDS: List<ReminderSound?> = listOf(null) + ReminderSound.entries
+
+/** Sounds to choose from, each with a button to hear it. */
+@Composable
+internal fun SoundList(options: List<ReminderSound?>, selected: ReminderSound?, onSelect: (ReminderSound?) -> Unit) {
+    val context = LocalContext.current
+    var playing by remember { mutableStateOf<ReminderSound?>(null) }
+    val player = remember { AzaanPlayer(context, AudioAttributes.USAGE_MEDIA, fadeMillis = 3_000) { playing = null } }
+    val phoneSound = remember<Ringtone?> {
+        RingtoneManager.getRingtone(context, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))
+    }
+    fun stop() {
+        player.stop()
+        phoneSound?.stop()
+        playing = null
+    }
+    // Nothing goes on playing behind another page or app.
+    LifecycleResumeEffect(player) { onPauseOrDispose { stop() } }
+
+    Column(modifier = Modifier.selectableGroup()) {
+        options.forEach { sound ->
+            SoundRow(
+                sound = sound,
+                isSelected = sound == selected,
+                isPlaying = sound != null && sound == playing,
+                onSelect = { onSelect(sound) },
+                onPlay = {
+                    val wasPlaying = playing == sound
+                    stop()
+                    val recording = sound?.recording
+                    if (wasPlaying) Unit
+                    else if (recording == null) phoneSound?.play()
+                    else if (player.start(recording)) playing = sound
+                }
+            )
+        }
     }
 }
 

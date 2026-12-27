@@ -88,6 +88,9 @@ fun Masjid.next(days: List<PrayerDay>, now: Date): NextJamaat? = days
     .filter { it.time.after(now) }
     .minByOrNull { it.time }
 
+/** The days of the week, as [Calendar] counts them. */
+val EVERY_DAY: Set<Int> = (Calendar.SUNDAY..Calendar.SATURDAY).toSet()
+
 /** A reminder some minutes before the congregation of one masjid. */
 data class JamaatReminder(val masjidId: String, val minutesBefore: Int)
 
@@ -96,9 +99,16 @@ data class MasjidState(
     /** The one whose tab is open. Null is the calculated times. */
     val selectedId: String? = null,
     /** The prayers that remind before a congregation. The others remind at the azaan. */
-    val reminders: Map<PrayerSlot, JamaatReminder> = emptyMap()
+    val reminders: Map<PrayerSlot, JamaatReminder> = emptyMap(),
+    /** The days of the week to remind on, for the prayers that do not remind on all of them. */
+    val days: Map<PrayerSlot, Set<Int>> = emptyMap()
 ) {
     val selected: Masjid? get() = masjids.firstOrNull { it.id == selectedId }
+
+    fun daysOf(slot: PrayerSlot): Set<Int> = days[slot] ?: EVERY_DAY
+
+    fun remindsOn(slot: PrayerSlot, day: PrayerDay): Boolean =
+        Calendar.getInstance().apply { time = day.solarNoon }.get(Calendar.DAY_OF_WEEK) in daysOf(slot)
 
     /** When to remind of a prayer: at its azaan, unless a congregation was chosen that has a time. */
     fun reminderTime(slot: PrayerSlot, day: PrayerDay): Date {

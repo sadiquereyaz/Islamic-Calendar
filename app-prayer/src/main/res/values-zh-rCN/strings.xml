@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">宣礼声</string>
-    <string name="sound_use_main">与主声音相同</string>
     <string name="sound_beautiful_adhan">优美的宣礼</string>
     <string name="sound_phone">手机通知音</string>
     <string name="sound_silent">仅振动</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">%1$s 集体礼拜</string>
     <string name="jamaat_set">设置时间</string>
     <string name="reminder_time">提醒时间</string>
-    <string name="reminder_at_azaan">宣礼时</string>
     <string name="reminder_before">集体礼拜前 %1$s 分钟</string>
     <string name="jamaat_reminder_title">%1$s 集体礼拜将在 %2$s 分钟后开始</string>
     <string name="sound_najee_qazaz">Najee Qazaz，巴勒斯坦</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">封斋饭还有%1$s分钟截止</string>
     <string name="fasting_times">封斋饭与开斋</string>
     <string name="fasting_show">显示封斋饭与开斋时间</string>
-    <string name="fasting_show_detail">关闭后，其提醒也会停止</string>
     <string name="suhoor_end">封斋饭截止</string>
+    <string name="reminder_at_jamaat">礼拜开始时</string>
+    <string name="reminder_taken">%2$s的%1$s提醒已在“%3$s”中设置。要关闭那个提醒吗？</string>
+    <string name="answer_yes">是</string>
+    <string name="answer_no">否</string>
+    <string name="sound_custom">自定义</string>
+    <string name="fasting_show_detail">关闭后会删除其提醒</string>
 </resources>

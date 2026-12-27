@@ -58,12 +58,13 @@ class PrayerReminderScheduler(
     private suspend fun schedule(settings: PrayerSettingsState, latitude: Double?, longitude: Double?) {
         val now = System.currentTimeMillis()
         REMINDER_SLOTS.forEach { slot ->
-            if (slot !in settings.reminders || latitude == null || longitude == null) {
+            // An app's own times may fall after midnight, so yesterday's can still be ahead.
+            val own = PrayerTimesFeature.schedule
+            val isOn = own != null || slot in settings.reminders
+            if (!isOn || latitude == null || longitude == null) {
                 ReminderAlarms.cancel(context, requestCode(slot), PrayerReminderReceiver::class.java)
                 return@forEach
             }
-            // An app's own times may fall after midnight, so yesterday's can still be ahead.
-            val own = PrayerTimesFeature.schedule
             val next = if (own == null) {
                 firstReminderAfter(now, 0..1) { dayAt(it, settings, latitude, longitude).window(slot).start }
             } else {
@@ -106,7 +107,10 @@ fun interface ReminderRinger {
     suspend fun ring(context: Context, reminder: PrayerReminder): Boolean
 }
 
-/** Lets an app remind at other times than the start of a prayer, set as [PrayerTimesFeature.schedule]. */
+/**
+ * Lets an app remind at other times than the start of a prayer, set as [PrayerTimesFeature.schedule]. It then decides
+ * alone which prayers remind: [PrayerSettingsState.reminders] is not looked at.
+ */
 interface ReminderSchedule {
     /** Emits at once, and again whenever the times may be different. */
     val changes: Flow<Any?>

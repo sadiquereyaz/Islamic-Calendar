@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">Bunyi azan</string>
-    <string name="sound_use_main">Sama seperti bunyi utama</string>
     <string name="sound_beautiful_adhan">Azan merdu</string>
     <string name="sound_phone">Bunyi pemberitahuan telefon</string>
     <string name="sound_silent">Getar sahaja</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">Jemaah %1$s</string>
     <string name="jamaat_set">Tetapkan masa</string>
     <string name="reminder_time">Masa peringatan</string>
-    <string name="reminder_at_azaan">Ketika azan</string>
     <string name="reminder_before">%1$s min sebelum jemaah</string>
     <string name="jamaat_reminder_title">Jemaah %1$s dalam %2$s min</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Palestin</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">Sahur tamat dalam %1$s min</string>
     <string name="fasting_times">Sahur dan berbuka</string>
     <string name="fasting_show">Tunjukkan sahur dan berbuka</string>
-    <string name="fasting_show_detail">Jika dimatikan, peringatannya juga berhenti</string>
     <string name="suhoor_end">Tamat sahur</string>
+    <string name="reminder_at_jamaat">Semasa jemaah</string>
+    <string name="reminder_taken">Peringatan %1$s pada %2$s sudah ditetapkan untuk %3$s. Matikan yang itu?</string>
+    <string name="answer_yes">Ya</string>
+    <string name="answer_no">Tidak</string>
+    <string name="sound_custom">Tersuai</string>
+    <string name="fasting_show_detail">Mematikannya memadamkan peringatannya</string>
 </resources>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">صوت الأذان</string>
-    <string name="sound_use_main">مثل الصوت الأساسي</string>
     <string name="sound_beautiful_adhan">أذان جميل</string>
     <string name="sound_phone">صوت إشعارات الهاتف</string>
     <string name="sound_silent">اهتزاز فقط</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">جماعة %1$s</string>
     <string name="jamaat_set">تحديد الوقت</string>
     <string name="reminder_time">وقت التذكير</string>
-    <string name="reminder_at_azaan">عند الأذان</string>
     <string name="reminder_before">قبل الجماعة بـ %1$s د</string>
     <string name="jamaat_reminder_title">جماعة %1$s بعد %2$s د</string>
     <string name="sound_najee_qazaz">Najee Qazaz، فلسطين</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">ينتهي السحور بعد %1$s دقيقة</string>
     <string name="fasting_times">السحور والإفطار</string>
     <string name="fasting_show">عرض السحور والإفطار</string>
-    <string name="fasting_show_detail">عند الإيقاف تتوقف تذكيراتهما أيضًا</string>
     <string name="suhoor_end">نهاية السحور</string>
+    <string name="reminder_at_jamaat">عند الجماعة</string>
+    <string name="reminder_taken">تذكير %1$s يوم %2$s مضبوط بالفعل في %3$s. هل تريد إيقافه؟</string>
+    <string name="answer_yes">نعم</string>
+    <string name="answer_no">لا</string>
+    <string name="sound_custom">مخصص</string>
+    <string name="fasting_show_detail">إيقاف هذا يحذف تذكيراتهما</string>
 </resources>

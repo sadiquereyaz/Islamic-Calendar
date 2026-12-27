@@ -50,11 +50,9 @@ import com.reyaz.namaztime.azaan.SoundChoices
 /** Opens the page of sounds. */
 @Composable
 fun SoundsRow(choices: SoundChoices, onClick: () -> Unit) {
-    val main = stringResource(choices.main.label)
-    val own = choices.own.map { (slot, sound) -> "${slot.label()}: ${stringResource(sound.label)}" }
     PlainSettingRow(
         title = stringResource(R.string.azaan_sound),
-        value = (listOf(main) + own).joinToString(" · "),
+        value = stringResource(choices.common?.label ?: R.string.sound_custom),
         icon = painterResource(R.drawable.ic_speaker),
         onClick = onClick
     )
@@ -64,8 +62,8 @@ fun SoundsRow(choices: SoundChoices, onClick: () -> Unit) {
 @Composable
 fun SoundsPage(
     choices: SoundChoices,
-    onMainChange: (ReminderSound) -> Unit,
-    onOwnChange: (PrayerSlot, ReminderSound?) -> Unit,
+    onAllChange: (ReminderSound) -> Unit,
+    onOwnChange: (PrayerSlot, ReminderSound) -> Unit,
     onPlayWhenQuietChange: (Boolean) -> Unit,
     onBack: () -> Unit
 ) {
@@ -90,8 +88,7 @@ fun SoundsPage(
             REMINDER_SLOTS.forEach { slot -> Pill(slot.label(), isSelected = prayer == slot) { prayer = slot } }
         }
         val slot = prayer
-        if (slot == null) SoundList(ReminderSound.entries, choices.main) { sound -> sound?.let(onMainChange) }
-        else SoundList(OWN_SOUNDS, choices.own[slot]) { onOwnChange(slot, it) }
+        if (slot == null) SoundList(choices.common, onAllChange) else SoundList(choices.of(slot)) { onOwnChange(slot, it) }
         Separator()
         SwitchRow(stringResource(R.string.azaan_when_quiet), stringResource(R.string.azaan_alarm_volume), choices.playWhenQuiet, onPlayWhenQuietChange)
         Separator()
@@ -99,12 +96,9 @@ fun SoundsPage(
     }
 }
 
-/** What one prayer can have. Null stands for the sound of all prayers. */
-internal val OWN_SOUNDS: List<ReminderSound?> = listOf(null) + ReminderSound.entries
-
 /** Sounds to choose from, each with a button to hear it. */
 @Composable
-internal fun SoundList(options: List<ReminderSound?>, selected: ReminderSound?, onSelect: (ReminderSound?) -> Unit) {
+internal fun SoundList(selected: ReminderSound?, onSelect: (ReminderSound) -> Unit) {
     val context = LocalContext.current
     var playing by remember { mutableStateOf<ReminderSound?>(null) }
     val player = remember { AzaanPlayer(context, AudioAttributes.USAGE_MEDIA, fadeMillis = 3_000) { playing = null } }
@@ -120,16 +114,16 @@ internal fun SoundList(options: List<ReminderSound?>, selected: ReminderSound?, 
     LifecycleResumeEffect(player) { onPauseOrDispose { stop() } }
 
     Column(modifier = Modifier.selectableGroup()) {
-        options.forEach { sound ->
+        ReminderSound.entries.forEach { sound ->
             SoundRow(
                 sound = sound,
                 isSelected = sound == selected,
-                isPlaying = sound != null && sound == playing,
+                isPlaying = sound == playing,
                 onSelect = { onSelect(sound) },
                 onPlay = {
                     val wasPlaying = playing == sound
                     stop()
-                    val recording = sound?.recording
+                    val recording = sound.recording
                     if (wasPlaying) Unit
                     else if (recording == null) phoneSound?.play()
                     else if (player.start(recording)) playing = sound
@@ -140,8 +134,8 @@ internal fun SoundList(options: List<ReminderSound?>, selected: ReminderSound?, 
 }
 
 @Composable
-private fun SoundRow(sound: ReminderSound?, isSelected: Boolean, isPlaying: Boolean, onSelect: () -> Unit, onPlay: () -> Unit) {
-    val name = stringResource(sound?.label ?: R.string.sound_use_main)
+private fun SoundRow(sound: ReminderSound, isSelected: Boolean, isPlaying: Boolean, onSelect: () -> Unit, onPlay: () -> Unit) {
+    val name = stringResource(sound.label)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -158,7 +152,7 @@ private fun SoundRow(sound: ReminderSound?, isSelected: Boolean, isPlaying: Bool
                 contentDescription = null,
                 modifier = Modifier.size(24.dp)
             )
-            else if (sound != null) IconButton(onClick = onPlay) {
+            else IconButton(onClick = onPlay) {
                 Icon(
                     painter = painterResource(
                         when {

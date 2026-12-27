@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">Adhan-Ton</string>
-    <string name="sound_use_main">Wie der Hauptton</string>
     <string name="sound_beautiful_adhan">Schöner Adhan</string>
     <string name="sound_phone">Benachrichtigungston des Handys</string>
     <string name="sound_silent">Nur vibrieren</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">%1$s-Gemeinschaftsgebet</string>
     <string name="jamaat_set">Zeit festlegen</string>
     <string name="reminder_time">Zeit der Erinnerung</string>
-    <string name="reminder_at_azaan">Zum Adhan</string>
     <string name="reminder_before">%1$s Min. vor dem Gemeinschaftsgebet</string>
     <string name="jamaat_reminder_title">%1$s: Gemeinschaftsgebet in %2$s Min.</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Palästina</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">Suhoor endet in %1$s Min.</string>
     <string name="fasting_times">Suhoor und Iftar</string>
     <string name="fasting_show">Suhoor und Iftar anzeigen</string>
-    <string name="fasting_show_detail">Ist dies aus, entfallen auch ihre Erinnerungen</string>
     <string name="suhoor_end">Ende des Suhoor</string>
+    <string name="reminder_at_jamaat">Zur Jamaat</string>
+    <string name="reminder_taken">Die Erinnerung für %1$s am %2$s ist schon bei %3$s eingestellt. Dort ausschalten?</string>
+    <string name="answer_yes">Ja</string>
+    <string name="answer_no">Nein</string>
+    <string name="sound_custom">Individuell</string>
+    <string name="fasting_show_detail">Beim Ausschalten werden ihre Erinnerungen gelöscht</string>
 </resources>

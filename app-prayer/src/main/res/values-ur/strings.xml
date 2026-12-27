@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">اذان کی آواز</string>
-    <string name="sound_use_main">مرکزی آواز جیسی ہی</string>
     <string name="sound_beautiful_adhan">خوبصورت اذان</string>
     <string name="sound_phone">فون کی نوٹیفکیشن آواز</string>
     <string name="sound_silent">صرف وائبریشن</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">%1$s کی جماعت</string>
     <string name="jamaat_set">وقت مقرر کریں</string>
     <string name="reminder_time">یاد دہانی کا وقت</string>
-    <string name="reminder_at_azaan">اذان کے وقت</string>
     <string name="reminder_before">جماعت سے %1$s منٹ پہلے</string>
     <string name="jamaat_reminder_title">%2$s منٹ میں %1$s کی جماعت</string>
     <string name="sound_najee_qazaz">Najee Qazaz، فلسطین</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">سحری ختم ہونے میں %1$s منٹ</string>
     <string name="fasting_times">سحری اور افطار</string>
     <string name="fasting_show">سحری اور افطار دکھائیں</string>
-    <string name="fasting_show_detail">بند ہونے پر ان کی یاد دہانیاں بھی بند رہتی ہیں</string>
     <string name="suhoor_end">ختمِ سحری</string>
+    <string name="reminder_at_jamaat">جماعت کے وقت</string>
+    <string name="reminder_taken">%2$s کو %1$s کی یاد دہانی پہلے سے %3$s کے لیے لگی ہے۔ اسے بند کریں؟</string>
+    <string name="answer_yes">ہاں</string>
+    <string name="answer_no">نہیں</string>
+    <string name="sound_custom">حسبِ منشا</string>
+    <string name="fasting_show_detail">بند کرنے پر ان کی یاد دہانیاں حذف ہو جاتی ہیں</string>
 </resources>

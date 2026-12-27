@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">Son de l’adhan</string>
-    <string name="sound_use_main">Comme le son principal</string>
     <string name="sound_beautiful_adhan">Bel adhan</string>
     <string name="sound_phone">Son de notification du téléphone</string>
     <string name="sound_silent">Vibreur seul</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">Jamaat – %1$s</string>
     <string name="jamaat_set">Définir l\'heure</string>
     <string name="reminder_time">Heure du rappel</string>
-    <string name="reminder_at_azaan">À l\'adhan</string>
     <string name="reminder_before">%1$s min avant la jamaat</string>
     <string name="jamaat_reminder_title">%1$s : jamaat dans %2$s min</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Palestine</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">Fin du suhoor dans %1$s min</string>
     <string name="fasting_times">Suhoor et iftar</string>
     <string name="fasting_show">Afficher suhoor et iftar</string>
-    <string name="fasting_show_detail">Si désactivé, leurs rappels s\'arrêtent aussi</string>
     <string name="suhoor_end">Fin du suhoor</string>
+    <string name="reminder_at_jamaat">À la jamaat</string>
+    <string name="reminder_taken">Le rappel de %1$s (%2$s) est déjà réglé pour %3$s. Le désactiver ?</string>
+    <string name="answer_yes">Oui</string>
+    <string name="answer_no">Non</string>
+    <string name="sound_custom">Personnalisé</string>
+    <string name="fasting_show_detail">La désactivation supprime leurs rappels</string>
 </resources>

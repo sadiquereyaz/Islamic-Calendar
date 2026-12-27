@@ -125,10 +125,8 @@ fun NamazApp() {
                     permission = permission,
                     onRetryLocation = locationViewModel::refresh,
                     sounds = sounds,
-                    onReminderChange = prayerViewModel::setReminder,
                     onSoundChange = soundViewModel::setOwn,
-                    onReminderTimeChange = masjidViewModel::setReminder,
-                    onReminderDaysChange = masjidViewModel::setReminderDays,
+                    onReminderChange = masjidViewModel::setReminder,
                     fasting = fasting,
                     onFastingChange = fastingViewModel::setReminder,
                     masjids = masjids,
@@ -148,11 +146,9 @@ fun NamazApp() {
                     showFasting = fasting.isShown,
                     onShowFastingChange = fastingViewModel::setShown,
                     sounds = sounds,
-                    onMainSoundChange = soundViewModel::setMain,
+                    onAllSoundsChange = soundViewModel::setAll,
                     onOwnSoundChange = soundViewModel::setOwn,
-                    onPlayWhenQuietChange = soundViewModel::setPlayWhenQuiet,
-                    masjids = masjids,
-                    onReminderTimeChange = masjidViewModel::setReminder
+                    onPlayWhenQuietChange = soundViewModel::setPlayWhenQuiet
                 )
             }
         }

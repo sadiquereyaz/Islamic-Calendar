@@ -22,16 +22,21 @@ class ListRowsTest {
     }
 
     private fun names(masjid: Masjid?, withFasting: Boolean = true) =
-        listRows(day, masjid, withFasting).map { listOfNotNull(it.slot?.name, it.fasting?.name).joinToString("/") }
+        listRows(day, masjid, withFasting).map {
+            when (it) {
+                is ListRow.Prayer -> it.slot.name
+                is ListRow.Fast -> it.end.name
+            }
+        }
 
     @Test
-    fun calculatedTimesShareTheirRows() {
-        assertEquals(listOf("FAJR/SUHOOR", "DHUHR", "ASR", "MAGHRIB/IFTAR", "ISHA"), names(null))
+    fun suhoorAndIftarHaveRowsBeforeTheirPrayers() {
+        assertEquals(listOf("SUHOOR", "FAJR", "DHUHR", "ASR", "IFTAR", "MAGHRIB", "ISHA"), names(null))
         assertEquals(REMINDER_SLOTS.map { it.name }, names(null, withFasting = false))
     }
 
     @Test
-    fun aMasjidsLaterTimesLeaveSuhoorAndIftarOnTheirOwn() {
+    fun suhoorAndIftarKeepToTheSunOnAMasjidsTab() {
         val times = mapOf(
             Jamaat.FAJR to minute(PrayerSlot.FAJR) + 30, Jamaat.DHUHR to 795, Jamaat.ASR to 975,
             Jamaat.MAGHRIB to minute(PrayerSlot.MAGHRIB) + 5, Jamaat.ISHA to 1200
@@ -39,10 +44,8 @@ class ListRowsTest {
         val masjid = Masjid("a", "Office", times)
         assertEquals(listOf("SUHOOR", "FAJR", "DHUHR", "ASR", "IFTAR", "MAGHRIB", "ISHA"), names(masjid))
         assertEquals(REMINDER_SLOTS.map { it.name }, names(masjid, withFasting = false))
-        assertEquals(day.window(PrayerSlot.MAGHRIB).start, listRows(day, masjid, true).first { it.fasting == FastingTime.IFTAR }.time)
-        // Only the prayer that is at its calculated time shares its row.
-        val sameMaghrib = masjid.copy(times = times + (Jamaat.MAGHRIB to minute(PrayerSlot.MAGHRIB)))
-        assertEquals(listOf("SUHOOR", "FAJR", "DHUHR", "ASR", "MAGHRIB/IFTAR", "ISHA"), names(sameMaghrib))
+        val iftar = listRows(day, masjid, true).filterIsInstance<ListRow.Fast>().first { it.end == FastingTime.IFTAR }
+        assertEquals(day.window(PrayerSlot.MAGHRIB).start, iftar.time)
     }
 
     @Test
@@ -50,6 +53,6 @@ class ListRowsTest {
         // A Maghrib set before the sunset comes before iftar.
         val early = Masjid("a", "Office", mapOf(Jamaat.MAGHRIB to minute(PrayerSlot.MAGHRIB) - 10))
         assertEquals(listOf("SUHOOR", "FAJR", "DHUHR", "ASR", "MAGHRIB", "IFTAR", "ISHA"), names(early))
-        assertNull(listRows(day, early, true).first { it.slot == PrayerSlot.FAJR }.time)
+        assertNull(listRows(day, early, true).filterIsInstance<ListRow.Prayer>().first { it.slot == PrayerSlot.FAJR }.time)
     }
 }

@@ -68,8 +68,6 @@ import com.reyaz.feature.settings.PrivacyPolicyLink
 import com.reyaz.namaztime.R
 import com.reyaz.namaztime.azaan.ReminderSound
 import com.reyaz.namaztime.azaan.SoundChoices
-import com.reyaz.namaztime.masjid.JamaatReminder
-import com.reyaz.namaztime.masjid.MasjidState
 
 @Composable
 fun QiblaPage(location: LocationUiState, permission: LocationPermissionRequest, onRetryLocation: () -> Unit) {
@@ -160,17 +158,15 @@ fun SettingsPage(
     showFasting: Boolean,
     onShowFastingChange: (Boolean) -> Unit,
     sounds: SoundChoices,
-    onMainSoundChange: (ReminderSound) -> Unit,
-    onOwnSoundChange: (PrayerSlot, ReminderSound?) -> Unit,
-    onPlayWhenQuietChange: (Boolean) -> Unit,
-    masjids: MasjidState?,
-    onReminderTimeChange: (PrayerSlot, JamaatReminder?) -> Unit
+    onAllSoundsChange: (ReminderSound) -> Unit,
+    onOwnSoundChange: (PrayerSlot, ReminderSound) -> Unit,
+    onPlayWhenQuietChange: (Boolean) -> Unit
 ) {
     var showSounds by rememberSaveable { mutableStateOf(false) }
     // Kept here, so the settings are where they were left when the sounds are closed.
     val scroll = rememberScrollState()
     if (showSounds) {
-        SoundsPage(sounds, onMainSoundChange, onOwnSoundChange, onPlayWhenQuietChange, onBack = { showSounds = false })
+        SoundsPage(sounds, onAllSoundsChange, onOwnSoundChange, onPlayWhenQuietChange, onBack = { showSounds = false })
         return
     }
     Column(
@@ -203,7 +199,6 @@ fun SettingsPage(
         Separator()
         SectionTitle(stringResource(R.string.azaan_channel))
         SoundsRow(sounds, onClick = { showSounds = true })
-        if (masjids != null) ReminderTimeRow(masjids, onReminderTimeChange)
         Separator()
         SectionTitle(stringResource(UiR.string.settings_section_general))
         PlainLanguageRow(icon = painterResource(R.drawable.ic_globe))

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">আজানের শব্দ</string>
-    <string name="sound_use_main">মূল শব্দের মতোই</string>
     <string name="sound_beautiful_adhan">সুন্দর আজান</string>
     <string name="sound_phone">ফোনের নোটিফিকেশনের শব্দ</string>
     <string name="sound_silent">শুধু কম্পন</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">%1$s জামাত</string>
     <string name="jamaat_set">সময় দিন</string>
     <string name="reminder_time">রিমাইন্ডারের সময়</string>
-    <string name="reminder_at_azaan">আজানের সময়</string>
     <string name="reminder_before">জামাতের %1$s মিনিট আগে</string>
     <string name="jamaat_reminder_title">%2$s মিনিটে %1$s জামাত</string>
     <string name="sound_najee_qazaz">Najee Qazaz, ফিলিস্তিন</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">সাহরি শেষ হতে %1$s মিনিট বাকি</string>
     <string name="fasting_times">সাহরি ও ইফতার</string>
     <string name="fasting_show">সাহরি ও ইফতার দেখান</string>
-    <string name="fasting_show_detail">বন্ধ থাকলে এগুলোর রিমাইন্ডারও বন্ধ থাকে</string>
     <string name="suhoor_end">সাহরি শেষ</string>
+    <string name="reminder_at_jamaat">জামাতের সময়</string>
+    <string name="reminder_taken">%2$s %1$s-এর রিমাইন্ডার আগে থেকেই %3$s-এ সেট আছে। সেটি বন্ধ করবেন?</string>
+    <string name="answer_yes">হ্যাঁ</string>
+    <string name="answer_no">না</string>
+    <string name="sound_custom">কাস্টম</string>
+    <string name="fasting_show_detail">বন্ধ করলে এগুলোর রিমাইন্ডার মুছে যায়</string>
 </resources>

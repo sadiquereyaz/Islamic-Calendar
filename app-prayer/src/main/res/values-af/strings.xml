@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">Azaan-klank</string>
-    <string name="sound_use_main">Dieselfde as die hoofklank</string>
     <string name="sound_beautiful_adhan">Pragtige azaan</string>
     <string name="sound_phone">Foon se kennisgewingklank</string>
     <string name="sound_silent">Vibreer net</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">%1$s-jamaat</string>
     <string name="jamaat_set">Stel tyd</string>
     <string name="reminder_time">Herinneringstyd</string>
-    <string name="reminder_at_azaan">By die azaan</string>
     <string name="reminder_before">%1$s min voor die jamaat</string>
     <string name="jamaat_reminder_title">%1$s-jamaat oor %2$s min</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Palestina</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">Suhoor eindig oor %1$s min</string>
     <string name="fasting_times">Suhoor en iftar</string>
     <string name="fasting_show">Wys suhoor en iftar</string>
-    <string name="fasting_show_detail">As dit af is, stop hul herinnerings ook</string>
     <string name="suhoor_end">Einde van suhoor</string>
+    <string name="reminder_at_jamaat">By die jamaat</string>
+    <string name="reminder_taken">%1$s-herinnering op %2$s is reeds vir %3$s gestel. Skakel daardie een af?</string>
+    <string name="answer_yes">Ja</string>
+    <string name="answer_no">Nee</string>
+    <string name="sound_custom">Pasgemaak</string>
+    <string name="fasting_show_detail">As dit afgeskakel word, word hul herinnerings uitgevee</string>
 </resources>

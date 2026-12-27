@@ -126,9 +126,7 @@ class FastingReminderReceiver : BroadcastReceiver(), KoinComponent {
         val place = get<LocationRepository>().savedLocation.first() ?: return false
         val today = PrayerTimesCalculator.day(PrayerDate.today(), place.latitude, place.longitude, settings)
         val masjids = get<MasjidRepository>().state.first()
-        return PrayerSlot.MAGHRIB in settings.reminders &&
-            masjids.remindsOn(PrayerSlot.MAGHRIB, today) &&
-            masjids.reminderTime(PrayerSlot.MAGHRIB, today) == at &&
+        return masjids.reminderTime(PrayerSlot.MAGHRIB, today) == at &&
             get<SoundRepository>().choices.first().of(PrayerSlot.MAGHRIB).isAzaan
     }
 }

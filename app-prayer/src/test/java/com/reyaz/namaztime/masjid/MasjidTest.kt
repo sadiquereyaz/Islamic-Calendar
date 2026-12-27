@@ -95,30 +95,81 @@ class MasjidTest {
         assertEquals(at(27, 6, 15), masjid.next(days, at(26, 20, 0))!!.time)
     }
 
+    private val office = masjid.copy(id = "office", name = "Office", times = masjid.times + (Jamaat.ASR to 16 * 60 + 15))
+    private val weekend = setOf(Calendar.SATURDAY, Calendar.SUNDAY)
+    private val both = MasjidState(masjids = listOf(masjid, office))
+
     @Test
-    fun remindersFallBackToTheAzaan() {
-        val state = MasjidState(
-            masjids = listOf(masjid),
-            reminders = mapOf(
-                PrayerSlot.DHUHR to JamaatReminder("home", 15),
-                PrayerSlot.ASR to JamaatReminder("home", 15),
-                PrayerSlot.ISHA to JamaatReminder("deleted", 15)
-            )
-        )
-        val day = december(26)
-        assertEquals(at(26, 13, 0), state.reminderTime(PrayerSlot.DHUHR, day))
-        for (slot in listOf(PrayerSlot.ASR, PrayerSlot.ISHA, PrayerSlot.FAJR)) {
-            assertEquals(day.window(slot).start, state.reminderTime(slot, day))
-        }
+    fun aDayBelongsToOneTabOnly() {
+        val state = both.withReminder(PrayerSlot.ASR, "office", TabReminder(weekend, 15))
+        assertEquals(weekend.associateWith { "office" }, state.takenDays(PrayerSlot.ASR, "home"))
+        assertEquals(emptyMap<Int, String?>(), state.takenDays(PrayerSlot.ASR, "office"))
+        assertEquals(emptyMap<Int, String?>(), state.takenDays(PrayerSlot.ISHA, "home"))
+
+        val moved = state.withReminder(PrayerSlot.ASR, "home", TabReminder(setOf(Calendar.SATURDAY, Calendar.MONDAY)))
+        assertEquals(setOf(Calendar.SUNDAY), moved.reminder(PrayerSlot.ASR, "office")?.days)
+        assertEquals(15, moved.reminder(PrayerSlot.ASR, "office")?.minutesBefore)
+        assertEquals(setOf(Calendar.SATURDAY, Calendar.MONDAY), moved.reminder(PrayerSlot.ASR, "home")?.days)
+        // Losing its last day ends a reminder.
+        val taken = moved.withReminder(PrayerSlot.ASR, null, TabReminder(EVERY_DAY))
+        assertNull(taken.reminder(PrayerSlot.ASR, "office"))
+        assertNull(taken.reminder(PrayerSlot.ASR, "home"))
+        assertEquals(EVERY_DAY.associateWith { null }, taken.takenDays(PrayerSlot.ASR, "home"))
     }
 
     @Test
-    fun remindsOnEveryDayUnlessSomeWereChosen() {
-        // 27 December 2026 is a Sunday.
-        val state = MasjidState(days = mapOf(PrayerSlot.FAJR to setOf(Calendar.MONDAY, Calendar.FRIDAY)))
-        assertFalse(state.remindsOn(PrayerSlot.FAJR, december(27)))
-        assertTrue(state.remindsOn(PrayerSlot.FAJR, december(28)))
-        assertTrue(state.remindsOn(PrayerSlot.ISHA, december(27)))
+    fun turningOneOffLeavesTheOthers() {
+        val state = both
+            .withReminder(PrayerSlot.ASR, "office", TabReminder(weekend))
+            .withReminder(PrayerSlot.ASR, "home", TabReminder(EVERY_DAY - weekend))
+            .withReminder(PrayerSlot.ASR, "home", null)
+        assertNull(state.reminder(PrayerSlot.ASR, "home"))
+        assertEquals(weekend, state.reminder(PrayerSlot.ASR, "office")?.days)
+    }
+
+    @Test
+    fun deletingAMasjidDeletesItsReminders() {
+        val state = both
+            .withReminder(PrayerSlot.ASR, "office", TabReminder(weekend))
+            .withReminder(PrayerSlot.ISHA, "office", TabReminder(EVERY_DAY))
+            .withReminder(PrayerSlot.ASR, "home", TabReminder(EVERY_DAY - weekend))
+            .without("office")
+        assertEquals(listOf(masjid), state.masjids)
+        assertEquals(emptyMap<Int, String?>(), state.takenDays(PrayerSlot.ASR, "home"))
+        // 26 December 2026 is a Saturday.
+        assertNull(state.reminderTime(PrayerSlot.ASR, december(26)))
+        assertNull(state.reminderTime(PrayerSlot.ISHA, december(26)))
+        assertEquals(december(28).window(PrayerSlot.ASR).start, state.reminderTime(PrayerSlot.ASR, december(28)))
+    }
+
+    @Test
+    fun remindsByTheTabThatHasTheDay() {
+        val state = both
+            .withReminder(PrayerSlot.DHUHR, null, TabReminder(EVERY_DAY))
+            .withReminder(PrayerSlot.DHUHR, "home", TabReminder(weekend, 15))
+        assertEquals(at(26, 13, 0), state.reminderTime(PrayerSlot.DHUHR, december(26)))
+        assertEquals(december(28).window(PrayerSlot.DHUHR).start, state.reminderTime(PrayerSlot.DHUHR, december(28)))
+        assertTrue(state.remindsOn(PrayerSlot.DHUHR, "home", december(26)))
+        assertFalse(state.remindsOn(PrayerSlot.DHUHR, null, december(26)))
+        assertNull(state.reminderTime(PrayerSlot.FAJR, december(26)))
+        assertEquals("home", state.rangAt(PrayerSlot.DHUHR, at(26, 13, 0))?.first?.id)
+        assertNull(state.rangAt(PrayerSlot.DHUHR, december(28).window(PrayerSlot.DHUHR).start))
+    }
+
+    @Test
+    fun anIshaAfterMidnightKeepsTheDayOfItsEvening() {
+        val late = masjid.copy(times = mapOf(Jamaat.ISHA to 15))
+        val state = MasjidState(listOf(late)).withReminder(PrayerSlot.ISHA, "home", TabReminder(setOf(Calendar.SATURDAY), 5))
+        assertEquals(at(27, 0, 10), state.reminderTime(PrayerSlot.ISHA, december(26)))
+        assertEquals("home", state.rangAt(PrayerSlot.ISHA, at(27, 0, 10))?.first?.id)
+    }
+
+    @Test
+    fun savedRemindersAreReadBack() {
+        val tabs = mapOf(null to TabReminder(setOf(2, 3)), "office" to TabReminder(weekend, 15))
+        assertEquals(tabs, decodeReminders(encodeReminders(tabs)))
+        assertEquals("- 23 0;office 17 15", encodeReminders(tabs))
+        for (none in listOf(null, "", "office", "office 89 5", "- 1 x")) assertTrue(decodeReminders(none).isEmpty())
         assertEquals(setOf(Calendar.MONDAY, Calendar.FRIDAY), decodeDays("26"))
         for (none in listOf(null, "", "89x")) assertNull(decodeDays(none))
     }

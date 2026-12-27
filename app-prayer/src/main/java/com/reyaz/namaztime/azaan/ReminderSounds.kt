@@ -51,7 +51,7 @@ enum class ReminderSound(
     }
 }
 
-/** One sound for all prayers, and the prayers that have their own. */
+/** The sound of each prayer: [main], unless the prayer was given another. */
 data class SoundChoices(
     val main: ReminderSound = ReminderSound.AAQIB_AZEEZ,
     val own: Map<PrayerSlot, ReminderSound> = emptyMap(),
@@ -59,6 +59,9 @@ data class SoundChoices(
     val playWhenQuiet: Boolean = false
 ) {
     fun of(slot: PrayerSlot): ReminderSound = own[slot] ?: main
+
+    /** The sound that every prayer has, or null when they differ. */
+    val common: ReminderSound? get() = REMINDER_SLOTS.map { of(it) }.distinct().singleOrNull()
 }
 
 /**
@@ -85,13 +88,16 @@ class SoundRepository(context: Context) {
         )
     }.distinctUntilChanged()
 
-    suspend fun setMain(sound: ReminderSound) {
-        dataStore.edit { it[MAIN] = sound.name }
+    /** Gives every prayer this sound. */
+    suspend fun setAll(sound: ReminderSound) {
+        dataStore.edit { pref ->
+            pref[MAIN] = sound.name
+            REMINDER_SLOTS.forEach { pref.remove(key(it)) }
+        }
     }
 
-    /** Null goes back to the main sound. */
-    suspend fun setOwn(slot: PrayerSlot, sound: ReminderSound?) {
-        dataStore.edit { if (sound == null) it.remove(key(slot)) else it[key(slot)] = sound.name }
+    suspend fun setOwn(slot: PrayerSlot, sound: ReminderSound) {
+        dataStore.edit { it[key(slot)] = sound.name }
     }
 
     suspend fun setPlayWhenQuiet(play: Boolean) {

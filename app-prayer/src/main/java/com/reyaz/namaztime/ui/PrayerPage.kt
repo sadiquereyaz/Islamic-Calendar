@@ -86,10 +86,10 @@ import com.reyaz.namaztime.fasting.FastingReminder
 import com.reyaz.namaztime.fasting.FastingState
 import com.reyaz.namaztime.fasting.FastingTime
 import com.reyaz.namaztime.masjid.Jamaat
-import com.reyaz.namaztime.masjid.JamaatReminder
 import com.reyaz.namaztime.masjid.Masjid
 import com.reyaz.namaztime.masjid.MasjidState
 import com.reyaz.namaztime.masjid.NextJamaat
+import com.reyaz.namaztime.masjid.TabReminder
 import com.reyaz.namaztime.masjid.next
 import com.reyaz.namaztime.masjid.roundedMinute
 import com.reyaz.namaztime.masjid.suggestedTimes
@@ -106,10 +106,8 @@ fun PrayerPage(
     permission: LocationPermissionRequest,
     onRetryLocation: () -> Unit,
     sounds: SoundChoices,
-    onReminderChange: (PrayerSlot, Boolean) -> Unit,
-    onSoundChange: (PrayerSlot, ReminderSound?) -> Unit,
-    onReminderTimeChange: (PrayerSlot, JamaatReminder?) -> Unit,
-    onReminderDaysChange: (PrayerSlot, Set<Int>) -> Unit,
+    onSoundChange: (PrayerSlot, ReminderSound) -> Unit,
+    onReminderChange: (PrayerSlot, tab: String?, TabReminder?) -> Unit,
     fasting: FastingState,
     onFastingChange: (FastingTime, FastingReminder) -> Unit,
     /** Null until they have been read. */
@@ -124,7 +122,7 @@ fun PrayerPage(
             settings == null || masjids == null -> Unit
             place == null -> LocationStateMessage(location, permission, onRetryLocation)
             else -> Times(
-                settings, place, sounds, onReminderChange, onSoundChange, onReminderTimeChange, onReminderDaysChange,
+                settings, place, sounds, onSoundChange, onReminderChange,
                 fasting, onFastingChange, masjids, onSelectMasjid, onSaveMasjid, onDeleteMasjid
             )
         }
@@ -136,10 +134,8 @@ private fun Times(
     settings: PrayerSettingsState,
     place: SavedLocation,
     sounds: SoundChoices,
-    onReminderChange: (PrayerSlot, Boolean) -> Unit,
-    onSoundChange: (PrayerSlot, ReminderSound?) -> Unit,
-    onReminderTimeChange: (PrayerSlot, JamaatReminder?) -> Unit,
-    onReminderDaysChange: (PrayerSlot, Set<Int>) -> Unit,
+    onSoundChange: (PrayerSlot, ReminderSound) -> Unit,
+    onReminderChange: (PrayerSlot, tab: String?, TabReminder?) -> Unit,
     fasting: FastingState,
     onFastingChange: (FastingTime, FastingReminder) -> Unit,
     masjids: MasjidState,
@@ -189,7 +185,7 @@ private fun Times(
             modifier = Modifier
                 .fillMaxWidth()
                 // Lower when suhoor and iftar have rows of their own, so that Isha still fits on the screen.
-                .height(if (rows.size > REMINDER_SLOTS.size) 140.dp else 176.dp)
+                .height(if (fasting.isShown) 132.dp else 176.dp)
                 .padding(vertical = 8.dp)
         )
         if (masjid == null) {
@@ -201,11 +197,13 @@ private fun Times(
             moment = moment.takeIf { daysAhead == 0 },
             formatTime = formatTime,
             rows = rows,
-            hasReminder = { it in settings.reminders && masjids.remindsOn(it, day) },
+            hasReminder = { masjids.remindsOn(it, masjid?.id, day) },
             fasting = fasting,
             onReminder = {
-                reminderOf = it.slot
-                fastingOf = it.fasting
+                when (it) {
+                    is ListRow.Prayer -> reminderOf = it.slot
+                    is ListRow.Fast -> fastingOf = it.end
+                }
             },
             masjid = masjid,
             onEditJamaat = { quickEdit = it }
@@ -234,27 +232,22 @@ private fun Times(
         onChange = { time -> onSaveMasjid(masjid.copy(times = masjid.times + (jamaat to time))) },
         onDismiss = { quickEdit = null }
     )
-    val slot = reminderOf
-    val fast = fastingOf
-    if (slot != null || fast != null) ReminderSheet(
-        names = listOfNotNull(slot?.label(), fast?.label()),
-        onDismiss = {
-            reminderOf = null
-            fastingOf = null
+    reminderOf?.let { slot ->
+        ReminderSheet(onDismiss = { reminderOf = null }) {
+            PrayerReminderOptions(
+                slot = slot,
+                masjid = masjid,
+                state = masjids,
+                onChange = { onReminderChange(slot, masjid?.id, it) },
+                sound = sounds.of(slot),
+                onSoundChange = { onSoundChange(slot, it) }
+            )
         }
-    ) { index ->
-        if (slot != null && index == 0) PrayerReminderOptions(
-            slot = slot,
-            isOn = slot in settings.reminders,
-            onChange = { onReminderChange(slot, it) },
-            state = masjids,
-            masjid = masjid,
-            onTimeChange = { onReminderTimeChange(slot, it) },
-            onDaysChange = { onReminderDaysChange(slot, it) },
-            sounds = sounds,
-            onSoundChange = { onSoundChange(slot, it) }
-        )
-        else if (fast != null) FastingReminderOptions(fast, fasting.of(fast), onChange = { onFastingChange(fast, it) })
+    }
+    fastingOf?.let { end ->
+        ReminderSheet(onDismiss = { fastingOf = null }) {
+            FastingReminderOptions(end, fasting.of(end), onChange = { onFastingChange(end, it) })
+        }
     }
 }
 
@@ -453,7 +446,7 @@ private fun PrayerList(
     moment: PrayerMoment?,
     formatTime: (Date) -> String,
     rows: List<ListRow>,
-    /** Whether the prayer reminds on [day]. */
+    /** Whether the prayer reminds on [day] by the times of this tab. */
     hasReminder: (PrayerSlot) -> Boolean,
     fasting: FastingState,
     onReminder: (ListRow) -> Unit,
@@ -463,21 +456,32 @@ private fun PrayerList(
 ) {
     Column {
         rows.forEach { row ->
-            val jamaat = row.slot?.let { masjid?.jamaat(it, day.solarNoon) }
-            val prayerRings = row.slot != null && hasReminder(row.slot)
-            val fastRings = row.fasting != null && fasting.reminderTime(row.fasting, day) != null
-            PrayerRow(
-                icon = row.slot?.icon() ?: if (row.fasting == FastingTime.SUHOOR) PrayerIcons.Bowl else PrayerIcons.Meal,
-                name = listOfNotNull(jamaat?.label() ?: row.slot?.label(), row.fasting?.rowLabel()).joinToString("/"),
-                time = row.time?.let(formatTime),
-                onEditTime = jamaat?.let { { onEditJamaat(it) } },
-                isNow = row.slot != null && moment?.current?.slot == row.slot,
-                hasReminder = prayerRings || fastRings,
-                // The prayer's own sound comes first where a row has two reminders.
-                sound = if (row.slot != null && (prayerRings || !fastRings)) sounds.of(row.slot)
-                else row.fasting?.let { fasting.of(it).sound } ?: ReminderSound.PHONE,
-                onReminder = { onReminder(row) }
-            )
+            when (row) {
+                is ListRow.Prayer -> {
+                    val jamaat = masjid?.jamaat(row.slot, day.solarNoon)
+                    PrayerRow(
+                        icon = row.slot.icon(),
+                        name = jamaat?.label() ?: row.slot.label(),
+                        time = row.time?.let(formatTime),
+                        onEditTime = jamaat?.let { { onEditJamaat(it) } },
+                        isNow = moment?.current?.slot == row.slot,
+                        hasReminder = hasReminder(row.slot),
+                        sound = sounds.of(row.slot),
+                        onReminder = { onReminder(row) }
+                    )
+                }
+
+                is ListRow.Fast -> PrayerRow(
+                    icon = if (row.end == FastingTime.SUHOOR) PrayerIcons.Bowl else PrayerIcons.Meal,
+                    name = row.end.rowLabel(),
+                    time = formatTime(row.time),
+                    onEditTime = null,
+                    isNow = false,
+                    hasReminder = fasting.reminderTime(row.end, day) != null,
+                    sound = fasting.of(row.end).sound,
+                    onReminder = { onReminder(row) }
+                )
+            }
         }
     }
 }

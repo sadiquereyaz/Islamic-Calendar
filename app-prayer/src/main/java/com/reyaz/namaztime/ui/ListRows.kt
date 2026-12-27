@@ -8,32 +8,26 @@ import com.reyaz.namaztime.fasting.on
 import com.reyaz.namaztime.masjid.Masjid
 import java.util.Date
 
-/** A line of the list: a prayer, an end of the fast, or both when they are at the same time. */
-internal data class ListRow(
-    val slot: PrayerSlot?,
-    val fasting: FastingTime?,
-    /** Null when the masjid has no time for the prayer. */
-    val time: Date?
-)
+/** A line of the list. */
+internal sealed interface ListRow {
+    /** [time] is null when the masjid has none for the prayer. */
+    data class Prayer(val slot: PrayerSlot, val time: Date?) : ListRow
+
+    data class Fast(val end: FastingTime, val time: Date) : ListRow
+}
 
 /**
  * The prayers of [day] at [masjid], or as calculated when it is null, with suhoor and iftar among them by time.
- * These two always keep to the sun, so they only share a prayer's row when the prayer is at its calculated time.
+ * These two keep to the sun on every tab. At the same time as a prayer, they come before it.
  */
 internal fun listRows(day: PrayerDay, masjid: Masjid?, withFasting: Boolean): List<ListRow> {
-    val rows = REMINDER_SLOTS.flatMap { slot ->
-        val time = if (masjid == null) day.window(slot).start else masjid.timeOf(slot, day)
-        val fasting = when (slot) {
-            PrayerSlot.FAJR -> FastingTime.SUHOOR
-            PrayerSlot.MAGHRIB -> FastingTime.IFTAR
-            else -> null
-        }.takeIf { withFasting }
-        when {
-            fasting == null -> listOf(ListRow(slot, null, time))
-            fasting.on(day) == time -> listOf(ListRow(slot, fasting, time))
-            else -> listOf(ListRow(null, fasting, fasting.on(day)), ListRow(slot, null, time))
+    val fasts = if (withFasting) FastingTime.entries.map { ListRow.Fast(it, it.on(day)) } else emptyList()
+    val prayers = REMINDER_SLOTS.map { ListRow.Prayer(it, if (masjid == null) day.window(it).start else masjid.timeOf(it, day)) }
+    return (fasts + prayers).sortedBy {
+        when (it) {
+            is ListRow.Fast -> it.time
+            // A prayer without a time keeps its calculated place.
+            is ListRow.Prayer -> it.time ?: day.window(it.slot).start
         }
     }
-    // A prayer without a time keeps its calculated place.
-    return rows.sortedBy { it.time ?: day.window(it.slot ?: PrayerSlot.FAJR).start }
 }

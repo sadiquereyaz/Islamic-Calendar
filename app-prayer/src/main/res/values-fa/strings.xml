@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">صدای اذان</string>
-    <string name="sound_use_main">همان صدای اصلی</string>
     <string name="sound_beautiful_adhan">اذان زیبا</string>
     <string name="sound_phone">صدای اعلان گوشی</string>
     <string name="sound_silent">فقط لرزش</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">جماعت %1$s</string>
     <string name="jamaat_set">تعیین زمان</string>
     <string name="reminder_time">زمان یادآوری</string>
-    <string name="reminder_at_azaan">هنگام اذان</string>
     <string name="reminder_before">%1$s دقیقه پیش از جماعت</string>
     <string name="jamaat_reminder_title">جماعت %1$s تا %2$s دقیقهٔ دیگر</string>
     <string name="sound_najee_qazaz">Najee Qazaz، فلسطین</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">%1$s دقیقه تا پایان سحری</string>
     <string name="fasting_times">سحری و افطار</string>
     <string name="fasting_show">نمایش سحری و افطار</string>
-    <string name="fasting_show_detail">با خاموش کردن، یادآوری‌هایشان هم متوقف می‌شود</string>
     <string name="suhoor_end">پایان سحری</string>
+    <string name="reminder_at_jamaat">هنگام جماعت</string>
+    <string name="reminder_taken">یادآوری %1$s در %2$s از پیش برای %3$s تنظیم شده است. خاموش شود؟</string>
+    <string name="answer_yes">بله</string>
+    <string name="answer_no">خیر</string>
+    <string name="sound_custom">سفارشی</string>
+    <string name="fasting_show_detail">با خاموش کردن، یادآوری‌هایشان پاک می‌شود</string>
 </resources>

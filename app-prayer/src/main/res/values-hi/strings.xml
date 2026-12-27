@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">अज़ान की आवाज़</string>
-    <string name="sound_use_main">मुख्य आवाज़ जैसी ही</string>
     <string name="sound_beautiful_adhan">ख़ूबसूरत अज़ान</string>
     <string name="sound_phone">फ़ोन की नोटिफ़िकेशन आवाज़</string>
     <string name="sound_silent">सिर्फ़ वाइब्रेशन</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">%1$s की जमात</string>
     <string name="jamaat_set">समय डालें</string>
     <string name="reminder_time">रिमाइंडर का समय</string>
-    <string name="reminder_at_azaan">अज़ान के समय</string>
     <string name="reminder_before">जमात से %1$s मिनट पहले</string>
     <string name="jamaat_reminder_title">%2$s मिनट में %1$s की जमात</string>
     <string name="sound_najee_qazaz">Najee Qazaz, फ़िलिस्तीन</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">सहरी ख़त्म होने में %1$s मिनट</string>
     <string name="fasting_times">सहरी और इफ़्तार</string>
     <string name="fasting_show">सहरी और इफ़्तार दिखाएँ</string>
-    <string name="fasting_show_detail">बंद होने पर इनके रिमाइंडर भी बंद रहते हैं</string>
     <string name="suhoor_end">सहरी ख़त्म</string>
+    <string name="reminder_at_jamaat">जमात के वक़्त</string>
+    <string name="reminder_taken">%2$s को %1$s का रिमाइंडर पहले से %3$s के लिए लगा है। उसे बंद करें?</string>
+    <string name="answer_yes">हाँ</string>
+    <string name="answer_no">नहीं</string>
+    <string name="sound_custom">कस्टम</string>
+    <string name="fasting_show_detail">बंद करने पर इनके रिमाइंडर मिट जाते हैं</string>
 </resources>

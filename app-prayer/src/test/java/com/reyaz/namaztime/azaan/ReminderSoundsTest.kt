@@ -11,7 +11,10 @@ import org.junit.Test
 
 class ReminderSoundsTest {
     @Test
-    fun aPrayerUsesTheMainSoundUntilItHasItsOwn() {
+    fun everyPrayerHasTheFirstAzaanUntilItIsGivenAnother() {
+        assertEquals(ReminderSound.AAQIB_AZEEZ, SoundChoices().common)
+        assertNull(SoundChoices(own = mapOf(PrayerSlot.FAJR to ReminderSound.SILENT)).common)
+        assertEquals(ReminderSound.AAQIB_AZEEZ, SoundChoices(own = mapOf(PrayerSlot.FAJR to ReminderSound.AAQIB_AZEEZ)).common)
         val choices = SoundChoices(ReminderSound.BEAUTIFUL_ADHAN, mapOf(PrayerSlot.FAJR to ReminderSound.SILENT))
         assertEquals(ReminderSound.SILENT, choices.of(PrayerSlot.FAJR))
         assertEquals(ReminderSound.BEAUTIFUL_ADHAN, choices.of(PrayerSlot.ISHA))

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="azaan_sound">Ezan sesi</string>
-    <string name="sound_use_main">Ana sesle aynı</string>
     <string name="sound_beautiful_adhan">Güzel ezan</string>
     <string name="sound_phone">Telefonun bildirim sesi</string>
     <string name="sound_silent">Yalnızca titreşim</string>
@@ -19,7 +18,6 @@
     <string name="jamaat_title">%1$s cemaati</string>
     <string name="jamaat_set">Saat belirle</string>
     <string name="reminder_time">Hatırlatma zamanı</string>
-    <string name="reminder_at_azaan">Ezanda</string>
     <string name="reminder_before">Cemaatten %1$s dk önce</string>
     <string name="jamaat_reminder_title">%1$s cemaati %2$s dk sonra</string>
     <string name="sound_najee_qazaz">Najee Qazaz, Filistin</string>
@@ -38,6 +36,11 @@
     <string name="suhoor_reminder_title">Sahurun bitmesine %1$s dk</string>
     <string name="fasting_times">Sahur ve iftar</string>
     <string name="fasting_show">Sahur ve iftarı göster</string>
-    <string name="fasting_show_detail">Kapalıyken hatırlatıcıları da durur</string>
     <string name="suhoor_end">Sahur bitişi</string>
+    <string name="reminder_at_jamaat">Cemaat vaktinde</string>
+    <string name="reminder_taken">%2$s günü %1$s hatırlatıcısı zaten %3$s için ayarlı. O kapatılsın mı?</string>
+    <string name="answer_yes">Evet</string>
+    <string name="answer_no">Hayır</string>
+    <string name="sound_custom">Özel</string>
+    <string name="fasting_show_detail">Kapatınca hatırlatıcıları silinir</string>
 </resources>

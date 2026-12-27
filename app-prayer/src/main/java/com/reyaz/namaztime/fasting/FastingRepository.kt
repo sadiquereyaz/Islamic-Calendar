@@ -35,8 +35,12 @@ class FastingRepository(context: Context) {
         )
     }.distinctUntilChanged()
 
+    /** Taking them out of the list deletes their reminders. */
     suspend fun setShown(show: Boolean) {
-        dataStore.edit { it[SHOWN] = show }
+        dataStore.edit { pref ->
+            if (!show) pref.clear()
+            pref[SHOWN] = show
+        }
     }
 
     suspend fun setReminder(time: FastingTime, reminder: FastingReminder) {

@@ -21,7 +21,7 @@ data class FastingReminder(
     val days: Set<Int> = EVERY_DAY,
     /** Only for suhoor. Iftar reminds at its time. */
     val minutesBefore: Int = 30,
-    val sound: ReminderSound = ReminderSound.PHONE
+    val sound: ReminderSound = ReminderSound.AAQIB_AZEEZ
 )
 
 data class FastingState(

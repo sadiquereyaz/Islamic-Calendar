@@ -35,16 +35,13 @@ enum class PromotedApp(
     val packageName: String,
     @get:StringRes val label: Int,
     @get:DrawableRes val icon: Int,
-    @get:ColorRes val iconBackground: Int,
-    /** Drawn over the colour, for an icon with more than that behind it. */
-    @get:DrawableRes val iconBackdrop: Int? = null
+    @get:ColorRes val iconBackground: Int
 ) {
     HIJRI_CALENDAR(
         "com.reyaz.islamiccalendar", R.string.app_hijri_calendar, R.drawable.ic_app_hijri_calendar, R.color.icon_hijri_calendar
     ),
     NAMAZ_TIME(
-        "com.reyaz.namaztime", R.string.app_namaz_time, R.drawable.ic_app_namaz_time, R.color.icon_namaz_time,
-        R.drawable.ic_app_namaz_time_background
+        "com.reyaz.namaztime", R.string.app_namaz_time, R.drawable.ic_app_namaz_time, R.color.icon_namaz_time
     ),
     QIBLA_DIRECTION(
         "com.reyaz.qibla", R.string.app_qibla_direction, R.drawable.ic_app_qibla_direction, R.color.icon_qibla_direction
@@ -96,7 +93,6 @@ private fun AppIcon(app: PromotedApp, size: Dp) {
             .clip(RoundedCornerShape(size * 0.26f))
             .background(colorResource(app.iconBackground))
     ) {
-        app.iconBackdrop?.let { Image(painterResource(it), contentDescription = null, modifier = Modifier.requiredSize(size * 1.5f)) }
         Image(painterResource(app.icon), contentDescription = null, modifier = Modifier.requiredSize(size * 1.5f))
     }
 }

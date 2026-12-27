@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon in one colour, for themed icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M52.441,34.115Q54,33.215 55.559,34.115L70.441,42.708Q72,43.608 72,45.408L72,52.418Q72,52.428 71.991,52.433L54.009,62.815Q54,62.82 53.991,62.815L36.009,52.433Q36,52.428 36,52.418L36,45.408Q36,43.608 37.559,42.708ZM50.914,54.297L43.92,50.259A1.8,1.8 0 0,1 45.72,47.141L52.714,51.179A3.1,3.1 0 0,1 55.787,51.467L67.553,44.674A1.3,1.3 0 0,1 68.853,46.926L57.087,53.719A3.1,3.1 0 1,1 50.914,54.297ZM52.8,54A1.2,1.2 0 1,1 55.2,54A1.2,1.2 0 1,1 52.8,54Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,56.218Q36,56.208 36.009,56.213L53.991,66.595Q54,66.6 54.009,66.595L71.991,56.213Q72,56.208 72,56.218L72,62.808Q72,64.608 70.441,65.508L55.559,74.1Q54,75 52.441,74.1L37.559,65.508Q36,64.608 36,62.808Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M55.15,29.1A1.15,1.15 0 0,1 52.85,29.1L52.85,26.5A1.15,1.15 0 0,1 55.15,26.5Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78.9,55.15A1.15,1.15 0 0,1 78.9,52.85L81.5,52.85A1.15,1.15 0 0,1 81.5,55.15Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52.85,78.9A1.15,1.15 0 0,1 55.15,78.9L55.15,81.5A1.15,1.15 0 0,1 52.85,81.5Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M29.1,52.85A1.15,1.15 0 0,1 29.1,55.15L26.5,55.15A1.15,1.15 0 0,1 26.5,52.85Z" />
+</vector>

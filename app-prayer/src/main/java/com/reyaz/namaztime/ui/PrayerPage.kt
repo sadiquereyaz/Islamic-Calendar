@@ -71,6 +71,7 @@ import com.reyaz.feature.prayertimes.PrayerMoment
 import com.reyaz.feature.prayertimes.PrayerSettingsState
 import com.reyaz.feature.prayertimes.PrayerSlot
 import com.reyaz.feature.prayertimes.PrayerTimesCalculator
+import com.reyaz.feature.prayertimes.PrayerWindow
 import com.reyaz.feature.prayertimes.REMINDER_SLOTS
 import com.reyaz.feature.prayertimes.day
 import com.reyaz.feature.prayertimes.formatDuration
@@ -225,20 +226,7 @@ private fun Next(moment: PrayerMoment, jamaat: NextJamaat?) {
     val name = jamaat?.jamaat?.label() ?: moment.next?.slot?.label() ?: return
     val start = jamaat?.time ?: moment.next?.start ?: return
     Column(modifier = Modifier.padding(horizontal = 28.dp).padding(top = 12.dp)) {
-        moment.current?.let { current ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(bottom = 20.dp)
-            ) {
-                LiveDot()
-                Text(
-                    text = "${current.slot.label()} · ${stringResource(PrayerR.string.prayer_ends_in, formatDuration(current.end.time - moment.now.time))}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
+        moment.current?.let { NowLine(it, moment.now) }
         Text(
             text = stringResource(R.string.next_prayer),
             style = MaterialTheme.typography.labelLarge,
@@ -249,6 +237,38 @@ private fun Next(moment: PrayerMoment, jamaat: NextJamaat?) {
             text = stringResource(PrayerR.string.prayer_starts_in, formatDuration(start.time - moment.now.time)),
             style = MaterialTheme.typography.titleLarge,
             color = Sun
+        )
+    }
+}
+
+/**
+ * How long before sunset praying is disliked, apart from the day's own Asr. There is no exact figure:
+ * this is the convention used for the time after sunrise too.
+ */
+private const val BEFORE_SUNSET_MILLIS = 15 * 60_000L
+
+/** Whether [window] is Asr in its last minutes, when it may still be prayed but should not be put off. */
+internal fun isAsrNearlyOver(window: PrayerWindow, now: Date): Boolean =
+    window.slot == PrayerSlot.ASR && window.end.time - now.time <= BEFORE_SUNSET_MILLIS
+
+/** The prayer whose time it is, or a word of caution when it is no time for salah. */
+@Composable
+private fun NowLine(current: PrayerWindow, now: Date) {
+    val left = formatDuration(current.end.time - now.time)
+    val nearlyOver = isAsrNearlyOver(current, now)
+    val isCaution = current.isForbidden || nearlyOver
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.padding(bottom = 20.dp)
+    ) {
+        if (!isCaution) LiveDot()
+        val name = if (current.isForbidden) stringResource(R.string.no_salah_right_now) else current.slot.label()
+        Text(
+            text = if (nearlyOver) stringResource(R.string.asr_if_missed, left)
+            else "$name · ${stringResource(PrayerR.string.prayer_ends_in, left)}",
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (isCaution) Caution else MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

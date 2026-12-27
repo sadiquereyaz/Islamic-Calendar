@@ -35,4 +35,6 @@
     <string name="tab_automatic">স্বয়ংক্রিয়</string>
     <string name="masjid_name">মসজিদের নাম</string>
     <string name="masjid_name_example">যেমন: অফিস</string>
+    <string name="no_salah_right_now">এখন নামাজ নেই</string>
+    <string name="asr_if_missed">আসর না পড়ে থাকলে এখনই পড়ুন · সূর্যাস্ত %1$s পরে</string>
 </resources>

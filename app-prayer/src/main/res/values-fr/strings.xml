@@ -35,4 +35,6 @@
     <string name="tab_automatic">Automatique</string>
     <string name="masjid_name">Nom de la mosquée</string>
     <string name="masjid_name_example">ex. Bureau</string>
+    <string name="no_salah_right_now">Pas de salat maintenant</string>
+    <string name="asr_if_missed">Priez Asr maintenant si ce n\'est pas fait · Coucher du soleil dans %1$s</string>
 </resources>

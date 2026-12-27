@@ -35,4 +35,6 @@
     <string name="tab_automatic">Otomatis</string>
     <string name="masjid_name">Nama masjid</string>
     <string name="masjid_name_example">mis. Kantor</string>
+    <string name="no_salah_right_now">Jangan salat sekarang</string>
+    <string name="asr_if_missed">Salat Asar sekarang jika belum · Matahari terbenam dalam %1$s</string>
 </resources>

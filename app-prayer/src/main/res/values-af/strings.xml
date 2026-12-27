@@ -35,4 +35,6 @@
     <string name="tab_automatic">Outomaties</string>
     <string name="masjid_name">Masjid se naam</string>
     <string name="masjid_name_example">bv. Kantoor</string>
+    <string name="no_salah_right_now">Geen salah nou nie</string>
+    <string name="asr_if_missed">Bid Asr nou indien nog nie gebid nie · Sononder oor %1$s</string>
 </resources>

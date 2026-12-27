@@ -35,4 +35,6 @@
     <string name="tab_automatic">自动</string>
     <string name="masjid_name">清真寺名称</string>
     <string name="masjid_name_example">例如：公司</string>
+    <string name="no_salah_right_now">现在不宜礼拜</string>
+    <string name="asr_if_missed">若尚未礼晡礼请现在礼 · %1$s后日落</string>
 </resources>

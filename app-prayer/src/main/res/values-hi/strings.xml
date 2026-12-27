@@ -35,4 +35,6 @@
     <string name="tab_automatic">अपने आप</string>
     <string name="masjid_name">मस्जिद का नाम</string>
     <string name="masjid_name_example">जैसे ऑफ़िस</string>
+    <string name="no_salah_right_now">अभी नमाज़ नहीं</string>
+    <string name="asr_if_missed">अस्र नहीं पढ़ी तो अभी पढ़ लें · सूर्यास्त %1$s में</string>
 </resources>

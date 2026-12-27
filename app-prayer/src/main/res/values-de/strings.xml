@@ -35,4 +35,6 @@
     <string name="tab_automatic">Automatisch</string>
     <string name="masjid_name">Name der Moschee</string>
     <string name="masjid_name_example">z. B. Büro</string>
+    <string name="no_salah_right_now">Jetzt kein Gebet</string>
+    <string name="asr_if_missed">Asr jetzt beten, falls noch nicht gebetet · Sonnenuntergang in %1$s</string>
 </resources>

@@ -35,4 +35,6 @@
     <string name="tab_automatic">تلقائي</string>
     <string name="masjid_name">اسم المسجد</string>
     <string name="masjid_name_example">مثل: العمل</string>
+    <string name="no_salah_right_now">لا صلاة الآن</string>
+    <string name="asr_if_missed">صلِّ العصر الآن إن لم تصلِّه · الغروب بعد %1$s</string>
 </resources>

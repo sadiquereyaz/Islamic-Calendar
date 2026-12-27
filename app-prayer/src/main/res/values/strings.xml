@@ -40,4 +40,6 @@
     <string name="tab_automatic">Automatic</string>
     <string name="masjid_name">Masjid name</string>
     <string name="masjid_name_example">e.g. Office</string>
+    <string name="no_salah_right_now">No salah now</string>
+    <string name="asr_if_missed">Pray Asr now if not yet prayed · Sunset in %1$s</string>
 </resources>

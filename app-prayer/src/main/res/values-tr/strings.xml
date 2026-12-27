@@ -35,4 +35,6 @@
     <string name="tab_automatic">Otomatik</string>
     <string name="masjid_name">Cami adı</string>
     <string name="masjid_name_example">ör. İş yeri</string>
+    <string name="no_salah_right_now">Şimdi namaz kılınmaz</string>
+    <string name="asr_if_missed">İkindiyi kılmadıysanız şimdi kılın · Gün batımına %1$s</string>
 </resources>

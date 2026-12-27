@@ -17,6 +17,8 @@ val Sun = Color(0xFFFFD08A)
 private val NightBlue = Color(0xFF0B1030)
 private val Raised = Color(0xFF1E2650)
 /** White that steps back. Still readable on every sky. */
+/** For times when salah is not offered. */
+val Caution = Color(0xFFFFB3A0)
 private val Soft = Color(0xFFE3E7F5)
 
 val SkyQiblaColors = QiblaColors(ink = Color.White, accent = Sun, mat = Raised)

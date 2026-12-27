@@ -35,4 +35,6 @@
     <string name="tab_automatic">خودکار</string>
     <string name="masjid_name">نام مسجد</string>
     <string name="masjid_name_example">مثلاً محل کار</string>
+    <string name="no_salah_right_now">اکنون وقت نماز نیست</string>
+    <string name="asr_if_missed">اگر عصر را نخوانده‌اید اکنون بخوانید · غروب تا %1$s دیگر</string>
 </resources>

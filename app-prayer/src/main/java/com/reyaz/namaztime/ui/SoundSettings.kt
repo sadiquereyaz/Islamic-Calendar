@@ -175,9 +175,21 @@ private fun SoundRow(sound: ReminderSound?, isSelected: Boolean, isPlaying: Bool
             .padding(start = 12.dp, end = 24.dp)
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(48.dp)) {
-            if (sound != null && sound != ReminderSound.SILENT) IconButton(onClick = onPlay) {
+            // Vibration cannot be heard, so its sign is only a sign. The bell plays the phone's sound.
+            if (sound == ReminderSound.SILENT) Icon(
+                painter = painterResource(R.drawable.ic_vibrate),
+                contentDescription = null,
+                modifier = Modifier.size(24.dp)
+            )
+            else if (sound != null) IconButton(onClick = onPlay) {
                 Icon(
-                    painter = painterResource(if (isPlaying) R.drawable.ic_stop else R.drawable.ic_play),
+                    painter = painterResource(
+                        when {
+                            sound == ReminderSound.PHONE -> R.drawable.ic_bell
+                            isPlaying -> R.drawable.ic_stop
+                            else -> R.drawable.ic_play
+                        }
+                    ),
                     contentDescription = if (isPlaying) stringResource(R.string.azaan_stop) else stringResource(R.string.sound_play, name),
                     modifier = Modifier.size(24.dp)
                 )

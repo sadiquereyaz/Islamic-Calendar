@@ -11,14 +11,15 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.reyaz.core.ui.WithoutRipple
 import com.reyaz.feature.qibla.QiblaColors
 
 val Sun = Color(0xFFFFD08A)
 private val NightBlue = Color(0xFF0B1030)
 private val Raised = Color(0xFF1E2650)
-/** White that steps back. Still readable on every sky. */
 /** For times when salah is not offered. */
 val Caution = Color(0xFFFFB3A0)
+/** White that steps back. Still readable on every sky. */
 private val Soft = Color(0xFFE3E7F5)
 
 val SkyQiblaColors = QiblaColors(ink = Color.White, accent = Sun, mat = Raised)
@@ -66,6 +67,6 @@ private val Type = Typography().copy(
 @Composable
 fun NamazTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = Scheme, typography = Type) {
-        CompositionLocalProvider(LocalContentColor provides Color.White, content = content)
+        CompositionLocalProvider(LocalContentColor provides Color.White) { WithoutRipple(content) }
     }
 }

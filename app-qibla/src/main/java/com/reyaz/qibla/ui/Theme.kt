@@ -11,6 +11,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.reyaz.core.ui.WithoutRipple
 import com.reyaz.feature.qibla.QiblaColors
 
 /** A quiet night: ivory on near-black green, with gold kept for the Qibla and what can be tapped. */
@@ -55,6 +56,6 @@ private val Type = Typography().run {
 @Composable
 fun QiblaTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = Scheme, typography = Type) {
-        CompositionLocalProvider(LocalContentColor provides Ivory, content = content)
+        CompositionLocalProvider(LocalContentColor provides Ivory) { WithoutRipple(content) }
     }
 }

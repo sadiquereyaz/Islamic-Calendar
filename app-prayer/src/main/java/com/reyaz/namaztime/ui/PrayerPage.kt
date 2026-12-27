@@ -45,6 +45,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -81,9 +83,6 @@ import java.util.Date
 import java.util.Locale
 import java.util.UUID
 import com.reyaz.feature.prayertimes.R as PrayerR
-
-/** What the list shows: the five prayers, with sunrise as the end of Fajr. */
-private val LISTED = REMINDER_SLOTS.take(1) + PrayerSlot.SUNRISE + REMINDER_SLOTS.drop(1)
 
 @Composable
 fun PrayerPage(
@@ -146,8 +145,19 @@ private fun Times(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(bottom = 12.dp)
+            .padding(vertical = 12.dp)
     ) {
+        Next(moment, nextJamaat, formatTime)
+        SunPath(
+            day = day,
+            now = moment.now.takeIf { daysAhead == 0 },
+            formatTime = formatTime,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(if (masjid == null) 140.dp else 120.dp)
+                .padding(vertical = 12.dp)
+        )
+        DateLine(date, isToday = daysAhead == 0, onMove = { daysAhead += it }, onToday = { daysAhead = 0 })
         MasjidTabs(
             state = masjids,
             onSelect = onSelectMasjid,
@@ -157,16 +167,6 @@ private fun Times(
         if (mayHaveChanged) {
             MasjidChangedHint(onUpdate = { edited = masjid }, onStillRight = { masjid?.let(onSaveMasjid) })
         }
-        Next(moment, nextJamaat, formatTime)
-        SunPath(
-            day = day,
-            now = moment.now.takeIf { daysAhead == 0 },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(if (masjid == null) 132.dp else 104.dp)
-                .padding(vertical = 12.dp)
-        )
-        DateLine(date, isToday = daysAhead == 0, onMove = { daysAhead += it }, onToday = { daysAhead = 0 })
         PrayerList(
             day = day,
             settings = settings,
@@ -246,11 +246,18 @@ private fun Next(moment: PrayerMoment, jamaat: NextJamaat?, formatTime: (Date) -
     }
 }
 
-/** The sun's way through the day: the horizon, a dot for each prayer, and the sun where it is [now]. */
+/**
+ * The sun's way through the day: a dot for each prayer, the sun where it is [now], and the horizon, with sunrise
+ * and sunset written where the sun crosses it.
+ */
 @Composable
-private fun SunPath(day: PrayerDay, now: Date?, modifier: Modifier = Modifier) {
+private fun SunPath(day: PrayerDay, now: Date?, formatTime: (Date) -> String, modifier: Modifier = Modifier) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Canvas(modifier) {
+    val measurer = rememberTextMeasurer()
+    val labelStyle = MaterialTheme.typography.bodySmall.copy(color = Color.White)
+    val sunrise = "${stringResource(PrayerR.string.prayer_sunrise)}\n${leftToRight(formatTime(day.sunrise))}"
+    val sunset = "${stringResource(PrayerR.string.sunset)}\n${leftToRight(formatTime(day.sunset))}"
+    Canvas(modifier.semantics { contentDescription = "$sunrise\n$sunset" }) {
         val glow = 26.dp.toPx()
         fun at(fraction: Float): Offset {
             val along = if (isRtl) 1f - fraction else fraction
@@ -263,7 +270,20 @@ private fun SunPath(day: PrayerDay, now: Date?, modifier: Modifier = Modifier) {
         for (step in 0..96) at(step / 96f).let { if (step == 0) path.moveTo(it.x, it.y) else path.lineTo(it.x, it.y) }
         drawPath(path, Color.White.copy(alpha = 0.45f), style = Stroke(1.5f.dp.toPx()))
         drawLine(Color.White.copy(alpha = 0.25f), Offset(0f, horizon), Offset(size.width, horizon), 1.dp.toPx())
-        REMINDER_SLOTS.forEach { slot ->
+        for ((time, text) in listOf(day.sunrise to sunrise, day.sunset to sunset)) {
+            val crossing = at(dayFraction(time, day.solarNoon)).copy(y = horizon)
+            drawCircle(Color.White, 3.dp.toPx(), crossing)
+            // Outside the arc of the day, where the curve is below the horizon and leaves room above it.
+            val isLeft = crossing.x < center.x
+            val label = measurer.measure(text, labelStyle.copy(textAlign = if (isLeft) TextAlign.Right else TextAlign.Left))
+            val gap = 10.dp.toPx()
+            val x = if (isLeft) crossing.x - gap - label.size.width else crossing.x + gap
+            val edge = 8.dp.toPx()
+            val left = x.coerceIn(edge, maxOf(edge, size.width - label.size.width - edge))
+            drawText(label, topLeft = Offset(left, horizon - label.size.height - 4.dp.toPx()))
+        }
+        // Maghrib is the sunset.
+        (REMINDER_SLOTS - PrayerSlot.MAGHRIB).forEach { slot ->
             drawCircle(Color.White, 3.dp.toPx(), at(dayFraction(day.window(slot).start, day.solarNoon)))
         }
         if (now != null) {
@@ -349,14 +369,14 @@ private fun PrayerList(
         if (granted) onReminderChange(slot, true) else Toast.makeText(context, denied, Toast.LENGTH_LONG).show()
     }
     Column(modifier = Modifier.padding(top = 8.dp)) {
-        LISTED.forEach { slot ->
-            val jamaat = masjid?.takeIf { slot in REMINDER_SLOTS }?.jamaat(slot, day.solarNoon)
+        REMINDER_SLOTS.forEach { slot ->
+            val jamaat = masjid?.jamaat(slot, day.solarNoon)
             PrayerRow(
                 name = jamaat?.label() ?: slot.label(),
                 time = formatTime(day.window(slot).start),
                 jamaat = jamaat?.let { JamaatCell(masjid.timeOf(slot, day)?.let(formatTime)) { onEditJamaat(it) } },
                 isNow = moment?.current?.slot == slot,
-                hasReminder = (slot in settings.reminders).takeIf { slot in REMINDER_SLOTS },
+                hasReminder = slot in settings.reminders,
                 sound = sounds.of(slot),
                 onReminderChange = { on ->
                     if (on) {
@@ -382,33 +402,21 @@ private fun PrayerRow(
     /** On a masjid's tab, shown large with [time] small beneath it. */
     jamaat: JamaatCell?,
     isNow: Boolean,
-    /** Null for what is not a prayer. */
-    hasReminder: Boolean?,
+    hasReminder: Boolean,
     /** How the reminder sounds when it is on. */
     sound: ReminderSound,
     onReminderChange: (Boolean) -> Unit
 ) {
-    val color by animateColorAsState(
-        when {
-            isNow -> Sun
-            hasReminder == null -> MaterialTheme.colorScheme.onSurfaceVariant
-            else -> Color.White
-        },
-        label = "row"
-    )
-    val style = if (hasReminder == null) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleMedium
+    val color by animateColorAsState(if (isNow) Sun else Color.White, label = "row")
+    val style = MaterialTheme.typography.titleMedium
     val weight = if (isNow) FontWeight.Medium else null
     val reminder = stringResource(PrayerR.string.prayer_reminder, name)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .then(
-                if (hasReminder == null) Modifier.heightIn(min = 32.dp)
-                else Modifier
-                    .toggleable(value = hasReminder, role = Role.Switch, onValueChange = onReminderChange)
-                    .heightIn(min = 48.dp)
-            )
+            .toggleable(value = hasReminder, role = Role.Switch, onValueChange = onReminderChange)
+            .heightIn(min = 48.dp)
             .padding(horizontal = 28.dp)
     ) {
         Text(text = name, style = style, fontWeight = weight, color = color, modifier = Modifier.weight(1f))
@@ -433,22 +441,20 @@ private fun PrayerRow(
             }
         }
         Box(contentAlignment = Alignment.CenterEnd, modifier = Modifier.width(38.dp)) {
-            if (hasReminder != null) {
-                val soundName = stringResource(sound.label)
-                Icon(
-                    painter = painterResource(
-                        when {
-                            !hasReminder -> R.drawable.ic_bell_off
-                            sound.isAzaan -> R.drawable.ic_azaan
-                            sound == ReminderSound.SILENT -> R.drawable.ic_bell_vibrate
-                            else -> R.drawable.ic_bell
-                        }
-                    ),
-                    contentDescription = if (hasReminder) "$reminder, $soundName" else reminder,
-                    tint = if (hasReminder) Sun else Color.White.copy(alpha = 0.55f),
-                    modifier = Modifier.size(22.dp)
-                )
-            }
+            val soundName = stringResource(sound.label)
+            Icon(
+                painter = painterResource(
+                    when {
+                        !hasReminder -> R.drawable.ic_bell_off
+                        sound.isAzaan -> R.drawable.ic_azaan
+                        sound == ReminderSound.SILENT -> R.drawable.ic_bell_vibrate
+                        else -> R.drawable.ic_bell
+                    }
+                ),
+                contentDescription = if (hasReminder) "$reminder, $soundName" else reminder,
+                tint = if (hasReminder) Sun else Color.White.copy(alpha = 0.55f),
+                modifier = Modifier.size(22.dp)
+            )
         }
     }
 }

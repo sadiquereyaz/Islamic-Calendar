@@ -37,15 +37,9 @@ import com.reyaz.namaztime.R
 import com.reyaz.namaztime.masjid.Masjid
 import com.reyaz.namaztime.masjid.MasjidState
 
-/** The times worked out for where the phone is, under the city's name when [placeName] is known, then the user's masjids, then a way to add one. The open masjid can be edited. */
+/** The times worked out for where the phone is, then the user's masjids, then a way to add one. The open masjid can be edited. */
 @Composable
-fun MasjidTabs(
-    state: MasjidState,
-    placeName: String?,
-    onSelect: (String?) -> Unit,
-    onEdit: (Masjid) -> Unit,
-    onAdd: () -> Unit
-) {
+fun MasjidTabs(state: MasjidState, onSelect: (String?) -> Unit, onEdit: (Masjid) -> Unit, onAdd: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -54,7 +48,7 @@ fun MasjidTabs(
             .padding(horizontal = 24.dp)
             .selectableGroup()
     ) {
-        Pill(placeName ?: stringResource(R.string.tab_automatic), isSelected = state.selected == null, icon = R.drawable.ic_pin) { onSelect(null) }
+        Pill(stringResource(R.string.tab_automatic), isSelected = state.selected == null, icon = R.drawable.ic_pin) { onSelect(null) }
         state.masjids.forEach { masjid ->
             val isSelected = masjid.id == state.selectedId
             Pill(masjid.name, isSelected) { onSelect(masjid.id) }

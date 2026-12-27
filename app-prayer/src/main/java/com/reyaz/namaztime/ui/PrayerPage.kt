@@ -105,15 +105,14 @@ fun PrayerPage(
     masjids: MasjidState?,
     onSelectMasjid: (String?) -> Unit,
     onSaveMasjid: (Masjid) -> Unit,
-    onDeleteMasjid: (String) -> Unit,
-    placeName: String?
+    onDeleteMasjid: (String) -> Unit
 ) {
     val place = location.location
     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
         when {
             settings == null || masjids == null -> Unit
             place == null -> LocationStateMessage(location, permission, onRetryLocation)
-            else -> Times(settings, place, sounds, onReminderChange, masjids, onSelectMasjid, onSaveMasjid, onDeleteMasjid, placeName)
+            else -> Times(settings, place, sounds, onReminderChange, masjids, onSelectMasjid, onSaveMasjid, onDeleteMasjid)
         }
     }
 }
@@ -127,8 +126,7 @@ private fun Times(
     masjids: MasjidState,
     onSelectMasjid: (String?) -> Unit,
     onSaveMasjid: (Masjid) -> Unit,
-    onDeleteMasjid: (String) -> Unit,
-    placeName: String?
+    onDeleteMasjid: (String) -> Unit
 ) {
     // Kept as a distance from today, so an app left open overnight moves on with the day.
     var browsedDays by rememberSaveable { mutableIntStateOf(0) }
@@ -162,7 +160,6 @@ private fun Times(
     ) {
         MasjidTabs(
             state = masjids,
-            placeName = placeName,
             onSelect = onSelectMasjid,
             onEdit = { edited = it },
             onAdd = { edited = Masjid(UUID.randomUUID().toString(), "", mapOf(Jamaat.MAGHRIB to JamaatTime.AfterAzaan(5)), 0L) }

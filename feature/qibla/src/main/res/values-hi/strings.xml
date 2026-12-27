@@ -7,4 +7,8 @@
     <string name="qibla_direction">क़िबला उत्तर से %1$s पर है</string>
     <string name="distance_to_makkah">मक्का तक %1$s किमी</string>
     <string name="compass_tip">फ़ोन को सीधा रखें, धातु और चुंबक से दूर।</string>
+    <string name="prayer_mat">जानमाज़</string>
+    <string name="camera_view">कैमरा</string>
+    <string name="mat_hint">अपनी जानमाज़ उसी दिशा में बिछाएँ जिधर यह है।</string>
+    <string name="camera_hint">फ़ोन को सीधा खड़ा पकड़ें और धीरे-धीरे घूमें।</string>
 </resources>

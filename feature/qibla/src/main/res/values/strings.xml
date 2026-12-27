@@ -10,4 +10,8 @@
     <!-- %1$s is a whole number of kilometres -->
     <string name="distance_to_makkah">%1$s km to Makkah</string>
     <string name="compass_tip">Hold your phone flat, away from metal and magnets.</string>
+    <string name="prayer_mat">Prayer mat</string>
+    <string name="camera_view">Camera</string>
+    <string name="mat_hint">Lay your mat the way this one points.</string>
+    <string name="camera_hint">Hold your phone upright and turn slowly.</string>
 </resources>

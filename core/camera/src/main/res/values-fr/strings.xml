@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">Autorisez l’appareil photo pour voir les directions sur l’image en direct. Rien n’est enregistré.</string>
+    <string name="camera_denied">L’accès à l’appareil photo a été refusé. Autorisez-le dans les paramètres de l’application.</string>
+    <string name="camera_allow">Autoriser l’appareil photo</string>
+    <string name="camera_open_settings">Ouvrir les paramètres</string>
+    <string name="camera_none">Aucun appareil photo disponible. Utilisez plutôt la boussole.</string>
+</resources>

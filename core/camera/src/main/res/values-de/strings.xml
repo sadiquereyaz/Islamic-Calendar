@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">Erlaube die Kamera, um Richtungen im Livebild zu sehen. Es wird nichts aufgezeichnet.</string>
+    <string name="camera_denied">Der Kamerazugriff wurde abgelehnt. Erlaube ihn in den App-Einstellungen.</string>
+    <string name="camera_allow">Kamera erlauben</string>
+    <string name="camera_open_settings">Einstellungen öffnen</string>
+    <string name="camera_none">Keine Kamera verfügbar. Nutze stattdessen den Kompass.</string>
+</resources>

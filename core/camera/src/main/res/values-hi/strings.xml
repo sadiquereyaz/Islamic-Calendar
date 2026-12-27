@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">लाइव तस्वीर पर दिशा देखने के लिए कैमरे की अनुमति दें। कुछ भी रिकॉर्ड नहीं होता।</string>
+    <string name="camera_denied">कैमरे की अनुमति नहीं दी गई। ऐप की सेटिंग में अनुमति दें।</string>
+    <string name="camera_allow">कैमरे की अनुमति दें</string>
+    <string name="camera_open_settings">सेटिंग खोलें</string>
+    <string name="camera_none">कोई कैमरा उपलब्ध नहीं है। इसकी जगह कंपास इस्तेमाल करें।</string>
+</resources>

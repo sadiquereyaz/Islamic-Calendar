@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">اسمح باستخدام الكاميرا لرؤية الاتجاهات فوق الصورة الحية. لا يتم تسجيل أي شيء.</string>
+    <string name="camera_denied">تم رفض إذن الكاميرا. اسمح به من إعدادات التطبيق.</string>
+    <string name="camera_allow">السماح بالكاميرا</string>
+    <string name="camera_open_settings">فتح الإعدادات</string>
+    <string name="camera_none">لا توجد كاميرا متاحة. استخدم البوصلة بدلًا منها.</string>
+</resources>

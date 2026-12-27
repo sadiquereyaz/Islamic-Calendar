@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">Yönleri canlı görüntü üzerinde görmek için kameraya izin verin. Hiçbir şey kaydedilmez.</string>
+    <string name="camera_denied">Kamera erişimi reddedildi. Uygulama ayarlarından izin verin.</string>
+    <string name="camera_allow">Kameraya izin ver</string>
+    <string name="camera_open_settings">Ayarları aç</string>
+    <string name="camera_none">Kullanılabilir kamera yok. Bunun yerine pusulayı kullanın.</string>
+</resources>

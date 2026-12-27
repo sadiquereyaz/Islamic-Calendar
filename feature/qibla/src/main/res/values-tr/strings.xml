@@ -7,4 +7,8 @@
     <string name="qibla_direction">Kıble kuzeyden %1$s</string>
     <string name="distance_to_makkah">Mekke\'ye %1$s km</string>
     <string name="compass_tip">Telefonunuzu düz tutun, metal ve mıknatıslardan uzak.</string>
+    <string name="prayer_mat">Seccade</string>
+    <string name="camera_view">Kamera</string>
+    <string name="mat_hint">Seccadenizi bunun gösterdiği yöne serin.</string>
+    <string name="camera_hint">Telefonunuzu dik tutun ve yavaşça dönün.</string>
 </resources>

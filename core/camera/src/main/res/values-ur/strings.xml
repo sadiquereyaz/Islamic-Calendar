@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">لائیو تصویر پر سمت دیکھنے کے لیے کیمرے کی اجازت دیں۔ کچھ بھی ریکارڈ نہیں ہوتا۔</string>
+    <string name="camera_denied">کیمرے کی اجازت نہیں دی گئی۔ ایپ کی سیٹنگز میں اجازت دیں۔</string>
+    <string name="camera_allow">کیمرے کی اجازت دیں</string>
+    <string name="camera_open_settings">سیٹنگز کھولیں</string>
+    <string name="camera_none">کوئی کیمرا دستیاب نہیں۔ اس کے بجائے کمپاس استعمال کریں۔</string>
+</resources>

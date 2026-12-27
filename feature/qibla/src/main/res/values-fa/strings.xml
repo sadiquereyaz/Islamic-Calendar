@@ -7,4 +7,8 @@
     <string name="qibla_direction">قبله %1$s از شمال است</string>
     <string name="distance_to_makkah">%1$s کیلومتر تا مکه</string>
     <string name="compass_tip">گوشی را صاف نگه دارید، دور از فلز و آهنربا.</string>
+    <string name="prayer_mat">سجاده</string>
+    <string name="camera_view">دوربین</string>
+    <string name="mat_hint">سجادهٔ خود را در جهت این سجاده پهن کنید.</string>
+    <string name="camera_hint">گوشی را عمودی نگه دارید و آهسته بچرخید.</string>
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">Laat die kamera toe om rigtings oor die lewendige beeld te sien. Niks word opgeneem nie.</string>
+    <string name="camera_denied">Kameratoegang is geweier. Laat dit in die app se instellings toe.</string>
+    <string name="camera_allow">Laat kamera toe</string>
+    <string name="camera_open_settings">Maak instellings oop</string>
+    <string name="camera_none">Geen kamera is beskikbaar nie. Gebruik eerder die kompas.</string>
+</resources>

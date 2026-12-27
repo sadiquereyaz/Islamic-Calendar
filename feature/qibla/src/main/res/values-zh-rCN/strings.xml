@@ -7,4 +7,8 @@
     <string name="qibla_direction">朝向位于正北偏 %1$s</string>
     <string name="distance_to_makkah">距麦加 %1$s 公里</string>
     <string name="compass_tip">请将手机放平，远离金属和磁铁。</string>
+    <string name="prayer_mat">礼拜毯</string>
+    <string name="camera_view">相机</string>
+    <string name="mat_hint">请按此毯所指的方向铺放您的礼拜毯。</string>
+    <string name="camera_hint">请竖直握住手机，慢慢转动。</string>
 </resources>

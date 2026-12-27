@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">برای دیدن جهت‌ها روی تصویر زنده، اجازهٔ دوربین را بدهید. چیزی ضبط نمی‌شود.</string>
+    <string name="camera_denied">اجازهٔ دوربین رد شد. آن را در تنظیمات برنامه فعال کنید.</string>
+    <string name="camera_allow">اجازهٔ دوربین</string>
+    <string name="camera_open_settings">باز کردن تنظیمات</string>
+    <string name="camera_none">دوربینی در دسترس نیست. به‌جای آن از قطب‌نما استفاده کنید.</string>
+</resources>

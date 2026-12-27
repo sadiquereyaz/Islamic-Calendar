@@ -7,4 +7,8 @@
     <string name="qibla_direction">Kiblat %1$s dari utara</string>
     <string name="distance_to_makkah">%1$s km ke Makkah</string>
     <string name="compass_tip">Pegang telefon secara rata, jauh dari logam dan magnet.</string>
+    <string name="prayer_mat">Sejadah</string>
+    <string name="camera_view">Kamera</string>
+    <string name="mat_hint">Bentangkan sejadah anda mengikut arah yang ini.</string>
+    <string name="camera_hint">Pegang telefon secara menegak dan pusing perlahan-lahan.</string>
 </resources>

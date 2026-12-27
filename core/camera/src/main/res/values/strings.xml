@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">Allow the camera to see directions over the live picture. Nothing is recorded.</string>
+    <string name="camera_denied">Camera access was denied. Allow it in the app\'s settings.</string>
+    <string name="camera_allow">Allow camera</string>
+    <string name="camera_open_settings">Open settings</string>
+    <string name="camera_none">No camera is available. Use the compass instead.</string>
+</resources>

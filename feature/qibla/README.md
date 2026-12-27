@@ -1,8 +1,10 @@
 # feature:qibla
 
-A Qibla finder with a plain compass mode.
+Everything about finding the Qibla except the camera, so an app without a camera view needs no permission for one.
 
-- `QiblaDirection.from(latitude, longitude)` gives the bearing of the Kaaba from true north.
-- `rememberCompassReading()` reads the phone's heading (rotation vector, or accelerometer and magnetometer), smoothed and corrected for screen rotation.
-- `QiblaScreen(location, permission, onRetryLocation)` is the whole screen. `contentPadding` leaves room for bars drawn over it.
-- Depends on `:core:location`. Koin apps add `locationModule`.
+- `QiblaDirection.from(latitude, longitude)` gives the bearing of the Kaaba from true north. `QiblaPlace` adds the distance and the magnetic declination.
+- `rememberQiblaReading(latitude, longitude)` follows the Qibla as the phone turns, and vibrates when it is faced. It is null until the first reading, and `Unavailable` without a working compass.
+- `QiblaRing` and `PrayerMat` draw a reading in the colours of the app (`QiblaColors`). `instruction()`, `bearingLabel()` and `distanceLabel()` put it into words.
+- `QiblaScreen(location, permission, onRetryLocation)` is the calendar app's whole screen. `contentPadding` leaves room for bars drawn over it.
+- `QiblaFeature.modules` are the Koin modules an app needs.
+- Depends on `:core:location` and `:core:sensors`.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">লাইভ ছবির ওপর দিক দেখতে ক্যামেরার অনুমতি দিন। কিছুই রেকর্ড করা হয় না।</string>
+    <string name="camera_denied">ক্যামেরার অনুমতি দেওয়া হয়নি। অ্যাপের সেটিংসে অনুমতি দিন।</string>
+    <string name="camera_allow">ক্যামেরার অনুমতি দিন</string>
+    <string name="camera_open_settings">সেটিংস খুলুন</string>
+    <string name="camera_none">কোনো ক্যামেরা পাওয়া যাচ্ছে না। বদলে কম্পাস ব্যবহার করুন।</string>
+</resources>

@@ -7,4 +7,8 @@
     <string name="qibla_direction">Die Qibla is %1$s van noord</string>
     <string name="distance_to_makkah">%1$s km na Makkah</string>
     <string name="compass_tip">Hou jou foon plat, weg van metaal en magnete.</string>
+    <string name="prayer_mat">Gebedsmat</string>
+    <string name="camera_view">Kamera</string>
+    <string name="mat_hint">Lê jou mat in die rigting waarin hierdie een wys.</string>
+    <string name="camera_hint">Hou jou foon regop en draai stadig.</string>
 </resources>

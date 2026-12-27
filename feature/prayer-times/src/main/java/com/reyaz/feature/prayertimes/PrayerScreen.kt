@@ -1,8 +1,5 @@
 package com.reyaz.feature.prayertimes
 
-import android.icu.text.MeasureFormat
-import android.icu.util.Measure
-import android.icu.util.MeasureUnit
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -29,7 +26,6 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -66,7 +62,6 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -88,12 +83,9 @@ import com.reyaz.core.location.LocationUiState
 import com.reyaz.core.location.SavedLocation
 import com.reyaz.core.location.leftToRight
 import com.reyaz.core.reminders.rememberNotificationPermission
-import kotlinx.coroutines.delay
 import java.util.Date
 import java.util.Locale
-import java.util.concurrent.TimeUnit
 
-private const val CLOCK_TICK_MILLIS = 20_000L
 private val CARD_SHAPE = RoundedCornerShape(24.dp)
 
 /**
@@ -174,29 +166,14 @@ private fun PrayerContent(
     onReminderChange: (PrayerSlot, Boolean) -> Unit,
     onOpenSettings: (() -> Unit)?
 ) {
-    val now by produceState(initialValue = Date()) {
-        while (true) {
-            delay(CLOCK_TICK_MILLIS)
-            value = Date()
-        }
-    }
-    // Yesterday's Isha runs into today, and the next prayer may be tomorrow's Fajr.
-    val today = PrayerDate.today()
-    val nearby = remember(today, settings, place) {
-        (-1..1).map { PrayerTimesCalculator.day(today.plusDays(it), place.latitude, place.longitude, settings) }
-    }
+    val moment = rememberPrayerMoment(settings, place)
+    val now = moment.now
     val shown = remember(date, settings, place) {
         PrayerTimesCalculator.day(date, place.latitude, place.longitude, settings)
     }
-    val all = nearby.flatMap { it.windows }
-    val current = all.firstOrNull { now in it }
-    val next = all.firstOrNull { it.slot in REMINDER_SLOTS && it.start.after(now) }
-    // Between sunrise and Zawal no window is running: the bar shows that gap instead.
-    val span = current?.let { it.start to it.end }
-        ?: (all.lastOrNull { !it.end.after(now) }?.end to all.firstOrNull { it.start.after(now) }?.start)
 
     val formatTime = rememberTimeFormatter()
-    NowCard(current = current, span = span, next = next, now = now, formatTime = formatTime)
+    NowCard(current = moment.current, span = moment.span, next = moment.next, now = now, formatTime = formatTime)
     FastingCard(
         suhoor = formatTime(shown.window(PrayerSlot.FAJR).start),
         iftar = formatTime(shown.window(PrayerSlot.MAGHRIB).start)
@@ -732,21 +709,6 @@ private fun PrayerSlot.icon(): ImageVector = when (this) {
     PrayerSlot.SUNRISE, PrayerSlot.MAGHRIB -> PrayerIcons.Horizon
     PrayerSlot.ZAWAL, PrayerSlot.DHUHR -> PrayerIcons.Sun
     PrayerSlot.ASR -> PrayerIcons.SunFilled
-}
-
-/** "2 hr, 5 min" or "40 min", in the app's language. */
-@Composable
-private fun formatDuration(millis: Long): String {
-    val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
-    val totalMinutes = TimeUnit.MILLISECONDS.toMinutes(millis.coerceAtLeast(0)) + 1
-    val hours = totalMinutes / 60
-    val minutes = totalMinutes % 60
-    val format = remember(locale) { MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT) }
-    val measures = buildList {
-        if (hours > 0) add(Measure(hours, MeasureUnit.HOUR))
-        if (minutes > 0 || hours == 0L) add(Measure(minutes, MeasureUnit.MINUTE))
-    }
-    return format.formatMeasures(*measures.toTypedArray())
 }
 
 private val PrayerDateSaver = androidx.compose.runtime.saveable.Saver<PrayerDate, IntArray>(

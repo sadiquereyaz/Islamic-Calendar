@@ -7,4 +7,8 @@
     <string name="qibla_direction">কিবলা উত্তর থেকে %1$s</string>
     <string name="distance_to_makkah">মক্কা পর্যন্ত %1$s কিমি</string>
     <string name="compass_tip">ফোনটি সমানভাবে ধরুন, ধাতু ও চুম্বক থেকে দূরে।</string>
+    <string name="prayer_mat">জায়নামাজ</string>
+    <string name="camera_view">ক্যামেরা</string>
+    <string name="mat_hint">এটি যেদিকে মুখ করে আছে, আপনার জায়নামাজ সেদিকে বিছান।</string>
+    <string name="camera_hint">ফোনটি খাড়া করে ধরে ধীরে ঘুরুন।</string>
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="camera_reason">Benarkan kamera untuk melihat arah di atas gambar langsung. Tiada apa-apa dirakam.</string>
+    <string name="camera_denied">Akses kamera ditolak. Benarkan dalam tetapan aplikasi.</string>
+    <string name="camera_allow">Benarkan kamera</string>
+    <string name="camera_open_settings">Buka tetapan</string>
+    <string name="camera_none">Kamera tidak tersedia. Gunakan kompas sahaja.</string>
+</resources>

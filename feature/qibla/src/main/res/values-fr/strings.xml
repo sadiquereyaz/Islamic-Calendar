@@ -7,4 +7,8 @@
     <string name="qibla_direction">La qibla est à %1$s du nord</string>
     <string name="distance_to_makkah">%1$s km jusqu\'à La Mecque</string>
     <string name="compass_tip">Tenez votre téléphone à plat, loin du métal et des aimants.</string>
+    <string name="prayer_mat">Tapis</string>
+    <string name="camera_view">Caméra</string>
+    <string name="mat_hint">Posez votre tapis dans le sens de celui-ci.</string>
+    <string name="camera_hint">Tenez votre téléphone à la verticale et tournez lentement.</string>
 </resources>

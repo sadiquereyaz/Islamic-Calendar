@@ -31,4 +31,5 @@ include(":core:reminders")
 include(":feature:prayer-times")
 include(":feature:qibla")
 include(":feature:events")
+include(":feature:settings")
  

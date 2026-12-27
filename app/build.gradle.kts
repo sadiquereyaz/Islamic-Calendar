@@ -26,6 +26,7 @@ dependencies {
     implementation(project(":feature:prayer-times"))
     implementation(project(":feature:qibla"))
     implementation(project(":feature:events"))
+    implementation(project(":feature:settings"))
     implementation(project(":core:reminders"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:ui"))

@@ -1,32 +1,30 @@
 package com.reyaz.islamiccalendar
 
 import android.app.Application
-import com.reyaz.core.location.locationModule
-import com.reyaz.feature.events.EventsRepository
-import com.reyaz.feature.events.eventsModule
-import com.reyaz.feature.prayertimes.PrayerReminderScheduler
-import com.reyaz.feature.prayertimes.prayerTimesModule
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
-import org.koin.android.ext.android.get
+import com.reyaz.feature.events.EventsFeature
+import com.reyaz.feature.prayertimes.PrayerTimesFeature
+import com.reyaz.feature.qibla.QiblaFeature
 import com.reyaz.islamiccalendar.di.appModule
 import com.reyaz.islamiccalendar.di.localModule
 import com.reyaz.islamiccalendar.di.remoteModule
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.GlobalContext.startKoin
 
 class BaseApplication: Application() {
     override fun onCreate() {
         super.onCreate()
-        startKoin {
+        val features = PrayerTimesFeature.modules + QiblaFeature.modules + EventsFeature.modules
+        val koin = startKoin {
             androidContext(this@BaseApplication)
-            modules(appModule, localModule, remoteModule, locationModule, prayerTimesModule, eventsModule)
-        }
-        // Lives as long as the app, to keep prayer reminders in step with the settings and place.
+            // Features can share a module, such as location.
+            modules((listOf(appModule, localModule, remoteModule) + features).distinct())
+        }.koin
+        // Lives as long as the app, to keep reminders in step with the settings and place.
         val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-        get<PrayerReminderScheduler>().keepScheduled(appScope)
-        appScope.launch { get<EventsRepository>().rescheduleAll() }
+        PrayerTimesFeature.start(koin, appScope)
+        EventsFeature.start(koin, appScope)
     }
 }

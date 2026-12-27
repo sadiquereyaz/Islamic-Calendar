@@ -1,0 +1,16 @@
+package com.reyaz.feature.prayertimes
+
+import com.reyaz.core.location.locationModule
+import kotlinx.coroutines.CoroutineScope
+import org.koin.core.Koin
+import org.koin.core.module.Module
+
+/** What an app needs to include prayer times: its Koin modules, and the work to start with the app. */
+object PrayerTimesFeature {
+    val modules: List<Module> = listOf(locationModule, prayerTimesModule)
+
+    /** Keeps prayer reminders in step with the settings and the place for as long as [scope] lives. */
+    fun start(koin: Koin, scope: CoroutineScope) {
+        koin.get<PrayerReminderScheduler>().keepScheduled(scope)
+    }
+}
